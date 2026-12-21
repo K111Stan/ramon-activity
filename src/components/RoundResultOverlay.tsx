@@ -218,8 +218,8 @@ export function RoundResultOverlay({
                 type="button"
                 className="tf-btn tf-btn--blue tf-btn--round"
                 onClick={onSpeakWord}
-                aria-label={`${resultCard.word} vorlesen`}
-                title="Wort vorlesen"
+                aria-label="Ergebnis nochmals vorlesen"
+                title="Ergebnis nochmals vorlesen"
               >
                 <SpeakerIcon />
               </button>
@@ -250,6 +250,8 @@ export function RoundResultOverlay({
                     : `${actorName} zieht vor!`;
                 } else if (delta === 0) {
                   roleHint = 'Ist schon beim Badesee!';
+                } else if (token.id === roundResult.guesserPlayerId) {
+                  roleHint = 'Bonus-Schritt fürs Erraten!';
                 } else {
                   roleHint = `Springt zum nächsten ${colorMeta.name}-Feld (oder zum See!)`;
                 }

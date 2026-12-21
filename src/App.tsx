@@ -27,11 +27,13 @@ import {
   speakGerman,
   stopSpeech,
 } from './utils/audio';
+import { buildRoundResultSpeech } from './utils/resultSpeech';
 
 export function App() {
   const [state, dispatch] = useReducer(gameReducer, undefined, createInitialState);
   const prevPhaseRef = useRef(state.phase);
   const prevVictoryRef = useRef(false);
+  const lastSpokenResultKeyRef = useRef<string | null>(null);
 
   const activePlayer = getActivePlayer(state);
   const otherPlayers = getOtherPlayers(state);
@@ -53,8 +55,14 @@ export function App() {
 
   const speakCurrentWord = useCallback(() => {
     if (!state.currentCard) return;
-    speakGerman(state.currentCard.word.toLowerCase(), state.settings.voiceEnabled);
+    speakGerman(state.currentCard.word.toLocaleLowerCase('de-DE'), state.settings.voiceEnabled);
   }, [state.currentCard, state.settings.voiceEnabled]);
+
+  const speakRoundResult = useCallback(() => {
+    if (!state.roundResult) return;
+    const message = buildRoundResultSpeech(state.roundResult, state.tokens, state.board.length);
+    speakGerman(message, state.settings.voiceEnabled);
+  }, [state.board.length, state.roundResult, state.settings.voiceEnabled, state.tokens]);
 
   // Trigger audio cues and German voice announcements cleanly on phase changes
   useEffect(() => {
@@ -107,6 +115,42 @@ export function App() {
     state.settings.voiceEnabled,
   ]);
 
+  // Automatically read the revealed round result (and who moves how many steps) aloud.
+  // Triggered synchronously without setTimeout to preserve tablet/Safari TTS reliability.
+  useEffect(() => {
+    if (state.phase !== 'ROUND_RESULT') {
+      lastSpokenResultKeyRef.current = null;
+      return;
+    }
+
+    if (state.pendingGuesserSelection) {
+      const key = `guesser:${state.roundsPlayed}:${state.currentCard?.id ?? ''}`;
+      if (lastSpokenResultKeyRef.current === key) return;
+      lastSpokenResultKeyRef.current = key;
+      stopSpeech();
+      speakGerman('Super! Erraten! Wer hat es erraten?', state.settings.voiceEnabled);
+      return;
+    }
+
+    if (state.roundResult) {
+      const key = `result:${state.roundsPlayed}:${state.roundResult.card.id}:${state.roundResult.guesserPlayerId ?? ''}:${state.roundResult.guessed}`;
+      if (lastSpokenResultKeyRef.current === key) return;
+      lastSpokenResultKeyRef.current = key;
+      stopSpeech();
+      const message = buildRoundResultSpeech(state.roundResult, state.tokens, state.board.length);
+      speakGerman(message, state.settings.voiceEnabled);
+    }
+  }, [
+    state.board.length,
+    state.currentCard?.id,
+    state.pendingGuesserSelection,
+    state.phase,
+    state.roundResult,
+    state.roundsPlayed,
+    state.settings.voiceEnabled,
+    state.tokens,
+  ]);
+
   const handleStartGame = useCallback((settings: GameSettings, players: Player[]) => {
     dispatch({ type: 'START_GAME', settings, players });
     playCardFlip(settings.soundEnabled);
@@ -155,6 +199,7 @@ export function App() {
   );
 
   const handleContinueAfterResult = useCallback(() => {
+    stopSpeech();
     dispatch({ type: 'CONTINUE_AFTER_RESULT' });
   }, []);
 
@@ -269,7 +314,7 @@ export function App() {
             mode={state.settings.mode}
             onConfirmGuesser={handleConfirmGuesser}
             onContinue={handleContinueAfterResult}
-            onSpeakWord={speakCurrentWord}
+            onSpeakWord={speakRoundResult}
           />
         )}
 
