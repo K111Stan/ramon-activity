@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { CARDS } from '../data/cards';
-import type { GameCard, GameSettings, GameState, Player } from '../types/game';
+import { FIGURES, FIGURE_META_MAP } from '../data/figures';
+import type { FigureType, GameCard, GameSettings, GameState, Player } from '../types/game';
 import { advanceBySteps, createBoard, findNextColorPosition } from './board';
 import { drawNextCard, shuffleCards } from './deck';
 import {
@@ -724,5 +725,97 @@ describe('CARDS catalog integrity', () => {
       green: 24,
       blue: 24,
     });
+  });
+});
+
+describe('FIGURES catalog integrity', () => {
+  const newDisneyFigures: FigureType[] = [
+    'mickey',
+    'minnie',
+    'elsa',
+    'olaf',
+    'rapunzel',
+    'simba',
+    'stitch',
+    'arielle',
+  ];
+
+  it('contains 17 figures (5 animals, 9 disney, 3 fantasy) with unique IDs matching FIGURE_META_MAP', () => {
+    expect(FIGURES).toHaveLength(17);
+
+    const uniqueIds = new Set(FIGURES.map((fig) => fig.id));
+    expect(uniqueIds.size).toBe(17);
+    expect(Object.keys(FIGURE_META_MAP)).toHaveLength(17);
+
+    const categoryCounts: Record<string, number> = {};
+    for (const fig of FIGURES) {
+      categoryCounts[fig.category] = (categoryCounts[fig.category] ?? 0) + 1;
+      expect(FIGURE_META_MAP[fig.id]).toBe(fig);
+    }
+
+    expect(categoryCounts).toEqual({
+      animals: 5,
+      disney: 9,
+      fantasy: 3,
+    });
+  });
+
+  it('propagates all 8 new Disney figures onto tokens in individual, teams, and cooperative modes', () => {
+    const reducer = createGameReducer(makeSeededRng(200));
+
+    // Individual mode: verify all 8 figures propagate onto player tokens
+    const individualPlayers = makePlayers(
+      newDisneyFigures.map((figure, idx) => ({
+        id: `d-${idx + 1}`,
+        name: `Spieler ${idx + 1}`,
+        figure,
+      })),
+    );
+    const individualState = reducer(createInitialState(), {
+      type: 'START_GAME',
+      settings: { ...DEFAULT_SETTINGS, mode: 'individual', boardLength: 'short' },
+      players: individualPlayers,
+    });
+    expect(individualState.tokens.map((t) => t.figure)).toEqual(newDisneyFigures);
+
+    // Teams mode: verify all 8 figures propagate as pairs onto team-1 and team-2 tokens
+    for (let i = 0; i < newDisneyFigures.length; i += 2) {
+      const team1Fig = newDisneyFigures[i];
+      const team2Fig = newDisneyFigures[i + 1];
+      const teamState = reducer(createInitialState(), {
+        type: 'START_GAME',
+        settings: {
+          ...DEFAULT_SETTINGS,
+          mode: 'teams',
+          boardLength: 'short',
+          teamFigures: { 'team-1': team1Fig, 'team-2': team2Fig },
+        },
+        players: DEFAULT_PLAYERS,
+      });
+      expect(teamState.tokens.map((t) => ({ id: t.id, figure: t.figure }))).toEqual([
+        { id: 'team-1', figure: team1Fig },
+        { id: 'team-2', figure: team2Fig },
+      ]);
+    }
+
+    // Cooperative mode: verify each of the 8 figures propagates onto the single coop token
+    for (const coopFigure of newDisneyFigures) {
+      const coopState = reducer(createInitialState(), {
+        type: 'START_GAME',
+        settings: {
+          ...DEFAULT_SETTINGS,
+          mode: 'cooperative',
+          boardLength: 'short',
+          coopFigure,
+        },
+        players: DEFAULT_PLAYERS,
+      });
+      expect(coopState.tokens).toHaveLength(1);
+      expect(coopState.tokens[0]).toMatchObject({
+        id: 'coop',
+        label: 'Unsere Figur',
+        figure: coopFigure,
+      });
+    }
   });
 });

@@ -55,7 +55,14 @@ const DEFAULT_TEAM_FIGURES: { 'team-1': FigureType; 'team-2': FigureType } = {
 };
 
 const ANIMAL_FIGURES = FIGURES.filter((fig) => fig.category === 'animals');
+const DISNEY_FIGURES = FIGURES.filter((fig) => fig.category === 'disney');
 const FANTASY_FIGURES = FIGURES.filter((fig) => fig.category === 'fantasy');
+
+const FIGURE_SECTIONS = [
+  { title: 'Tiere', figures: ANIMAL_FIGURES },
+  { title: 'Disney-Figuren', figures: DISNEY_FIGURES },
+  { title: 'Märchen & Fantasie', figures: FANTASY_FIGURES },
+] as const;
 
 const MODE_OPTIONS: Array<{
   value: GameMode;
@@ -727,49 +734,29 @@ export function SetupScreen({
               </button>
             </div>
 
-            <div className="ea-figure-section">
-              <h4 className="ea-figure-section-title">Tiere</h4>
-              <div className="ea-figure-grid">
-                {ANIMAL_FIGURES.map((fig) => {
-                  const isSelected = pickerTarget.selected === fig.id;
-                  return (
-                    <button
-                      key={fig.id}
-                      type="button"
-                      className={`ea-figure-option${isSelected ? ' is-selected' : ''}`}
-                      aria-pressed={isSelected}
-                      onClick={() => handleSelectFigure(fig.id)}
-                    >
-                      <FigureAvatar figure={fig.id} color={pickerTarget.color} size={58} />
-                      <span className="ea-figure-option-name">{fig.name}</span>
-                      <span className="ea-figure-option-desc">{fig.description}</span>
-                    </button>
-                  );
-                })}
+            {FIGURE_SECTIONS.map((section) => (
+              <div key={section.title} className="ea-figure-section">
+                <h4 className="ea-figure-section-title">{section.title}</h4>
+                <div className="ea-figure-grid">
+                  {section.figures.map((fig) => {
+                    const isSelected = pickerTarget.selected === fig.id;
+                    return (
+                      <button
+                        key={fig.id}
+                        type="button"
+                        className={`ea-figure-option${isSelected ? ' is-selected' : ''}`}
+                        aria-pressed={isSelected}
+                        onClick={() => handleSelectFigure(fig.id)}
+                      >
+                        <FigureAvatar figure={fig.id} color={pickerTarget.color} size={58} />
+                        <span className="ea-figure-option-name">{fig.name}</span>
+                        <span className="ea-figure-option-desc">{fig.description}</span>
+                      </button>
+                    );
+                  })}
+                </div>
               </div>
-            </div>
-
-            <div className="ea-figure-section">
-              <h4 className="ea-figure-section-title">Märchen &amp; Fantasie</h4>
-              <div className="ea-figure-grid">
-                {FANTASY_FIGURES.map((fig) => {
-                  const isSelected = pickerTarget.selected === fig.id;
-                  return (
-                    <button
-                      key={fig.id}
-                      type="button"
-                      className={`ea-figure-option${isSelected ? ' is-selected' : ''}`}
-                      aria-pressed={isSelected}
-                      onClick={() => handleSelectFigure(fig.id)}
-                    >
-                      <FigureAvatar figure={fig.id} color={pickerTarget.color} size={58} />
-                      <span className="ea-figure-option-name">{fig.name}</span>
-                      <span className="ea-figure-option-desc">{fig.description}</span>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
+            ))}
           </div>
         </div>
       )}

@@ -8,9 +8,10 @@ Ein interaktives Familienspiel für bis zu 4 Spieler, angelehnt an **Activity Ki
   - **2 Teams (Original):** Zwei Spielfiguren ziehen um die Wette zum Badesee.
   - **Jeder-gegen-Jeden:** Bis zu 4 eigene Figuren – der erratende Mitspieler bekommt einen Bonusschritt (+1)!
   - **Kooperativ:** Alle helfen gemeinsam einer Figur bis zum See.
-- **9 wählbare Spielfiguren & Animationen**
+- **17 wählbare Spielfiguren & Animationen**
   - **Tiere:** Elefant (in 4 Farben), Löwe, Hase, Frosch, Katze.
-  - **Märchen & Fantasie:** Einhorn, Lebkuchenmann, Lebkuchenfrau und Mutter Gothel.
+  - **Disney-Figuren:** Micky Maus, Minnie Maus, Elsa, Olaf, Rapunzel, Mutter Gothel, Simba, Stitch, Arielle.
+  - **Märchen & Fantasie:** Einhorn, Lebkuchenmann, Lebkuchenfrau.
   - Sichtbares Feld-für-Feld-Hüpfen, Charakter-Animationen und Antipp-Sounds.
 - **Kind oder Erwachsener einstellbar**
   - Kinder spielen entspannt ohne Zeitdruck (oder mit optionaler Sanduhr: 60 / 90 / 120 s).

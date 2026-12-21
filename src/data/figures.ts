@@ -52,6 +52,80 @@ export const FIGURES: FigureMeta[] = [
     description: 'Schlaue Mieze mit Glöckchen',
   },
 
+  // Disney-Figuren
+  {
+    id: 'mickey',
+    name: 'Micky Maus',
+    category: 'disney',
+    badgeBg: '#FDE8E8',
+    accentHex: '#D93B3B',
+    description: 'Fröhliche Maus mit großen Ohren',
+  },
+  {
+    id: 'minnie',
+    name: 'Minnie Maus',
+    category: 'disney',
+    badgeBg: '#FCE5EE',
+    accentHex: '#E04D82',
+    description: 'Maus mit rosa Punkten & Schleife',
+  },
+  {
+    id: 'elsa',
+    name: 'Elsa',
+    category: 'disney',
+    badgeBg: '#E3F4FD',
+    accentHex: '#4BA6DC',
+    description: 'Eiskönigin mit Glitzer-Umhang',
+  },
+  {
+    id: 'olaf',
+    name: 'Olaf',
+    category: 'disney',
+    badgeBg: '#EEF7FD',
+    accentHex: '#5FA8D3',
+    description: 'Lustiger Schneemann mit Möhre',
+  },
+  {
+    id: 'rapunzel',
+    name: 'Rapunzel',
+    category: 'disney',
+    badgeBg: '#F2E7FC',
+    accentHex: '#9C62C9',
+    description: 'Prinzessin mit langem Blumenhaar',
+  },
+  {
+    id: 'mother-gothel',
+    name: 'Mutter Gothel',
+    category: 'disney',
+    badgeBg: '#F3DFEA',
+    accentHex: '#8E2849',
+    description: 'Märchendame mit Locken & Umhang',
+  },
+  {
+    id: 'simba',
+    name: 'Simba',
+    category: 'disney',
+    badgeBg: '#FEF1D2',
+    accentHex: '#E5972A',
+    description: 'Kleiner mutiger Löwenprinz',
+  },
+  {
+    id: 'stitch',
+    name: 'Stitch',
+    category: 'disney',
+    badgeBg: '#E1ECFD',
+    accentHex: '#3B78C9',
+    description: 'Frecher blauer Wackelohren-Freund',
+  },
+  {
+    id: 'arielle',
+    name: 'Arielle',
+    category: 'disney',
+    badgeBg: '#DFF5F0',
+    accentHex: '#2FA690',
+    description: 'Meerjungfrau mit glitzernder Flosse',
+  },
+
   // Märchen & Fantasie
   {
     id: 'unicorn',
@@ -76,14 +150,6 @@ export const FIGURES: FigureMeta[] = [
     badgeBg: '#FCE5EE',
     accentHex: '#D86395',
     description: 'Fröhliche Keksdame mit Schleife',
-  },
-  {
-    id: 'mother-gothel',
-    name: 'Mutter Gothel',
-    category: 'fantasy',
-    badgeBg: '#F3DFEA',
-    accentHex: '#8E2849',
-    description: 'Märchendame mit Locken & Umhang',
   },
 ];
 

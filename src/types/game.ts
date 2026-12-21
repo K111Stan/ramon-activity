@@ -30,12 +30,20 @@ export type FigureType =
   | 'bunny'
   | 'frog'
   | 'cat'
+  | 'mickey'
+  | 'minnie'
+  | 'elsa'
+  | 'olaf'
+  | 'rapunzel'
+  | 'mother-gothel'
+  | 'simba'
+  | 'stitch'
+  | 'arielle'
   | 'unicorn'
   | 'gingerbread-man'
-  | 'gingerbread-woman'
-  | 'mother-gothel';
+  | 'gingerbread-woman';
 
-export type FigureCategory = 'animals' | 'fantasy';
+export type FigureCategory = 'animals' | 'disney' | 'fantasy';
 
 export interface Player {
   id: string;

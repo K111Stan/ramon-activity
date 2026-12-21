@@ -1,5 +1,11 @@
 import { ELEPHANT_COLOR_META } from '../data/cards';
 import type { ElephantColor, ElephantToken, FigureType } from '../types/game';
+import {
+  DISNEY_CROWN_OFFSETS,
+  DisneyBoardBody,
+  DisneyFigureAvatar,
+  isDisneyFigure,
+} from './DisneyFigures';
 
 const WARM_INK = '#4A3F3A';
 const EYE_INK = '#2C2A3A';
@@ -419,6 +425,9 @@ function renderAvatarArtwork(figure: FigureType, color: ElephantColor) {
         </>
       );
     }
+    default: {
+      return null;
+    }
   }
 }
 
@@ -433,6 +442,9 @@ export function FigureAvatar({
   size?: number;
   className?: string;
 }) {
+  if (isDisneyFigure(figure)) {
+    return <DisneyFigureAvatar figure={figure} size={size} className={className} />;
+  }
   return (
     <svg
       width={size}
@@ -469,9 +481,13 @@ const CROWN_TOP_OFFSET: Record<FigureType, number> = {
   'gingerbread-man': -57,
   'gingerbread-woman': -60,
   'mother-gothel': -61,
+  ...DISNEY_CROWN_OFFSETS,
 };
 
 function renderFullBodyFigure(figure: FigureType, color: ElephantColor) {
+  if (isDisneyFigure(figure)) {
+    return <DisneyBoardBody figure={figure} />;
+  }
   switch (figure) {
     case 'elephant': {
       const palette = ELEPHANT_COLOR_META[color];

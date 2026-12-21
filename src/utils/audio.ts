@@ -208,6 +208,93 @@ export function playFigureBoop(enabled: boolean, figure: FigureType = 'elephant'
         playTone(ctx, { freq: peak, endFreq: peak * 0.85, startOffset: 0.1, duration: 0.1, type: 'sine', volume: 0.08 });
         break;
       }
+      case 'mickey':
+      case 'minnie': {
+        // Cheerful bouncy cartoon double-chirp whistle
+        const base = figure === 'minnie' ? 1.12 : 1;
+        playTone(ctx, { freq: 587.33 * base, endFreq: 987.77 * base, startOffset: 0, duration: 0.09, type: 'sine', volume: 0.11 });
+        playTone(ctx, { freq: 783.99 * base, endFreq: 1318.51 * base, startOffset: 0.1, duration: 0.11, type: 'sine', volume: 0.11 });
+        playTone(ctx, { freq: 1174.66 * base, endFreq: 1567.98 * base, startOffset: 0.11, duration: 0.08, type: 'triangle', volume: 0.05 });
+        break;
+      }
+      case 'elsa': {
+        // Crystalline shimmering high ice-bell arpeggio
+        const iceNotes = [1046.5, 1318.51, 1567.98, 2093, 2637.02];
+        iceNotes.forEach((freq, idx) => {
+          playTone(ctx, {
+            freq,
+            startOffset: idx * 0.045,
+            duration: idx === iceNotes.length - 1 ? 0.34 : 0.18,
+            type: 'sine',
+            volume: idx === iceNotes.length - 1 ? 0.07 : 0.085,
+          });
+        });
+        playTone(ctx, { freq: 2093, startOffset: 0.09, duration: 0.24, type: 'triangle', volume: 0.035 });
+        break;
+      }
+      case 'olaf': {
+        // Playful bouncy wooden marimba giggle
+        const giggle = [523.25, 659.25, 587.33, 783.99];
+        giggle.forEach((freq, idx) => {
+          playTone(ctx, {
+            freq,
+            endFreq: freq * 1.04,
+            startOffset: idx * 0.065,
+            duration: 0.09,
+            type: 'triangle',
+            volume: 0.11,
+          });
+          playTone(ctx, {
+            freq: freq * 2,
+            startOffset: idx * 0.065,
+            duration: 0.04,
+            type: 'sine',
+            volume: 0.035,
+          });
+        });
+        break;
+      }
+      case 'rapunzel':
+      case 'arielle': {
+        // Gentle magical harp upward glissando
+        const harp =
+          figure === 'arielle'
+            ? [523.25, 659.25, 783.99, 987.77, 1318.51]
+            : [587.33, 739.99, 880, 1174.66, 1479.98];
+        harp.forEach((freq, idx) => {
+          playTone(ctx, {
+            freq,
+            startOffset: idx * 0.042,
+            duration: idx === harp.length - 1 ? 0.32 : 0.18,
+            type: 'triangle',
+            volume: 0.085,
+          });
+          playTone(ctx, {
+            freq: freq * 2,
+            startOffset: idx * 0.042,
+            duration: 0.11,
+            type: 'sine',
+            volume: 0.03,
+          });
+        });
+        break;
+      }
+      case 'simba': {
+        // Cute warm playful cub chirp/mini-roar
+        playTone(ctx, { freq: 293.66, endFreq: 440, startOffset: 0, duration: 0.1, type: 'triangle', volume: 0.12 });
+        playTone(ctx, { freq: 220, endFreq: 329.63, startOffset: 0.02, duration: 0.11, type: 'sawtooth', volume: 0.04 });
+        playTone(ctx, { freq: 440, endFreq: 349.23, startOffset: 0.09, duration: 0.12, type: 'triangle', volume: 0.1 });
+        playTone(ctx, { freq: 196, endFreq: 164.81, startOffset: 0.11, duration: 0.11, type: 'sine', volume: 0.07 });
+        break;
+      }
+      case 'stitch': {
+        // Cheeky quick playful alien synth chirp-boop
+        playTone(ctx, { freq: 420, endFreq: 1180, startOffset: 0, duration: 0.065, type: 'square', volume: 0.045 });
+        playTone(ctx, { freq: 1120, endFreq: 680, startOffset: 0.07, duration: 0.06, type: 'triangle', volume: 0.11 });
+        playTone(ctx, { freq: 620, endFreq: 1480, startOffset: 0.135, duration: 0.09, type: 'sawtooth', volume: 0.04 });
+        playTone(ctx, { freq: 620, endFreq: 1480, startOffset: 0.135, duration: 0.09, type: 'sine', volume: 0.08 });
+        break;
+      }
     }
   });
 }
