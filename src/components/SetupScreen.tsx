@@ -1,14 +1,20 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { ELEPHANT_COLOR_META } from '../data/cards';
+import {
+  DEFAULT_INDIVIDUAL_FIGURES,
+  FIGURES,
+  FIGURE_META_MAP,
+} from '../data/figures';
 import type {
   BoardLength,
   ElephantColor,
+  FigureType,
   GameMode,
   GameSettings,
   Player,
   TimerOption,
 } from '../types/game';
-import { MiniElephant } from './GameBoard';
+import { FigureAvatar } from './GameFigures';
 
 export interface SetupScreenProps {
   initialSettings: GameSettings;
@@ -16,32 +22,69 @@ export interface SetupScreenProps {
   onStartGame: (settings: GameSettings, players: Player[]) => void;
 }
 
+type PickerTarget =
+  | null
+  | {
+      kind: 'player';
+      playerId: string;
+      label: string;
+      color: ElephantColor;
+      selected: FigureType;
+    }
+  | {
+      kind: 'team';
+      teamKey: 'team-1' | 'team-2';
+      label: string;
+      color: ElephantColor;
+      selected: FigureType;
+    }
+  | {
+      kind: 'coop';
+      label: string;
+      color: ElephantColor;
+      selected: FigureType;
+    };
+
 const DEFAULT_NAMES = ['Lina', 'Ben', 'Mia', 'Leo'];
 const ALL_ELEPHANT_COLORS: ElephantColor[] = ['blue', 'coral', 'sun', 'mint'];
+const DEFAULT_TEAM_FIGURES: { 'team-1': FigureType; 'team-2': FigureType } = {
+  'team-1': 'elephant',
+  'team-2': 'elephant',
+};
+
+const ANIMAL_FIGURES = FIGURES.filter((fig) => fig.category === 'animals');
+const FANTASY_FIGURES = FIGURES.filter((fig) => fig.category === 'fantasy');
 
 const MODE_OPTIONS: Array<{
   value: GameMode;
   title: string;
   desc: string;
-  colors: ElephantColor[];
+  previews: Array<{ figure: FigureType; color: ElephantColor }>;
 }> = [
   {
     value: 'teams',
     title: '2 Teams',
-    desc: 'Original · 2 Elefanten',
-    colors: ['blue', 'coral'],
+    desc: 'Original · 2 Spielfiguren',
+    previews: [
+      { figure: 'elephant', color: 'blue' },
+      { figure: 'unicorn', color: 'coral' },
+    ],
   },
   {
     value: 'individual',
     title: 'Jeder-gegen-Jeden',
-    desc: 'Bis 4 eigene Elefanten',
-    colors: ['blue', 'coral', 'sun', 'mint'],
+    desc: 'Bis 4 eigene Figuren',
+    previews: [
+      { figure: 'elephant', color: 'blue' },
+      { figure: 'unicorn', color: 'coral' },
+      { figure: 'gingerbread-man', color: 'sun' },
+    ],
   },
   {
     value: 'cooperative',
     title: 'Kooperativ',
-    desc: '1 gemeinsamer Elefant',
-    colors: ['mint'],
+    desc: '1 gemeinsame Figur',
+    previews: [{ figure: 'frog', color: 'mint' }],
   },
 ];
 
@@ -58,28 +101,62 @@ const TIMER_OPTIONS: Array<{ value: TimerOption; label: string }> = [
   { value: 120, label: '120 s' },
 ];
 
+function pickUnusedFigure(used: Set<FigureType>, slotIndex: number): FigureType {
+  return (
+    DEFAULT_INDIVIDUAL_FIGURES.find((f) => !used.has(f)) ??
+    FIGURES.find((f) => !used.has(f.id))?.id ??
+    DEFAULT_INDIVIDUAL_FIGURES[slotIndex % DEFAULT_INDIVIDUAL_FIGURES.length] ??
+    'elephant'
+  );
+}
+
 export function SetupScreen({
   initialSettings,
   initialPlayers,
   onStartGame,
 }: SetupScreenProps) {
-  const [settings, setSettings] = useState<GameSettings>(initialSettings);
+  const [settings, setSettings] = useState<GameSettings>(() => ({
+    ...initialSettings,
+    teamFigures: initialSettings.teamFigures ?? { ...DEFAULT_TEAM_FIGURES },
+    coopFigure: initialSettings.coopFigure ?? 'elephant',
+  }));
   const [players, setPlayers] = useState<Player[]>(() => {
-    const base = initialPlayers.slice(0, 4);
+    const used = new Set<FigureType>();
+    const base = initialPlayers.slice(0, 4).map((player, idx) => {
+      const fig = player.figure ?? pickUnusedFigure(used, idx);
+      used.add(fig);
+      return { ...player, figure: fig };
+    });
     if (base.length >= 2) return base;
     const needed = 2 - base.length;
     const extras: Player[] = Array.from({ length: needed }, (_, idx) => {
       const slot = base.length + idx;
+      const fig = pickUnusedFigure(used, slot);
+      used.add(fig);
       return {
         id: `player-${slot + 1}`,
         name: DEFAULT_NAMES[slot] ?? `Spieler ${slot + 1}`,
         teamId: slot % 2 === 0 ? 'team-1' : 'team-2',
         elephantColor: ALL_ELEPHANT_COLORS[slot % ALL_ELEPHANT_COLORS.length],
+        figure: fig,
       };
     });
     return [...base, ...extras];
   });
   const [teamNotice, setTeamNotice] = useState<string | null>(null);
+  const [pickerTarget, setPickerTarget] = useState<PickerTarget>(null);
+
+  useEffect(() => {
+    if (!pickerTarget) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setPickerTarget(null);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [pickerTarget]);
+
+  const teamFigures = settings.teamFigures ?? DEFAULT_TEAM_FIGURES;
+  const coopFigure: FigureType = settings.coopFigure ?? 'elephant';
 
   // Preserve team IDs from initialPlayers when available
   const [teamOneId, teamTwoId] = useMemo(() => {
@@ -116,6 +193,8 @@ export function SetupScreen({
         const suggestedColor =
           ALL_ELEPHANT_COLORS.find((c) => !usedColors.has(c)) ??
           ALL_ELEPHANT_COLORS[idx % ALL_ELEPHANT_COLORS.length];
+        const usedFigures = new Set(next.map((p) => p.figure ?? 'elephant'));
+        const suggestedFigure = pickUnusedFigure(usedFigures, idx);
         const team1Count = next.filter((p) => p.teamId === teamOneId).length;
         const team2Count = next.filter((p) => p.teamId === teamTwoId).length;
 
@@ -124,6 +203,7 @@ export function SetupScreen({
           name: suggestedName,
           teamId: team1Count <= team2Count ? teamOneId : teamTwoId,
           elephantColor: suggestedColor,
+          figure: suggestedFigure,
         });
       }
       return next;
@@ -154,10 +234,31 @@ export function SetupScreen({
     );
   };
 
+  const handleSelectFigure = (figure: FigureType) => {
+    if (!pickerTarget) return;
+    if (pickerTarget.kind === 'player') {
+      setPlayers((prev) =>
+        prev.map((p) => (p.id === pickerTarget.playerId ? { ...p, figure } : p)),
+      );
+    } else if (pickerTarget.kind === 'team') {
+      setSettings((prev) => ({
+        ...prev,
+        teamFigures: {
+          ...(prev.teamFigures ?? DEFAULT_TEAM_FIGURES),
+          [pickerTarget.teamKey]: figure,
+        },
+      }));
+    } else {
+      setSettings((prev) => ({ ...prev, coopFigure: figure }));
+    }
+    setPickerTarget(null);
+  };
+
   const handleStart = () => {
     let cleaned = players.map((p, idx) => ({
       ...p,
       name: p.name.trim() || `Spieler ${idx + 1}`,
+      figure: p.figure ?? 'elephant',
     }));
 
     if (settings.mode === 'teams') {
@@ -171,7 +272,14 @@ export function SetupScreen({
       }
     }
 
-    onStartGame(settings, cleaned);
+    onStartGame(
+      {
+        ...settings,
+        teamFigures,
+        coopFigure,
+      },
+      cleaned,
+    );
   };
 
   return (
@@ -179,12 +287,12 @@ export function SetupScreen({
       <div className="ea-setup-card">
         <div className="ea-setup-hero">
           <div className="ea-setup-hero-art">
-            <MiniElephant color="sun" size={82} />
+            <FigureAvatar figure="elephant" color="sun" size={82} />
           </div>
           <div>
             <h1 className="ea-setup-hero-title">Auf zum Badesee!</h1>
             <p className="ea-setup-hero-sub">
-              Wählt euren Modus, gebt die Namen ein und schon stampfen die Elefanten los!
+              Wählt euren Modus, eure Spielfiguren und schon geht die Reise zum Badesee los!
             </p>
           </div>
         </div>
@@ -207,8 +315,13 @@ export function SetupScreen({
                   }}
                 >
                   <span className="ea-mode-card-icon" aria-hidden="true">
-                    {opt.colors.slice(0, 3).map((c) => (
-                      <MiniElephant key={c} color={c} size={opt.colors.length > 2 ? 28 : 34} />
+                    {opt.previews.map((preview, idx) => (
+                      <FigureAvatar
+                        key={`${preview.figure}-${preview.color}-${idx}`}
+                        figure={preview.figure}
+                        color={preview.color}
+                        size={opt.previews.length > 2 ? 28 : 34}
+                      />
                     ))}
                   </span>
                   <span>
@@ -258,18 +371,54 @@ export function SetupScreen({
                   : settings.mode === 'cooperative'
                     ? 'mint'
                     : player.elephantColor;
+              const playerFigure: FigureType = player.figure ?? 'elephant';
+              const displayFigure: FigureType =
+                settings.mode === 'teams'
+                  ? isTeam1
+                    ? teamFigures['team-1']
+                    : teamFigures['team-2']
+                  : settings.mode === 'cooperative'
+                    ? coopFigure
+                    : playerFigure;
+              const playerLabel = player.name.trim() || `Spieler ${idx + 1}`;
 
               return (
                 <div key={player.id} className="ea-player-row">
-                  <div
-                    className="ea-player-avatar"
-                    style={{
-                      backgroundColor: ELEPHANT_COLOR_META[displayColor].lightHex,
-                      borderColor: ELEPHANT_COLOR_META[displayColor].hex,
-                    }}
-                  >
-                    <MiniElephant color={displayColor} size={36} />
-                  </div>
+                  {settings.mode === 'individual' ? (
+                    <button
+                      type="button"
+                      className="ea-figure-trigger"
+                      style={{
+                        backgroundColor: ELEPHANT_COLOR_META[displayColor].lightHex,
+                        borderColor: ELEPHANT_COLOR_META[displayColor].hex,
+                      }}
+                      aria-label={`Figur wählen für ${playerLabel} (aktuell: ${FIGURE_META_MAP[playerFigure].name})`}
+                      onClick={() =>
+                        setPickerTarget({
+                          kind: 'player',
+                          playerId: player.id,
+                          label: playerLabel,
+                          color: player.elephantColor,
+                          selected: playerFigure,
+                        })
+                      }
+                    >
+                      <FigureAvatar figure={playerFigure} color={player.elephantColor} size={40} />
+                      <span className="ea-figure-trigger-badge">
+                        {FIGURE_META_MAP[playerFigure].name}
+                      </span>
+                    </button>
+                  ) : (
+                    <div
+                      className="ea-player-avatar"
+                      style={{
+                        backgroundColor: ELEPHANT_COLOR_META[displayColor].lightHex,
+                        borderColor: ELEPHANT_COLOR_META[displayColor].hex,
+                      }}
+                    >
+                      <FigureAvatar figure={displayFigure} color={displayColor} size={36} />
+                    </div>
+                  )}
 
                   <input
                     type="text"
@@ -282,7 +431,7 @@ export function SetupScreen({
                   />
 
                   {settings.mode === 'teams' && (
-                    <div className="ea-team-toggle" role="group" aria-label={`Team für ${player.name || `Spieler ${idx + 1}`}`}>
+                    <div className="ea-team-toggle" role="group" aria-label={`Team für ${playerLabel}`}>
                       <button
                         type="button"
                         className={`ea-team-btn is-team-1${isTeam1 ? ' is-selected' : ''}`}
@@ -303,7 +452,7 @@ export function SetupScreen({
                   )}
 
                   {settings.mode === 'individual' && (
-                    <div className="ea-color-swatches" role="group" aria-label={`Elefantenfarbe für ${player.name || `Spieler ${idx + 1}`}`}>
+                    <div className="ea-color-swatches" role="group" aria-label={`Farbe für ${playerLabel}`}>
                       {ALL_ELEPHANT_COLORS.map((color) => {
                         const selected = player.elephantColor === color;
                         const meta = ELEPHANT_COLOR_META[color];
@@ -331,6 +480,75 @@ export function SetupScreen({
               );
             })}
           </div>
+
+          {settings.mode === 'teams' && (
+            <div className="ea-team-figures-bar" role="group" aria-label="Spielfiguren der Teams">
+              {(['team-1', 'team-2'] as const).map((teamKey) => {
+                const isTeam1 = teamKey === 'team-1';
+                const teamColor: ElephantColor = isTeam1 ? 'blue' : 'coral';
+                const teamLabel = isTeam1 ? 'Team 1' : 'Team 2';
+                const teamFig = teamFigures[teamKey];
+                const meta = ELEPHANT_COLOR_META[teamColor];
+                return (
+                  <button
+                    key={teamKey}
+                    type="button"
+                    className="ea-team-figure-btn"
+                    style={{
+                      backgroundColor: meta.lightHex,
+                      borderColor: meta.hex,
+                    }}
+                    onClick={() =>
+                      setPickerTarget({
+                        kind: 'team',
+                        teamKey,
+                        label: teamLabel,
+                        color: teamColor,
+                        selected: teamFig,
+                      })
+                    }
+                  >
+                    <FigureAvatar figure={teamFig} color={teamColor} size={38} />
+                    <span className="ea-team-figure-meta">
+                      <span className="ea-team-figure-name">
+                        {teamLabel}: {FIGURE_META_MAP[teamFig].name}
+                      </span>
+                      <span className="ea-team-figure-action">Ändern</span>
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          )}
+
+          {settings.mode === 'cooperative' && (
+            <div className="ea-team-figures-bar is-coop" role="group" aria-label="Gemeinsame Spielfigur">
+              <button
+                type="button"
+                className="ea-team-figure-btn"
+                style={{
+                  backgroundColor: ELEPHANT_COLOR_META.mint.lightHex,
+                  borderColor: ELEPHANT_COLOR_META.mint.hex,
+                }}
+                onClick={() =>
+                  setPickerTarget({
+                    kind: 'coop',
+                    label: 'euer gemeinsames Team',
+                    color: 'mint',
+                    selected: coopFigure,
+                  })
+                }
+              >
+                <FigureAvatar figure={coopFigure} color="mint" size={40} />
+                <span className="ea-team-figure-meta">
+                  <span className="ea-team-figure-name">
+                    Unsere Figur: {FIGURE_META_MAP[coopFigure].name}
+                  </span>
+                  <span className="ea-team-figure-action">Ändern</span>
+                </span>
+              </button>
+            </div>
+          )}
 
           {teamNotice && (
             <p className="ea-setup-warning" role="status">
@@ -417,6 +635,78 @@ export function SetupScreen({
           </button>
         </div>
       </div>
+
+      {pickerTarget && (
+        <div
+          className="ea-figure-modal-backdrop"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="ea-figure-modal-title"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setPickerTarget(null);
+          }}
+        >
+          <div className="ea-figure-modal">
+            <div className="ea-figure-modal-head">
+              <h3 id="ea-figure-modal-title" className="ea-figure-modal-title">
+                Figur wählen für {pickerTarget.label}
+              </h3>
+              <button
+                type="button"
+                className="ea-figure-modal-close"
+                onClick={() => setPickerTarget(null)}
+                aria-label="Figurenauswahl schließen"
+              >
+                ×
+              </button>
+            </div>
+
+            <div className="ea-figure-section">
+              <h4 className="ea-figure-section-title">Tiere</h4>
+              <div className="ea-figure-grid">
+                {ANIMAL_FIGURES.map((fig) => {
+                  const isSelected = pickerTarget.selected === fig.id;
+                  return (
+                    <button
+                      key={fig.id}
+                      type="button"
+                      className={`ea-figure-option${isSelected ? ' is-selected' : ''}`}
+                      aria-pressed={isSelected}
+                      onClick={() => handleSelectFigure(fig.id)}
+                    >
+                      <FigureAvatar figure={fig.id} color={pickerTarget.color} size={58} />
+                      <span className="ea-figure-option-name">{fig.name}</span>
+                      <span className="ea-figure-option-desc">{fig.description}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            <div className="ea-figure-section">
+              <h4 className="ea-figure-section-title">Märchen &amp; Fantasie</h4>
+              <div className="ea-figure-grid">
+                {FANTASY_FIGURES.map((fig) => {
+                  const isSelected = pickerTarget.selected === fig.id;
+                  return (
+                    <button
+                      key={fig.id}
+                      type="button"
+                      className={`ea-figure-option${isSelected ? ' is-selected' : ''}`}
+                      aria-pressed={isSelected}
+                      onClick={() => handleSelectFigure(fig.id)}
+                    >
+                      <FigureAvatar figure={fig.id} color={pickerTarget.color} size={58} />
+                      <span className="ea-figure-option-name">{fig.name}</span>
+                      <span className="ea-figure-option-desc">{fig.description}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

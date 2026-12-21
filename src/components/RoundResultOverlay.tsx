@@ -1,6 +1,8 @@
 import type { CSSProperties } from 'react';
 import { ELEPHANT_COLOR_META, TILE_COLOR_META } from '../data/cards';
+import { FIGURE_META_MAP } from '../data/figures';
 import type { ElephantToken, GameCard, GameMode, Player, RoundResultInfo } from '../types/game';
+import { FigureAvatar } from './GameFigures';
 
 export interface RoundResultOverlayProps {
   pendingGuesserSelection: boolean;
@@ -13,28 +15,6 @@ export interface RoundResultOverlayProps {
   onConfirmGuesser: (guesserPlayerId?: string) => void;
   onContinue: () => void;
   onSpeakWord: () => void;
-}
-
-function MiniElephantIcon({ hex, darkHex, earHex }: { hex: string; darkHex: string; earHex: string }) {
-  return (
-    <svg width="46" height="42" viewBox="0 0 56 50" fill="none" aria-hidden="true">
-      <ellipse cx="14" cy="25" rx="10" ry="12" fill={earHex} stroke={darkHex} strokeWidth="2.5" />
-      <ellipse cx="42" cy="25" rx="10" ry="12" fill={earHex} stroke={darkHex} strokeWidth="2.5" />
-      <circle cx="28" cy="24" r="16" fill={hex} stroke={darkHex} strokeWidth="2.5" />
-      <path
-        d="M25 27C25 35 24 41 29 44C32 45.8 35 43.2 33 40"
-        fill={hex}
-        stroke={darkHex}
-        strokeWidth="3"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      <circle cx="22.5" cy="21.5" r="2.2" fill="#2C2A3A" />
-      <circle cx="33.5" cy="21.5" r="2.2" fill="#2C2A3A" />
-      <circle cx="23.2" cy="20.8" r="0.8" fill="#FFFFFF" />
-      <circle cx="34.2" cy="20.8" r="0.8" fill="#FFFFFF" />
-    </svg>
-  );
 }
 
 function SpeakerIcon() {
@@ -111,7 +91,12 @@ export function RoundResultOverlay({
           {otherPlayers.length > 0 && (
             <div className="tf-guesser-grid">
               {otherPlayers.map((player) => {
-                const meta = ELEPHANT_COLOR_META[player.elephantColor];
+                const token = tokens.find(
+                  (t) => t.id === player.id || t.memberIds.includes(player.id),
+                );
+                const displayColor = token?.color ?? player.elephantColor;
+                const displayFigure = token?.figure ?? player.figure ?? 'elephant';
+                const meta = ELEPHANT_COLOR_META[displayColor];
                 const btnStyle = {
                   '--player-bg': meta.lightHex,
                   '--player-border': meta.hex,
@@ -125,10 +110,10 @@ export function RoundResultOverlay({
                     style={btnStyle}
                     onClick={() => onConfirmGuesser(player.id)}
                   >
-                    <MiniElephantIcon
-                      hex={meta.hex}
-                      darkHex={meta.darkHex}
-                      earHex={meta.earHex}
+                    <FigureAvatar
+                      figure={displayFigure}
+                      color={displayColor}
+                      size={40}
                     />
                     <span>{player.name}</span>
                   </button>
@@ -248,6 +233,9 @@ export function RoundResultOverlay({
                 const prevPos = roundResult.previousPositions[token.id] ?? token.position;
                 const newPos = roundResult.newPositions[token.id] ?? token.position;
                 const delta = Math.max(0, newPos - prevPos);
+                const figureName = FIGURE_META_MAP[token.figure].name;
+                const moveLabel =
+                  token.figure !== 'elephant' ? `${token.label} (${figureName})` : token.label;
 
                 const rowStyle = {
                   '--player-bg': meta.lightHex,
@@ -261,20 +249,20 @@ export function RoundResultOverlay({
                     ? `${actorName} & ${guesserName} ziehen gemeinsam!`
                     : `${actorName} zieht vor!`;
                 } else if (delta === 0) {
-                  roleHint = 'Ist schon beim Elefanten-See!';
+                  roleHint = 'Ist schon beim Badesee!';
                 } else {
                   roleHint = `Springt zum nächsten ${colorMeta.name}-Feld (oder zum See!)`;
                 }
 
                 return (
                   <div key={token.id} className="tf-move-row" style={rowStyle}>
-                    <MiniElephantIcon
-                      hex={meta.hex}
-                      darkHex={meta.darkHex}
-                      earHex={meta.earHex}
+                    <FigureAvatar
+                      figure={token.figure}
+                      color={token.color}
+                      size={38}
                     />
                     <div className="tf-move-text">
-                      <span className="tf-move-name">{token.label}</span>
+                      <span className="tf-move-name">{moveLabel}</span>
                       <span className="tf-move-detail">{roleHint}</span>
                     </div>
                     <span className="tf-move-badge">

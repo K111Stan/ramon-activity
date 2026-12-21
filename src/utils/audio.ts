@@ -1,3 +1,5 @@
+import type { FigureType } from '../types/game';
+
 type AudioContextConstructor = typeof AudioContext;
 
 let audioCtx: AudioContext | null = null;
@@ -110,10 +112,103 @@ export function playGentleMiss(enabled: boolean): void {
   });
 }
 
-export function playElephantStep(enabled: boolean): void {
+const HOP_NOTES = [523.25, 587.33, 659.25, 783.99, 880, 1046.5];
+
+export function playElephantStep(enabled: boolean, stepIndex = 0): void {
   withAudio(enabled, (ctx) => {
-    playTone(ctx, { freq: 190, endFreq: 88, startOffset: 0, duration: 0.14, type: 'sine', volume: 0.2 });
-    playTone(ctx, { freq: 420, endFreq: 540, startOffset: 0.04, duration: 0.07, type: 'triangle', volume: 0.07 });
+    const idx =
+      ((Math.trunc(stepIndex) % HOP_NOTES.length) + HOP_NOTES.length) % HOP_NOTES.length;
+    const baseFreq = HOP_NOTES[idx];
+
+    playTone(ctx, {
+      freq: 185,
+      endFreq: 95,
+      startOffset: 0,
+      duration: 0.1,
+      type: 'sine',
+      volume: 0.14,
+    });
+    playTone(ctx, {
+      freq: baseFreq * 0.88,
+      endFreq: baseFreq * 1.06,
+      startOffset: 0.015,
+      duration: 0.14,
+      type: 'triangle',
+      volume: 0.13,
+    });
+    playTone(ctx, {
+      freq: baseFreq * 1.5,
+      endFreq: baseFreq * 1.62,
+      startOffset: 0.055,
+      duration: 0.08,
+      type: 'sine',
+      volume: 0.05,
+    });
+  });
+}
+
+export function playFigureBoop(enabled: boolean, figure: FigureType = 'elephant'): void {
+  withAudio(enabled, (ctx) => {
+    switch (figure) {
+      case 'elephant': {
+        // Cute gentle two-tone playful baby trumpet toot
+        playTone(ctx, { freq: 392, endFreq: 523.25, startOffset: 0, duration: 0.1, type: 'triangle', volume: 0.12 });
+        playTone(ctx, { freq: 523.25, endFreq: 698.46, startOffset: 0.1, duration: 0.16, type: 'sawtooth', volume: 0.05 });
+        playTone(ctx, { freq: 523.25, endFreq: 698.46, startOffset: 0.1, duration: 0.16, type: 'triangle', volume: 0.09 });
+        break;
+      }
+      case 'unicorn': {
+        // Shimmering magical ascending sparkle arpeggio
+        const sparkle = [659.25, 783.99, 1046.5, 1318.51];
+        sparkle.forEach((freq, idx) => {
+          playTone(ctx, {
+            freq,
+            startOffset: idx * 0.055,
+            duration: idx === sparkle.length - 1 ? 0.24 : 0.13,
+            type: 'sine',
+            volume: 0.09,
+          });
+        });
+        break;
+      }
+      case 'frog':
+      case 'bunny': {
+        // Bouncy cheerful spring boing
+        const low = figure === 'frog' ? 220 : 320;
+        const high = figure === 'frog' ? 540 : 720;
+        playTone(ctx, { freq: low, endFreq: high, startOffset: 0, duration: 0.12, type: 'sine', volume: 0.14 });
+        playTone(ctx, { freq: high, endFreq: high * 0.72, startOffset: 0.1, duration: 0.08, type: 'triangle', volume: 0.08 });
+        playTone(ctx, { freq: high * 0.78, endFreq: high * 1.12, startOffset: 0.16, duration: 0.1, type: 'sine', volume: 0.07 });
+        break;
+      }
+      case 'gingerbread-man':
+      case 'gingerbread-woman': {
+        // Sweet tiny chime/bell ding
+        const root = figure === 'gingerbread-woman' ? 1174.66 : 987.77;
+        playTone(ctx, { freq: root, startOffset: 0, duration: 0.28, type: 'sine', volume: 0.12 });
+        playTone(ctx, { freq: root * 2, startOffset: 0, duration: 0.16, type: 'sine', volume: 0.05 });
+        playTone(ctx, { freq: root * 1.25, startOffset: 0.07, duration: 0.22, type: 'triangle', volume: 0.06 });
+        break;
+      }
+      case 'mother-gothel': {
+        // Playful dramatic two-note descending-then-twinkle harp pluck
+        playTone(ctx, { freq: 587.33, endFreq: 575, startOffset: 0, duration: 0.16, type: 'triangle', volume: 0.12 });
+        playTone(ctx, { freq: 440, endFreq: 432, startOffset: 0.11, duration: 0.18, type: 'triangle', volume: 0.11 });
+        playTone(ctx, { freq: 880, startOffset: 0.24, duration: 0.22, type: 'sine', volume: 0.08 });
+        playTone(ctx, { freq: 1318.51, startOffset: 0.28, duration: 0.18, type: 'sine', volume: 0.04 });
+        break;
+      }
+      case 'lion':
+      case 'cat': {
+        // Warm friendly playful pop/purr chirp
+        const start = figure === 'lion' ? 240 : 480;
+        const peak = figure === 'lion' ? 390 : 760;
+        playTone(ctx, { freq: start, endFreq: peak, startOffset: 0, duration: 0.11, type: 'triangle', volume: 0.13 });
+        playTone(ctx, { freq: start * 0.5, startOffset: 0.02, duration: 0.12, type: 'sine', volume: 0.08 });
+        playTone(ctx, { freq: peak, endFreq: peak * 0.85, startOffset: 0.1, duration: 0.1, type: 'sine', volume: 0.08 });
+        break;
+      }
+    }
   });
 }
 

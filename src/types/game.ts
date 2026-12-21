@@ -20,17 +20,32 @@ export interface GameCard {
 
 export type ElephantColor = 'blue' | 'coral' | 'sun' | 'mint';
 
+export type FigureType =
+  | 'elephant'
+  | 'lion'
+  | 'bunny'
+  | 'frog'
+  | 'cat'
+  | 'unicorn'
+  | 'gingerbread-man'
+  | 'gingerbread-woman'
+  | 'mother-gothel';
+
+export type FigureCategory = 'animals' | 'fantasy';
+
 export interface Player {
   id: string;
   name: string;
   teamId: string;
   elephantColor: ElephantColor;
+  figure?: FigureType;
 }
 
 export interface ElephantToken {
   id: string;
   label: string;
   color: ElephantColor;
+  figure: FigureType;
   position: number;
   memberIds: string[];
 }
@@ -67,6 +82,8 @@ export interface GameSettings {
   timerSeconds: TimerOption;
   soundEnabled: boolean;
   voiceEnabled: boolean;
+  teamFigures?: { 'team-1': FigureType; 'team-2': FigureType };
+  coopFigure?: FigureType;
 }
 
 export interface GameState {

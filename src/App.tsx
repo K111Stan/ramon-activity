@@ -19,6 +19,7 @@ import {
   playCardFlip,
   playElephantStep,
   playEyesClosedChime,
+  playFigureBoop,
   playGentleMiss,
   playSuccessFanfare,
   playTimerEnd,
@@ -154,11 +155,8 @@ export function App() {
   );
 
   const handleContinueAfterResult = useCallback(() => {
-    if (state.roundResult && state.roundResult.movedTokenIds.length > 0) {
-      playElephantStep(state.settings.soundEnabled);
-    }
     dispatch({ type: 'CONTINUE_AFTER_RESULT' });
-  }, [state.roundResult, state.settings.soundEnabled]);
+  }, []);
 
   const handleTimerEnd = useCallback(() => {
     playTimerEnd(state.settings.soundEnabled);
@@ -220,8 +218,11 @@ export function App() {
             activePlayer={activePlayer}
             mode={state.settings.mode}
             drawPileCount={state.drawPile.length}
+            isBoardVisible={state.phase === 'BOARD'}
             onDrawCard={handleDrawCard}
             onSpeakTurn={speakTurn}
+            onHopStep={(stepIndex) => playElephantStep(state.settings.soundEnabled, stepIndex)}
+            onTapFigure={(token) => playFigureBoop(state.settings.soundEnabled, token.figure)}
           />
         )}
 

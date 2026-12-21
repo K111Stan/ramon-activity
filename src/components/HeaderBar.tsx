@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import type { GameMode, GamePhase } from '../types/game';
-import { MiniElephant } from './GameBoard';
+import { MiniElephant } from './GameFigures';
 
 export interface HeaderBarProps {
   phase: GamePhase;

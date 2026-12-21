@@ -207,6 +207,226 @@ textarea:focus-visible {
   }
 }
 
+@keyframes figureJumpArc {
+  0% {
+    transform: translateY(0) scale(1.08, 0.9);
+  }
+  20% {
+    transform: translateY(-10px) scale(0.93, 1.09);
+  }
+  52% {
+    transform: translateY(-28px) scale(0.97, 1.05);
+  }
+  80% {
+    transform: translateY(-4px) scale(1.02, 0.97);
+  }
+  92% {
+    transform: translateY(0) scale(1.11, 0.87);
+  }
+  100% {
+    transform: translateY(0) scale(1, 1);
+  }
+}
+
+@keyframes figureCelebrate {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg) scale(1);
+  }
+  18% {
+    transform: translateY(-14px) rotate(-6deg) scale(1.08);
+  }
+  36% {
+    transform: translateY(0) rotate(4deg) scale(0.98, 1.03);
+  }
+  58% {
+    transform: translateY(-16px) rotate(6deg) scale(1.09);
+  }
+  78% {
+    transform: translateY(0) rotate(-3deg) scale(1.02);
+  }
+}
+
+@keyframes figureTapBoing {
+  0% {
+    transform: translateY(0) scale(1.12, 0.86);
+  }
+  32% {
+    transform: translateY(-24px) rotate(-7deg) scale(0.94, 1.1);
+  }
+  62% {
+    transform: translateY(-6px) rotate(6deg) scale(1.04, 0.98);
+  }
+  84% {
+    transform: translateY(0) rotate(-2deg) scale(1.07, 0.92);
+  }
+  100% {
+    transform: translateY(0) rotate(0deg) scale(1);
+  }
+}
+
+@keyframes earFlapL {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  20% {
+    transform: rotate(-10deg);
+  }
+  45% {
+    transform: rotate(5deg);
+  }
+  70% {
+    transform: rotate(-6deg);
+  }
+}
+
+@keyframes earFlapR {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  20% {
+    transform: rotate(10deg);
+  }
+  45% {
+    transform: rotate(-5deg);
+  }
+  70% {
+    transform: rotate(6deg);
+  }
+}
+
+@keyframes trunkSway {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  35% {
+    transform: rotate(-8deg);
+  }
+  70% {
+    transform: rotate(7deg);
+  }
+}
+
+@keyframes tailWag {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(12deg);
+  }
+  65% {
+    transform: rotate(-10deg);
+  }
+}
+
+@keyframes eyeBlink {
+  0%,
+  90%,
+  100% {
+    transform: scaleY(1);
+  }
+  94%,
+  96% {
+    transform: scaleY(0.12);
+  }
+}
+
+@keyframes hornSparkle {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.8) rotate(0deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.22) rotate(22deg);
+  }
+}
+
+@keyframes capeSway {
+  0%,
+  100% {
+    transform: rotate(0deg) skewX(0deg);
+  }
+  50% {
+    transform: rotate(3.5deg) skewX(2.5deg);
+  }
+}
+
+@keyframes armWave {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  35% {
+    transform: rotate(-14deg);
+  }
+  70% {
+    transform: rotate(10deg);
+  }
+}
+
+@keyframes dustPuff {
+  0% {
+    opacity: 0.9;
+    transform: scale(0.45) translateY(0);
+  }
+  65% {
+    opacity: 0.55;
+    transform: scale(1.15) translateY(-4px);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.45) translateY(-8px);
+  }
+}
+
+@keyframes sparklePop {
+  0% {
+    opacity: 0;
+    transform: scale(0.3) translateY(6px);
+  }
+  35% {
+    opacity: 1;
+    transform: scale(1.18) translateY(-10px);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.65) translateY(-26px);
+  }
+}
+
+@keyframes tileStepPop {
+  0% {
+    opacity: 0.95;
+    transform: scale(0.85);
+  }
+  60% {
+    opacity: 0.65;
+    transform: scale(1.38);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.62);
+  }
+}
+
+@keyframes lakeShimmer {
+  0%,
+  100% {
+    transform: translateX(0);
+    opacity: 0.58;
+  }
+  50% {
+    transform: translateX(6px);
+    opacity: 0.9;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

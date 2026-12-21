@@ -28,6 +28,7 @@ function makePlayers(configs: Array<Partial<Player> & { id: string; name: string
     name: cfg.name,
     teamId: cfg.teamId ?? (idx % 2 === 0 ? 'team-1' : 'team-2'),
     elephantColor: cfg.elephantColor ?? colors[idx % colors.length],
+    ...(cfg.figure !== undefined ? { figure: cfg.figure } : {}),
   }));
 }
 
@@ -495,5 +496,108 @@ describe('gameReducer', () => {
     const s0 = createInitialState();
     const s1 = gameReducer(s0, { type: 'TOGGLE_SOUND' });
     expect(s1.settings.soundEnabled).toBe(!s0.settings.soundEnabled);
+  });
+
+  it('propagates custom player figures in individual mode and defaults omitted figure to elephant', () => {
+    const reducer = createGameReducer(makeSeededRng(110));
+    const players = makePlayers([
+      { id: 'p1', name: 'Lina', figure: 'unicorn' },
+      { id: 'p2', name: 'Ramon', figure: 'gingerbread-man' },
+      { id: 'p3', name: 'Mia', figure: 'gingerbread-woman' },
+      { id: 'p4', name: 'Ben', figure: 'mother-gothel' },
+      { id: 'p5', name: 'Leo' }, // omitted figure should default to 'elephant'
+    ]);
+
+    const state = reducer(createInitialState(), {
+      type: 'START_GAME',
+      settings: { ...DEFAULT_SETTINGS, mode: 'individual', boardLength: 'short' },
+      players,
+    });
+
+    expect(state.tokens.map((t) => ({ id: t.id, figure: t.figure }))).toEqual([
+      { id: 'p1', figure: 'unicorn' },
+      { id: 'p2', figure: 'gingerbread-man' },
+      { id: 'p3', figure: 'gingerbread-woman' },
+      { id: 'p4', figure: 'mother-gothel' },
+      { id: 'p5', figure: 'elephant' },
+    ]);
+  });
+
+  it('propagates settings.teamFigures onto team-1 and team-2 tokens and preserves them across resets', () => {
+    const reducer = createGameReducer(makeSeededRng(120));
+    const settings: GameSettings = {
+      ...DEFAULT_SETTINGS,
+      mode: 'teams',
+      boardLength: 'short',
+      teamFigures: { 'team-1': 'unicorn', 'team-2': 'mother-gothel' },
+    };
+
+    let state = reducer(createInitialState(), {
+      type: 'START_GAME',
+      settings,
+      players: DEFAULT_PLAYERS,
+    });
+
+    expect(state.tokens.map((t) => ({ id: t.id, figure: t.figure }))).toEqual([
+      { id: 'team-1', figure: 'unicorn' },
+      { id: 'team-2', figure: 'mother-gothel' },
+    ]);
+
+    state = reducer(state, { type: 'PLAY_AGAIN' });
+    expect(state.tokens.map((t) => ({ id: t.id, figure: t.figure }))).toEqual([
+      { id: 'team-1', figure: 'unicorn' },
+      { id: 'team-2', figure: 'mother-gothel' },
+    ]);
+
+    state = reducer(state, { type: 'BACK_TO_SETUP' });
+    expect(state.settings.teamFigures).toEqual({
+      'team-1': 'unicorn',
+      'team-2': 'mother-gothel',
+    });
+  });
+
+  it('propagates settings.coopFigure onto cooperative token and updates label accordingly', () => {
+    const reducer = createGameReducer(makeSeededRng(130));
+    const customSettings: GameSettings = {
+      ...DEFAULT_SETTINGS,
+      mode: 'cooperative',
+      boardLength: 'short',
+      coopFigure: 'gingerbread-woman',
+    };
+
+    let state = reducer(createInitialState(), {
+      type: 'START_GAME',
+      settings: customSettings,
+      players: DEFAULT_PLAYERS,
+    });
+
+    expect(state.tokens).toHaveLength(1);
+    expect(state.tokens[0]).toMatchObject({
+      id: 'coop',
+      label: 'Unsere Figur',
+      figure: 'gingerbread-woman',
+    });
+
+    state = reducer(state, { type: 'PLAY_AGAIN' });
+    expect(state.tokens[0]).toMatchObject({
+      id: 'coop',
+      label: 'Unsere Figur',
+      figure: 'gingerbread-woman',
+    });
+
+    state = reducer(state, { type: 'BACK_TO_SETUP' });
+    expect(state.settings.coopFigure).toBe('gingerbread-woman');
+
+    // Elephant keeps the original label
+    const elephantState = reducer(createInitialState(), {
+      type: 'START_GAME',
+      settings: { ...customSettings, coopFigure: 'elephant' },
+      players: DEFAULT_PLAYERS,
+    });
+    expect(elephantState.tokens[0]).toMatchObject({
+      id: 'coop',
+      label: 'Unser Elefant',
+      figure: 'elephant',
+    });
   });
 });

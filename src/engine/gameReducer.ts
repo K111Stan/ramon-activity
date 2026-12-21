@@ -1,4 +1,5 @@
 import { CARDS } from '../data/cards';
+import { DEFAULT_INDIVIDUAL_FIGURES } from '../data/figures';
 import type {
   ElephantToken,
   GameAction,
@@ -15,19 +16,24 @@ export const DEFAULT_SETTINGS: GameSettings = {
   timerSeconds: 0,
   soundEnabled: true,
   voiceEnabled: true,
+  teamFigures: { 'team-1': 'elephant', 'team-2': 'elephant' },
+  coopFigure: 'elephant',
 };
 
 export const DEFAULT_PLAYERS: Player[] = [
-  { id: 'p1', name: 'Lina', teamId: 'team-1', elephantColor: 'blue' },
-  { id: 'p2', name: 'Ramon', teamId: 'team-2', elephantColor: 'coral' },
-  { id: 'p3', name: 'Mia', teamId: 'team-1', elephantColor: 'sun' },
-  { id: 'p4', name: 'Ben', teamId: 'team-2', elephantColor: 'mint' },
+  { id: 'p1', name: 'Lina', teamId: 'team-1', elephantColor: 'blue', figure: DEFAULT_INDIVIDUAL_FIGURES[0] },
+  { id: 'p2', name: 'Ramon', teamId: 'team-2', elephantColor: 'coral', figure: DEFAULT_INDIVIDUAL_FIGURES[1] },
+  { id: 'p3', name: 'Mia', teamId: 'team-1', elephantColor: 'sun', figure: DEFAULT_INDIVIDUAL_FIGURES[2] },
+  { id: 'p4', name: 'Ben', teamId: 'team-2', elephantColor: 'mint', figure: DEFAULT_INDIVIDUAL_FIGURES[3] },
 ];
 
 export function createInitialState(): GameState {
   return {
     phase: 'SETUP',
-    settings: { ...DEFAULT_SETTINGS },
+    settings: {
+      ...DEFAULT_SETTINGS,
+      ...(DEFAULT_SETTINGS.teamFigures ? { teamFigures: { ...DEFAULT_SETTINGS.teamFigures } } : {}),
+    },
     players: DEFAULT_PLAYERS.map((player) => ({ ...player })),
     tokens: [],
     board: createBoard(DEFAULT_SETTINGS.boardLength),
@@ -127,6 +133,7 @@ function startGame(
         id: 'team-1',
         label: 'Team 1',
         color: 'blue',
+        figure: settings.teamFigures?.['team-1'] ?? 'elephant',
         position: 0,
         memberIds: team1Ids,
       },
@@ -134,6 +141,7 @@ function startGame(
         id: 'team-2',
         label: 'Team 2',
         color: 'coral',
+        figure: settings.teamFigures?.['team-2'] ?? 'elephant',
         position: 0,
         memberIds: team2Ids,
       },
@@ -148,15 +156,18 @@ function startGame(
       id: player.id,
       label: player.name,
       color: player.elephantColor,
+      figure: player.figure ?? 'elephant',
       position: 0,
       memberIds: [player.id],
     }));
   } else {
+    const coopFigure = settings.coopFigure ?? 'elephant';
     tokens = [
       {
         id: 'coop',
-        label: 'Unser Elefant',
+        label: settings.coopFigure && settings.coopFigure !== 'elephant' ? 'Unsere Figur' : 'Unser Elefant',
         color: 'blue',
+        figure: coopFigure,
         position: 0,
         memberIds: finalPlayers.map((player) => player.id),
       },
@@ -165,7 +176,10 @@ function startGame(
 
   return {
     phase: 'BOARD',
-    settings: { ...settings },
+    settings: {
+      ...settings,
+      ...(settings.teamFigures ? { teamFigures: { ...settings.teamFigures } } : {}),
+    },
     players: finalPlayers,
     tokens,
     board,

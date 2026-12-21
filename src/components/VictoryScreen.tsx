@@ -1,7 +1,8 @@
 import type { CSSProperties } from 'react';
 import { ELEPHANT_COLOR_META } from '../data/cards';
+import { FIGURE_META_MAP } from '../data/figures';
 import type { ElephantToken, GameMode, Player } from '../types/game';
-import { MiniElephant } from './GameBoard';
+import { FigureAvatar } from './GameFigures';
 
 export interface VictoryScreenProps {
   mode: GameMode;
@@ -44,26 +45,30 @@ export function VictoryScreen({
   const isTie = winnerTokens.length > 1 && mode !== 'cooperative';
 
   let headline = 'Hurra! Ziel erreicht!';
-  let subtitle = 'Alle Elefanten planschen fröhlich im Badesee!';
+  let subtitle = 'Alle Spielfiguren planschen fröhlich im Badesee!';
 
   if (mode === 'cooperative') {
-    headline = 'Hurra! Alle haben gewonnen!';
+    headline = 'Gemeinsam gewonnen!';
+    const winnerFigureName = winnerTokens[0]
+      ? FIGURE_META_MAP[winnerTokens[0].figure].name
+      : 'Figur';
     const allNames = players.map((p) => p.name).join(', ');
     subtitle = allNames
-      ? `${allNames} haben ihren Elefanten gemeinsam zum Badesee gebracht!`
-      : 'Gemeinsam habt ihr den Badesee erreicht!';
+      ? `${allNames} haben eure Figur (${winnerFigureName}) gemeinsam zum Badesee gebracht!`
+      : `Eure Figur (${winnerFigureName}) hat den Badesee erreicht!`;
   } else if (isTie) {
     const names = winnerTokens.map((t) => t.label).join(' & ');
     headline = `Unentschieden: ${names}!`;
     subtitle = 'Gleichzeitig in den Badesee geplatscht — wie toll!';
   } else if (winnerTokens.length === 1) {
     const winner = winnerTokens[0];
+    const winnerFigureName = FIGURE_META_MAP[winner.figure].name;
     const members = getMemberNames(winner, players);
-    headline = `Hurra! ${winner.label} hat gewonnen!`;
+    headline = `${winner.label} gewinnt!`;
     if (mode === 'teams' && members) {
-      subtitle = `${members} haben den Badesee zuerst erreicht!`;
+      subtitle = `${members} haben mit ${winnerFigureName} den Badesee zuerst erreicht!`;
     } else {
-      subtitle = 'Ab ins kühle Wasser zum Feiern!';
+      subtitle = `${winnerFigureName} hat den Badesee erreicht!`;
     }
   }
 
@@ -92,7 +97,7 @@ export function VictoryScreen({
         <div className="ea-victory-image-frame">
           <img
             src="./ui/lake-celebration.svg"
-            alt="Die Elefanten feiern gemeinsam am Badesee"
+            alt="Die Spielfiguren feiern gemeinsam am Badesee"
             className="ea-victory-image"
           />
         </div>
@@ -116,7 +121,7 @@ export function VictoryScreen({
                     borderColor: palette.hex,
                   }}
                 >
-                  <MiniElephant color={token.color} size={42} />
+                  <FigureAvatar figure={token.figure} color={token.color} size={46} />
                   <span>{token.label}</span>
                 </div>
               );
