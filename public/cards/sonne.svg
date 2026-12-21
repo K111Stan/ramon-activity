@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="sunHalo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFE88A" stop-opacity="0.75"/>
+      <stop offset="52%" stop-color="#FFF2B8" stop-opacity="0.45"/>
+      <stop offset="80%" stop-color="#FFF9DE" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#FFFDF7" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="sunBody" cx="40%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#FFF29E"/>
+      <stop offset="48%" stop-color="#FFD954"/>
+      <stop offset="100%" stop-color="#F6A93B"/>
+    </radialGradient>
+    <linearGradient id="rayWarm" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFE37A"/>
+      <stop offset="100%" stop-color="#F8B042"/>
+    </linearGradient>
+    <linearGradient id="raySoft" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFEA94"/>
+      <stop offset="100%" stop-color="#F9C14C"/>
+    </linearGradient>
+    <radialGradient id="cheekGrad" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#F79489" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#F79489" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Cream-white picture-book background -->
+  <rect width="512" height="512" fill="#FFFDF7"/>
+
+  <!-- Soft cheerful glowing halo -->
+  <circle cx="256" cy="256" r="228" fill="url(#sunHalo)"/>
+  <circle cx="256" cy="256" r="158" fill="#FFF0A8" opacity="0.32"/>
+
+  <!-- Gentle floating sunlight sparkles -->
+  <circle cx="88" cy="128" r="5" fill="#F9CE60" opacity="0.65"/>
+  <circle cx="426" cy="136" r="4.5" fill="#F9CE60" opacity="0.6"/>
+  <circle cx="422" cy="390" r="5.5" fill="#F8B75C" opacity="0.55"/>
+  <circle cx="94" cy="384" r="4.5" fill="#F9CE60" opacity="0.6"/>
+
+  <!-- Rounded picture-book sunbeams (12 alternating long & short rays) -->
+  <g stroke="#4A3F3A" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Long cardinal & diagonal rays -->
+    <g transform="translate(256, 256)">
+      <path d="M0 -186 C16 -186, 24 -152, 20 -132 C10 -128, -10 -128, -20 -132 C-24 -152, -16 -186, 0 -186 Z" fill="url(#rayWarm)" transform="rotate(0)"/>
+      <path d="M0 -168 C14 -168, 20 -144, 16 -130 C8 -126, -8 -126, -16 -130 C-20 -144, -14 -168, 0 -168 Z" fill="url(#raySoft)" transform="rotate(30)"/>
+      <path d="M0 -186 C16 -186, 24 -152, 20 -132 C10 -128, -10 -128, -20 -132 C-24 -152, -16 -186, 0 -186 Z" fill="url(#rayWarm)" transform="rotate(60)"/>
+      <path d="M0 -168 C14 -168, 20 -144, 16 -130 C8 -126, -8 -126, -16 -130 C-20 -144, -14 -168, 0 -168 Z" fill="url(#raySoft)" transform="rotate(90)"/>
+      <path d="M0 -186 C16 -186, 24 -152, 20 -132 C10 -128, -10 -128, -20 -132 C-24 -152, -16 -186, 0 -186 Z" fill="url(#rayWarm)" transform="rotate(120)"/>
+      <path d="M0 -168 C14 -168, 20 -144, 16 -130 C8 -126, -8 -126, -16 -130 C-20 -144, -14 -168, 0 -168 Z" fill="url(#raySoft)" transform="rotate(150)"/>
+      <path d="M0 -186 C16 -186, 24 -152, 20 -132 C10 -128, -10 -128, -20 -132 C-24 -152, -16 -186, 0 -186 Z" fill="url(#rayWarm)" transform="rotate(180)"/>
+      <path d="M0 -168 C14 -168, 20 -144, 16 -130 C8 -126, -8 -126, -16 -130 C-20 -144, -14 -168, 0 -168 Z" fill="url(#raySoft)" transform="rotate(210)"/>
+      <path d="M0 -186 C16 -186, 24 -152, 20 -132 C10 -128, -10 -128, -20 -132 C-24 -152, -16 -186, 0 -186 Z" fill="url(#rayWarm)" transform="rotate(240)"/>
+      <path d="M0 -168 C14 -168, 20 -144, 16 -130 C8 -126, -8 -126, -16 -130 C-20 -144, -14 -168, 0 -168 Z" fill="url(#raySoft)" transform="rotate(270)"/>
+      <path d="M0 -186 C16 -186, 24 -152, 20 -132 C10 -128, -10 -128, -20 -132 C-24 -152, -16 -186, 0 -186 Z" fill="url(#rayWarm)" transform="rotate(300)"/>
+      <path d="M0 -168 C14 -168, 20 -144, 16 -130 C8 -126, -8 -126, -16 -130 C-20 -144, -14 -168, 0 -168 Z" fill="url(#raySoft)" transform="rotate(330)"/>
+    </g>
+  </g>
+
+  <!-- Soft inner sun disc -->
+  <circle cx="256" cy="256" r="112" fill="url(#sunBody)" stroke="#4A3F3A" stroke-width="5.5"/>
+
+  <!-- Soft sunlit highlight arc on upper left -->
+  <path d="M180 218 C192 184, 224 162, 260 162" fill="none" stroke="#FFF9CC" stroke-width="13" stroke-linecap="round" opacity="0.72"/>
+  <circle cx="282" cy="168" r="5" fill="#FFF9CC" opacity="0.65"/>
+
+  <!-- Subtle warm rim glow inside lower edge -->
+  <path d="M182 322 C216 356, 296 356, 330 322" fill="none" stroke="#EC9630" stroke-width="8" stroke-linecap="round" opacity="0.28"/>
+
+  <!-- Rosy watercolor cheeks -->
+  <ellipse cx="198" cy="274" rx="22" ry="15" fill="url(#cheekGrad)"/>
+  <ellipse cx="314" cy="274" rx="22" ry="15" fill="url(#cheekGrad)"/>
+
+  <!-- Happy friendly eyes with tiny sparkles -->
+  <g fill="#4A3F3A">
+    <ellipse cx="222" cy="242" rx="8.5" ry="10.5"/>
+    <ellipse cx="290" cy="242" rx="8.5" ry="10.5"/>
+  </g>
+  <circle cx="225" cy="238" r="3" fill="#FFFDF7"/>
+  <circle cx="293" cy="238" r="3" fill="#FFFDF7"/>
+
+  <!-- Soft cheerful eyebrows -->
+  <path d="M210 220 C216 213, 228 213, 234 220" fill="none" stroke="#4A3F3A" stroke-width="3.6" stroke-linecap="round" opacity="0.75"/>
+  <path d="M278 220 C284 213, 296 213, 302 220" fill="none" stroke="#4A3F3A" stroke-width="3.6" stroke-linecap="round" opacity="0.75"/>
+
+  <!-- Big joyful smile -->
+  <path d="M226 274 C238 298, 274 298, 286 274" fill="none" stroke="#4A3F3A" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Cute little smile corner dimples -->
+  <path d="M220 272 C222 276, 226 276, 228 273" fill="none" stroke="#4A3F3A" stroke-width="3.2" stroke-linecap="round" opacity="0.6"/>
+  <path d="M284 273 C286 276, 290 276, 292 272" fill="none" stroke="#4A3F3A" stroke-width="3.2" stroke-linecap="round" opacity="0.6"/>
+</svg>

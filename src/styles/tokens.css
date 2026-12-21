@@ -1,0 +1,75 @@
+:root {
+  /* Storybook palette (Bilderbuch-Stil) */
+  --bg-paper: #FFFDF7;
+  --bg-meadow: #E9F6E5;
+  --bg-meadow-deep: #D3ECCD;
+  --surface-card: #FFFFFF;
+  --surface-warm: #FFF6E3;
+
+  /* Warm ink */
+  --ink: #2C2A3A;
+  --ink-soft: #64607A;
+  --ink-muted: #8C87A0;
+  --border-warm: rgba(44, 42, 58, 0.11);
+
+  /* Board footprint tile colors */
+  --tile-red: #EE5D5B;
+  --tile-red-dark: #C93F3D;
+  --tile-red-light: #FDE4E3;
+
+  --tile-yellow: #F7C948;
+  --tile-yellow-dark: #CC9A18;
+  --tile-yellow-light: #FEF4D4;
+
+  --tile-green: #58B970;
+  --tile-green-dark: #3A8F50;
+  --tile-green-light: #E1F5E6;
+
+  --tile-blue: #4EA3E3;
+  --tile-blue-dark: #2E7CB8;
+  --tile-blue-light: #DFEFFB;
+
+  /* Lake & accents */
+  --lake-deep: #2B8BC7;
+  --lake-light: #7FD0F7;
+
+  --accent-coral: #F06A68;
+  --accent-coral-dark: #C44543;
+  --accent-mint: #47B881;
+  --accent-mint-dark: #2B8A5C;
+  --accent-sun: #F5BD33;
+  --accent-sun-dark: #C58E0D;
+  --accent-blue: #4EA3E3;
+  --accent-blue-dark: #2A76B0;
+
+  /* Shadows */
+  --shadow-soft: 0 8px 24px rgba(44, 42, 58, 0.08);
+  --shadow-lift: 0 14px 36px rgba(44, 42, 58, 0.14);
+
+  /* Typography */
+  --font-display: 'Fredoka', ui-rounded, 'Hiragino Maru Gothic ProN', system-ui, sans-serif;
+  --font-body: 'Nunito', ui-rounded, system-ui, -apple-system, sans-serif;
+
+  /* Radii */
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --radius-xl: 30px;
+  --radius-pill: 999px;
+
+  /* Spacing */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+
+  /* Touch & layers */
+  --touch-min: 56px;
+  --z-board: 10;
+  --z-overlay: 40;
+  --z-modal: 60;
+}

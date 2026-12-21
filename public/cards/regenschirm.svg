@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="bg-glow" cx="50%" cy="46%" r="52%">
+      <stop offset="0%" stop-color="#EBF7FC"/>
+      <stop offset="68%" stop-color="#FBF8EE"/>
+      <stop offset="100%" stop-color="#FFFDF7"/>
+    </radialGradient>
+    <linearGradient id="wood-handle" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#C88D55"/>
+      <stop offset="45%" stop-color="#E0AA70"/>
+      <stop offset="100%" stop-color="#A86E3B"/>
+    </linearGradient>
+    <linearGradient id="panel-red" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FF8C8C"/>
+      <stop offset="100%" stop-color="#EE5D63"/>
+    </linearGradient>
+    <linearGradient id="panel-orange" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFBE72"/>
+      <stop offset="100%" stop-color="#F59342"/>
+    </linearGradient>
+    <linearGradient id="panel-yellow" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFF08A"/>
+      <stop offset="100%" stop-color="#F6CE4B"/>
+    </linearGradient>
+    <linearGradient id="panel-green" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#9BE29A"/>
+      <stop offset="100%" stop-color="#60BD73"/>
+    </linearGradient>
+    <linearGradient id="panel-blue" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#87CEF5"/>
+      <stop offset="100%" stop-color="#4A9EDB"/>
+    </linearGradient>
+    <linearGradient id="panel-purple" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#C6A4F7"/>
+      <stop offset="100%" stop-color="#9872DC"/>
+    </linearGradient>
+    <linearGradient id="drop-grad" x1="25%" y1="10%" x2="75%" y2="95%">
+      <stop offset="0%" stop-color="#9EE0FF"/>
+      <stop offset="100%" stop-color="#49A6E6"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Cream-white storybook background -->
+  <rect width="512" height="512" fill="#FFFDF7"/>
+  <circle cx="256" cy="252" r="224" fill="url(#bg-glow)"/>
+
+  <!-- Soft ground puddle shadow -->
+  <ellipse cx="264" cy="442" rx="112" ry="18" fill="#DFECF2" opacity="0.7"/>
+  <ellipse cx="258" cy="443" rx="68" ry="10" fill="#CEE2EC" opacity="0.65"/>
+
+  <!-- Cute glossy blue raindrops -->
+  <g stroke="#4A3F3A" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Top left drop -->
+    <path d="M104 110 C104 110 86 135 86 146 A18 18 0 0 0 122 146 C122 135 104 110 104 110 Z" fill="url(#drop-grad)"/>
+    <path d="M95 144 A9 9 0 0 0 101 154" fill="none" stroke="#FFFFFF" stroke-width="3.5" opacity="0.85"/>
+    <!-- Mid left drop -->
+    <path d="M62 298 C62 298 47 319 47 328 A15 15 0 0 0 77 328 C77 319 62 298 62 298 Z" fill="url(#drop-grad)"/>
+    <path d="M55 326 A7 7 0 0 0 60 334" fill="none" stroke="#FFFFFF" stroke-width="3" opacity="0.85"/>
+    <!-- Lower left drop -->
+    <path d="M142 356 C142 356 129 374 129 382 A13 13 0 0 0 155 382 C155 374 142 356 142 356 Z" fill="url(#drop-grad)"/>
+    <path d="M136 381 A6 6 0 0 0 140 388" fill="none" stroke="#FFFFFF" stroke-width="2.5" opacity="0.85"/>
+    <!-- Top right drop -->
+    <path d="M406 94 C406 94 391 115 391 124 A15 15 0 0 0 421 124 C421 115 406 94 406 94 Z" fill="url(#drop-grad)"/>
+    <path d="M399 122 A7 7 0 0 0 404 130" fill="none" stroke="#FFFFFF" stroke-width="3" opacity="0.85"/>
+    <!-- Mid right drop -->
+    <path d="M438 262 C438 262 420 288 420 299 A18 18 0 0 0 456 299 C456 288 438 262 438 262 Z" fill="url(#drop-grad)"/>
+    <path d="M429 296 A9 9 0 0 0 435 306" fill="none" stroke="#FFFFFF" stroke-width="3.5" opacity="0.85"/>
+    <!-- Lower right drop -->
+    <path d="M376 346 C376 346 363 364 363 372 A13 13 0 0 0 389 372 C389 364 376 346 376 346 Z" fill="url(#drop-grad)"/>
+    <path d="M370 371 A6 6 0 0 0 374 378" fill="none" stroke="#FFFFFF" stroke-width="2.5" opacity="0.85"/>
+  </g>
+  <!-- Soft tiny sparkle rain specks -->
+  <circle cx="152" cy="96" r="6" fill="#9FDDFB" opacity="0.75"/>
+  <circle cx="348" cy="76" r="5" fill="#9FDDFB" opacity="0.75"/>
+  <circle cx="110" cy="396" r="5.5" fill="#9FDDFB" opacity="0.65"/>
+  <circle cx="408" cy="384" r="5" fill="#9FDDFB" opacity="0.65"/>
+
+  <!-- Umbrella shaft & curved wooden handle (slightly tilted for playful storybook charm) -->
+  <g transform="rotate(-11 256 260)">
+    <!-- Handle collar & shaft -->
+    <rect x="249" y="218" width="14" height="170" rx="7" fill="#A9B7C2" stroke="#4A3F3A" stroke-width="6" stroke-linejoin="round"/>
+    <!-- Curved wooden handle J-hook -->
+    <path d="M245 362 L267 362 L267 404 C267 434 242 452 214 452 C188 452 170 434 170 410 C170 398 179 390 190 390 C201 390 209 398 209 409 C209 415 212 418 218 418 C227 418 245 413 245 398 Z"
+          fill="url(#wood-handle)" stroke="#4A3F3A" stroke-width="6.5" stroke-linejoin="round" stroke-linecap="round"/>
+    <!-- Wooden handle highlight -->
+    <path d="M254 370 L254 398 C254 416 239 428 218 430" fill="none" stroke="#F8D8B0" stroke-width="4" stroke-linecap="round" opacity="0.75"/>
+    <!-- Brass ring collar -->
+    <rect x="243" y="355" width="26" height="12" rx="6" fill="#F4CC58" stroke="#4A3F3A" stroke-width="5"/>
+
+    <!-- Top ferrule tip -->
+    <path d="M248 118 L248 92 C248 84 264 84 264 92 L264 118 Z" fill="#F4CC58" stroke="#4A3F3A" stroke-width="6" stroke-linejoin="round"/>
+
+    <!-- Underside shadow rim behind scallops -->
+    <path d="M84 252 Q112 224 142 252 Q170 226 198 252 Q228 228 256 252 Q284 228 314 252 Q342 226 370 252 Q400 224 428 252 C416 218 345 198 256 198 C167 198 96 218 84 252 Z"
+          fill="#63514B" opacity="0.22"/>
+
+    <!-- Rainbow umbrella canopy panels -->
+    <g stroke="#4A3F3A" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+      <!-- Far Left: Red -->
+      <path d="M256 112 C164 112 94 176 84 250 Q114 222 142 250 C150 182 192 126 256 112 Z" fill="url(#panel-red)"/>
+      <!-- Left Mid: Orange -->
+      <path d="M256 112 C192 126 150 182 142 250 Q170 224 198 250 C202 184 222 132 256 112 Z" fill="url(#panel-orange)"/>
+      <!-- Center Left: Yellow -->
+      <path d="M256 112 C222 132 202 184 198 250 Q228 224 256 250 Z" fill="url(#panel-yellow)"/>
+      <!-- Center Right: Green -->
+      <path d="M256 112 L256 250 Q284 224 314 250 C310 184 290 132 256 112 Z" fill="url(#panel-green)"/>
+      <!-- Right Mid: Blue -->
+      <path d="M256 112 C290 132 310 184 314 250 Q342 224 370 250 C362 182 320 126 256 112 Z" fill="url(#panel-blue)"/>
+      <!-- Far Right: Purple -->
+      <path d="M256 112 C320 126 362 182 370 250 Q398 222 428 250 C418 176 348 112 256 112 Z" fill="url(#panel-purple)"/>
+    </g>
+
+    <!-- Soft watercolor sheen across upper left of canopy -->
+    <path d="M126 202 C142 162 182 132 230 125" fill="none" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round" opacity="0.45"/>
+    <path d="M168 184 C178 158 198 140 222 132" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" opacity="0.5"/>
+    <path d="M286 130 C306 138 322 152 332 170" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" opacity="0.35"/>
+
+    <!-- Tiny golden rib buttons at scallop tips -->
+    <g fill="#F6CE4B" stroke="#4A3F3A" stroke-width="4">
+      <circle cx="84" cy="252" r="7"/>
+      <circle cx="142" cy="252" r="7"/>
+      <circle cx="198" cy="252" r="7"/>
+      <circle cx="256" cy="252" r="7"/>
+      <circle cx="314" cy="252" r="7"/>
+      <circle cx="370" cy="252" r="7"/>
+      <circle cx="428" cy="252" r="7"/>
+    </g>
+
+    <!-- Top center wooden cap -->
+    <ellipse cx="256" cy="112" rx="18" ry="10" fill="#F4CC58" stroke="#4A3F3A" stroke-width="5.5"/>
+  </g>
+</svg>

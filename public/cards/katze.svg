@@ -1,0 +1,151 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="katze-glow" cx="50%" cy="54%" r="44%">
+      <stop offset="0%" stop-color="#FFEAD0" stop-opacity="0.85"/>
+      <stop offset="70%" stop-color="#FFF5E6" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#FFFDF7" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="katze-fur" x1="30%" y1="10%" x2="75%" y2="95%">
+      <stop offset="0%" stop-color="#FFB972"/>
+      <stop offset="55%" stop-color="#F2954E"/>
+      <stop offset="100%" stop-color="#DD7936"/>
+    </linearGradient>
+    <linearGradient id="katze-head" x1="35%" y1="5%" x2="70%" y2="95%">
+      <stop offset="0%" stop-color="#FFC688"/>
+      <stop offset="60%" stop-color="#F59E56"/>
+      <stop offset="100%" stop-color="#E2823A"/>
+    </linearGradient>
+    <radialGradient id="katze-belly" cx="50%" cy="40%" r="55%">
+      <stop offset="0%" stop-color="#FFF6EA"/>
+      <stop offset="100%" stop-color="#FFE0BE"/>
+    </radialGradient>
+    <linearGradient id="katze-ear-in" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#F7A8AC"/>
+      <stop offset="100%" stop-color="#FFD6D1"/>
+    </linearGradient>
+    <radialGradient id="katze-eye" cx="45%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#9BE082"/>
+      <stop offset="65%" stop-color="#5DAE57"/>
+      <stop offset="100%" stop-color="#3C7D3A"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="512" height="512" fill="#FFFDF7"/>
+  <circle cx="256" cy="268" r="215" fill="url(#katze-glow)"/>
+
+  <!-- Watercolor ground shadow & tiny storybook grass -->
+  <ellipse cx="256" cy="422" rx="142" ry="26" fill="#E8DCC8" opacity="0.55"/>
+  <ellipse cx="246" cy="420" rx="108" ry="17" fill="#D9C6AE" opacity="0.45"/>
+  <path d="M132 414 Q126 396 122 392 M138 416 Q142 398 148 394 M368 414 Q374 398 378 392 M360 416 Q356 402 350 398" stroke="#8FB87F" stroke-width="4" stroke-linecap="round" fill="none"/>
+  <circle cx="155" cy="404" r="5" fill="#F9C5CE"/>
+  <circle cx="155" cy="404" r="2" fill="#F8D86B"/>
+  <circle cx="386" cy="406" r="4.5" fill="#FFF0A8"/>
+  <circle cx="386" cy="406" r="1.8" fill="#E8A25B"/>
+
+  <!-- Curling fluffy tail -->
+  <path d="M312 378 C374 378 414 334 402 276 C394 240 364 232 354 252 C346 268 362 280 374 274 C380 288 372 328 318 342 Z"
+        fill="url(#katze-fur)" stroke="#4A3F3A" stroke-width="5.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <!-- Tail stripes -->
+  <path d="M372 346 Q364 334 360 326 M392 316 Q380 310 374 306 M398 282 Q384 282 378 284"
+        stroke="#C46128" stroke-width="6" stroke-linecap="round" fill="none" opacity="0.75"/>
+  <!-- Tail tip cream puff -->
+  <path d="M354 252 C347 265 358 279 371 275 C376 265 372 252 362 248 Z"
+        fill="#FFF1DD" stroke="none"/>
+
+  <!-- Back haunch (left & right rounded sits) -->
+  <ellipse cx="188" cy="368" rx="48" ry="50" fill="url(#katze-fur)" stroke="#4A3F3A" stroke-width="5.5"/>
+  <ellipse cx="304" cy="368" rx="48" ry="50" fill="url(#katze-fur)" stroke="#4A3F3A" stroke-width="5.5"/>
+  <!-- Subtle haunch stripes -->
+  <path d="M150 352 Q166 356 172 364 M146 372 Q164 374 172 380" stroke="#C46128" stroke-width="5" stroke-linecap="round" fill="none" opacity="0.65"/>
+  <path d="M342 352 Q326 356 320 364 M346 372 Q328 374 320 380" stroke="#C46128" stroke-width="5" stroke-linecap="round" fill="none" opacity="0.65"/>
+
+  <!-- Main torso -->
+  <path d="M174 268 C166 312 168 378 196 410 C222 426 270 426 296 410 C324 378 326 312 318 268 Z"
+        fill="url(#katze-fur)" stroke="#4A3F3A" stroke-width="5.5" stroke-linejoin="round"/>
+  <!-- Cream fluffy chest & belly -->
+  <path d="M206 274 C196 312 198 376 218 408 C236 418 256 418 274 408 C294 376 296 312 286 274 Z"
+        fill="url(#katze-belly)"/>
+  <!-- Soft chest fluff lines -->
+  <path d="M226 292 Q246 306 266 292" stroke="#E0C3A4" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+
+  <!-- Front legs & cute rounded paws -->
+  <path d="M206 312 C202 352 200 390 202 414 C204 424 236 426 240 412 C244 394 242 352 240 322"
+        fill="url(#katze-fur)" stroke="#4A3F3A" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M286 312 C290 352 292 390 290 414 C288 424 256 426 252 412 C248 394 250 352 252 322"
+        fill="url(#katze-fur)" stroke="#4A3F3A" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Cream paw tips -->
+  <ellipse cx="220" cy="412" rx="18" ry="12" fill="#FFF4E5" stroke="#4A3F3A" stroke-width="4.5"/>
+  <ellipse cx="272" cy="412" rx="18" ry="12" fill="#FFF4E5" stroke="#4A3F3A" stroke-width="4.5"/>
+  <!-- Paw toes -->
+  <path d="M214 410 L214 420 M226 410 L226 420 M266 410 L266 420 M278 410 L278 420"
+        stroke="#4A3F3A" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Ears (behind/integrated with head) -->
+  <path d="M168 186 L154 102 C152 88 166 80 178 88 L226 122 Z"
+        fill="url(#katze-head)" stroke="#4A3F3A" stroke-width="5.5" stroke-linejoin="round"/>
+  <path d="M174 170 L166 112 C165 104 172 100 179 105 L212 128 Z"
+        fill="url(#katze-ear-in)"/>
+  <path d="M324 186 L338 102 C340 88 326 80 314 88 L266 122 Z"
+        fill="url(#katze-head)" stroke="#4A3F3A" stroke-width="5.5" stroke-linejoin="round"/>
+  <path d="M318 170 L326 112 C327 104 320 100 313 105 L280 128 Z"
+        fill="url(#katze-ear-in)"/>
+  <!-- Little ear fur tufts -->
+  <path d="M176 154 Q188 148 192 158 M316 154 Q304 148 300 158"
+        stroke="#FFF4E5" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+
+  <!-- Fluffy big kitten head -->
+  <path d="M142 204 C142 138 190 112 246 112 C302 112 350 138 350 204 C350 264 306 294 246 294 C186 294 142 264 142 204 Z"
+        fill="url(#katze-head)" stroke="#4A3F3A" stroke-width="5.5" stroke-linejoin="round"/>
+  <!-- Soft cream cheek/muzzle fur -->
+  <path d="M158 228 C176 218 206 226 224 236 L246 226 L268 236 C286 226 316 218 334 228 C338 264 298 289 246 289 C194 289 154 264 158 228 Z"
+        fill="url(#katze-belly)" opacity="0.88"/>
+  <!-- Cheek fluff tufts -->
+  <path d="M144 214 L128 222 L146 232 L134 244 L154 248"
+        fill="url(#katze-head)" stroke="#4A3F3A" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M348 214 L364 222 L346 232 L358 244 L338 248"
+        fill="url(#katze-head)" stroke="#4A3F3A" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+
+  <!-- Cute tabby forehead & cheek stripes -->
+  <path d="M246 120 L246 156" stroke="#C46128" stroke-width="7" stroke-linecap="round" opacity="0.72"/>
+  <path d="M222 126 Q226 144 228 158" stroke="#C46128" stroke-width="6" stroke-linecap="round" opacity="0.68"/>
+  <path d="M270 126 Q266 144 264 158" stroke="#C46128" stroke-width="6" stroke-linecap="round" opacity="0.68"/>
+  <path d="M154 196 Q168 198 176 204 M152 212 Q166 212 174 216" stroke="#C46128" stroke-width="4.5" stroke-linecap="round" opacity="0.6"/>
+  <path d="M338 196 Q324 198 316 204 M340 212 Q326 212 318 216" stroke="#C46128" stroke-width="4.5" stroke-linecap="round" opacity="0.6"/>
+
+  <!-- Rosy cheeks -->
+  <ellipse cx="182" cy="238" rx="18" ry="11" fill="#F59FA1" opacity="0.55"/>
+  <ellipse cx="310" cy="238" rx="18" ry="11" fill="#F59FA1" opacity="0.55"/>
+
+  <!-- Big sparkling green eyes -->
+  <ellipse cx="204" cy="204" rx="22" ry="24" fill="url(#katze-eye)" stroke="#4A3F3A" stroke-width="4.5"/>
+  <ellipse cx="288" cy="204" rx="22" ry="24" fill="url(#katze-eye)" stroke="#4A3F3A" stroke-width="4.5"/>
+  <ellipse cx="204" cy="205" rx="13" ry="16" fill="#2E2623"/>
+  <ellipse cx="288" cy="205" rx="13" ry="16" fill="#2E2623"/>
+  <!-- Specular highlights -->
+  <circle cx="197" cy="196" r="6.5" fill="#FFFFFF"/>
+  <circle cx="211" cy="213" r="2.8" fill="#FFFFFF"/>
+  <circle cx="281" cy="196" r="6.5" fill="#FFFFFF"/>
+  <circle cx="295" cy="213" r="2.8" fill="#FFFFFF"/>
+
+  <!-- Little pink heart-triangle nose -->
+  <path d="M236 232 C236 226 256 226 256 232 C256 239 249 246 246 246 C243 246 236 239 236 232 Z"
+        fill="#F28D99" stroke="#4A3F3A" stroke-width="3.5" stroke-linejoin="round"/>
+  <ellipse cx="243" cy="231" rx="3" ry="1.8" fill="#FFD3D8"/>
+
+  <!-- Sweet cat smile -->
+  <path d="M246 246 L246 254 M246 254 Q236 266 224 256 M246 254 Q256 266 268 256"
+        stroke="#4A3F3A" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+
+  <!-- Delicate curved whiskers -->
+  <path d="M180 238 Q144 232 114 226 M178 248 Q142 250 112 256 M184 258 Q154 268 130 278"
+        stroke="#4A3F3A" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.8"/>
+  <path d="M312 238 Q348 232 378 226 M314 248 Q350 250 380 256 M308 258 Q338 268 362 278"
+        stroke="#4A3F3A" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.8"/>
+
+  <!-- Little collar with golden bell -->
+  <path d="M196 286 Q246 310 296 286" stroke="#E56F72" stroke-width="11" stroke-linecap="round" fill="none"/>
+  <path d="M196 286 Q246 310 296 286" stroke="#4A3F3A" stroke-width="3.5" stroke-linecap="round" fill="none" opacity="0.45"/>
+  <circle cx="246" cy="306" r="11" fill="#FAD165" stroke="#4A3F3A" stroke-width="3.8"/>
+  <circle cx="243" cy="302" r="2.8" fill="#FFF6C9"/>
+  <path d="M242 308 L250 308 M246 308 L246 314" stroke="#4A3F3A" stroke-width="2.4" stroke-linecap="round"/>
+</svg>

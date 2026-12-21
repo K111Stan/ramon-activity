@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="bgGlow" cx="50%" cy="44%" r="54%">
+      <stop offset="0%" stop-color="#E8F6FD"/>
+      <stop offset="68%" stop-color="#F2FAEF"/>
+      <stop offset="100%" stop-color="#FFFDF7"/>
+    </radialGradient>
+    <linearGradient id="woodBranch" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#B98254"/>
+      <stop offset="100%" stop-color="#875938"/>
+    </linearGradient>
+    <linearGradient id="leaf" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#8EDB84"/>
+      <stop offset="100%" stop-color="#58B05E"/>
+    </linearGradient>
+    <radialGradient id="skin" cx="42%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#FFE4CA"/>
+      <stop offset="70%" stop-color="#F8C8A2"/>
+      <stop offset="100%" stop-color="#EBA980"/>
+    </radialGradient>
+    <radialGradient id="hair" cx="40%" cy="28%" r="70%">
+      <stop offset="0%" stop-color="#E7B15D"/>
+      <stop offset="65%" stop-color="#CC8E3B"/>
+      <stop offset="100%" stop-color="#A86E26"/>
+    </radialGradient>
+    <linearGradient id="sweater" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FF9B82"/>
+      <stop offset="100%" stop-color="#EB6D59"/>
+    </linearGradient>
+    <linearGradient id="pants" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#76B7E5"/>
+      <stop offset="100%" stop-color="#4B8EC2"/>
+    </linearGradient>
+    <radialGradient id="cheek" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#F78D8B" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#F78D8B" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Cream-white background -->
+  <rect width="512" height="512" fill="#FFFDF7"/>
+  <circle cx="256" cy="256" r="218" fill="url(#bgGlow)"/>
+
+  <!-- Soft fluffy clouds -->
+  <g fill="#FFFFFF" stroke="#CBE7F2" stroke-width="3.5">
+    <path d="M84 188 C68 188, 64 166, 84 162 C90 144, 118 142, 128 158 C144 156, 152 174, 140 186 Z"/>
+    <path d="M362 224 C346 224, 344 202, 362 198 C368 180, 396 178, 408 194 C424 192, 434 210, 420 222 Z"/>
+  </g>
+
+  <!-- Joyful motion arcs showing swing soaring high -->
+  <path d="M98 292 C110 342, 148 386, 206 404" fill="none" stroke="#B7E2F0" stroke-width="6" stroke-linecap="round" stroke-dasharray="10 12"/>
+  <path d="M126 308 C136 346, 164 378, 208 390" fill="none" stroke="#D5EFC8" stroke-width="5" stroke-linecap="round" stroke-dasharray="8 12"/>
+
+  <!-- Sturdy wooden tree branch across top -->
+  <path d="M40 82 C136 96, 240 68, 354 88 C406 96, 444 90, 472 78 L472 110 C428 122, 376 122, 326 114 C236 98, 134 128, 40 116 Z" fill="url(#woodBranch)" stroke="#4A3F3A" stroke-width="5" stroke-linejoin="round"/>
+  <!-- Cute leafy clusters on branch -->
+  <circle cx="88" cy="70" r="34" fill="url(#leaf)" stroke="#4A3F3A" stroke-width="4.5"/>
+  <circle cx="128" cy="58" r="28" fill="#9AE28F" stroke="#4A3F3A" stroke-width="4.5"/>
+  <circle cx="420" cy="74" r="32" fill="url(#leaf)" stroke="#4A3F3A" stroke-width="4.5"/>
+  <circle cx="384" cy="64" r="24" fill="#9AE28F" stroke="#4A3F3A" stroke-width="4.5"/>
+
+  <!-- Little green hill suggestion below -->
+  <ellipse cx="256" cy="444" rx="176" ry="22" fill="#C9E8B7" opacity="0.75"/>
+
+  <!-- Swinging group tilted backward playfully -->
+  <g transform="rotate(-14 252 92)">
+    <!-- Back rope -->
+    <line x1="212" y1="88" x2="212" y2="338" stroke="#D8B37C" stroke-width="11" stroke-linecap="round"/>
+    <line x1="212" y1="88" x2="212" y2="338" stroke="#4A3F3A" stroke-width="4" stroke-linecap="round"/>
+    <!-- Knot on branch -->
+    <ellipse cx="212" cy="90" rx="10" ry="15" fill="#E3BE85" stroke="#4A3F3A" stroke-width="4"/>
+
+    <!-- Wooden swing seat -->
+    <rect x="190" y="330" width="124" height="22" rx="8" fill="#C48954" stroke="#4A3F3A" stroke-width="5"/>
+    <path d="M204 338 L300 338" stroke="#E0AC76" stroke-width="4" stroke-linecap="round" opacity="0.75"/>
+
+    <!-- Child back leg kicking happily upward -->
+    <path d="M266 320 L318 332 L364 316" fill="none" stroke="#4A3F3A" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M266 320 L318 332 L364 316" fill="none" stroke="url(#pants)" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Back shoe -->
+    <path d="M358 304 C372 300, 384 312, 376 326 C368 334, 354 328, 352 316 Z" fill="#FFD966" stroke="#4A3F3A" stroke-width="4"/>
+
+    <!-- Child front leg kicking out higher in joy -->
+    <path d="M254 326 L316 346 L372 332" fill="none" stroke="#4A3F3A" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M254 326 L316 346 L372 332" fill="none" stroke="url(#pants)" stroke-width="19" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Front shoe -->
+    <path d="M366 320 C380 314, 396 328, 386 342 C376 350, 360 342, 360 330 Z" fill="#FFD966" stroke="#4A3F3A" stroke-width="4.5"/>
+
+    <!-- Child torso -->
+    <path d="M222 332 C214 282, 224 236, 256 232 C288 228, 298 272, 292 326 Z" fill="url(#sweater)" stroke="#4A3F3A" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Cozy yellow stripe -->
+    <path d="M222 276 Q256 286 290 272" fill="none" stroke="#FFE066" stroke-width="10" stroke-linecap="round"/>
+
+    <!-- Front rope -->
+    <line x1="292" y1="88" x2="292" y2="338" stroke="#D8B37C" stroke-width="11" stroke-linecap="round"/>
+    <line x1="292" y1="88" x2="292" y2="338" stroke="#4A3F3A" stroke-width="4" stroke-linecap="round"/>
+    <ellipse cx="292" cy="90" rx="10" ry="15" fill="#E3BE85" stroke="#4A3F3A" stroke-width="4"/>
+
+    <!-- Arm holding rope tightly & joyfully -->
+    <path d="M256 254 C272 260, 286 254, 294 242" fill="none" stroke="#4A3F3A" stroke-width="22" stroke-linecap="round"/>
+    <path d="M256 254 C272 260, 286 254, 294 242" fill="none" stroke="url(#sweater)" stroke-width="14" stroke-linecap="round"/>
+    <circle cx="294" cy="242" r="12" fill="url(#skin)" stroke="#4A3F3A" stroke-width="4.5"/>
+
+    <!-- Neck -->
+    <rect x="242" y="216" width="24" height="22" rx="8" fill="url(#skin)" stroke="#4A3F3A" stroke-width="4"/>
+
+    <!-- Hair flowing back in the breeze -->
+    <path d="M222 184 C194 182, 174 166, 166 150 C178 158, 194 156, 206 152 C188 142, 176 132, 174 120 C192 128, 212 126, 224 122 Z" fill="url(#hair)" stroke="#4A3F3A" stroke-width="4.5" stroke-linejoin="round"/>
+
+    <!-- Head -->
+    <circle cx="258" cy="176" r="56" fill="url(#skin)" stroke="#4A3F3A" stroke-width="5"/>
+
+    <!-- Hair cap on top -->
+    <path d="M204 168 C206 122, 240 108, 276 118 C298 124, 308 138, 308 152 C294 140, 276 136, 258 144 C240 144, 222 152, 204 168 Z" fill="url(#hair)" stroke="#4A3F3A" stroke-width="5" stroke-linejoin="round"/>
+
+    <!-- Rosy cheek & big happy face facing right/up -->
+    <ellipse cx="268" cy="194" rx="14" ry="9" fill="url(#cheek)"/>
+    <ellipse cx="288" cy="176" rx="7.5" ry="9" fill="#4A3F3A"/>
+    <circle cx="286" cy="172" r="2.8" fill="#FFFFFF"/>
+    <path d="M278 160 Q288 154 298 160" fill="none" stroke="#4A3F3A" stroke-width="3.6" stroke-linecap="round"/>
+    <path d="M304 182 Q314 186 306 192" fill="none" stroke="#CC8866" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M276 198 C286 218, 302 212, 306 196 Z" fill="#F07C78" stroke="#4A3F3A" stroke-width="3.8" stroke-linejoin="round"/>
+  </g>
+</svg>

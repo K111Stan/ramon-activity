@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="bg-glow" cx="50%" cy="44%" r="52%">
+      <stop offset="0%" stop-color="#EEF6FF"/>
+      <stop offset="68%" stop-color="#FBF8EE"/>
+      <stop offset="100%" stop-color="#FFFDF7"/>
+    </radialGradient>
+    <radialGradient id="balloon-red" cx="35%" cy="30%" r="68%">
+      <stop offset="0%" stop-color="#FFA1A6"/>
+      <stop offset="48%" stop-color="#F45B63"/>
+      <stop offset="100%" stop-color="#C93A43"/>
+    </radialGradient>
+    <radialGradient id="balloon-yellow" cx="35%" cy="30%" r="68%">
+      <stop offset="0%" stop-color="#FFF6A8"/>
+      <stop offset="50%" stop-color="#FFD44D"/>
+      <stop offset="100%" stop-color="#E3A31E"/>
+    </radialGradient>
+    <radialGradient id="balloon-blue" cx="35%" cy="30%" r="68%">
+      <stop offset="0%" stop-color="#B0E8FF"/>
+      <stop offset="50%" stop-color="#58B4F0"/>
+      <stop offset="100%" stop-color="#2D82C4"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Cream-white storybook background -->
+  <rect width="512" height="512" fill="#FFFDF7"/>
+  <circle cx="256" cy="248" r="224" fill="url(#bg-glow)"/>
+
+  <!-- Soft distant confetti sparkles -->
+  <circle cx="88" cy="128" r="6" fill="#FFD166" opacity="0.8"/>
+  <circle cx="424" cy="116" r="6.5" fill="#FF98A0" opacity="0.8"/>
+  <circle cx="102" cy="316" r="5.5" fill="#9BE29A" opacity="0.75"/>
+  <circle cx="412" cy="322" r="5.5" fill="#87CEF5" opacity="0.75"/>
+  <circle cx="256" cy="48" r="5" fill="#C6A4F7" opacity="0.75"/>
+
+  <!-- Curly ribbons gathered together near bottom center -->
+  <g fill="none" stroke="#4A3F3A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Left balloon curly string (blue) -->
+    <path d="M168 308 C164 338 212 346 218 374 C222 394 188 402 198 424 C206 440 242 442 256 462"/>
+    <!-- Right balloon curly string (yellow) -->
+    <path d="M342 308 C346 340 296 346 292 374 C288 394 322 404 312 426 C304 442 272 444 256 462"/>
+    <!-- Center red balloon curly string -->
+    <path d="M256 266 C268 296 238 318 256 348 C272 374 238 398 256 426 C266 442 256 454 256 470"/>
+  </g>
+  <!-- Subtle tinted overlay ribbons for extra joy -->
+  <g fill="none" stroke-width="2.5" stroke-linecap="round">
+    <path d="M168 308 C164 338 212 346 218 374 C222 394 188 402 198 424 C206 440 242 442 256 462" stroke="#58B4F0" opacity="0.5"/>
+    <path d="M342 308 C346 340 296 346 292 374 C288 394 322 404 312 426 C304 442 272 444 256 462" stroke="#F5C032" opacity="0.5"/>
+  </g>
+
+  <!-- LEFT BALLOON: Sky Blue -->
+  <g transform="rotate(-14 150 218)">
+    <!-- Knot -->
+    <path d="M142 296 L158 296 L163 310 Q150 315 137 310 Z" fill="#3D9AE0" stroke="#4A3F3A" stroke-width="6" stroke-linejoin="round"/>
+    <!-- Body -->
+    <path d="M150 118 C100 118 70 160 70 206 C70 256 114 294 150 298 C186 294 230 256 230 206 C230 160 200 118 150 118 Z"
+          fill="url(#balloon-blue)" stroke="#4A3F3A" stroke-width="7" stroke-linejoin="round"/>
+    <!-- Glossy shine arc -->
+    <path d="M106 164 C112 146 126 138 140 137" fill="none" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round" opacity="0.72"/>
+    <circle cx="96" cy="184" r="6" fill="#FFFFFF" opacity="0.72"/>
+  </g>
+
+  <!-- RIGHT BALLOON: Sunny Yellow -->
+  <g transform="rotate(14 360 220)">
+    <!-- Knot -->
+    <path d="M352 298 L368 298 L373 312 Q360 317 347 312 Z" fill="#F2BE30" stroke="#4A3F3A" stroke-width="6" stroke-linejoin="round"/>
+    <!-- Body -->
+    <path d="M360 120 C310 120 280 162 280 208 C280 258 324 296 360 300 C396 296 440 258 440 208 C440 162 410 120 360 120 Z"
+          fill="url(#balloon-yellow)" stroke="#4A3F3A" stroke-width="7" stroke-linejoin="round"/>
+    <!-- Glossy shine arc -->
+    <path d="M316 166 C322 148 336 140 350 139" fill="none" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round" opacity="0.76"/>
+    <circle cx="306" cy="186" r="6" fill="#FFFFFF" opacity="0.76"/>
+  </g>
+
+  <!-- CENTER FRONT BALLOON: Bright Red (largest & closest) -->
+  <g>
+    <!-- Knot -->
+    <path d="M247 254 L265 254 L271 270 Q256 276 241 270 Z" fill="#E04650" stroke="#4A3F3A" stroke-width="6.5" stroke-linejoin="round"/>
+    <!-- Body -->
+    <path d="M256 64 C202 64 168 108 168 160 C168 216 216 254 256 258 C296 254 344 216 344 160 C344 108 310 64 256 64 Z"
+          fill="url(#balloon-red)" stroke="#4A3F3A" stroke-width="7.5" stroke-linejoin="round"/>
+    <!-- Glossy shine arc -->
+    <path d="M204 120 C212 96 228 86 246 84" fill="none" stroke="#FFFFFF" stroke-width="12" stroke-linecap="round" opacity="0.76"/>
+    <circle cx="195" cy="144" r="7.5" fill="#FFFFFF" opacity="0.76"/>
+  </g>
+
+  <!-- Cute bow tie holding the strings together -->
+  <g transform="translate(256, 404)" stroke="#4A3F3A" stroke-width="4.5" stroke-linejoin="round">
+    <path d="M0 0 C-18 -20 -38 -12 -32 4 C-28 16 -10 10 0 0 Z" fill="#FFD166"/>
+    <path d="M0 0 C18 -20 38 -12 32 4 C28 16 10 10 0 0 Z" fill="#FFD166"/>
+    <circle cx="0" cy="0" r="8" fill="#FF928B"/>
+  </g>
+</svg>

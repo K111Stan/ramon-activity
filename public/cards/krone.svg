@@ -1,0 +1,146 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="bg-glow" cx="50%" cy="48%" r="52%">
+      <stop offset="0%" stop-color="#FFF5D4"/>
+      <stop offset="68%" stop-color="#FDF9EC"/>
+      <stop offset="100%" stop-color="#FFFDF7"/>
+    </radialGradient>
+    <linearGradient id="gold-main" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#FFF08A"/>
+      <stop offset="35%" stop-color="#FFD452"/>
+      <stop offset="78%" stop-color="#F2B12D"/>
+      <stop offset="100%" stop-color="#DC921C"/>
+    </linearGradient>
+    <linearGradient id="gold-band" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFE47A"/>
+      <stop offset="50%" stop-color="#F5BD38"/>
+      <stop offset="100%" stop-color="#D8921E"/>
+    </linearGradient>
+    <linearGradient id="gold-inner" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#C87E1E"/>
+      <stop offset="100%" stop-color="#E5A230"/>
+    </linearGradient>
+    <radialGradient id="velvet-inside" cx="50%" cy="65%" r="55%">
+      <stop offset="0%" stop-color="#E05C68"/>
+      <stop offset="100%" stop-color="#A83645"/>
+    </radialGradient>
+    <radialGradient id="gem-red" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#FF9CA6"/>
+      <stop offset="45%" stop-color="#F04E5C"/>
+      <stop offset="100%" stop-color="#B92A38"/>
+    </radialGradient>
+    <radialGradient id="gem-blue" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#AEE8FF"/>
+      <stop offset="45%" stop-color="#48A8EC"/>
+      <stop offset="100%" stop-color="#226CA8"/>
+    </radialGradient>
+    <radialGradient id="gem-green" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#C2F7B7"/>
+      <stop offset="45%" stop-color="#58C46D"/>
+      <stop offset="100%" stop-color="#2D8643"/>
+    </radialGradient>
+    <radialGradient id="pearl-gold" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#FFF9C4"/>
+      <stop offset="55%" stop-color="#FFD452"/>
+      <stop offset="100%" stop-color="#D9941E"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Cream-white storybook background -->
+  <rect width="512" height="512" fill="#FFFDF7"/>
+  <circle cx="256" cy="256" r="224" fill="url(#bg-glow)"/>
+
+  <!-- Ground shadow -->
+  <ellipse cx="256" cy="402" rx="142" ry="20" fill="#EAE0CA" opacity="0.7"/>
+
+  <!-- Playful golden sparkle stars around the crown -->
+  <g fill="#FFE169" stroke="#4A3F3A" stroke-width="3.5" stroke-linejoin="round">
+    <path d="M96 168 Q106 168 106 150 Q106 168 116 168 Q106 168 106 186 Q106 168 96 168 Z"/>
+    <path d="M398 152 Q410 152 410 132 Q410 152 422 152 Q410 152 410 172 Q410 152 398 152 Z"/>
+    <path d="M244 82 Q256 82 256 64 Q256 82 268 82 Q256 82 256 100 Q256 82 244 82 Z"/>
+  </g>
+  <g fill="#FFD166" opacity="0.9">
+    <circle cx="144" cy="112" r="7"/>
+    <circle cx="372" cy="108" r="6"/>
+    <circle cx="430" cy="236" r="6.5"/>
+    <circle cx="80" cy="244" r="6"/>
+  </g>
+
+  <!-- Slightly tilted playful plump royal crown -->
+  <g transform="rotate(-3 256 266)">
+    <!-- Soft red velvet inner cushion peeking inside -->
+    <path d="M126 300 C128 214 190 198 256 198 C322 198 384 214 386 300 Z"
+          fill="url(#velvet-inside)" stroke="#4A3F3A" stroke-width="6.5" stroke-linejoin="round"/>
+    <!-- Subtle back rim of crown -->
+    <path d="M122 288 C154 242 206 232 256 232 C306 232 358 242 390 288 L382 326 L130 326 Z"
+          fill="url(#gold-inner)" stroke="#4A3F3A" stroke-width="6" stroke-linejoin="round"/>
+
+    <!-- Main plump front crown body -->
+    <path d="M98 332 L78 196 C108 216 142 238 164 238 C192 238 228 184 256 140 C284 184 320 238 348 238 C370 238 404 216 434 196 L414 332 C368 354 144 354 98 332 Z"
+          fill="url(#gold-main)" stroke="#4A3F3A" stroke-width="7.5" stroke-linejoin="round" stroke-linecap="round"/>
+
+    <!-- Warm vertical shading facets on crown peaks -->
+    <path d="M256 146 C272 184 294 238 310 330 L256 336 Z" fill="#E69E1C" opacity="0.24"/>
+    <path d="M92 208 C114 236 138 264 148 330 L108 326 Z" fill="#FFF7B8" opacity="0.38"/>
+    <path d="M252 156 C236 196 220 242 212 292" fill="none" stroke="#FFF9C8" stroke-width="10" stroke-linecap="round" opacity="0.55"/>
+
+    <!-- Curved decorative bottom golden band -->
+    <path d="M92 320 C148 342 364 342 420 320 L414 374 C362 396 150 396 98 374 Z"
+          fill="url(#gold-band)" stroke="#4A3F3A" stroke-width="7.5" stroke-linejoin="round"/>
+    <!-- Highlight ribbon along top of band -->
+    <path d="M108 334 C156 352 356 352 404 334" fill="none" stroke="#FFF5B3" stroke-width="7" stroke-linecap="round" opacity="0.7"/>
+
+    <!-- Little round bead pearls along the upper edge of the band -->
+    <g fill="#FFE680" stroke="#4A3F3A" stroke-width="4">
+      <circle cx="116" cy="316" r="8"/>
+      <circle cx="144" cy="322" r="8"/>
+      <circle cx="172" cy="327" r="8"/>
+      <circle cx="200" cy="330" r="8"/>
+      <circle cx="228" cy="332" r="8"/>
+      <circle cx="256" cy="333" r="8"/>
+      <circle cx="284" cy="332" r="8"/>
+      <circle cx="312" cy="330" r="8"/>
+      <circle cx="340" cy="327" r="8"/>
+      <circle cx="368" cy="322" r="8"/>
+      <circle cx="396" cy="316" r="8"/>
+    </g>
+
+    <!-- Plump golden orb tips on the three peaks -->
+    <g stroke="#4A3F3A" stroke-width="7">
+      <circle cx="76" cy="190" r="24" fill="url(#pearl-gold)"/>
+      <circle cx="256" cy="130" r="28" fill="url(#pearl-gold)"/>
+      <circle cx="436" cy="190" r="24" fill="url(#pearl-gold)"/>
+    </g>
+    <!-- Shine dots on peak orbs -->
+    <circle cx="69" cy="182" r="6" fill="#FFFFFF" opacity="0.85"/>
+    <circle cx="248" cy="120" r="7.5" fill="#FFFFFF" opacity="0.88"/>
+    <circle cx="429" cy="182" r="6" fill="#FFFFFF" opacity="0.85"/>
+
+    <!-- Colorful royal jewels on crown body & band -->
+    <!-- Upper center diamond-like red jewel -->
+    <g stroke="#4A3F3A" stroke-width="5.5">
+      <circle cx="256" cy="264" r="24" fill="url(#gem-red)"/>
+      <circle cx="178" cy="284" r="15" fill="url(#gem-blue)"/>
+      <circle cx="334" cy="284" r="15" fill="url(#gem-green)"/>
+    </g>
+    <circle cx="248" cy="255" r="7" fill="#FFFFFF" opacity="0.82"/>
+    <circle cx="173" cy="279" r="4.5" fill="#FFFFFF" opacity="0.8"/>
+    <circle cx="329" cy="279" r="4.5" fill="#FFFFFF" opacity="0.8"/>
+
+    <!-- Band jewels (alternating blue, red, green) -->
+    <g stroke="#4A3F3A" stroke-width="5">
+      <circle cx="144" cy="360" r="15" fill="url(#gem-green)"/>
+      <circle cx="198" cy="367" r="16" fill="url(#gem-blue)"/>
+      <circle cx="256" cy="369" r="18" fill="url(#gem-red)"/>
+      <circle cx="314" cy="367" r="16" fill="url(#gem-blue)"/>
+      <circle cx="368" cy="360" r="15" fill="url(#gem-green)"/>
+    </g>
+    <g fill="#FFFFFF" opacity="0.82">
+      <circle cx="139" cy="354" r="4.5"/>
+      <circle cx="192" cy="361" r="5"/>
+      <circle cx="250" cy="362" r="5.5"/>
+      <circle cx="308" cy="361" r="5"/>
+      <circle cx="363" cy="354" r="4.5"/>
+    </g>
+  </g>
+</svg>

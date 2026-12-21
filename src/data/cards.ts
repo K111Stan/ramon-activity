@@ -1,0 +1,134 @@
+import type { CardCategory, ElephantColor, GameCard, TileColor } from '../types/game';
+
+export const TILE_COLOR_META: Record<
+  TileColor,
+  { name: string; label: string; hex: string; darkHex: string; lightHex: string }
+> = {
+  red: {
+    name: 'Rot',
+    label: 'rotes',
+    hex: '#EE5D5B',
+    darkHex: '#C93F3D',
+    lightHex: '#FDE4E3',
+  },
+  yellow: {
+    name: 'Gelb',
+    label: 'gelbes',
+    hex: '#F7C948',
+    darkHex: '#CC9A18',
+    lightHex: '#FEF4D4',
+  },
+  green: {
+    name: 'Grün',
+    label: 'grünes',
+    hex: '#58B970',
+    darkHex: '#3A8F50',
+    lightHex: '#E1F5E6',
+  },
+  blue: {
+    name: 'Blau',
+    label: 'blaues',
+    hex: '#4EA3E3',
+    darkHex: '#2E7CB8',
+    lightHex: '#DFEFFB',
+  },
+};
+
+export const ELEPHANT_COLOR_META: Record<
+  ElephantColor,
+  { name: string; hex: string; darkHex: string; earHex: string; lightHex: string }
+> = {
+  blue: {
+    name: 'Blau',
+    hex: '#4EA3E3',
+    darkHex: '#2A76B0',
+    earHex: '#84C4F1',
+    lightHex: '#E1F0FC',
+  },
+  coral: {
+    name: 'Koralle',
+    hex: '#F06A68',
+    darkHex: '#C44543',
+    earHex: '#F79F9D',
+    lightHex: '#FDE7E6',
+  },
+  sun: {
+    name: 'Sonne',
+    hex: '#F5BD33',
+    darkHex: '#C58E0D',
+    earHex: '#FAD675',
+    lightHex: '#FEF4D6',
+  },
+  mint: {
+    name: 'Mint',
+    hex: '#47B881',
+    darkHex: '#2B8A5C',
+    earHex: '#82D5AC',
+    lightHex: '#DEF6EB',
+  },
+};
+
+export const CATEGORY_LABELS: Record<CardCategory, string> = {
+  animals: 'Tiere',
+  actions: 'Tätigkeiten',
+  objects: 'Sachen & Fahrzeuge',
+  'food-nature': 'Essen & Natur',
+};
+
+export const CARDS: GameCard[] = [
+  // Animals (12)
+  { id: 'hund', word: 'HUND', category: 'animals', color: 'red', imagePath: './cards/hund.webp' },
+  { id: 'katze', word: 'KATZE', category: 'animals', color: 'yellow', imagePath: './cards/katze.svg' },
+  { id: 'elefant', word: 'ELEFANT', category: 'animals', color: 'green', imagePath: './cards/elefant.webp' },
+  { id: 'frosch', word: 'FROSCH', category: 'animals', color: 'blue', imagePath: './cards/frosch.svg' },
+  { id: 'schmetterling', word: 'SCHMETTERLING', category: 'animals', color: 'red', imagePath: './cards/schmetterling.svg' },
+  { id: 'loewe', word: 'LÖWE', category: 'animals', color: 'yellow', imagePath: './cards/loewe.svg' },
+  { id: 'pinguin', word: 'PINGUIN', category: 'animals', color: 'green', imagePath: './cards/pinguin.svg' },
+  { id: 'affe', word: 'AFFE', category: 'animals', color: 'blue', imagePath: './cards/affe.svg' },
+  { id: 'hase', word: 'HASE', category: 'animals', color: 'red', imagePath: './cards/hase.svg' },
+  { id: 'schildkroete', word: 'SCHILDKRÖTE', category: 'animals', color: 'yellow', imagePath: './cards/schildkroete.svg' },
+  { id: 'fisch', word: 'FISCH', category: 'animals', color: 'green', imagePath: './cards/fisch.svg' },
+  { id: 'biene', word: 'BIENE', category: 'animals', color: 'blue', imagePath: './cards/biene.svg' },
+
+  // Actions (12)
+  { id: 'zaehne-putzen', word: 'ZÄHNE PUTZEN', category: 'actions', color: 'red', imagePath: './cards/zaehne-putzen.webp' },
+  { id: 'schlafen', word: 'SCHLAFEN', category: 'actions', color: 'yellow', imagePath: './cards/schlafen.webp' },
+  { id: 'schwimmen', word: 'SCHWIMMEN', category: 'actions', color: 'green', imagePath: './cards/schwimmen.svg' },
+  { id: 'tanzen', word: 'TANZEN', category: 'actions', color: 'blue', imagePath: './cards/tanzen.svg' },
+  { id: 'fahrrad-fahren', word: 'FAHRRAD FAHREN', category: 'actions', color: 'red', imagePath: './cards/fahrrad-fahren.svg' },
+  { id: 'kochen', word: 'KOCHEN', category: 'actions', color: 'yellow', imagePath: './cards/kochen.svg' },
+  { id: 'schaukeln', word: 'SCHAUKELN', category: 'actions', color: 'green', imagePath: './cards/schaukeln.svg' },
+  { id: 'malen', word: 'MALEN', category: 'actions', color: 'blue', imagePath: './cards/malen.svg' },
+  { id: 'singen', word: 'SINGEN', category: 'actions', color: 'red', imagePath: './cards/singen.svg' },
+  { id: 'ball-spielen', word: 'BALL SPIELEN', category: 'actions', color: 'yellow', imagePath: './cards/ball-spielen.svg' },
+  { id: 'rutschen', word: 'RUTSCHEN', category: 'actions', color: 'green', imagePath: './cards/rutschen.svg' },
+  { id: 'duschen', word: 'DUSCHEN', category: 'actions', color: 'blue', imagePath: './cards/duschen.svg' },
+
+  // Objects & Vehicles (12)
+  { id: 'ball', word: 'BALL', category: 'objects', color: 'red', imagePath: './cards/ball.webp' },
+  { id: 'teddybaer', word: 'TEDDYBÄR', category: 'objects', color: 'yellow', imagePath: './cards/teddybaer.webp' },
+  { id: 'regenschirm', word: 'REGENSCHIRM', category: 'objects', color: 'green', imagePath: './cards/regenschirm.svg' },
+  { id: 'krone', word: 'KRONE', category: 'objects', color: 'blue', imagePath: './cards/krone.svg' },
+  { id: 'buch', word: 'BUCH', category: 'objects', color: 'red', imagePath: './cards/buch.svg' },
+  { id: 'gitarre', word: 'GITARRE', category: 'objects', color: 'yellow', imagePath: './cards/gitarre.svg' },
+  { id: 'luftballon', word: 'LUFTBALLON', category: 'objects', color: 'green', imagePath: './cards/luftballon.svg' },
+  { id: 'zug', word: 'ZUG', category: 'objects', color: 'blue', imagePath: './cards/zug.svg' },
+  { id: 'auto', word: 'AUTO', category: 'objects', color: 'red', imagePath: './cards/auto.svg' },
+  { id: 'flugzeug', word: 'FLUGZEUG', category: 'objects', color: 'yellow', imagePath: './cards/flugzeug.svg' },
+  { id: 'schiff', word: 'SCHIFF', category: 'objects', color: 'green', imagePath: './cards/schiff.svg' },
+  { id: 'rakete', word: 'RAKETE', category: 'objects', color: 'blue', imagePath: './cards/rakete.svg' },
+
+  // Food & Nature (12)
+  { id: 'apfel', word: 'APFEL', category: 'food-nature', color: 'red', imagePath: './cards/apfel.webp' },
+  { id: 'banane', word: 'BANANE', category: 'food-nature', color: 'yellow', imagePath: './cards/banane.webp' },
+  { id: 'eis', word: 'EIS', category: 'food-nature', color: 'green', imagePath: './cards/eis.webp' },
+  { id: 'kuchen', word: 'KUCHEN', category: 'food-nature', color: 'blue', imagePath: './cards/kuchen.webp' },
+  { id: 'pizza', word: 'PIZZA', category: 'food-nature', color: 'red', imagePath: './cards/pizza.svg' },
+  { id: 'sonne', word: 'SONNE', category: 'food-nature', color: 'yellow', imagePath: './cards/sonne.svg' },
+  { id: 'regenbogen', word: 'REGENBOGEN', category: 'food-nature', color: 'green', imagePath: './cards/regenbogen.webp' },
+  { id: 'schneemann', word: 'SCHNEEMANN', category: 'food-nature', color: 'blue', imagePath: './cards/schneemann.webp' },
+  { id: 'blume', word: 'BLUME', category: 'food-nature', color: 'red', imagePath: './cards/blume.svg' },
+  { id: 'baum', word: 'BAUM', category: 'food-nature', color: 'yellow', imagePath: './cards/baum.svg' },
+  { id: 'mond', word: 'MOND', category: 'food-nature', color: 'green', imagePath: './cards/mond.svg' },
+  { id: 'stern', word: 'STERN', category: 'food-nature', color: 'blue', imagePath: './cards/stern.svg' },
+];

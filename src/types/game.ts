@@ -1,0 +1,108 @@
+export type TileColor = 'red' | 'yellow' | 'green' | 'blue';
+
+export type GameMode = 'teams' | 'individual' | 'cooperative';
+
+export type BoardLength = 'short' | 'medium' | 'long';
+
+export type ActivityType = 'mime' | 'explain' | 'draw';
+
+export type TimerOption = 0 | 60 | 90 | 120;
+
+export type CardCategory = 'animals' | 'actions' | 'objects' | 'food-nature';
+
+export interface GameCard {
+  id: string;
+  word: string;
+  category: CardCategory;
+  color: TileColor;
+  imagePath: string;
+}
+
+export type ElephantColor = 'blue' | 'coral' | 'sun' | 'mint';
+
+export interface Player {
+  id: string;
+  name: string;
+  teamId: string;
+  elephantColor: ElephantColor;
+}
+
+export interface ElephantToken {
+  id: string;
+  label: string;
+  color: ElephantColor;
+  position: number;
+  memberIds: string[];
+}
+
+export interface BoardTile {
+  index: number;
+  type: 'start' | 'footprint' | 'lake';
+  color?: TileColor;
+}
+
+export type GamePhase =
+  | 'SETUP'
+  | 'BOARD'
+  | 'EYES_CLOSED'
+  | 'CARD_REVEAL'
+  | 'ACTION_PHASE'
+  | 'ROUND_RESULT'
+  | 'VICTORY';
+
+export interface RoundResultInfo {
+  guessed: boolean;
+  card: GameCard;
+  activity: ActivityType;
+  actorPlayerId: string;
+  guesserPlayerId?: string;
+  movedTokenIds: string[];
+  previousPositions: Record<string, number>;
+  newPositions: Record<string, number>;
+}
+
+export interface GameSettings {
+  mode: GameMode;
+  boardLength: BoardLength;
+  timerSeconds: TimerOption;
+  soundEnabled: boolean;
+  voiceEnabled: boolean;
+}
+
+export interface GameState {
+  phase: GamePhase;
+  settings: GameSettings;
+  players: Player[];
+  tokens: ElephantToken[];
+  board: BoardTile[];
+  drawPile: GameCard[];
+  discardPile: GameCard[];
+  activePlayerIndex: number;
+  teamTurnCounters: Record<string, number>;
+  activeTeamIndex: number;
+  currentCard: GameCard | null;
+  currentActivity: ActivityType | null;
+  pendingGuesserSelection: boolean;
+  roundResult: RoundResultInfo | null;
+  winnerTokenIds: string[];
+  roundsPlayed: number;
+  cardsGuessed: number;
+}
+
+export type GameAction =
+  | {
+      type: 'START_GAME';
+      settings: GameSettings;
+      players: Player[];
+    }
+  | { type: 'DRAW_CARD' }
+  | { type: 'CONFIRM_EYES_CLOSED' }
+  | { type: 'SKIP_CARD' }
+  | { type: 'SELECT_ACTIVITY'; activity: ActivityType }
+  | { type: 'RESOLVE_ROUND'; guessed: boolean }
+  | { type: 'CONFIRM_GUESSER'; guesserPlayerId?: string }
+  | { type: 'CONTINUE_AFTER_RESULT' }
+  | { type: 'TOGGLE_SOUND' }
+  | { type: 'TOGGLE_VOICE' }
+  | { type: 'PLAY_AGAIN' }
+  | { type: 'BACK_TO_SETUP' };

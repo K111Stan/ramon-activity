@@ -1,0 +1,167 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="bgGlow" cx="50%" cy="46%" r="54%">
+      <stop offset="0%" stop-color="#EBF7E6"/>
+      <stop offset="68%" stop-color="#F6FAF0"/>
+      <stop offset="100%" stop-color="#FFFDF7"/>
+    </radialGradient>
+    <radialGradient id="skin" cx="42%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#FFE4CA"/>
+      <stop offset="70%" stop-color="#F8C8A0"/>
+      <stop offset="100%" stop-color="#EAA982"/>
+    </radialGradient>
+    <linearGradient id="helmet" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#78C9F5"/>
+      <stop offset="65%" stop-color="#48A8E0"/>
+      <stop offset="100%" stop-color="#3586C4"/>
+    </linearGradient>
+    <linearGradient id="bikeRed" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FF7F73"/>
+      <stop offset="100%" stop-color="#D9453B"/>
+    </linearGradient>
+    <linearGradient id="shirt" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFE06B"/>
+      <stop offset="100%" stop-color="#F4B936"/>
+    </linearGradient>
+    <linearGradient id="shorts" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#69C49B"/>
+      <stop offset="100%" stop-color="#3E9E76"/>
+    </linearGradient>
+    <radialGradient id="cheek" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#F78D8B" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#F78D8B" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Cream-white background -->
+  <rect width="512" height="512" fill="#FFFDF7"/>
+  <circle cx="256" cy="256" r="218" fill="url(#bgGlow)"/>
+
+  <!-- Ground shadow & soft grass patch -->
+  <path d="M54 416 Q256 404 458 416 Q442 436 256 438 Q70 436 54 416 Z" fill="#C7E6B5"/>
+  <ellipse cx="256" cy="418" rx="164" ry="14" fill="#9ECA8C" opacity="0.55"/>
+
+  <!-- Playful speed puffs behind bike -->
+  <path d="M62 318 L104 318" stroke="#AEDBE8" stroke-width="6" stroke-linecap="round"/>
+  <path d="M46 342 L92 342" stroke="#D5ECBE" stroke-width="6" stroke-linecap="round"/>
+  <path d="M72 366 L100 366" stroke="#FFD97D" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- Little flowers on ground -->
+  <g transform="translate(88 408)">
+    <circle cx="-4" cy="-2" r="4" fill="#FFD97D"/>
+    <circle cx="4" cy="-2" r="4" fill="#FFD97D"/>
+    <circle cx="0" cy="-6" r="4" fill="#FFD97D"/>
+    <circle cx="0" cy="2" r="4" fill="#FFD97D"/>
+    <circle cx="0" cy="-2" r="2.8" fill="#F2855D"/>
+  </g>
+  <g transform="translate(428 406)">
+    <circle cx="-4" cy="-2" r="4" fill="#FF9FB2"/>
+    <circle cx="4" cy="-2" r="4" fill="#FF9FB2"/>
+    <circle cx="0" cy="-6" r="4" fill="#FF9FB2"/>
+    <circle cx="0" cy="2" r="4" fill="#FF9FB2"/>
+    <circle cx="0" cy="-2" r="2.8" fill="#FFD966"/>
+  </g>
+
+  <!-- Bicycle wheels -->
+  <!-- Rear wheel -->
+  <g transform="translate(154 358)">
+    <circle cx="0" cy="0" r="60" fill="none" stroke="#4A3F3A" stroke-width="15"/>
+    <circle cx="0" cy="0" r="60" fill="none" stroke="#6E6560" stroke-width="6"/>
+    <circle cx="0" cy="0" r="49" fill="#FFFDF7" stroke="#4A3F3A" stroke-width="4" opacity="0.6"/>
+    <line x1="-48" y1="0" x2="48" y2="0" stroke="#9D9691" stroke-width="3"/>
+    <line x1="0" y1="-48" x2="0" y2="48" stroke="#9D9691" stroke-width="3"/>
+    <line x1="-34" y1="-34" x2="34" y2="34" stroke="#9D9691" stroke-width="3"/>
+    <line x1="34" y1="-34" x2="-34" y2="34" stroke="#9D9691" stroke-width="3"/>
+    <circle cx="0" cy="0" r="11" fill="#FFD966" stroke="#4A3F3A" stroke-width="4"/>
+  </g>
+  <!-- Front wheel -->
+  <g transform="translate(358 358)">
+    <circle cx="0" cy="0" r="60" fill="none" stroke="#4A3F3A" stroke-width="15"/>
+    <circle cx="0" cy="0" r="60" fill="none" stroke="#6E6560" stroke-width="6"/>
+    <circle cx="0" cy="0" r="49" fill="#FFFDF7" stroke="#4A3F3A" stroke-width="4" opacity="0.6"/>
+    <line x1="-48" y1="0" x2="48" y2="0" stroke="#9D9691" stroke-width="3"/>
+    <line x1="0" y1="-48" x2="0" y2="48" stroke="#9D9691" stroke-width="3"/>
+    <line x1="-34" y1="-34" x2="34" y2="34" stroke="#9D9691" stroke-width="3"/>
+    <line x1="34" y1="-34" x2="-34" y2="34" stroke="#9D9691" stroke-width="3"/>
+    <circle cx="0" cy="0" r="11" fill="#FFD966" stroke="#4A3F3A" stroke-width="4"/>
+  </g>
+
+  <!-- Bicycle frame (drawn cleanly in cheerful red) -->
+  <path d="M154 358 L242 358 L322 272 L208 286 Z" fill="none" stroke="#4A3F3A" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M154 358 L242 358 L322 272 L208 286 Z" fill="none" stroke="url(#bikeRed)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Front fork to handlebars -->
+  <line x1="358" y1="358" x2="314" y2="238" stroke="#4A3F3A" stroke-width="17" stroke-linecap="round"/>
+  <line x1="358" y1="358" x2="314" y2="238" stroke="url(#bikeRed)" stroke-width="8.5" stroke-linecap="round"/>
+  <!-- Seat post -->
+  <line x1="242" y1="358" x2="202" y2="256" stroke="#4A3F3A" stroke-width="16" stroke-linecap="round"/>
+  <line x1="242" y1="358" x2="202" y2="256" stroke="url(#bikeRed)" stroke-width="8" stroke-linecap="round"/>
+
+  <!-- Cute yellow front basket with little daisy -->
+  <path d="M342 254 L388 258 L382 296 L342 292 Z" fill="#F9CF78" stroke="#4A3F3A" stroke-width="4.5" stroke-linejoin="round"/>
+  <line x1="344" y1="270" x2="386" y2="274" stroke="#C79642" stroke-width="3.5"/>
+  <line x1="344" y1="282" x2="384" y2="286" stroke="#C79642" stroke-width="3.5"/>
+  <circle cx="366" cy="248" r="8" fill="#FFFFFF" stroke="#4A3F3A" stroke-width="3"/>
+  <circle cx="366" cy="248" r="3.5" fill="#FFBA42"/>
+
+  <!-- Handlebars & bell -->
+  <path d="M314 238 L302 228 L338 222" fill="none" stroke="#4A3F3A" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M314 238 L302 228 L338 222" fill="none" stroke="#6E6560" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="332" cy="222" r="9" fill="#FF7F73" stroke="#4A3F3A" stroke-width="3.5"/>
+
+  <!-- Saddle -->
+  <ellipse cx="204" cy="252" rx="28" ry="11" fill="#6E5242" stroke="#4A3F3A" stroke-width="4.5"/>
+
+  <!-- Pedal crank -->
+  <circle cx="242" cy="358" r="18" fill="#FFD966" stroke="#4A3F3A" stroke-width="4.5"/>
+  <line x1="242" y1="358" x2="264" y2="380" stroke="#4A3F3A" stroke-width="6" stroke-linecap="round"/>
+
+  <!-- Child back leg -->
+  <path d="M222 252 L262 316 L246 376" fill="none" stroke="#4A3F3A" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M222 252 L262 316 L246 376" fill="none" stroke="url(#skin)" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Child torso & shirt -->
+  <path d="M196 244 C194 198, 224 180, 250 186 C272 192, 286 218, 282 246 Z" fill="url(#shirt)" stroke="#4A3F3A" stroke-width="5" stroke-linejoin="round"/>
+  <!-- Cute stripe on shirt -->
+  <path d="M198 220 Q242 228 281 214" fill="none" stroke="#FFFDF7" stroke-width="6" stroke-linecap="round" opacity="0.8"/>
+
+  <!-- Shorts & front leg pedaling -->
+  <path d="M196 240 L264 240 L274 282 L212 284 Z" fill="url(#shorts)" stroke="#4A3F3A" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M244 274 L276 318 L266 374" fill="none" stroke="#4A3F3A" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M244 274 L276 318 L266 374" fill="none" stroke="url(#skin)" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Shoe on pedal -->
+  <path d="M254 374 L286 374 C296 374, 298 388, 284 390 L256 390 Z" fill="#FF7F73" stroke="#4A3F3A" stroke-width="4.5" stroke-linejoin="round"/>
+  <rect x="256" y="388" width="28" height="7" rx="3" fill="#4A3F3A"/>
+
+  <!-- Child arm reaching to handlebars -->
+  <path d="M244 202 C268 214, 292 222, 314 226" fill="none" stroke="#4A3F3A" stroke-width="22" stroke-linecap="round"/>
+  <path d="M244 202 C268 214, 292 222, 314 226" fill="none" stroke="url(#skin)" stroke-width="14" stroke-linecap="round"/>
+  <circle cx="316" cy="224" r="11" fill="url(#skin)" stroke="#4A3F3A" stroke-width="4"/>
+
+  <!-- Child neck -->
+  <rect x="242" y="170" width="24" height="22" rx="8" fill="url(#skin)" stroke="#4A3F3A" stroke-width="4"/>
+
+  <!-- Head -->
+  <circle cx="256" cy="134" r="56" fill="url(#skin)" stroke="#4A3F3A" stroke-width="5"/>
+
+  <!-- Cute peeking hair -->
+  <path d="M204 128 C196 146, 200 162, 212 168 L220 144 Z" fill="#9B633A" stroke="#4A3F3A" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- Bright blue & yellow bicycle helmet -->
+  <path d="M192 132 C192 78, 234 54, 276 62 C304 68, 322 92, 326 118 L194 134 Z" fill="url(#helmet)" stroke="#4A3F3A" stroke-width="5" stroke-linejoin="round"/>
+  <!-- Helmet sunny yellow stripe & vents -->
+  <path d="M236 60 Q276 68 292 114 L268 118 Q256 80 220 68 Z" fill="#FFD966" stroke="#4A3F3A" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Visor -->
+  <path d="M306 108 L338 112 C340 120, 326 124, 304 122 Z" fill="#3586C4" stroke="#4A3F3A" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Chin strap -->
+  <path d="M226 130 L248 184 L286 168" fill="none" stroke="#4A3F3A" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Cheek & cheerful smiling face (3/4 view facing right) -->
+  <ellipse cx="268" cy="152" rx="14" ry="9" fill="url(#cheek)"/>
+  <ellipse cx="288" cy="136" rx="7.5" ry="8.5" fill="#4A3F3A"/>
+  <circle cx="286" cy="133" r="2.8" fill="#FFFFFF"/>
+  <path d="M280 121 Q290 116 298 122" fill="none" stroke="#4A3F3A" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- Little nose -->
+  <path d="M304 142 Q314 146 306 152" fill="none" stroke="#CC8866" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- Big happy smile -->
+  <path d="M276 158 C286 174, 302 170, 306 156" fill="#F07C78" stroke="#4A3F3A" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

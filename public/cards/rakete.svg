@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="bg-glow" cx="50%" cy="48%" r="54%">
+      <stop offset="0%" stop-color="#ECEAFA"/>
+      <stop offset="68%" stop-color="#F8F6F2"/>
+      <stop offset="100%" stop-color="#FFFDF7"/>
+    </radialGradient>
+    <linearGradient id="rocket-body" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="55%" stop-color="#F7F2E8"/>
+      <stop offset="100%" stop-color="#E2DACB"/>
+    </linearGradient>
+    <linearGradient id="rocket-red" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FF8C85"/>
+      <stop offset="50%" stop-color="#F0565B"/>
+      <stop offset="100%" stop-color="#C93D45"/>
+    </linearGradient>
+    <linearGradient id="flame-outer" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFAE4A"/>
+      <stop offset="65%" stop-color="#F46246"/>
+      <stop offset="100%" stop-color="#E0463E"/>
+    </linearGradient>
+    <linearGradient id="flame-inner" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFF9A6"/>
+      <stop offset="100%" stop-color="#FFD048"/>
+    </linearGradient>
+    <radialGradient id="porthole-sky" cx="35%" cy="32%" r="68%">
+      <stop offset="0%" stop-color="#DDF8FF"/>
+      <stop offset="55%" stop-color="#6DC6F5"/>
+      <stop offset="100%" stop-color="#3586C7"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Soft cream-lavender storybook background -->
+  <rect width="512" height="512" fill="#FFFDF7"/>
+  <circle cx="256" cy="256" r="224" fill="url(#bg-glow)"/>
+
+  <!-- Little twinkling pastel stars around the launching rocket -->
+  <g stroke="#4A3F3A" stroke-width="3.5" stroke-linejoin="round">
+    <path d="M108 118 L115 135 L134 137 L120 149 L124 168 L108 158 L92 168 L96 149 L82 137 L101 135 Z" fill="#FFE066"/>
+    <path d="M402 192 L408 206 L422 207 L411 217 L414 231 L402 223 L390 231 L393 217 L382 207 L396 206 Z" fill="#FFE066"/>
+    <path d="M352 382 L357 393 L369 394 L360 402 L363 414 L352 407 L341 414 L344 402 L335 394 L347 393 Z" fill="#FFABAB"/>
+    <path d="M126 266 L130 276 L140 277 L132 284 L135 294 L126 288 L117 294 L120 284 L112 277 L122 276 Z" fill="#9BE29A"/>
+  </g>
+  <!-- Twinkling sparkle dots & mini diamond star -->
+  <path d="M226 78 Q234 78 234 64 Q234 78 242 78 Q234 78 234 92 Q234 78 226 78 Z" fill="#87CEF5" stroke="#4A3F3A" stroke-width="3" stroke-linejoin="round"/>
+  <circle cx="176" cy="112" r="6" fill="#C6A4F7"/>
+  <circle cx="424" cy="128" r="6" fill="#90DCF7"/>
+  <circle cx="394" cy="316" r="5.5" fill="#FFD166"/>
+  <circle cx="78" cy="212" r="5" fill="#FFABAB"/>
+
+  <!-- Playful red-and-white space rocket launching diagonally up-right -->
+  <g transform="rotate(42 256 262)">
+    <!-- Soft fluffy smoke puffs trailing below the flame -->
+    <g fill="#FFFFFF" stroke="#4A3F3A" stroke-width="5" stroke-linejoin="round">
+      <circle cx="232" cy="436" r="24"/>
+      <circle cx="278" cy="438" r="22"/>
+      <circle cx="256" cy="454" r="28"/>
+      <circle cx="212" cy="456" r="16"/>
+      <circle cx="300" cy="454" r="15"/>
+    </g>
+
+    <!-- Bright orange-yellow rocket exhaust flame puff -->
+    <path d="M214 352 C210 388 226 426 256 446 C286 426 302 388 298 352 Z"
+          fill="url(#flame-outer)" stroke="#4A3F3A" stroke-width="6.5" stroke-linejoin="round"/>
+    <path d="M230 352 C228 378 238 404 256 420 C274 404 284 378 282 352 Z"
+          fill="url(#flame-inner)" stroke="#4A3F3A" stroke-width="4" stroke-linejoin="round"/>
+
+    <!-- Exhaust engine nozzle collar -->
+    <path d="M222 332 L290 332 L300 358 L212 358 Z" fill="#6F7D8B" stroke="#4A3F3A" stroke-width="6.5" stroke-linejoin="round"/>
+
+    <!-- Left and right red tail fins -->
+    <path d="M192 268 C154 290 132 328 134 362 L198 336 Z"
+          fill="url(#rocket-red)" stroke="#4A3F3A" stroke-width="7" stroke-linejoin="round"/>
+    <path d="M320 268 C358 290 380 328 378 362 L314 336 Z"
+          fill="url(#rocket-red)" stroke="#4A3F3A" stroke-width="7" stroke-linejoin="round"/>
+
+    <!-- Plump friendly cream-white rocket main fuselage -->
+    <path d="M256 62 C198 118 184 198 190 334 L322 334 C328 198 314 118 256 62 Z"
+          fill="url(#rocket-body)" stroke="#4A3F3A" stroke-width="7.5" stroke-linejoin="round"/>
+
+    <!-- Red nose cone cap -->
+    <clipPath id="clip-rocket-cone">
+      <path d="M256 62 C198 118 184 198 190 334 L322 334 C328 198 314 118 256 62 Z"/>
+    </clipPath>
+    <g clip-path="url(#clip-rocket-cone)">
+      <path d="M180 56 L332 56 L332 146 Q256 172 180 146 Z" fill="url(#rocket-red)" stroke="#4A3F3A" stroke-width="6"/>
+      <!-- Bottom decorative red trim band -->
+      <path d="M180 308 Q256 322 332 308 L332 340 L180 340 Z" fill="url(#rocket-red)" stroke="#4A3F3A" stroke-width="5"/>
+      <!-- Highlight gloss stripe down left side of rocket -->
+      <path d="M214 166 C210 212 210 262 214 300" fill="none" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round" opacity="0.72"/>
+      <path d="M236 98 C222 118 214 134 212 144" fill="none" stroke="#FFC4C0" stroke-width="8" stroke-linecap="round" opacity="0.75"/>
+    </g>
+    <!-- Crisp re-stroke outer rocket silhouette -->
+    <path d="M256 62 C198 118 184 198 190 334 L322 334 C328 198 314 118 256 62 Z"
+          fill="none" stroke="#4A3F3A" stroke-width="7.5" stroke-linejoin="round"/>
+
+    <!-- Center red stabilizer fin peeking in front at base -->
+    <path d="M256 278 C242 294 240 338 256 364 C272 338 270 294 256 278 Z"
+          fill="url(#rocket-red)" stroke="#4A3F3A" stroke-width="6" stroke-linejoin="round"/>
+
+    <!-- Big friendly round porthole window -->
+    <circle cx="256" cy="220" r="38" fill="#FFD154" stroke="#4A3F3A" stroke-width="6.5"/>
+    <circle cx="256" cy="220" r="28" fill="url(#porthole-sky)" stroke="#4A3F3A" stroke-width="5"/>
+    <!-- Glossy shine arc in porthole -->
+    <path d="M238 212 A20 20 0 0 1 254 199" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" opacity="0.86"/>
+    <circle cx="239" cy="226" r="4" fill="#FFFFFF" opacity="0.8"/>
+
+    <!-- Cute rivets along porthole gold ring -->
+    <g fill="#4A3F3A">
+      <circle cx="256" cy="187" r="2.6"/>
+      <circle cx="289" cy="220" r="2.6"/>
+      <circle cx="256" cy="253" r="2.6"/>
+      <circle cx="223" cy="220" r="2.6"/>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,205 @@
+type AudioContextConstructor = typeof AudioContext;
+
+let audioCtx: AudioContext | null = null;
+
+function getAudioContext(): AudioContext | null {
+  if (typeof window === 'undefined') return null;
+
+  try {
+    if (!audioCtx) {
+      const win = window as Window & { webkitAudioContext?: AudioContextConstructor };
+      const Ctor = window.AudioContext ?? win.webkitAudioContext;
+      if (!Ctor) return null;
+      audioCtx = new Ctor();
+    }
+
+    if (audioCtx.state === 'suspended') {
+      void audioCtx.resume().catch(() => {});
+    }
+
+    return audioCtx;
+  } catch {
+    return null;
+  }
+}
+
+interface ToneOptions {
+  freq: number;
+  endFreq?: number;
+  startOffset: number;
+  duration: number;
+  type?: OscillatorType;
+  volume?: number;
+}
+
+function playTone(ctx: AudioContext, options: ToneOptions): void {
+  const {
+    freq,
+    endFreq,
+    startOffset,
+    duration,
+    type = 'sine',
+    volume = 0.16,
+  } = options;
+
+  const now = ctx.currentTime + startOffset;
+  const osc = ctx.createOscillator();
+  const gain = ctx.createGain();
+
+  osc.type = type;
+  osc.frequency.setValueAtTime(freq, now);
+  if (endFreq !== undefined) {
+    osc.frequency.exponentialRampToValueAtTime(Math.max(20, endFreq), now + duration);
+  }
+
+  gain.gain.setValueAtTime(0.0001, now);
+  gain.gain.linearRampToValueAtTime(volume, now + Math.min(0.02, duration * 0.25));
+  gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+  osc.connect(gain);
+  gain.connect(ctx.destination);
+
+  osc.start(now);
+  osc.stop(now + duration + 0.02);
+}
+
+function withAudio(enabled: boolean, fn: (ctx: AudioContext) => void): void {
+  if (!enabled) return;
+  const ctx = getAudioContext();
+  if (!ctx) return;
+  try {
+    fn(ctx);
+  } catch {
+    // Gracefully ignore playback errors caused by browser policies.
+  }
+}
+
+export function playCardFlip(enabled: boolean): void {
+  withAudio(enabled, (ctx) => {
+    playTone(ctx, { freq: 340, endFreq: 640, startOffset: 0, duration: 0.09, type: 'triangle', volume: 0.11 });
+    playTone(ctx, { freq: 520, endFreq: 780, startOffset: 0.06, duration: 0.08, type: 'sine', volume: 0.08 });
+  });
+}
+
+export function playEyesClosedChime(enabled: boolean): void {
+  withAudio(enabled, (ctx) => {
+    playTone(ctx, { freq: 659.25, startOffset: 0, duration: 0.32, type: 'sine', volume: 0.12 });
+    playTone(ctx, { freq: 523.25, startOffset: 0.18, duration: 0.45, type: 'sine', volume: 0.11 });
+  });
+}
+
+export function playSuccessFanfare(enabled: boolean): void {
+  withAudio(enabled, (ctx) => {
+    const notes = [523.25, 659.25, 783.99, 1046.5];
+    notes.forEach((freq, idx) => {
+      playTone(ctx, {
+        freq,
+        startOffset: idx * 0.09,
+        duration: idx === notes.length - 1 ? 0.42 : 0.18,
+        type: 'triangle',
+        volume: 0.15,
+      });
+    });
+  });
+}
+
+export function playGentleMiss(enabled: boolean): void {
+  withAudio(enabled, (ctx) => {
+    playTone(ctx, { freq: 329.63, endFreq: 310, startOffset: 0, duration: 0.22, type: 'sine', volume: 0.1 });
+    playTone(ctx, { freq: 293.66, endFreq: 261.63, startOffset: 0.18, duration: 0.32, type: 'sine', volume: 0.09 });
+  });
+}
+
+export function playElephantStep(enabled: boolean): void {
+  withAudio(enabled, (ctx) => {
+    playTone(ctx, { freq: 190, endFreq: 88, startOffset: 0, duration: 0.14, type: 'sine', volume: 0.2 });
+    playTone(ctx, { freq: 420, endFreq: 540, startOffset: 0.04, duration: 0.07, type: 'triangle', volume: 0.07 });
+  });
+}
+
+export function playVictoryFanfare(enabled: boolean): void {
+  withAudio(enabled, (ctx) => {
+    const melody: Array<{ freq: number; offset: number; duration: number }> = [
+      { freq: 523.25, offset: 0, duration: 0.16 },
+      { freq: 659.25, offset: 0.13, duration: 0.16 },
+      { freq: 783.99, offset: 0.26, duration: 0.18 },
+      { freq: 1046.5, offset: 0.42, duration: 0.34 },
+      { freq: 783.99, offset: 0.68, duration: 0.16 },
+      { freq: 1046.5, offset: 0.84, duration: 0.65 },
+    ];
+    for (const note of melody) {
+      playTone(ctx, {
+        freq: note.freq,
+        startOffset: note.offset,
+        duration: note.duration,
+        type: 'triangle',
+        volume: 0.16,
+      });
+      playTone(ctx, {
+        freq: note.freq * 0.5,
+        startOffset: note.offset,
+        duration: note.duration,
+        type: 'sine',
+        volume: 0.08,
+      });
+    }
+  });
+}
+
+export function playTimerEnd(enabled: boolean): void {
+  withAudio(enabled, (ctx) => {
+    for (let i = 0; i < 3; i++) {
+      playTone(ctx, {
+        freq: 880,
+        startOffset: i * 0.24,
+        duration: 0.18,
+        type: 'sine',
+        volume: 0.15,
+      });
+    }
+  });
+}
+
+function getGermanVoice(synth: SpeechSynthesis): SpeechSynthesisVoice | null {
+  try {
+    const voices = synth.getVoices();
+    const exactMatch = voices.find((v) => v.lang.toLowerCase() === 'de-de');
+    if (exactMatch) return exactMatch;
+    return voices.find((v) => v.lang.toLowerCase().startsWith('de')) ?? null;
+  } catch {
+    return null;
+  }
+}
+
+export function stopSpeech(): void {
+  if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
+  try {
+    window.speechSynthesis.cancel();
+  } catch {
+    // Ignore errors when speech synthesis cannot be cancelled.
+  }
+}
+
+export function speakGerman(text: string, enabled: boolean): void {
+  if (!enabled || !text.trim()) return;
+  if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
+
+  try {
+    const synth = window.speechSynthesis;
+    synth.cancel();
+
+    const utterance = new SpeechSynthesisUtterance(text);
+    utterance.lang = 'de-DE';
+    utterance.rate = 0.94;
+    utterance.pitch = 1.05;
+
+    const germanVoice = getGermanVoice(synth);
+    if (germanVoice) {
+      utterance.voice = germanVoice;
+    }
+
+    synth.speak(utterance);
+  } catch {
+    // Gracefully ignore speech synthesis errors in unsupported environments.
+  }
+}

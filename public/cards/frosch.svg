@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="frosch-glow" cx="50%" cy="54%" r="45%">
+      <stop offset="0%" stop-color="#DDF6EC" stop-opacity="0.9"/>
+      <stop offset="68%" stop-color="#EEF9F4" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#FFFDF7" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="frosch-pad" cx="45%" cy="40%" r="58%">
+      <stop offset="0%" stop-color="#89D37D"/>
+      <stop offset="70%" stop-color="#58B05B"/>
+      <stop offset="100%" stop-color="#3F8E4A"/>
+    </radialGradient>
+    <linearGradient id="frosch-body" x1="35%" y1="5%" x2="65%" y2="95%">
+      <stop offset="0%" stop-color="#9BE36E"/>
+      <stop offset="55%" stop-color="#68C852"/>
+      <stop offset="100%" stop-color="#48A641"/>
+    </linearGradient>
+    <radialGradient id="frosch-belly" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#F6FBC7"/>
+      <stop offset="100%" stop-color="#CFEFA0"/>
+    </radialGradient>
+    <linearGradient id="lotus-petal" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#FFD4DF"/>
+      <stop offset="60%" stop-color="#F48FB1"/>
+      <stop offset="100%" stop-color="#DB6B95"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="512" height="512" fill="#FFFDF7"/>
+  <circle cx="256" cy="272" r="218" fill="url(#frosch-glow)"/>
+
+  <!-- Water puddle & concentric ripples -->
+  <ellipse cx="256" cy="390" rx="206" ry="56" fill="#CBEAF4" opacity="0.65"/>
+  <ellipse cx="256" cy="392" rx="188" ry="44" fill="none" stroke="#8CCCE0" stroke-width="3.5" opacity="0.7" stroke-dasharray="48 16 80 18"/>
+  <ellipse cx="256" cy="392" rx="212" ry="60" fill="none" stroke="#A6DAE8" stroke-width="2.8" opacity="0.55" stroke-dasharray="32 24 62 22"/>
+  <!-- Cute tiny water sparkle drop -->
+  <path d="M98 352 Q108 354 114 348" stroke="#7CC4D8" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+  <circle cx="408" cy="348" r="5" fill="#B6E4F0"/>
+  <circle cx="422" cy="336" r="3" fill="#B6E4F0"/>
+
+  <!-- Round notched lily pad -->
+  <path d="M256 382 L416 364 C402 332 338 320 256 320 C162 320 90 348 90 384 C90 420 162 444 256 444 C346 444 416 420 420 388 Z"
+        fill="url(#frosch-pad)" stroke="#4A3F3A" stroke-width="5.2" stroke-linejoin="round"/>
+  <!-- Lily pad veins -->
+  <path d="M256 382 L156 356 M256 382 L126 386 M256 382 L176 422 M256 382 L270 434 M256 382 L352 414 M256 382 L338 340"
+        stroke="#3A7C40" stroke-width="3" stroke-linecap="round" opacity="0.5"/>
+  <!-- Pad shadow under frog -->
+  <ellipse cx="238" cy="382" rx="92" ry="22" fill="#2E6B33" opacity="0.28"/>
+
+  <!-- Back folded frog legs -->
+  <path d="M168 318 C126 312 108 346 128 368 C142 384 186 382 206 368 Z"
+        fill="url(#frosch-body)" stroke="#4A3F3A" stroke-width="5.2" stroke-linejoin="round"/>
+  <path d="M308 318 C350 312 368 346 348 368 C334 384 290 382 270 368 Z"
+        fill="url(#frosch-body)" stroke="#4A3F3A" stroke-width="5.2" stroke-linejoin="round"/>
+  <!-- Back webbed feet -->
+  <path d="M142 368 L112 378 C108 386 120 390 130 384 L132 394 C138 398 148 392 150 384 L162 388 C170 386 170 376 160 372 Z"
+        fill="#7AD35B" stroke="#4A3F3A" stroke-width="4.5" stroke-linejoin="round"/>
+  <path d="M334 368 L364 378 C368 386 356 390 346 384 L344 394 C338 398 328 392 326 384 L314 388 C306 386 306 376 316 372 Z"
+        fill="#7AD35B" stroke="#4A3F3A" stroke-width="4.5" stroke-linejoin="round"/>
+
+  <!-- Frog main round body -->
+  <ellipse cx="238" cy="306" rx="92" ry="74" fill="url(#frosch-body)" stroke="#4A3F3A" stroke-width="5.5"/>
+  <!-- Cream-yellow belly patch -->
+  <ellipse cx="238" cy="322" rx="64" ry="50" fill="url(#frosch-belly)"/>
+
+  <!-- Little green speckles on sides -->
+  <circle cx="164" cy="296" r="6" fill="#46A13E" opacity="0.55"/>
+  <circle cx="176" cy="316" r="4" fill="#46A13E" opacity="0.55"/>
+  <circle cx="312" cy="296" r="6" fill="#46A13E" opacity="0.55"/>
+  <circle cx="300" cy="316" r="4" fill="#46A13E" opacity="0.55"/>
+
+  <!-- Front little arms resting cheerfully -->
+  <path d="M188 286 C178 326 178 362 192 382" stroke="#4A3F3A" stroke-width="28" stroke-linecap="round" fill="none"/>
+  <path d="M188 286 C178 326 178 362 192 382" stroke="#7AD35B" stroke-width="18" stroke-linecap="round" fill="none"/>
+  <path d="M288 286 C298 326 298 362 284 382" stroke="#4A3F3A" stroke-width="28" stroke-linecap="round" fill="none"/>
+  <path d="M288 286 C298 326 298 362 284 382" stroke="#7AD35B" stroke-width="18" stroke-linecap="round" fill="none"/>
+  <!-- Front toe pads -->
+  <circle cx="178" cy="388" r="7" fill="#7AD35B" stroke="#4A3F3A" stroke-width="4"/>
+  <circle cx="192" cy="392" r="7" fill="#7AD35B" stroke="#4A3F3A" stroke-width="4"/>
+  <circle cx="206" cy="388" r="7" fill="#7AD35B" stroke="#4A3F3A" stroke-width="4"/>
+  <circle cx="270" cy="388" r="7" fill="#7AD35B" stroke="#4A3F3A" stroke-width="4"/>
+  <circle cx="284" cy="392" r="7" fill="#7AD35B" stroke="#4A3F3A" stroke-width="4"/>
+  <circle cx="298" cy="388" r="7" fill="#7AD35B" stroke="#4A3F3A" stroke-width="4"/>
+
+  <!-- Big frog head -->
+  <path d="M132 232 C132 168 180 148 238 148 C296 148 344 168 344 232 C344 278 296 296 238 296 C180 296 132 278 132 232 Z"
+        fill="url(#frosch-body)" stroke="#4A3F3A" stroke-width="5.5"/>
+
+  <!-- Big raised eye bumps -->
+  <circle cx="178" cy="150" r="42" fill="url(#frosch-body)" stroke="#4A3F3A" stroke-width="5.5"/>
+  <circle cx="298" cy="150" r="42" fill="url(#frosch-body)" stroke="#4A3F3A" stroke-width="5.5"/>
+  <!-- Seamless bridge mask -->
+  <path d="M148 164 C166 154 198 152 238 152 C278 152 310 154 328 164 L328 202 L148 202 Z" fill="url(#frosch-body)"/>
+
+  <!-- Expressive shiny eyes -->
+  <circle cx="178" cy="150" r="28" fill="#FFFDF9" stroke="#4A3F3A" stroke-width="4.5"/>
+  <circle cx="298" cy="150" r="28" fill="#FFFDF9" stroke="#4A3F3A" stroke-width="4.5"/>
+  <circle cx="182" cy="152" r="17" fill="#322825"/>
+  <circle cx="294" cy="152" r="17" fill="#322825"/>
+  <circle cx="175" cy="144" r="6.8" fill="#FFFFFF"/>
+  <circle cx="189" cy="160" r="3" fill="#FFFFFF"/>
+  <circle cx="287" cy="144" r="6.8" fill="#FFFFFF"/>
+  <circle cx="301" cy="160" r="3" fill="#FFFFFF"/>
+
+  <!-- Cute nostril dots -->
+  <circle cx="226" cy="212" r="3.5" fill="#3A6E35"/>
+  <circle cx="250" cy="212" r="3.5" fill="#3A6E35"/>
+
+  <!-- Rosy cheeks -->
+  <ellipse cx="164" cy="236" rx="18" ry="11" fill="#F49BA2" opacity="0.62"/>
+  <ellipse cx="312" cy="236" rx="18" ry="11" fill="#F49BA2" opacity="0.62"/>
+
+  <!-- Huge joyful smile -->
+  <path d="M174 236 C198 274 278 274 302 236"
+        stroke="#4A3F3A" stroke-width="5" stroke-linecap="round" fill="none"/>
+  <path d="M170 232 Q178 232 178 240 M306 232 Q298 232 298 240"
+        stroke="#4A3F3A" stroke-width="3.8" stroke-linecap="round" fill="none"/>
+
+  <!-- Pink lotus flower sitting beside the frog on the lily pad -->
+  <g transform="translate(366, 336)">
+    <path d="M0 16 C-28 18 -46 2 -44 -14 C-26 -14 -8 -4 0 16 Z"
+          fill="url(#lotus-petal)" stroke="#4A3F3A" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M0 16 C28 18 46 2 44 -14 C26 -14 8 -4 0 16 Z"
+          fill="url(#lotus-petal)" stroke="#4A3F3A" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M0 14 C-22 6 -28 -22 -18 -36 C-4 -26 4 -8 0 14 Z"
+          fill="url(#lotus-petal)" stroke="#4A3F3A" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M0 14 C22 6 28 -22 18 -36 C4 -26 -4 -8 0 14 Z"
+          fill="url(#lotus-petal)" stroke="#4A3F3A" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M0 16 C-16 -2 -14 -30 0 -46 C14 -30 16 -2 0 16 Z"
+          fill="#FFE0E8" stroke="#4A3F3A" stroke-width="4" stroke-linejoin="round"/>
+    <ellipse cx="0" cy="10" rx="11" ry="6" fill="#FAD25E" stroke="#4A3F3A" stroke-width="3"/>
+  </g>
+</svg>

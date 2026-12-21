@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="bgGlow" cx="50%" cy="46%" r="54%">
+      <stop offset="0%" stop-color="#E7F6E5"/>
+      <stop offset="68%" stop-color="#F6FAF0"/>
+      <stop offset="100%" stop-color="#FFFDF7"/>
+    </radialGradient>
+    <radialGradient id="skin" cx="42%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#FFE4CA"/>
+      <stop offset="70%" stop-color="#F8C8A2"/>
+      <stop offset="100%" stop-color="#EBA980"/>
+    </radialGradient>
+    <radialGradient id="hair" cx="40%" cy="28%" r="70%">
+      <stop offset="0%" stop-color="#C98A4E"/>
+      <stop offset="65%" stop-color="#A66A34"/>
+      <stop offset="100%" stop-color="#7F4E24"/>
+    </radialGradient>
+    <linearGradient id="jersey" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#69C4FF"/>
+      <stop offset="100%" stop-color="#3C95E0"/>
+    </linearGradient>
+    <linearGradient id="shorts" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FF7F73"/>
+      <stop offset="100%" stop-color="#D94B43"/>
+    </linearGradient>
+    <radialGradient id="ballGrad" cx="38%" cy="32%" r="65%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="70%" stop-color="#F0F3F5"/>
+      <stop offset="100%" stop-color="#D1D9E0"/>
+    </radialGradient>
+    <radialGradient id="cheek" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#F78D8B" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#F78D8B" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Cream-white background -->
+  <rect width="512" height="512" fill="#FFFDF7"/>
+  <circle cx="256" cy="256" r="218" fill="url(#bgGlow)"/>
+
+  <!-- Lush soft green grass tuft under player & ball -->
+  <path d="M58 418 Q186 392 346 410 Q416 404 456 420 Q426 446 256 448 Q86 446 58 418 Z" fill="#A9DC8E"/>
+  <path d="M76 416 Q216 398 358 416" fill="none" stroke="#85C26A" stroke-width="5" stroke-linecap="round"/>
+  <!-- Cute little grass blades -->
+  <path d="M104 414 L98 394 M112 414 L118 396 M318 410 L314 390 M326 412 L334 396" stroke="#6CAD52" stroke-width="4.5" stroke-linecap="round"/>
+
+  <!-- Playful motion curve behind soccer ball -->
+  <path d="M294 384 C324 378, 342 364, 354 348" fill="none" stroke="#FFD966" stroke-width="6" stroke-linecap="round" stroke-dasharray="10 10"/>
+
+  <!-- Standing leg (left) -->
+  <rect x="168" y="330" width="24" height="72" rx="11" fill="url(#skin)" stroke="#4A3F3A" stroke-width="4.5"/>
+  <!-- White sock with blue stripe -->
+  <rect x="168" y="372" width="24" height="32" rx="8" fill="#FFFFFF" stroke="#4A3F3A" stroke-width="4"/>
+  <line x1="170" y1="382" x2="190" y2="382" stroke="#3C95E0" stroke-width="5"/>
+  <!-- Standing cleat shoe -->
+  <path d="M158 400 L196 400 C208 400, 212 418, 198 422 L162 422 C152 422, 152 406, 158 400 Z" fill="#FFD966" stroke="#4A3F3A" stroke-width="4.5"/>
+
+  <!-- Kicking leg (right, swinging forward playfully!) -->
+  <g transform="rotate(-38 228 320)">
+    <rect x="216" y="316" width="24" height="74" rx="11" fill="url(#skin)" stroke="#4A3F3A" stroke-width="4.5"/>
+    <rect x="216" y="360" width="24" height="32" rx="8" fill="#FFFFFF" stroke="#4A3F3A" stroke-width="4"/>
+    <line x1="218" y1="370" x2="238" y2="370" stroke="#3C95E0" stroke-width="5"/>
+    <path d="M214 388 L254 388 C264 388, 268 406, 254 410 L216 410 C206 410, 208 394, 214 388 Z" fill="#FFD966" stroke="#4A3F3A" stroke-width="4.5"/>
+  </g>
+
+  <!-- Arms spread wide for cheerful balance -->
+  <path d="M174 236 C144 226, 118 232, 98 248" fill="none" stroke="#4A3F3A" stroke-width="25" stroke-linecap="round"/>
+  <path d="M174 236 C144 226, 118 232, 98 248" fill="none" stroke="url(#skin)" stroke-width="16" stroke-linecap="round"/>
+  <circle cx="96" cy="248" r="12" fill="url(#skin)" stroke="#4A3F3A" stroke-width="4.5"/>
+
+  <path d="M238 236 C272 222, 298 206, 314 188" fill="none" stroke="#4A3F3A" stroke-width="25" stroke-linecap="round"/>
+  <path d="M238 236 C272 222, 298 206, 314 188" fill="none" stroke="url(#skin)" stroke-width="16" stroke-linecap="round"/>
+  <circle cx="316" cy="186" r="12" fill="url(#skin)" stroke="#4A3F3A" stroke-width="4.5"/>
+
+  <!-- Shorts -->
+  <path d="M164 294 L244 294 L254 342 L212 342 L206 322 L198 342 L156 342 Z" fill="url(#shorts)" stroke="#4A3F3A" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Soccer Jersey -->
+  <path d="M166 216 C176 208, 232 208, 244 216 L248 302 L160 302 Z" fill="url(#jersey)" stroke="#4A3F3A" stroke-width="5" stroke-linejoin="round"/>
+  <!-- Cute crisp white collar & stripe -->
+  <path d="M166 254 L246 254" stroke="#FFFDF7" stroke-width="10"/>
+  <circle cx="206" cy="236" r="6" fill="#FFD966"/>
+
+  <!-- Neck & Ears -->
+  <rect x="192" y="196" width="26" height="22" rx="8" fill="url(#skin)" stroke="#4A3F3A" stroke-width="4"/>
+  <circle cx="144" cy="158" r="14" fill="url(#skin)" stroke="#4A3F3A" stroke-width="4.5"/>
+
+  <!-- Head -->
+  <circle cx="208" cy="152" r="58" fill="url(#skin)" stroke="#4A3F3A" stroke-width="5"/>
+
+  <!-- Tousled joyful hair -->
+  <path d="M148 152 C142 98, 174 78, 214 82 C244 84, 266 106, 264 134 C250 118, 232 114, 212 122 C192 122, 170 132, 148 152 Z" fill="url(#hair)" stroke="#4A3F3A" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M188 86 C188 66, 212 64, 214 84" fill="url(#hair)" stroke="#4A3F3A" stroke-width="4.5" stroke-linecap="round"/>
+
+  <!-- Happy face looking toward the soccer ball -->
+  <ellipse cx="184" cy="172" rx="14" ry="9" fill="url(#cheek)"/>
+  <ellipse cx="238" cy="172" rx="14" ry="9" fill="url(#cheek)"/>
+  <ellipse cx="196" cy="152" rx="7.5" ry="9" fill="#4A3F3A"/>
+  <circle cx="194" cy="148" r="2.8" fill="#FFFFFF"/>
+  <ellipse cx="234" cy="152" rx="7.5" ry="9" fill="#4A3F3A"/>
+  <circle cx="232" cy="148" r="2.8" fill="#FFFFFF"/>
+  <path d="M186 136 Q196 130 206 136" fill="none" stroke="#4A3F3A" stroke-width="3.6" stroke-linecap="round"/>
+  <path d="M224 136 Q234 130 244 136" fill="none" stroke="#4A3F3A" stroke-width="3.6" stroke-linecap="round"/>
+  <path d="M214 162 Q219 167 224 162" fill="none" stroke="#CC8866" stroke-width="3.2" stroke-linecap="round"/>
+  <path d="M198 176 C206 196, 228 196, 236 176 Z" fill="#F07C78" stroke="#4A3F3A" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- Classic bright soccer ball flying playfully from kick! -->
+  <g transform="translate(388 308) rotate(18)">
+    <!-- Shadow on grass below -->
+    <ellipse cx="-18" cy="108" rx="34" ry="10" fill="#7AB362" opacity="0.45"/>
+    <!-- Ball sphere -->
+    <circle cx="0" cy="0" r="52" fill="url(#ballGrad)" stroke="#4A3F3A" stroke-width="5"/>
+    <!-- Connecting seam lines -->
+    <line x1="0" y1="-16" x2="0" y2="-40" stroke="#4A3F3A" stroke-width="3.5"/>
+    <line x1="16" y1="-4" x2="38" y2="-16" stroke="#4A3F3A" stroke-width="3.5"/>
+    <line x1="10" y1="14" x2="26" y2="36" stroke="#4A3F3A" stroke-width="3.5"/>
+    <line x1="-10" y1="14" x2="-26" y2="36" stroke="#4A3F3A" stroke-width="3.5"/>
+    <line x1="-16" y1="-4" x2="-38" y2="-16" stroke="#4A3F3A" stroke-width="3.5"/>
+    <!-- Center pentagon -->
+    <polygon points="0,-17 16,-5 10,14 -10,14 -16,-5" fill="#4A3F3A"/>
+    <!-- Outer panels (classic charcoal with subtle joyful shine) -->
+    <path d="M-16 -50 C-4 -52, 4 -52, 16 -50 L10 -34 L-10 -34 Z" fill="#4A3F3A"/>
+    <path d="M48 -14 C52 -2, 52 8, 46 20 L32 10 L34 -10 Z" fill="#4A3F3A"/>
+    <path d="M-48 -14 C-52 -2, -52 8, -46 20 L-32 10 L-34 -10 Z" fill="#4A3F3A"/>
+    <path d="M18 48 C6 52, -6 52, -18 48 L-12 34 L12 34 Z" fill="#4A3F3A"/>
+    <!-- Crisp highlight arc -->
+    <path d="M-28 -26 Q-14 -38 4 -36" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" opacity="0.8"/>
+  </g>
+</svg>

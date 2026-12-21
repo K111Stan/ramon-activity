@@ -1,0 +1,197 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="bgGlow" cx="50%" cy="50%" r="52%">
+      <stop offset="0%" stop-color="#FFF5DE" stop-opacity="0.85"/>
+      <stop offset="65%" stop-color="#FFFDF7" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#FFFDF7" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="groundShadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#C9B39A" stop-opacity="0.45"/>
+      <stop offset="70%" stop-color="#D8C8B4" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#D8C8B4" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="crustGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F6CE86"/>
+      <stop offset="55%" stop-color="#E7A95A"/>
+      <stop offset="100%" stop-color="#CA823A"/>
+    </linearGradient>
+    <linearGradient id="cheeseGrad" x1="20%" y1="0%" x2="80%" y2="100%">
+      <stop offset="0%" stop-color="#FFF0A8"/>
+      <stop offset="50%" stop-color="#FFD86B"/>
+      <stop offset="100%" stop-color="#F5B841"/>
+    </linearGradient>
+    <linearGradient id="sauceGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F0735B"/>
+      <stop offset="100%" stop-color="#D64937"/>
+    </linearGradient>
+    <radialGradient id="salamiGrad" cx="38%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#EA6E5E"/>
+      <stop offset="65%" stop-color="#CE4537"/>
+      <stop offset="100%" stop-color="#A83227"/>
+    </radialGradient>
+    <linearGradient id="basilGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#8FD175"/>
+      <stop offset="100%" stop-color="#4F9A45"/>
+    </linearGradient>
+    <linearGradient id="doughEdge" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#E8B872"/>
+      <stop offset="100%" stop-color="#C88A48"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Cream-white picture-book background -->
+  <rect width="512" height="512" fill="#FFFDF7"/>
+  <circle cx="256" cy="260" r="220" fill="url(#bgGlow)"/>
+
+  <!-- Soft shadow beneath slice -->
+  <ellipse cx="262" cy="418" rx="142" ry="26" fill="url(#groundShadow)"/>
+
+  <!-- Subtle warm sparkle dots around pizza -->
+  <circle cx="116" cy="186" r="5" fill="#F9CF6B" opacity="0.7"/>
+  <circle cx="104" cy="204" r="3" fill="#F4A08C" opacity="0.65"/>
+  <circle cx="404" cy="198" r="5.5" fill="#F9CF6B" opacity="0.7"/>
+  <circle cx="416" cy="222" r="3" fill="#A5D88B" opacity="0.65"/>
+
+  <!-- Pizza slice rotated slightly for playful storybook tilt -->
+  <g transform="rotate(-12 256 264)">
+    <!-- Lower edge thickness / baked base -->
+    <path d="M126 178 C196 142, 316 142, 386 178 L382 192 L262 414 C258 422, 248 422, 244 414 L130 192 Z"
+          fill="url(#doughEdge)" stroke="#4A3F3A" stroke-width="5.5" stroke-linejoin="round"/>
+
+    <!-- Tomato sauce layer peeking along edges -->
+    <path d="M138 184 C202 152, 310 152, 374 184 L258 398 C256 402, 250 402, 248 398 Z"
+          fill="url(#sauceGrad)" stroke="#4A3F3A" stroke-width="4" stroke-linejoin="round"/>
+
+    <!-- Melty golden cheese body with cozy drips -->
+    <path d="M148 186
+             C208 158, 304 158, 364 186
+             L356 206
+             C352 214, 344 214, 341 206
+             C338 200, 331 202, 330 212
+             L324 236
+             C322 246, 311 247, 309 236
+             L305 224
+             C298 232, 290 256, 286 276
+             C284 286, 276 286, 274 278
+             L264 342
+             C261 360, 256 382, 253 390
+             C250 382, 243 356, 238 338
+             L226 300
+             C222 308, 212 310, 208 298
+             C202 276, 196 254, 189 240
+             C185 248, 174 248, 171 236
+             L160 208
+             C156 218, 145 218, 143 206 Z"
+          fill="url(#cheeseGrad)" stroke="#4A3F3A" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Extra hanging melty cheese drip on right side -->
+    <path d="M318 228 C326 244, 326 266, 318 274 C310 282, 302 274, 305 262 C308 250, 309 240, 306 230"
+          fill="url(#cheeseGrad)" stroke="#4A3F3A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Extra hanging melty cheese drip on left side -->
+    <path d="M180 232 C173 248, 171 274, 179 282 C187 290, 196 282, 193 268 C191 255, 190 245, 194 234"
+          fill="url(#cheeseGrad)" stroke="#4A3F3A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Soft lighter cheese highlights -->
+    <path d="M196 196 C214 188, 238 184, 256 184" fill="none" stroke="#FFF9D6" stroke-width="8" stroke-linecap="round" opacity="0.75"/>
+    <ellipse cx="222" cy="252" rx="14" ry="8" fill="#FFF8CE" opacity="0.65" transform="rotate(-18 222 252)"/>
+    <ellipse cx="288" cy="212" rx="12" ry="7" fill="#FFF8CE" opacity="0.6" transform="rotate(14 288 212)"/>
+    <ellipse cx="254" cy="340" rx="8" ry="12" fill="#FFF8CE" opacity="0.55"/>
+
+    <!-- Tomato sauce peek pockets -->
+    <ellipse cx="238" cy="214" rx="11" ry="7" fill="#E65D48" opacity="0.55"/>
+    <ellipse cx="280" cy="288" rx="9" ry="6" fill="#E65D48" opacity="0.5"/>
+    <ellipse cx="216" cy="316" rx="8" ry="5" fill="#E65D48" opacity="0.45"/>
+
+    <!-- Puffy golden crust across the top -->
+    <path d="M114 166
+             C112 146, 128 128, 152 122
+             C186 106, 224 98, 256 98
+             C288 98, 326 106, 360 122
+             C384 128, 400 146, 398 166
+             C396 182, 382 192, 364 188
+             C318 162, 194 162, 148 188
+             C130 192, 116 182, 114 166 Z"
+          fill="url(#crustGrad)" stroke="#4A3F3A" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Soft crust puff highlights and toasted watercolor flecks -->
+    <path d="M148 140 C196 116, 296 112, 358 136" fill="none" stroke="#FDE5AD" stroke-width="11" stroke-linecap="round" opacity="0.65"/>
+    <path d="M158 168 C172 152, 180 138, 182 126" fill="none" stroke="#B6702D" stroke-width="3" stroke-linecap="round" opacity="0.35"/>
+    <path d="M254 156 C256 138, 254 122, 250 112" fill="none" stroke="#B6702D" stroke-width="3" stroke-linecap="round" opacity="0.35"/>
+    <path d="M332 166 C324 148, 320 136, 320 124" fill="none" stroke="#B6702D" stroke-width="3" stroke-linecap="round" opacity="0.35"/>
+    <circle cx="206" cy="138" r="3" fill="#B56E2A" opacity="0.45"/>
+    <circle cx="294" cy="132" r="2.8" fill="#B56E2A" opacity="0.4"/>
+    <circle cx="366" cy="154" r="3.2" fill="#B56E2A" opacity="0.45"/>
+    <circle cx="144" cy="156" r="2.6" fill="#B56E2A" opacity="0.4"/>
+
+    <!-- Salami Slice 1 (top left) -->
+    <g transform="translate(200, 212)">
+      <circle cx="0" cy="0" r="26" fill="url(#salamiGrad)" stroke="#4A3F3A" stroke-width="4"/>
+      <circle cx="-8" cy="-7" r="4.5" fill="#F8C2B8" opacity="0.75"/>
+      <circle cx="9" cy="6" r="3.8" fill="#F8C2B8" opacity="0.7"/>
+      <circle cx="4" cy="-10" r="2.5" fill="#F8C2B8" opacity="0.65"/>
+      <circle cx="-6" cy="11" r="2.8" fill="#F8C2B8" opacity="0.6"/>
+    </g>
+
+    <!-- Salami Slice 2 (top right) -->
+    <g transform="translate(306, 204)">
+      <circle cx="0" cy="0" r="24" fill="url(#salamiGrad)" stroke="#4A3F3A" stroke-width="4"/>
+      <circle cx="-7" cy="-6" r="4" fill="#F8C2B8" opacity="0.75"/>
+      <circle cx="8" cy="4" r="3.5" fill="#F8C2B8" opacity="0.7"/>
+      <circle cx="-4" cy="10" r="2.5" fill="#F8C2B8" opacity="0.65"/>
+      <circle cx="6" cy="-9" r="2.3" fill="#F8C2B8" opacity="0.6"/>
+    </g>
+
+    <!-- Salami Slice 3 (center) -->
+    <g transform="translate(256, 276)">
+      <circle cx="0" cy="0" r="25" fill="url(#salamiGrad)" stroke="#4A3F3A" stroke-width="4"/>
+      <circle cx="-8" cy="-5" r="4.2" fill="#F8C2B8" opacity="0.75"/>
+      <circle cx="7" cy="7" r="3.5" fill="#F8C2B8" opacity="0.7"/>
+      <circle cx="5" cy="-8" r="2.6" fill="#F8C2B8" opacity="0.65"/>
+      <circle cx="-5" cy="9" r="2.6" fill="#F8C2B8" opacity="0.6"/>
+    </g>
+
+    <!-- Salami Slice 4 (near tip) -->
+    <g transform="translate(254, 356)">
+      <circle cx="0" cy="0" r="14" fill="url(#salamiGrad)" stroke="#4A3F3A" stroke-width="3.6"/>
+      <circle cx="-4" cy="-3" r="2.6" fill="#F8C2B8" opacity="0.75"/>
+      <circle cx="4" cy="4" r="2.2" fill="#F8C2B8" opacity="0.7"/>
+    </g>
+
+    <!-- Cute round olive slices for extra colorful toppings -->
+    <g transform="translate(254, 198)">
+      <circle cx="0" cy="0" r="11" fill="#5D514C" stroke="#4A3F3A" stroke-width="3"/>
+      <circle cx="0" cy="0" r="4.5" fill="#FFE084"/>
+    </g>
+    <g transform="translate(212, 290)">
+      <circle cx="0" cy="0" r="10" fill="#5D514C" stroke="#4A3F3A" stroke-width="3"/>
+      <circle cx="0" cy="0" r="4" fill="#FFE084"/>
+    </g>
+
+    <!-- Green basil leaves -->
+    <g transform="translate(230, 238) rotate(-25)">
+      <path d="M0 0 C-14 -14, -10 -34, 4 -38 C16 -30, 16 -12, 0 0 Z"
+            fill="url(#basilGrad)" stroke="#4A3F3A" stroke-width="3.5" stroke-linejoin="round"/>
+      <path d="M1 -4 C1 -16, 2 -24, 3 -31" fill="none" stroke="#3E7535" stroke-width="2.2" stroke-linecap="round"/>
+    </g>
+    <g transform="translate(292, 252) rotate(36)">
+      <path d="M0 0 C-13 -13, -10 -30, 3 -35 C15 -28, 15 -11, 0 0 Z"
+            fill="url(#basilGrad)" stroke="#4A3F3A" stroke-width="3.5" stroke-linejoin="round"/>
+      <path d="M1 -4 C1 -14, 2 -22, 2 -28" fill="none" stroke="#3E7535" stroke-width="2.2" stroke-linecap="round"/>
+    </g>
+    <g transform="translate(238, 326) rotate(-52)">
+      <path d="M0 0 C-9 -10, -7 -22, 2 -25 C11 -20, 11 -8, 0 0 Z"
+            fill="url(#basilGrad)" stroke="#4A3F3A" stroke-width="3.2" stroke-linejoin="round"/>
+      <path d="M1 -3 C1 -10, 2 -16, 2 -20" fill="none" stroke="#3E7535" stroke-width="2" stroke-linecap="round"/>
+    </g>
+
+    <!-- Tiny bright yellow bell pepper confetti specks -->
+    <rect x="276" y="232" width="12" height="7" rx="3.5" fill="#F29B38" stroke="#4A3F3A" stroke-width="2.2" transform="rotate(-18 282 235)"/>
+    <rect x="190" y="254" width="11" height="6.5" rx="3.2" fill="#82C96E" stroke="#4A3F3A" stroke-width="2.2" transform="rotate(25 195 257)"/>
+
+    <!-- Glossy warm specular highlight near top left of slice -->
+    <circle cx="192" cy="204" r="3.5" fill="#FFFDF7" opacity="0.75"/>
+    <circle cx="298" cy="196" r="3" fill="#FFFDF7" opacity="0.7"/>
+    <circle cx="248" cy="268" r="3.2" fill="#FFFDF7" opacity="0.7"/>
+  </g>
+</svg>

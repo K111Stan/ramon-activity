@@ -1,0 +1,188 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="hero-sun-glow" cx="50%" cy="46%" r="49%">
+      <stop offset="0%" stop-color="#FFF0AD" stop-opacity="0.96"/>
+      <stop offset="48%" stop-color="#FFE6C2" stop-opacity="0.62"/>
+      <stop offset="78%" stop-color="#FFF6E4" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#FFFDF7" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="ray-clip">
+      <circle cx="256" cy="248" r="236"/>
+    </clipPath>
+    <linearGradient id="ele-body" x1="30%" y1="5%" x2="70%" y2="95%">
+      <stop offset="0%" stop-color="#C0CFE2"/>
+      <stop offset="55%" stop-color="#99B0CA"/>
+      <stop offset="100%" stop-color="#7690AB"/>
+    </linearGradient>
+    <linearGradient id="ele-head" x1="30%" y1="0%" x2="75%" y2="100%">
+      <stop offset="0%" stop-color="#CBD9EB"/>
+      <stop offset="55%" stop-color="#A3B9D2"/>
+      <stop offset="100%" stop-color="#829BB8"/>
+    </linearGradient>
+    <linearGradient id="ele-ear-outer" x1="20%" y1="10%" x2="80%" y2="90%">
+      <stop offset="0%" stop-color="#C4D4E7"/>
+      <stop offset="100%" stop-color="#88A1BD"/>
+    </linearGradient>
+    <linearGradient id="ele-ear-inner" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#FAD4DC"/>
+      <stop offset="100%" stop-color="#EEB2BD"/>
+    </linearGradient>
+    <radialGradient id="ele-belly" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#F0F5FA"/>
+      <stop offset="100%" stop-color="#CBD9E8"/>
+    </radialGradient>
+    <linearGradient id="ele-trunk" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#CBD9EB"/>
+      <stop offset="60%" stop-color="#9CB3CD"/>
+      <stop offset="100%" stop-color="#7E97B4"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="512" height="512" fill="#FFFDF7"/>
+
+  <!-- Soft circular sunbeam glow backdrop -->
+  <circle cx="256" cy="248" r="244" fill="url(#hero-sun-glow)"/>
+  <g clip-path="url(#ray-clip)" fill="#FFE69A" opacity="0.26">
+    <polygon points="256,248 214,0 298,0"/>
+    <polygon points="256,248 398,0 478,64"/>
+    <polygon points="256,248 512,188 512,284"/>
+    <polygon points="256,248 486,436 404,500"/>
+    <polygon points="256,248 298,512 214,512"/>
+    <polygon points="256,248 108,500 26,436"/>
+    <polygon points="256,248 0,284 0,188"/>
+    <polygon points="256,248 34,64 114,0"/>
+  </g>
+
+  <!-- Playful floating stars & sparkles -->
+  <path d="M100 108 L106 124 L122 130 L106 136 L100 152 L94 136 L78 130 L94 124 Z" fill="#FBD162"/>
+  <path d="M412 104 L417 118 L431 123 L417 128 L412 142 L407 128 L393 123 L407 118 Z" fill="#F8A3B5"/>
+  <path d="M438 264 L441 273 L450 276 L441 279 L438 288 L435 279 L426 276 L435 273 Z" fill="#98D2F5"/>
+  <path d="M72 272 L75 281 L84 284 L75 287 L72 296 L69 287 L60 284 L69 281 Z" fill="#FBD162"/>
+  <circle cx="152" cy="72" r="6" fill="#B5E0A4"/>
+  <circle cx="364" cy="80" r="5.5" fill="#98D2F5"/>
+  <circle cx="408" cy="356" r="5" fill="#FBD162"/>
+  <circle cx="102" cy="352" r="6" fill="#F8A3B5"/>
+
+  <!-- Soft cozy ground shadow & tiny meadow flowers -->
+  <ellipse cx="256" cy="436" rx="158" ry="28" fill="#E3D4BC" opacity="0.58"/>
+  <ellipse cx="256" cy="434" rx="116" ry="17" fill="#D5C2A4" opacity="0.42"/>
+  <g transform="translate(114,422)">
+    <circle cx="0" cy="-6" r="5.5" fill="#FFFFFF" stroke="#E0C8C8" stroke-width="1.5"/>
+    <circle cx="6" cy="0" r="5.5" fill="#FFFFFF" stroke="#E0C8C8" stroke-width="1.5"/>
+    <circle cx="0" cy="6" r="5.5" fill="#FFFFFF" stroke="#E0C8C8" stroke-width="1.5"/>
+    <circle cx="-6" cy="0" r="5.5" fill="#FFFFFF" stroke="#E0C8C8" stroke-width="1.5"/>
+    <circle cx="0" cy="0" r="4.5" fill="#FAD25E"/>
+  </g>
+  <g transform="translate(400,420) scale(0.9)">
+    <circle cx="0" cy="-6" r="5.5" fill="#FFFFFF" stroke="#E0C8C8" stroke-width="1.5"/>
+    <circle cx="6" cy="0" r="5.5" fill="#FFFFFF" stroke="#E0C8C8" stroke-width="1.5"/>
+    <circle cx="0" cy="6" r="5.5" fill="#FFFFFF" stroke="#E0C8C8" stroke-width="1.5"/>
+    <circle cx="-6" cy="0" r="5.5" fill="#FFFFFF" stroke="#E0C8C8" stroke-width="1.5"/>
+    <circle cx="0" cy="0" r="4.5" fill="#FAD25E"/>
+  </g>
+
+  <!-- Tiny cute elephant tail peeking out -->
+  <path d="M342 372 C370 380 378 394 374 408"
+        stroke="#4A3F3A" stroke-width="12" stroke-linecap="round" fill="none"/>
+  <path d="M342 372 C370 380 378 394 374 408"
+        stroke="#8BA3BF" stroke-width="5.5" stroke-linecap="round" fill="none"/>
+  <ellipse cx="373" cy="410" rx="6" ry="9" fill="#5D748E" stroke="#4A3F3A" stroke-width="3.2"/>
+
+  <!-- Big adorable sitting baby elephant feet -->
+  <ellipse cx="174" cy="408" rx="44" ry="34" fill="url(#ele-body)" stroke="#4A3F3A" stroke-width="5.8"/>
+  <ellipse cx="170" cy="412" rx="28" ry="21" fill="url(#ele-ear-inner)"/>
+  <circle cx="154" cy="398" r="6" fill="#FEE6EA"/>
+  <circle cx="170" cy="393" r="6.5" fill="#FEE6EA"/>
+  <circle cx="186" cy="398" r="6" fill="#FEE6EA"/>
+
+  <ellipse cx="338" cy="408" rx="44" ry="34" fill="url(#ele-body)" stroke="#4A3F3A" stroke-width="5.8"/>
+  <ellipse cx="342" cy="412" rx="28" ry="21" fill="url(#ele-ear-inner)"/>
+  <circle cx="326" cy="398" r="6" fill="#FEE6EA"/>
+  <circle cx="342" cy="393" r="6.5" fill="#FEE6EA"/>
+  <circle cx="358" cy="398" r="6" fill="#FEE6EA"/>
+
+  <!-- Chubby cozy sitting torso -->
+  <path d="M168 278 C148 322 152 386 196 418 C224 434 288 434 316 418 C360 386 364 322 344 278 Z"
+        fill="url(#ele-body)" stroke="#4A3F3A" stroke-width="5.8" stroke-linejoin="round"/>
+  <ellipse cx="256" cy="364" rx="64" ry="52" fill="url(#ele-belly)"/>
+
+  <!-- Big adorable floppy baby elephant ears framing the face -->
+  <path d="M168 148 C100 104 48 146 56 226 C64 288 114 322 164 294 Z"
+        fill="url(#ele-ear-outer)" stroke="#4A3F3A" stroke-width="5.8" stroke-linejoin="round"/>
+  <path d="M156 168 C106 136 74 166 80 222 C86 266 118 290 156 274 Z"
+        fill="url(#ele-ear-inner)"/>
+  <!-- Inner soft ear fold shadow -->
+  <path d="M138 190 Q116 218 128 250" stroke="#DF9CA8" stroke-width="4" stroke-linecap="round" fill="none" opacity="0.55"/>
+
+  <path d="M344 148 C412 104 464 146 456 226 C448 288 398 322 348 294 Z"
+        fill="url(#ele-ear-outer)" stroke="#4A3F3A" stroke-width="5.8" stroke-linejoin="round"/>
+  <path d="M356 168 C406 136 438 166 432 222 C426 266 394 290 356 274 Z"
+        fill="url(#ele-ear-inner)"/>
+  <path d="M374 190 Q396 218 384 250" stroke="#DF9CA8" stroke-width="4" stroke-linecap="round" fill="none" opacity="0.55"/>
+
+  <!-- Big adorable baby elephant head -->
+  <ellipse cx="256" cy="204" rx="114" ry="102" fill="url(#ele-head)" stroke="#4A3F3A" stroke-width="5.8"/>
+
+  <!-- Cute little hair tuft on top of head -->
+  <path d="M240 106 C236 82 252 76 256 98 C260 74 276 82 270 106"
+        fill="none" stroke="#4A3F3A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Soft rosy cheeks glowing beneath the closed eyes -->
+  <ellipse cx="182" cy="240" rx="22" ry="13" fill="#F49AA6" opacity="0.68"/>
+  <ellipse cx="330" cy="240" rx="22" ry="13" fill="#F49AA6" opacity="0.68"/>
+
+  <!-- Sweet happy peeking smile -->
+  <path d="M222 256 Q256 280 290 256" stroke="#4A3F3A" stroke-width="4.8" stroke-linecap="round" fill="none"/>
+
+  <!-- Squeezed-shut happy closed-eye curved lines peeking right at the edge -->
+  <path d="M180 198 Q208 214 232 196" stroke="#4A3F3A" stroke-width="5" stroke-linecap="round" fill="none" opacity="0.6"/>
+  <path d="M280 196 Q304 214 332 198" stroke="#4A3F3A" stroke-width="5" stroke-linecap="round" fill="none" opacity="0.6"/>
+
+  <!-- Playfully raised chubby arms & big paws covering BOTH eyes tightly! -->
+  <!-- Left arm & paw -->
+  <path d="M158 326 C116 286 122 222 178 194"
+        stroke="#4A3F3A" stroke-width="58" stroke-linecap="round" fill="none"/>
+  <path d="M158 326 C116 286 122 222 178 194"
+        stroke="url(#ele-head)" stroke-width="46" stroke-linecap="round" fill="none"/>
+  <ellipse cx="204" cy="196" rx="40" ry="34" transform="rotate(-12 204 196)"
+           fill="url(#ele-head)" stroke="#4A3F3A" stroke-width="5.5"/>
+  <!-- Cute rounded toenails on left paw -->
+  <ellipse cx="208" cy="170" rx="8.5" ry="7" fill="#EDF4FA" stroke="#4A3F3A" stroke-width="3.2"/>
+  <ellipse cx="226" cy="178" rx="8" ry="6.5" fill="#EDF4FA" stroke="#4A3F3A" stroke-width="3.2"/>
+  <ellipse cx="236" cy="194" rx="7.5" ry="6" fill="#EDF4FA" stroke="#4A3F3A" stroke-width="3.2"/>
+
+  <!-- Right arm & paw -->
+  <path d="M354 326 C396 286 390 222 334 194"
+        stroke="#4A3F3A" stroke-width="58" stroke-linecap="round" fill="none"/>
+  <path d="M354 326 C396 286 390 222 334 194"
+        stroke="url(#ele-head)" stroke-width="46" stroke-linecap="round" fill="none"/>
+  <ellipse cx="308" cy="196" rx="40" ry="34" transform="rotate(12 308 196)"
+           fill="url(#ele-head)" stroke="#4A3F3A" stroke-width="5.5"/>
+  <!-- Cute rounded toenails on right paw -->
+  <ellipse cx="304" cy="170" rx="8.5" ry="7" fill="#EDF4FA" stroke="#4A3F3A" stroke-width="3.2"/>
+  <ellipse cx="286" cy="178" rx="8" ry="6.5" fill="#EDF4FA" stroke="#4A3F3A" stroke-width="3.2"/>
+  <ellipse cx="276" cy="194" rx="7.5" ry="6" fill="#EDF4FA" stroke="#4A3F3A" stroke-width="3.2"/>
+
+  <!-- Playful squeezed-shut eye arcs hovering softly above the paws to reinforce "eyes tightly closed!" -->
+  <path d="M188 198 Q206 212 222 198" stroke="#4A3F3A" stroke-width="4" stroke-linecap="round" fill="none" opacity="0.55"/>
+  <path d="M290 198 Q306 212 324 198" stroke="#4A3F3A" stroke-width="4" stroke-linecap="round" fill="none" opacity="0.55"/>
+
+  <!-- Cute curled baby trunk right between the paws! -->
+  <path d="M236 220
+           C236 266 230 306 250 326
+           C268 342 296 330 298 308
+           C300 290 284 282 276 294
+           C270 302 274 312 264 312
+           C256 312 258 292 266 274
+           C274 256 276 238 276 220 Z"
+        fill="url(#ele-trunk)" stroke="#4A3F3A" stroke-width="5.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <!-- Soft trunk wrinkles -->
+  <path d="M242 246 Q256 252 270 246 M242 268 Q256 274 268 268 M242 292 Q252 298 262 294"
+        stroke="#6B829D" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+  <!-- Cute pink trunk tip -->
+  <ellipse cx="284" cy="298" rx="6" ry="5" fill="#EBAEB9" opacity="0.88"/>
+
+  <!-- Playful wiggly ear motion ticks -->
+  <path d="M52 146 Q42 164 48 182 M460 146 Q470 164 464 182"
+        stroke="#E8B854" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+</svg>

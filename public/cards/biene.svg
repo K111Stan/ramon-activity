@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="biene-glow" cx="50%" cy="46%" r="45%">
+      <stop offset="0%" stop-color="#FFF5C2" stop-opacity="0.92"/>
+      <stop offset="68%" stop-color="#FFFBE4" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#FFFDF7" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="biene-yellow" x1="30%" y1="0%" x2="70%" y2="100%">
+      <stop offset="0%" stop-color="#FFE97D"/>
+      <stop offset="55%" stop-color="#FCD048"/>
+      <stop offset="100%" stop-color="#EBAE26"/>
+    </linearGradient>
+    <linearGradient id="biene-wing" x1="20%" y1="0%" x2="80%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.94"/>
+      <stop offset="60%" stop-color="#DEF4FF" stop-opacity="0.78"/>
+      <stop offset="100%" stop-color="#B9E6FC" stop-opacity="0.65"/>
+    </linearGradient>
+    <radialGradient id="flower-petal" cx="50%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#FFE2EA"/>
+      <stop offset="100%" stop-color="#F6A2BC"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="512" height="512" fill="#FFFDF7"/>
+  <circle cx="256" cy="240" r="218" fill="url(#biene-glow)"/>
+
+  <!-- Cheerful looping flight trail -->
+  <path d="M74 282 C98 258 112 224 98 202 C86 184 64 202 74 222 C84 242 122 250 156 238"
+        stroke="#DFC78A" stroke-width="4" stroke-dasharray="10 12" stroke-linecap="round" fill="none"/>
+
+  <!-- Cute meadow flower underneath -->
+  <g transform="translate(278, 396)">
+    <!-- Stem & leaves -->
+    <path d="M0 0 C-4 28 -10 48 -12 68" stroke="#76B865" stroke-width="9" stroke-linecap="round" fill="none"/>
+    <path d="M-6 36 C-34 26 -50 12 -46 2 C-28 4 -12 18 -6 36 Z"
+          fill="#87C974" stroke="#4A3F3A" stroke-width="3.8" stroke-linejoin="round"/>
+    <path d="M-2 46 C26 38 44 26 42 14 C24 14 8 28 -2 46 Z"
+          fill="#87C974" stroke="#4A3F3A" stroke-width="3.8" stroke-linejoin="round"/>
+    <!-- Rounded petals -->
+    <circle cx="0" cy="-22" r="19" fill="url(#flower-petal)" stroke="#4A3F3A" stroke-width="3.8"/>
+    <circle cx="22" cy="-7" r="19" fill="url(#flower-petal)" stroke="#4A3F3A" stroke-width="3.8"/>
+    <circle cx="14" cy="18" r="19" fill="url(#flower-petal)" stroke="#4A3F3A" stroke-width="3.8"/>
+    <circle cx="-14" cy="18" r="19" fill="url(#flower-petal)" stroke="#4A3F3A" stroke-width="3.8"/>
+    <circle cx="-22" cy="-7" r="19" fill="url(#flower-petal)" stroke="#4A3F3A" stroke-width="3.8"/>
+    <circle cx="0" cy="0" r="15" fill="#FCD35B" stroke="#4A3F3A" stroke-width="3.8"/>
+    <circle cx="-4" cy="-5" r="4" fill="#FFF3B8"/>
+  </g>
+
+  <!-- Floating pollen sparkles -->
+  <circle cx="386" cy="126" r="5" fill="#FCE07A"/>
+  <circle cx="408" cy="152" r="3.5" fill="#FCE07A"/>
+  <circle cx="132" cy="128" r="5" fill="#B6E5FA"/>
+
+  <!-- Cute tilted chubby honeybee -->
+  <g transform="rotate(-10 256 226)">
+    <!-- Back translucent fluttering wing -->
+    <path d="M222 178 C206 106 146 82 126 112 C108 138 144 186 218 190 Z"
+          fill="url(#biene-wing)" stroke="#4A3F3A" stroke-width="4.5" stroke-linejoin="round"/>
+    <!-- Front translucent fluttering wing -->
+    <path d="M244 176 C252 94 316 68 342 104 C362 134 322 184 244 188 Z"
+          fill="url(#biene-wing)" stroke="#4A3F3A" stroke-width="4.8" stroke-linejoin="round"/>
+    <!-- Subtle wing sheen lines -->
+    <path d="M150 122 C164 140 184 162 206 176 M318 118 C302 138 282 160 256 176"
+          stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" opacity="0.8"/>
+
+    <!-- Tiny cute stinger -->
+    <path d="M148 242 L120 250 L148 262 Z" fill="#4A3F3A" stroke="#4A3F3A" stroke-width="4" stroke-linejoin="round"/>
+
+    <!-- Little tucked dangling bee legs -->
+    <path d="M214 294 Q206 312 198 316 M248 298 Q242 316 234 320 M282 294 Q282 312 290 316"
+          stroke="#4A3F3A" stroke-width="5.5" stroke-linecap="round" fill="none"/>
+
+    <!-- Chubby rounded yellow honeybee body -->
+    <ellipse cx="256" cy="238" rx="112" ry="76" fill="url(#biene-yellow)" stroke="#4A3F3A" stroke-width="5.8"/>
+
+    <!-- Soft dark-brown bee stripes (clipped cleanly inside curve using custom paths) -->
+    <path d="M174 188 C160 218 160 258 174 288 C184 294 196 300 206 304 C192 260 192 216 206 172 C196 176 184 182 174 188 Z"
+          fill="#4A3F3A"/>
+    <path d="M230 164 C218 212 218 264 230 312 C242 314 256 314 266 312 C254 264 254 212 266 164 C256 162 242 162 230 164 Z"
+          fill="#4A3F3A"/>
+
+    <!-- Fluffy light golden highlight on top -->
+    <ellipse cx="294" cy="186" rx="28" ry="12" transform="rotate(14 294 186)" fill="#FFF4B8" opacity="0.65"/>
+
+    <!-- Cute curling antennae -->
+    <path d="M322 178 C332 138 358 118 370 132" stroke="#4A3F3A" stroke-width="4.8" stroke-linecap="round" fill="none"/>
+    <circle cx="372" cy="134" r="8" fill="#FCD048" stroke="#4A3F3A" stroke-width="4"/>
+    <path d="M300 172 C304 132 324 108 338 118" stroke="#4A3F3A" stroke-width="4.8" stroke-linecap="round" fill="none"/>
+    <circle cx="340" cy="120" r="8" fill="#FCD048" stroke="#4A3F3A" stroke-width="4"/>
+
+    <!-- Rosy cheek -->
+    <ellipse cx="322" cy="248" rx="14" ry="9" fill="#F49AA0" opacity="0.68"/>
+
+    <!-- Big cheerful glossy eyes -->
+    <circle cx="318" cy="216" r="14" fill="#2A2220"/>
+    <circle cx="352" cy="214" r="11" fill="#2A2220"/>
+    <circle cx="314" cy="211" r="5" fill="#FFFFFF"/>
+    <circle cx="323" cy="221" r="2.2" fill="#FFFFFF"/>
+    <circle cx="349" cy="210" r="4" fill="#FFFFFF"/>
+
+    <!-- Big joyful honeybee smile -->
+    <path d="M332 246 Q348 260 362 242" stroke="#4A3F3A" stroke-width="4.2" stroke-linecap="round" fill="none"/>
+  </g>
+</svg>

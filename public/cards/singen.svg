@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="bgGlow" cx="50%" cy="46%" r="54%">
+      <stop offset="0%" stop-color="#FFF5D9"/>
+      <stop offset="68%" stop-color="#F6F2FF"/>
+      <stop offset="100%" stop-color="#FFFDF7"/>
+    </radialGradient>
+    <radialGradient id="skin" cx="42%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#FFE4CA"/>
+      <stop offset="70%" stop-color="#F8C8A2"/>
+      <stop offset="100%" stop-color="#EBA980"/>
+    </radialGradient>
+    <radialGradient id="hair" cx="40%" cy="28%" r="70%">
+      <stop offset="0%" stop-color="#5B463F"/>
+      <stop offset="65%" stop-color="#45332E"/>
+      <stop offset="100%" stop-color="#312320"/>
+    </radialGradient>
+    <linearGradient id="shirt" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#B99AE8"/>
+      <stop offset="100%" stop-color="#8F6BC9"/>
+    </linearGradient>
+    <linearGradient id="micHead" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#9BE2F2"/>
+      <stop offset="100%" stop-color="#5AB1D4"/>
+    </linearGradient>
+    <radialGradient id="cheek" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#F78D8B" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#F78D8B" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Cream-white background -->
+  <rect width="512" height="512" fill="#FFFDF7"/>
+  <circle cx="256" cy="256" r="218" fill="url(#bgGlow)"/>
+
+  <!-- Joyful sound-wave arcs radiating from microphone -->
+  <path d="M356 202 C372 214, 376 238, 366 254" fill="none" stroke="#FFD166" stroke-width="6" stroke-linecap="round"/>
+  <path d="M376 186 C400 206, 404 246, 386 270" fill="none" stroke="#FF929B" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- Colorful floating vector musical notes -->
+  <g transform="translate(88 156) rotate(-14)">
+    <ellipse cx="0" cy="24" rx="12" ry="9" transform="rotate(-18 0 24)" fill="#FF8C8C" stroke="#4A3F3A" stroke-width="3.5"/>
+    <path d="M10 21 L10 -14 C22 -12, 30 -4, 28 8" fill="none" stroke="#4A3F3A" stroke-width="4.5" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(384 114) rotate(12)">
+    <ellipse cx="0" cy="30" rx="11" ry="8" transform="rotate(-18 0 30)" fill="#6EC6F0" stroke="#4A3F3A" stroke-width="3.5"/>
+    <ellipse cx="30" cy="22" rx="11" ry="8" transform="rotate(-18 30 22)" fill="#6EC6F0" stroke="#4A3F3A" stroke-width="3.5"/>
+    <path d="M9 28 L9 -4 L39 -12 L39 20" fill="none" stroke="#4A3F3A" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="9" y1="3" x2="39" y2="-5" stroke="#6EC6F0" stroke-width="6" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(422 276) rotate(16)">
+    <ellipse cx="0" cy="20" rx="10" ry="7.5" transform="rotate(-18 0 20)" fill="#7AD4B4" stroke="#4A3F3A" stroke-width="3.5"/>
+    <path d="M8 18 L8 -12 C18 -10, 24 -3, 22 6" fill="none" stroke="#4A3F3A" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(114 278) rotate(-20)">
+    <ellipse cx="0" cy="20" rx="10" ry="7.5" transform="rotate(-18 0 20)" fill="#FFD166" stroke="#4A3F3A" stroke-width="3.5"/>
+    <path d="M8 18 L8 -12 C18 -10, 24 -3, 22 6" fill="none" stroke="#4A3F3A" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  <polygon points="154,96 159,108 172,111 161,118 163,131 152,123 141,130 144,117 134,109 147,107" fill="#FFD966" stroke="#4A3F3A" stroke-width="2.5" stroke-linejoin="round"/>
+  <circle cx="344" cy="96" r="6" fill="#FF929B"/>
+
+  <!-- Soft ground shadow -->
+  <ellipse cx="256" cy="442" rx="116" ry="16" fill="#E6DCF0" opacity="0.75"/>
+
+  <!-- Child torso & cheerful shirt -->
+  <path d="M168 430 L176 312 C178 272, 210 260, 256 260 C302 260, 334 272, 336 312 L344 430 Z" fill="url(#shirt)" stroke="#4A3F3A" stroke-width="5" stroke-linejoin="round"/>
+  <!-- Cute yellow star badge on shirt -->
+  <polygon points="228,332 236,352 258,354 241,368 247,389 228,377 209,389 215,368 198,354 220,352" fill="#FFE066" stroke="#4A3F3A" stroke-width="3.5" stroke-linejoin="round"/>
+
+  <!-- Left arm raised joyfully in rhythm -->
+  <path d="M180 302 C142 290, 128 258, 134 228" fill="none" stroke="#4A3F3A" stroke-width="26" stroke-linecap="round"/>
+  <path d="M180 302 C142 290, 128 258, 134 228" fill="none" stroke="url(#skin)" stroke-width="17" stroke-linecap="round"/>
+  <circle cx="134" cy="224" r="14" fill="url(#skin)" stroke="#4A3F3A" stroke-width="4.5"/>
+
+  <!-- Right arm bringing microphone up close to sing -->
+  <path d="M332 308 C354 316, 344 294, 326 280" fill="none" stroke="#4A3F3A" stroke-width="26" stroke-linecap="round"/>
+  <path d="M332 308 C354 316, 344 294, 326 280" fill="none" stroke="url(#skin)" stroke-width="17" stroke-linecap="round"/>
+
+  <!-- Cute retro microphone -->
+  <g transform="translate(316 254) rotate(26)">
+    <!-- Handle -->
+    <rect x="-10" y="6" width="20" height="72" rx="8" fill="#5D5552" stroke="#4A3F3A" stroke-width="4.5"/>
+    <rect x="-12" y="0" width="24" height="12" rx="4" fill="#FFD966" stroke="#4A3F3A" stroke-width="3.5"/>
+    <!-- Mic dome -->
+    <circle cx="0" cy="-16" r="24" fill="url(#micHead)" stroke="#4A3F3A" stroke-width="4.5"/>
+    <!-- Mesh cross lines -->
+    <path d="M-16 -22 Q0 -14 16 -22" fill="none" stroke="#4A3F3A" stroke-width="2.5"/>
+    <path d="M-20 -10 Q0 -2 20 -10" fill="none" stroke="#4A3F3A" stroke-width="2.5"/>
+    <line x1="0" y1="-40" x2="0" y2="6" stroke="#4A3F3A" stroke-width="2.5" opacity="0.55"/>
+    <circle cx="-8" cy="-26" r="5" fill="#FFFFFF" opacity="0.7"/>
+  </g>
+  <!-- Hand gripping mic handle -->
+  <circle cx="316" cy="282" r="15" fill="url(#skin)" stroke="#4A3F3A" stroke-width="4.5"/>
+
+  <!-- Neck & Ears -->
+  <rect x="238" y="240" width="36" height="28" rx="12" fill="url(#skin)" stroke="#4A3F3A" stroke-width="4.5"/>
+  <circle cx="176" cy="186" r="16" fill="url(#skin)" stroke="#4A3F3A" stroke-width="4.5"/>
+  <circle cx="336" cy="186" r="16" fill="url(#skin)" stroke="#4A3F3A" stroke-width="4.5"/>
+
+  <!-- Fluffy curls back -->
+  <circle cx="196" cy="134" r="28" fill="url(#hair)" stroke="#4A3F3A" stroke-width="4.5"/>
+  <circle cx="316" cy="134" r="28" fill="url(#hair)" stroke="#4A3F3A" stroke-width="4.5"/>
+
+  <!-- Head -->
+  <circle cx="256" cy="180" r="76" fill="url(#skin)" stroke="#4A3F3A" stroke-width="5"/>
+
+  <!-- Hair bangs -->
+  <path d="M180 176 C178 118, 212 94, 256 94 C300 94, 334 118, 332 176 C318 152, 298 136, 272 142 C256 144, 240 132, 222 146 C204 148, 190 160, 180 176 Z" fill="url(#hair)" stroke="#4A3F3A" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M214 116 Q256 102 296 116" fill="none" stroke="#755D54" stroke-width="4" stroke-linecap="round" opacity="0.6"/>
+
+  <!-- Cute rosy cheeks -->
+  <ellipse cx="208" cy="202" rx="18" ry="11" fill="url(#cheek)"/>
+  <ellipse cx="304" cy="202" rx="18" ry="11" fill="url(#cheek)"/>
+
+  <!-- Happy eyes squeezing shut while belting a song! -->
+  <path d="M214 182 Q226 168 238 182" fill="none" stroke="#4A3F3A" stroke-width="5" stroke-linecap="round"/>
+  <path d="M274 182 Q286 168 298 182" fill="none" stroke="#4A3F3A" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- Cute nose -->
+  <path d="M250 194 Q256 200 262 194" fill="none" stroke="#CC8866" stroke-width="3.5" stroke-linecap="round"/>
+
+  <!-- Joyful big open singing mouth ("O" / happy belt!) -->
+  <ellipse cx="260" cy="220" rx="18" ry="20" fill="#E86D73" stroke="#4A3F3A" stroke-width="4.5"/>
+  <ellipse cx="260" cy="230" rx="11" ry="7" fill="#FFADB2"/>
+</svg>

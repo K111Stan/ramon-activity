@@ -1,0 +1,291 @@
+import { useCallback, useEffect, useReducer, useRef } from 'react';
+import { ActionPhase } from './components/ActionPhase';
+import { CardRevealModal } from './components/CardRevealModal';
+import { EyesClosedOverlay } from './components/EyesClosedOverlay';
+import { GameBoard } from './components/GameBoard';
+import { HeaderBar } from './components/HeaderBar';
+import { RoundResultOverlay } from './components/RoundResultOverlay';
+import { SetupScreen } from './components/SetupScreen';
+import { VictoryScreen } from './components/VictoryScreen';
+import { TILE_COLOR_META } from './data/cards';
+import {
+  createInitialState,
+  gameReducer,
+  getActivePlayer,
+  getOtherPlayers,
+} from './engine/gameReducer';
+import type { ActivityType, GameSettings, Player } from './types/game';
+import {
+  playCardFlip,
+  playElephantStep,
+  playEyesClosedChime,
+  playGentleMiss,
+  playSuccessFanfare,
+  playTimerEnd,
+  playVictoryFanfare,
+  speakGerman,
+  stopSpeech,
+} from './utils/audio';
+
+export function App() {
+  const [state, dispatch] = useReducer(gameReducer, undefined, createInitialState);
+  const prevPhaseRef = useRef(state.phase);
+  const prevVictoryRef = useRef(false);
+
+  const activePlayer = getActivePlayer(state);
+  const otherPlayers = getOtherPlayers(state);
+
+  const speakEyesClosed = useCallback(() => {
+    const names = otherPlayers.map((player) => player.name).join(', ');
+    const message = names
+      ? `Stopp! Alle außer ${activePlayer.name} bitte jetzt die Augen zuhalten! Also: ${names}.`
+      : `Stopp! Alle außer ${activePlayer.name} bitte jetzt die Augen zuhalten!`;
+    speakGerman(message, state.settings.voiceEnabled);
+  }, [activePlayer.name, otherPlayers, state.settings.voiceEnabled]);
+
+  const speakTurn = useCallback(() => {
+    speakGerman(
+      `${activePlayer.name} ist dran! Zieh eine Karte.`,
+      state.settings.voiceEnabled,
+    );
+  }, [activePlayer.name, state.settings.voiceEnabled]);
+
+  const speakCurrentWord = useCallback(() => {
+    if (!state.currentCard) return;
+    speakGerman(state.currentCard.word.toLowerCase(), state.settings.voiceEnabled);
+  }, [state.currentCard, state.settings.voiceEnabled]);
+
+  // Trigger audio cues and German voice announcements cleanly on phase changes
+  useEffect(() => {
+    const previousPhase = prevPhaseRef.current;
+    prevPhaseRef.current = state.phase;
+
+    if (previousPhase === state.phase) return;
+
+    stopSpeech();
+
+    if (state.phase === 'EYES_CLOSED') {
+      playEyesClosedChime(state.settings.soundEnabled);
+      speakEyesClosed();
+    } else if (state.phase === 'CARD_REVEAL') {
+      playCardFlip(state.settings.soundEnabled);
+      if (state.currentCard) {
+        const colorName = TILE_COLOR_META[state.currentCard.color].label;
+        speakGerman(
+          `Nur für ${activePlayer.name}. Das Bild für ein ${colorName} Feld ist bereit.`,
+          state.settings.voiceEnabled,
+        );
+      }
+    } else if (state.phase === 'ACTION_PHASE') {
+      const activityHint =
+        state.currentActivity === 'draw'
+          ? 'Zeichnen'
+          : state.currentActivity === 'mime'
+            ? 'Pantomime'
+            : 'Erklären';
+      speakGerman(
+        `Augen auf! Jetzt wird geraten! ${activityHint}!`,
+        state.settings.voiceEnabled,
+      );
+    } else if (state.phase === 'VICTORY') {
+      if (!prevVictoryRef.current) {
+        prevVictoryRef.current = true;
+        playVictoryFanfare(state.settings.soundEnabled);
+        speakGerman('Juhu! Geschafft! Der See ist erreicht!', state.settings.voiceEnabled);
+      }
+    } else if (state.phase === 'BOARD' || state.phase === 'SETUP') {
+      prevVictoryRef.current = false;
+    }
+  }, [
+    activePlayer.name,
+    speakEyesClosed,
+    state.currentActivity,
+    state.currentCard,
+    state.phase,
+    state.settings.soundEnabled,
+    state.settings.voiceEnabled,
+  ]);
+
+  const handleStartGame = useCallback((settings: GameSettings, players: Player[]) => {
+    dispatch({ type: 'START_GAME', settings, players });
+    playCardFlip(settings.soundEnabled);
+  }, []);
+
+  const handleDrawCard = useCallback(() => {
+    playCardFlip(state.settings.soundEnabled);
+    dispatch({ type: 'DRAW_CARD' });
+  }, [state.settings.soundEnabled]);
+
+  const handleConfirmEyesClosed = useCallback(() => {
+    dispatch({ type: 'CONFIRM_EYES_CLOSED' });
+  }, []);
+
+  const handleSkipCard = useCallback(() => {
+    playCardFlip(state.settings.soundEnabled);
+    dispatch({ type: 'SKIP_CARD' });
+  }, [state.settings.soundEnabled]);
+
+  const handleSelectActivity = useCallback(
+    (activity: ActivityType) => {
+      playCardFlip(state.settings.soundEnabled);
+      dispatch({ type: 'SELECT_ACTIVITY', activity });
+    },
+    [state.settings.soundEnabled],
+  );
+
+  const handleResolveRound = useCallback(
+    (guessed: boolean) => {
+      if (guessed) {
+        playSuccessFanfare(state.settings.soundEnabled);
+      } else {
+        playGentleMiss(state.settings.soundEnabled);
+      }
+      dispatch({ type: 'RESOLVE_ROUND', guessed });
+    },
+    [state.settings.soundEnabled],
+  );
+
+  const handleConfirmGuesser = useCallback(
+    (guesserPlayerId?: string) => {
+      playElephantStep(state.settings.soundEnabled);
+      dispatch({ type: 'CONFIRM_GUESSER', guesserPlayerId });
+    },
+    [state.settings.soundEnabled],
+  );
+
+  const handleContinueAfterResult = useCallback(() => {
+    if (state.roundResult && state.roundResult.movedTokenIds.length > 0) {
+      playElephantStep(state.settings.soundEnabled);
+    }
+    dispatch({ type: 'CONTINUE_AFTER_RESULT' });
+  }, [state.roundResult, state.settings.soundEnabled]);
+
+  const handleTimerEnd = useCallback(() => {
+    playTimerEnd(state.settings.soundEnabled);
+    speakGerman('Die Zeit ist um, ihr dürft aber noch zu Ende raten!', state.settings.voiceEnabled);
+  }, [state.settings.soundEnabled, state.settings.voiceEnabled]);
+
+  const handleToggleSound = useCallback(() => {
+    dispatch({ type: 'TOGGLE_SOUND' });
+  }, []);
+
+  const handleToggleVoice = useCallback(() => {
+    if (state.settings.voiceEnabled) {
+      stopSpeech();
+    }
+    dispatch({ type: 'TOGGLE_VOICE' });
+  }, [state.settings.voiceEnabled]);
+
+  const handleOpenMenu = useCallback(() => {
+    stopSpeech();
+    dispatch({ type: 'BACK_TO_SETUP' });
+  }, []);
+
+  const handlePlayAgain = useCallback(() => {
+    stopSpeech();
+    playCardFlip(state.settings.soundEnabled);
+    dispatch({ type: 'PLAY_AGAIN' });
+  }, [state.settings.soundEnabled]);
+
+  const winnerTokens = state.tokens.filter((token) =>
+    state.winnerTokenIds.includes(token.id),
+  );
+
+  return (
+    <div className="ea-app">
+      <HeaderBar
+        phase={state.phase}
+        mode={state.settings.mode}
+        soundEnabled={state.settings.soundEnabled}
+        voiceEnabled={state.settings.voiceEnabled}
+        onToggleSound={handleToggleSound}
+        onToggleVoice={handleToggleVoice}
+        onOpenMenu={handleOpenMenu}
+      />
+
+      <main className="ea-main">
+        {state.phase === 'SETUP' && (
+          <SetupScreen
+            initialSettings={state.settings}
+            initialPlayers={state.players}
+            onStartGame={handleStartGame}
+          />
+        )}
+
+        {state.phase !== 'SETUP' && state.phase !== 'VICTORY' && (
+          <GameBoard
+            board={state.board}
+            tokens={state.tokens}
+            players={state.players}
+            activePlayer={activePlayer}
+            mode={state.settings.mode}
+            drawPileCount={state.drawPile.length}
+            onDrawCard={handleDrawCard}
+            onSpeakTurn={speakTurn}
+          />
+        )}
+
+        {state.phase === 'EYES_CLOSED' && state.currentCard && (
+          <EyesClosedOverlay
+            activePlayer={activePlayer}
+            otherPlayers={otherPlayers}
+            cardColor={state.currentCard.color}
+            onConfirmEyesClosed={handleConfirmEyesClosed}
+            onReplayVoice={speakEyesClosed}
+          />
+        )}
+
+        {state.phase === 'CARD_REVEAL' && state.currentCard && (
+          <CardRevealModal
+            card={state.currentCard}
+            activePlayer={activePlayer}
+            onSelectActivity={handleSelectActivity}
+            onSkipCard={handleSkipCard}
+            onSpeakWord={speakCurrentWord}
+          />
+        )}
+
+        {state.phase === 'ACTION_PHASE' && state.currentCard && state.currentActivity && (
+          <ActionPhase
+            card={state.currentCard}
+            activity={state.currentActivity}
+            activePlayer={activePlayer}
+            timerSeconds={state.settings.timerSeconds}
+            onResolveRound={handleResolveRound}
+            onSpeakWord={speakCurrentWord}
+            onTimerEnd={handleTimerEnd}
+          />
+        )}
+
+        {state.phase === 'ROUND_RESULT' && (
+          <RoundResultOverlay
+            pendingGuesserSelection={state.pendingGuesserSelection}
+            card={state.currentCard}
+            activePlayer={activePlayer}
+            otherPlayers={otherPlayers}
+            roundResult={state.roundResult}
+            tokens={state.tokens}
+            mode={state.settings.mode}
+            onConfirmGuesser={handleConfirmGuesser}
+            onContinue={handleContinueAfterResult}
+            onSpeakWord={speakCurrentWord}
+          />
+        )}
+
+        {state.phase === 'VICTORY' && (
+          <VictoryScreen
+            mode={state.settings.mode}
+            winnerTokens={winnerTokens}
+            players={state.players}
+            roundsPlayed={state.roundsPlayed}
+            cardsGuessed={state.cardsGuessed}
+            onPlayAgain={handlePlayAgain}
+            onBackToSetup={handleOpenMenu}
+          />
+        )}
+      </main>
+    </div>
+  );
+}
+
+export default App;

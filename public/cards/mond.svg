@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="twilightHalo" cx="50%" cy="50%" r="52%">
+      <stop offset="0%" stop-color="#DCE6FA" stop-opacity="0.82"/>
+      <stop offset="48%" stop-color="#E8EEFC" stop-opacity="0.52"/>
+      <stop offset="78%" stop-color="#F4F6FD" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#FFFDF7" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="moonGlow" cx="46%" cy="46%" r="48%">
+      <stop offset="0%" stop-color="#FFF5B8" stop-opacity="0.85"/>
+      <stop offset="55%" stop-color="#FFE996" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#FFE996" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="moonGrad" x1="20%" y1="10%" x2="85%" y2="90%">
+      <stop offset="0%" stop-color="#FFF4B0"/>
+      <stop offset="45%" stop-color="#FFD964"/>
+      <stop offset="100%" stop-color="#F2B242"/>
+    </linearGradient>
+    <radialGradient id="moonCheek" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#F6A192" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#F6A192" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="starSmallGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF7C4"/>
+      <stop offset="100%" stop-color="#FFD35C"/>
+    </linearGradient>
+    <linearGradient id="cloudGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#E8EFFC"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Cream-white picture-book background -->
+  <rect width="512" height="512" fill="#FFFDF7"/>
+
+  <!-- Soft pale twilight watercolor halo -->
+  <circle cx="256" cy="256" r="224" fill="url(#twilightHalo)"/>
+  <circle cx="242" cy="252" r="158" fill="url(#moonGlow)"/>
+
+  <!-- Cozy twinkling vector stars (four-pointed and five-pointed) -->
+  <g stroke="#4A3F3A" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Upper right star -->
+    <path d="M358 106 L365 128 L388 135 L365 142 L358 164 L351 142 L328 135 L351 128 Z" fill="url(#starSmallGrad)"/>
+    <!-- Mid right smaller star -->
+    <path d="M396 226 L401 240 L416 245 L401 250 L396 264 L391 250 L376 245 L391 240 Z" fill="url(#starSmallGrad)"/>
+    <!-- Upper left tiny star -->
+    <path d="M126 154 L130 166 L142 170 L130 174 L126 186 L122 174 L110 170 L122 166 Z" fill="url(#starSmallGrad)"/>
+    <!-- Inside crescent curve cute glowing star -->
+    <path d="M294 218 L299 230 L312 234 L299 238 L294 250 L289 238 L276 234 L289 230 Z" fill="url(#starSmallGrad)"/>
+  </g>
+
+  <!-- Soft glowing sparkle dots -->
+  <circle cx="152" cy="112" r="4.5" fill="#F9D56E" opacity="0.8"/>
+  <circle cx="318" cy="108" r="3.5" fill="#B6C9F0" opacity="0.8"/>
+  <circle cx="378" cy="186" r="4" fill="#F9D56E" opacity="0.75"/>
+  <circle cx="112" cy="296" r="4.5" fill="#B6C9F0" opacity="0.8"/>
+  <circle cx="348" cy="316" r="3.8" fill="#F9D56E" opacity="0.75"/>
+  <circle cx="404" cy="306" r="3" fill="#B6C9F0" opacity="0.7"/>
+
+  <!-- Cozy sleepy golden crescent moon -->
+  <g transform="rotate(-12 246 254)">
+    <path d="M294 114
+             C202 104, 122 172, 122 258
+             C122 346, 198 410, 294 398
+             C318 394, 338 386, 354 374
+             C294 374, 240 326, 238 258
+             C236 190, 286 138, 344 134
+             C328 122, 312 116, 294 114 Z"
+          fill="url(#moonGrad)" stroke="#4A3F3A" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Soft creamy highlight along outer crescent curve -->
+    <path d="M238 134 C180 156, 146 204, 146 258 C146 290, 156 320, 174 342"
+          fill="none" stroke="#FFF9D2" stroke-width="11" stroke-linecap="round" opacity="0.72"/>
+
+    <!-- Soft cozy dimple shading near bottom horn -->
+    <circle cx="204" cy="336" r="10" fill="#E8A438" opacity="0.22"/>
+    <circle cx="178" cy="212" r="7" fill="#E8A438" opacity="0.18"/>
+
+    <!-- Rosy sleepy cheek -->
+    <ellipse cx="192" cy="286" rx="18" ry="12" fill="url(#moonCheek)"/>
+
+    <!-- Peaceful closed sleepy eye (happy curving lash arc) -->
+    <path d="M178 248 C188 262, 206 262, 214 248" fill="none" stroke="#4A3F3A" stroke-width="5" stroke-linecap="round"/>
+    <!-- Gentle little eyelashes -->
+    <path d="M180 253 L174 260" stroke="#4A3F3A" stroke-width="3.2" stroke-linecap="round"/>
+    <path d="M196 260 L195 268" stroke="#4A3F3A" stroke-width="3.2" stroke-linecap="round"/>
+
+    <!-- Soft gentle smile -->
+    <path d="M206 286 C214 298, 228 298, 236 288" fill="none" stroke="#4A3F3A" stroke-width="4.5" stroke-linecap="round"/>
+  </g>
+
+  <!-- Fluffy soft night cloud gently cradling the bottom right -->
+  <path d="M214 398
+           C194 398, 184 382, 194 368
+           C200 358, 214 356, 224 362
+           C232 340, 260 334, 278 348
+           C292 336, 318 342, 326 360
+           C340 354, 358 362, 358 378
+           C358 392, 344 398, 328 398 Z"
+        fill="url(#cloudGrad)" stroke="#4A3F3A" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M222 384 C248 388, 304 388, 336 382" fill="none" stroke="#C6D6F5" stroke-width="6" stroke-linecap="round" opacity="0.55"/>
+</svg>

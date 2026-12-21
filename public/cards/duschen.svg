@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="bgGlow" cx="50%" cy="46%" r="54%">
+      <stop offset="0%" stop-color="#E6F7FE"/>
+      <stop offset="68%" stop-color="#F2FAFC"/>
+      <stop offset="100%" stop-color="#FFFDF7"/>
+    </radialGradient>
+    <radialGradient id="skin" cx="42%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#FFE4CA"/>
+      <stop offset="70%" stop-color="#F8C8A2"/>
+      <stop offset="100%" stop-color="#EBA980"/>
+    </radialGradient>
+    <radialGradient id="hair" cx="40%" cy="28%" r="70%">
+      <stop offset="0%" stop-color="#B07446"/>
+      <stop offset="65%" stop-color="#8C5630"/>
+      <stop offset="100%" stop-color="#6B3F22"/>
+    </radialGradient>
+    <linearGradient id="metal" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#B6C6CF"/>
+      <stop offset="50%" stop-color="#E6F0F5"/>
+      <stop offset="100%" stop-color="#96ABB8"/>
+    </linearGradient>
+    <radialGradient id="bubble" cx="35%" cy="30%" r="65%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.95"/>
+      <stop offset="55%" stop-color="#CBEFFF" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#89D6F8" stop-opacity="0.75"/>
+    </radialGradient>
+    <radialGradient id="cheek" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#F78D8B" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#F78D8B" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Cream-white background -->
+  <rect width="512" height="512" fill="#FFFDF7"/>
+  <circle cx="256" cy="256" r="218" fill="url(#bgGlow)"/>
+
+  <!-- Cute tiled shower base puddle -->
+  <ellipse cx="256" cy="436" rx="158" ry="20" fill="#A9E2F8" stroke="#4A3F3A" stroke-width="4" opacity="0.8"/>
+  <ellipse cx="256" cy="432" rx="122" ry="11" fill="#DCF4FD" opacity="0.8"/>
+
+  <!-- Cute arched shower pipe & showerhead overhead -->
+  <path d="M98 118 C98 56, 256 44, 256 88" fill="none" stroke="#4A3F3A" stroke-width="24" stroke-linecap="round"/>
+  <path d="M98 118 C98 56, 256 44, 256 88" fill="none" stroke="url(#metal)" stroke-width="14" stroke-linecap="round"/>
+  <!-- Cute showerhead bell -->
+  <path d="M236 86 L276 86 L310 124 L202 124 Z" fill="url(#metal)" stroke="#4A3F3A" stroke-width="5" stroke-linejoin="round"/>
+  <rect x="196" y="118" width="120" height="14" rx="7" fill="#7ABEE0" stroke="#4A3F3A" stroke-width="4.5"/>
+
+  <!-- Sparkling gentle warm water streams / droplets -->
+  <g stroke="#69C4EB" stroke-width="6" stroke-linecap="round">
+    <line x1="212" y1="146" x2="188" y2="196"/>
+    <line x1="234" y1="148" x2="220" y2="184"/>
+    <line x1="256" y1="148" x2="256" y2="178"/>
+    <line x1="278" y1="148" x2="292" y2="184"/>
+    <line x1="300" y1="146" x2="324" y2="196"/>
+    <!-- Lower falling drops framing child -->
+    <line x1="158" y1="246" x2="146" y2="278"/>
+    <line x1="138" y1="316" x2="128" y2="348"/>
+    <line x1="354" y1="246" x2="366" y2="278"/>
+    <line x1="374" y1="316" x2="384" y2="348"/>
+  </g>
+  <!-- Cute plump water drops -->
+  <path d="M166 218 C160 228, 174 234, 174 222 Z" fill="#6CC9EE" stroke="#4A3F3A" stroke-width="2.8"/>
+  <path d="M344 218 C350 228, 336 234, 336 222 Z" fill="#6CC9EE" stroke="#4A3F3A" stroke-width="2.8"/>
+  <path d="M132 372 C124 388, 144 394, 140 378 Z" fill="#6CC9EE" stroke="#4A3F3A" stroke-width="3"/>
+  <path d="M380 372 C388 388, 368 394, 372 378 Z" fill="#6CC9EE" stroke="#4A3F3A" stroke-width="3"/>
+
+  <!-- Happy child body (covered by cheerful bubbles & soapy foam cloud!) -->
+  <path d="M188 340 C188 298, 214 288, 256 288 C298 288, 324 298, 324 340 L330 426 L182 426 Z" fill="url(#skin)" stroke="#4A3F3A" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Arms playfully washing with foam! -->
+  <path d="M196 312 C164 318, 154 290, 172 268" fill="none" stroke="#4A3F3A" stroke-width="26" stroke-linecap="round"/>
+  <path d="M196 312 C164 318, 154 290, 172 268" fill="none" stroke="url(#skin)" stroke-width="17" stroke-linecap="round"/>
+  <circle cx="174" cy="266" r="14" fill="url(#skin)" stroke="#4A3F3A" stroke-width="4.5"/>
+
+  <path d="M316 312 C348 318, 358 290, 340 268" fill="none" stroke="#4A3F3A" stroke-width="26" stroke-linecap="round"/>
+  <path d="M316 312 C348 318, 358 290, 340 268" fill="none" stroke="url(#skin)" stroke-width="17" stroke-linecap="round"/>
+  <circle cx="338" cy="266" r="14" fill="url(#skin)" stroke="#4A3F3A" stroke-width="4.5"/>
+
+  <!-- Modest fluffy white soap-foam cloud across waist/chest -->
+  <g fill="#FFFFFF" stroke="#4A3F3A" stroke-width="4">
+    <circle cx="192" cy="356" r="28"/>
+    <circle cx="228" cy="346" r="34"/>
+    <circle cx="272" cy="346" r="34"/>
+    <circle cx="316" cy="358" r="28"/>
+    <circle cx="212" cy="388" r="30"/>
+    <circle cx="256" cy="382" r="36"/>
+    <circle cx="300" cy="388" r="30"/>
+  </g>
+  <!-- Soft interior blend so bubbles look fluffy -->
+  <ellipse cx="256" cy="368" rx="74" ry="34" fill="#FFFFFF"/>
+
+  <!-- Neck & Ears -->
+  <rect x="238" y="274" width="36" height="28" rx="12" fill="url(#skin)" stroke="#4A3F3A" stroke-width="4.5"/>
+  <circle cx="182" cy="236" r="15" fill="url(#skin)" stroke="#4A3F3A" stroke-width="4.5"/>
+  <circle cx="330" cy="236" r="15" fill="url(#skin)" stroke="#4A3F3A" stroke-width="4.5"/>
+
+  <!-- Head -->
+  <circle cx="256" cy="232" r="70" fill="url(#skin)" stroke="#4A3F3A" stroke-width="5"/>
+
+  <!-- Damp cute hair tufts -->
+  <path d="M186 228 C184 176, 214 156, 256 156 C298 156, 328 176, 326 228 C314 204, 294 190, 272 196 C256 198, 240 186, 224 200 C208 202, 196 212, 186 228 Z" fill="url(#hair)" stroke="#4A3F3A" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Fluffy shampoo foam crown on top of head! -->
+  <g fill="#FFFFFF" stroke="#4A3F3A" stroke-width="4">
+    <circle cx="212" cy="176" r="22"/>
+    <circle cx="244" cy="162" r="28"/>
+    <circle cx="278" cy="164" r="26"/>
+    <circle cx="304" cy="180" r="20"/>
+  </g>
+  <ellipse cx="258" cy="172" rx="48" ry="18" fill="#FFFFFF"/>
+
+  <!-- Cute rosy cheeks -->
+  <ellipse cx="212" cy="252" rx="16" ry="10" fill="url(#cheek)"/>
+  <ellipse cx="300" cy="252" rx="16" ry="10" fill="url(#cheek)"/>
+
+  <!-- Blissful smiling eyes closed under warm water -->
+  <path d="M216 236 Q228 224 240 236" fill="none" stroke="#4A3F3A" stroke-width="5" stroke-linecap="round"/>
+  <path d="M272 236 Q284 224 296 236" fill="none" stroke="#4A3F3A" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- Little button nose -->
+  <path d="M250 248 Q256 254 262 248" fill="none" stroke="#CC8866" stroke-width="3.5" stroke-linecap="round"/>
+
+  <!-- Joyful relaxed smile -->
+  <path d="M236 262 C246 282, 266 282, 276 262" fill="#F07C78" stroke="#4A3F3A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Floating glossy pastel soap bubbles -->
+  <g>
+    <circle cx="102" cy="196" r="24" fill="url(#bubble)" stroke="#4A3F3A" stroke-width="3.5"/>
+    <path d="M90 184 Q96 178 106 180" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
+
+    <circle cx="408" cy="178" r="28" fill="url(#bubble)" stroke="#4A3F3A" stroke-width="3.5"/>
+    <path d="M394 166 Q402 158 414 160" fill="none" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round"/>
+
+    <circle cx="122" cy="284" r="16" fill="url(#bubble)" stroke="#4A3F3A" stroke-width="3"/>
+    <circle cx="116" cy="278" r="3.5" fill="#FFFFFF"/>
+
+    <circle cx="404" cy="288" r="18" fill="url(#bubble)" stroke="#4A3F3A" stroke-width="3"/>
+    <circle cx="397" cy="282" r="4" fill="#FFFFFF"/>
+
+    <circle cx="372" cy="128" r="12" fill="url(#bubble)" stroke="#4A3F3A" stroke-width="2.5"/>
+    <circle cx="152" cy="146" r="11" fill="url(#bubble)" stroke="#4A3F3A" stroke-width="2.5"/>
+  </g>
+</svg>

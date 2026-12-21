@@ -1,0 +1,291 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <!-- Sunny warm storybook sky -->
+    <radialGradient id="skyGlow" cx="50%" cy="22%" r="72%">
+      <stop offset="0%" stop-color="#FFF5C2"/>
+      <stop offset="38%" stop-color="#DCF3FE"/>
+      <stop offset="76%" stop-color="#C6EBFC"/>
+      <stop offset="100%" stop-color="#B0E2FA"/>
+    </radialGradient>
+    <radialGradient id="sunGrad" cx="45%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#FFF4B8"/>
+      <stop offset="65%" stop-color="#FFD966"/>
+      <stop offset="100%" stop-color="#F7B733"/>
+    </radialGradient>
+    <!-- Jungle hills & lush foliage -->
+    <linearGradient id="hillBack" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#9BE09E"/>
+      <stop offset="100%" stop-color="#60BA73"/>
+    </linearGradient>
+    <linearGradient id="hillMid" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#7FD17A"/>
+      <stop offset="100%" stop-color="#489E5D"/>
+    </linearGradient>
+    <!-- Sparkling lake water -->
+    <linearGradient id="lakeWater" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#84DCF8"/>
+      <stop offset="48%" stop-color="#4EBCE6"/>
+      <stop offset="100%" stop-color="#2B93C9"/>
+    </linearGradient>
+    <linearGradient id="lakeRipple" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#DDF6FF" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.88"/>
+      <stop offset="100%" stop-color="#DDF6FF" stop-opacity="0"/>
+    </linearGradient>
+    <!-- Four joyful baby elephant gradients! -->
+    <radialGradient id="eleBlue" cx="38%" cy="32%" r="68%">
+      <stop offset="0%" stop-color="#A8DCF7"/>
+      <stop offset="65%" stop-color="#6EC0EE"/>
+      <stop offset="100%" stop-color="#469CD4"/>
+    </radialGradient>
+    <radialGradient id="eleCoral" cx="38%" cy="32%" r="68%">
+      <stop offset="0%" stop-color="#FFBFB5"/>
+      <stop offset="65%" stop-color="#FF8C82"/>
+      <stop offset="100%" stop-color="#E56159"/>
+    </radialGradient>
+    <radialGradient id="eleYellow" cx="38%" cy="32%" r="68%">
+      <stop offset="0%" stop-color="#FFF0A8"/>
+      <stop offset="65%" stop-color="#FFD452"/>
+      <stop offset="100%" stop-color="#E8AB25"/>
+    </radialGradient>
+    <radialGradient id="eleMint" cx="38%" cy="32%" r="68%">
+      <stop offset="0%" stop-color="#B9F0DB"/>
+      <stop offset="65%" stop-color="#6FD4AF"/>
+      <stop offset="100%" stop-color="#44AE89"/>
+    </radialGradient>
+    <radialGradient id="cheek" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FF8E96" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#FF8E96" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="frameClip">
+      <rect x="0" y="0" width="512" height="512" rx="44"/>
+    </clipPath>
+  </defs>
+
+  <!-- Soft outer cream frame backdrop -->
+  <rect width="512" height="512" fill="#FFFDF7"/>
+
+  <g clip-path="url(#frameClip)">
+    <!-- Sky background -->
+    <rect width="512" height="512" fill="url(#skyGlow)"/>
+
+    <!-- Golden smiling sun glow rays -->
+    <g opacity="0.45">
+      <path d="M256 96 L112 0 L166 0 Z" fill="#FFF3B0"/>
+      <path d="M256 96 L220 0 L292 0 Z" fill="#FFF3B0"/>
+      <path d="M256 96 L346 0 L400 0 Z" fill="#FFF3B0"/>
+      <path d="M256 96 L456 0 L512 46 Z" fill="#FFF3B0"/>
+      <path d="M256 96 L0 46 L56 0 Z" fill="#FFF3B0"/>
+    </g>
+    <circle cx="256" cy="96" r="56" fill="#FFE88A" opacity="0.45"/>
+    <circle cx="256" cy="96" r="38" fill="url(#sunGrad)" stroke="#4A3F3A" stroke-width="4.5"/>
+
+    <!-- Festive rainbow arching behind the lake party! -->
+    <g transform="translate(256 266)" opacity="0.78">
+      <path d="M-230 0 A230 230 0 0 1 230 0" fill="none" stroke="#FF8787" stroke-width="14"/>
+      <path d="M-216 0 A216 216 0 0 1 216 0" fill="none" stroke="#FFC078" stroke-width="14"/>
+      <path d="M-202 0 A202 202 0 0 1 202 0" fill="none" stroke="#FFE066" stroke-width="14"/>
+      <path d="M-188 0 A188 188 0 0 1 188 0" fill="none" stroke="#8CE99A" stroke-width="14"/>
+      <path d="M-174 0 A174 174 0 0 1 174 0" fill="none" stroke="#74C0FC" stroke-width="14"/>
+    </g>
+
+    <!-- Soft puffy clouds -->
+    <g fill="#FFFFFF" stroke="#BFE6F7" stroke-width="3">
+      <path d="M58 122 C40 122, 38 98, 58 94 C66 72, 98 70, 110 88 C128 84, 138 106, 122 120 Z"/>
+      <path d="M388 116 C370 116, 368 92, 388 88 C396 68, 426 66, 438 84 C456 80, 466 100, 450 114 Z"/>
+    </g>
+
+    <!-- Lush rolling jungle hills -->
+    <path d="M-10 278 Q112 184 238 250 Q368 180 522 272 L522 330 L-10 330 Z" fill="url(#hillBack)" stroke="#4A3F3A" stroke-width="4.5"/>
+    <path d="M-10 296 Q84 242 182 288 Q324 234 522 292 L522 346 L-10 346 Z" fill="url(#hillMid)" stroke="#4A3F3A" stroke-width="4.5"/>
+
+    <!-- Tropical jungle palm leaves peeking from left & right edges -->
+    <g stroke="#4A3F3A" stroke-width="4" stroke-linejoin="round">
+      <path d="M-8 232 C26 190, 74 198, 108 228 C72 222, 38 234, -8 260 Z" fill="#5CB85C"/>
+      <path d="M-12 194 C34 150, 78 158, 96 196 C62 186, 26 196, -12 220 Z" fill="#7AD47A"/>
+      <path d="M520 228 C486 186, 438 194, 404 224 C440 218, 474 230, 520 256 Z" fill="#5CB85C"/>
+      <path d="M524 190 C478 146, 434 154, 416 192 C450 182, 486 192, 524 216 Z" fill="#7AD47A"/>
+    </g>
+
+    <!-- Distant sparkling jungle lake surface -->
+    <path d="M-12 296 Q128 274 256 286 Q384 274 524 296 L524 520 L-12 520 Z" fill="url(#lakeWater)" stroke="#4A3F3A" stroke-width="4.5"/>
+    <!-- Sunny golden shimmer on water -->
+    <ellipse cx="256" cy="306" rx="112" ry="16" fill="#C9F1FF" opacity="0.6"/>
+    <ellipse cx="256" cy="340" rx="188" ry="10" fill="url(#lakeRipple)"/>
+
+    <!-- Playful water fountain spraying high from the center elephant's trunk! -->
+    <g>
+      <path d="M254 224 C236 168, 186 142, 152 178" fill="none" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round" opacity="0.9"/>
+      <path d="M254 224 C236 168, 186 142, 152 178" fill="none" stroke="#7ED6F7" stroke-width="5" stroke-linecap="round"/>
+      <path d="M258 224 C276 168, 326 142, 360 178" fill="none" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round" opacity="0.9"/>
+      <path d="M258 224 C276 168, 326 142, 360 178" fill="none" stroke="#7ED6F7" stroke-width="5" stroke-linecap="round"/>
+      <path d="M256 220 C252 172, 240 152, 224 148" fill="none" stroke="#E0F7FF" stroke-width="6" stroke-linecap="round"/>
+      <path d="M256 220 C260 172, 272 152, 288 148" fill="none" stroke="#E0F7FF" stroke-width="6" stroke-linecap="round"/>
+      <!-- Joyful fountain droplets -->
+      <circle cx="142" cy="196" r="7" fill="#E3F8FF" stroke="#4A3F3A" stroke-width="3"/>
+      <circle cx="168" cy="158" r="6" fill="#FFFFFF" stroke="#4A3F3A" stroke-width="2.5"/>
+      <circle cx="370" cy="196" r="7" fill="#E3F8FF" stroke="#4A3F3A" stroke-width="3"/>
+      <circle cx="344" cy="158" r="6" fill="#FFFFFF" stroke="#4A3F3A" stroke-width="2.5"/>
+      <circle cx="216" cy="142" r="5" fill="#FFFFFF"/>
+      <circle cx="296" cy="142" r="5" fill="#FFFFFF"/>
+      <circle cx="256" cy="136" r="6" fill="#E3F8FF" stroke="#4A3F3A" stroke-width="2.5"/>
+    </g>
+
+    <!-- 1. BACK-LEFT BABY ELEPHANT (YELLOW!) -->
+    <g transform="translate(114 316)">
+      <!-- Ears -->
+      <ellipse cx="-38" cy="-12" rx="22" ry="28" transform="rotate(-14 -38 -12)" fill="url(#eleYellow)" stroke="#4A3F3A" stroke-width="4.5"/>
+      <ellipse cx="-38" cy="-12" rx="12" ry="17" transform="rotate(-14 -38 -12)" fill="#FFE6A8"/>
+      <ellipse cx="38" cy="-12" rx="22" ry="28" transform="rotate(14 38 -12)" fill="url(#eleYellow)" stroke="#4A3F3A" stroke-width="4.5"/>
+      <ellipse cx="38" cy="-12" rx="12" ry="17" transform="rotate(14 38 -12)" fill="#FFE6A8"/>
+      <!-- Body peeking above water -->
+      <ellipse cx="0" cy="24" rx="44" ry="26" fill="url(#eleYellow)" stroke="#4A3F3A" stroke-width="4.5"/>
+      <!-- Head -->
+      <circle cx="0" cy="-14" r="34" fill="url(#eleYellow)" stroke="#4A3F3A" stroke-width="4.5"/>
+      <!-- Rosy cheeks & joyful eyes -->
+      <ellipse cx="-18" cy="-2" rx="8" ry="5" fill="url(#cheek)"/>
+      <ellipse cx="18" cy="-2" rx="8" ry="5" fill="url(#cheek)"/>
+      <path d="M-16 -16 Q-10 -24 -4 -16" fill="none" stroke="#4A3F3A" stroke-width="3.8" stroke-linecap="round"/>
+      <path d="M4 -16 Q10 -24 16 -16" fill="none" stroke="#4A3F3A" stroke-width="3.8" stroke-linecap="round"/>
+      <!-- Happy curved trunk raised left -->
+      <path d="M-4 -8 C-14 6, -34 4, -34 -18" fill="none" stroke="#4A3F3A" stroke-width="19" stroke-linecap="round"/>
+      <path d="M-4 -8 C-14 6, -34 4, -34 -18" fill="none" stroke="url(#eleYellow)" stroke-width="11" stroke-linecap="round"/>
+    </g>
+
+    <!-- 2. BACK-RIGHT BABY ELEPHANT (MINT!) -->
+    <g transform="translate(398 318)">
+      <!-- Ears -->
+      <ellipse cx="-38" cy="-12" rx="22" ry="28" transform="rotate(-14 -38 -12)" fill="url(#eleMint)" stroke="#4A3F3A" stroke-width="4.5"/>
+      <ellipse cx="-38" cy="-12" rx="12" ry="17" transform="rotate(-14 -38 -12)" fill="#D2F7E9"/>
+      <ellipse cx="38" cy="-12" rx="22" ry="28" transform="rotate(14 38 -12)" fill="url(#eleMint)" stroke="#4A3F3A" stroke-width="4.5"/>
+      <ellipse cx="38" cy="-12" rx="12" ry="17" transform="rotate(14 38 -12)" fill="#D2F7E9"/>
+      <!-- Body -->
+      <ellipse cx="0" cy="24" rx="44" ry="26" fill="url(#eleMint)" stroke="#4A3F3A" stroke-width="4.5"/>
+      <!-- Head -->
+      <circle cx="0" cy="-14" r="34" fill="url(#eleMint)" stroke="#4A3F3A" stroke-width="4.5"/>
+      <!-- Cute cheeks & eyes -->
+      <ellipse cx="-18" cy="-2" rx="8" ry="5" fill="url(#cheek)"/>
+      <ellipse cx="18" cy="-2" rx="8" ry="5" fill="url(#cheek)"/>
+      <path d="M-16 -16 Q-10 -24 -4 -16" fill="none" stroke="#4A3F3A" stroke-width="3.8" stroke-linecap="round"/>
+      <path d="M4 -16 Q10 -24 16 -16" fill="none" stroke="#4A3F3A" stroke-width="3.8" stroke-linecap="round"/>
+      <!-- Trunk raised right happily -->
+      <path d="M4 -8 C14 6, 34 4, 34 -18" fill="none" stroke="#4A3F3A" stroke-width="19" stroke-linecap="round"/>
+      <path d="M4 -8 C14 6, 34 4, 34 -18" fill="none" stroke="url(#eleMint)" stroke-width="11" stroke-linecap="round"/>
+    </g>
+
+    <!-- Soft splash wave separating back elephants from front stars -->
+    <path d="M0 338 Q78 318 148 338 Q256 364 364 338 Q434 318 512 338 L512 512 L0 512 Z" fill="#46B3E0" stroke="#4A3F3A" stroke-width="4"/>
+
+    <!-- 3. CENTER HERO BABY ELEPHANT (BLUE — spraying the big water fountain!) -->
+    <g transform="translate(256 312)">
+      <!-- Giant joyful flapping ears -->
+      <ellipse cx="-62" cy="-24" rx="34" ry="44" transform="rotate(-18 -62 -24)" fill="url(#eleBlue)" stroke="#4A3F3A" stroke-width="5"/>
+      <ellipse cx="-60" cy="-22" rx="19" ry="27" transform="rotate(-18 -60 -22)" fill="#DDF0FB"/>
+      <ellipse cx="62" cy="-24" rx="34" ry="44" transform="rotate(18 62 -24)" fill="url(#eleBlue)" stroke="#4A3F3A" stroke-width="5"/>
+      <ellipse cx="60" cy="-22" rx="19" ry="27" transform="rotate(18 60 -22)" fill="#DDF0FB"/>
+      <!-- Body splashing in water -->
+      <ellipse cx="0" cy="40" rx="64" ry="38" fill="url(#eleBlue)" stroke="#4A3F3A" stroke-width="5"/>
+      <!-- Head -->
+      <circle cx="0" cy="-22" r="50" fill="url(#eleBlue)" stroke="#4A3F3A" stroke-width="5"/>
+      <!-- Tiny joyful yellow party sprout / tuft -->
+      <path d="M-8 -72 C-12 -88, 4 -90, 2 -72 C8 -86, 20 -80, 10 -68" fill="none" stroke="#4A3F3A" stroke-width="4" stroke-linecap="round"/>
+      <!-- Cheeks -->
+      <ellipse cx="-26" cy="-4" rx="12" ry="7.5" fill="url(#cheek)"/>
+      <ellipse cx="26" cy="-4" rx="12" ry="7.5" fill="url(#cheek)"/>
+      <!-- Sparkly ecstatic eyes -->
+      <ellipse cx="-18" cy="-26" rx="6.5" ry="7.5" fill="#4A3F3A"/>
+      <circle cx="-20" cy="-29" r="2.6" fill="#FFFFFF"/>
+      <ellipse cx="18" cy="-26" rx="6.5" ry="7.5" fill="#4A3F3A"/>
+      <circle cx="16" cy="-29" r="2.6" fill="#FFFFFF"/>
+      <!-- Happy raised eyebrows -->
+      <path d="M-26 -40 Q-18 -46 -10 -40" fill="none" stroke="#4A3F3A" stroke-width="3.5" stroke-linecap="round"/>
+      <path d="M10 -40 Q18 -46 26 -40" fill="none" stroke="#4A3F3A" stroke-width="3.5" stroke-linecap="round"/>
+      <!-- Raised jubilant trunk pointing skyward to spray fountain! -->
+      <path d="M0 -14 C2 -38, 0 -64, 0 -86" fill="none" stroke="#4A3F3A" stroke-width="28" stroke-linecap="round"/>
+      <path d="M0 -14 C2 -38, 0 -64, 0 -86" fill="none" stroke="url(#eleBlue)" stroke-width="18" stroke-linecap="round"/>
+      <ellipse cx="0" cy="-86" rx="11" ry="6" fill="#469CD4" stroke="#4A3F3A" stroke-width="3.5"/>
+    </g>
+
+    <!-- 4. FOREGROUND BABY ELEPHANT (CORAL — happily waving & splashing!) -->
+    <g transform="translate(172 384)">
+      <ellipse cx="-44" cy="-14" rx="24" ry="32" transform="rotate(-22 -44 -14)" fill="url(#eleCoral)" stroke="#4A3F3A" stroke-width="4.5"/>
+      <ellipse cx="-43" cy="-12" rx="13" ry="19" transform="rotate(-22 -43 -12)" fill="#FFE0DC"/>
+      <ellipse cx="44" cy="-14" rx="24" ry="32" transform="rotate(22 44 -14)" fill="url(#eleCoral)" stroke="#4A3F3A" stroke-width="4.5"/>
+      <ellipse cx="43" cy="-12" rx="13" ry="19" transform="rotate(22 43 -12)" fill="#FFE0DC"/>
+      <circle cx="0" cy="-14" r="38" fill="url(#eleCoral)" stroke="#4A3F3A" stroke-width="5"/>
+      <!-- Cute pink cheeks -->
+      <ellipse cx="-20" cy="-2" rx="9" ry="5.5" fill="url(#cheek)"/>
+      <ellipse cx="20" cy="-2" rx="9" ry="5.5" fill="url(#cheek)"/>
+      <!-- Happy eyes -->
+      <ellipse cx="-14" cy="-18" rx="5.5" ry="6.5" fill="#4A3F3A"/>
+      <circle cx="-16" cy="-20" r="2.2" fill="#FFFFFF"/>
+      <ellipse cx="14" cy="-18" rx="5.5" ry="6.5" fill="#4A3F3A"/>
+      <circle cx="12" cy="-20" r="2.2" fill="#FFFFFF"/>
+      <!-- Curled trunk -->
+      <path d="M0 -8 C6 12, -14 22, -24 6" fill="none" stroke="#4A3F3A" stroke-width="20" stroke-linecap="round"/>
+      <path d="M0 -8 C6 12, -14 22, -24 6" fill="none" stroke="url(#eleCoral)" stroke-width="12" stroke-linecap="round"/>
+      <!-- Little splashing front foot -->
+      <ellipse cx="36" cy="24" rx="18" ry="14" fill="url(#eleCoral)" stroke="#4A3F3A" stroke-width="4"/>
+    </g>
+
+    <!-- Cheerful floating lotus flowers on lake -->
+    <g transform="translate(348 398)">
+      <ellipse cx="0" cy="10" rx="34" ry="12" fill="#5CB86E" stroke="#4A3F3A" stroke-width="3.5"/>
+      <path d="M-20 4 C-20 -16, -6 -18, 0 -4 C6 -18, 20 -16, 20 4 Z" fill="#FFB3C6" stroke="#4A3F3A" stroke-width="3"/>
+      <path d="M-10 4 C-10 -22, 10 -22, 10 4 Z" fill="#FFD1DC" stroke="#4A3F3A" stroke-width="3"/>
+      <circle cx="0" cy="-2" r="5" fill="#FFD966"/>
+    </g>
+
+    <!-- Big joyful splashing foreground water waves & white foam arcs! -->
+    <path d="M-10 422 C44 388, 92 406, 134 422 C182 440, 224 396, 276 418 C326 440, 384 396, 442 418 C474 430, 496 410, 522 422 L522 522 L-10 522 Z" fill="#2FA4D8" stroke="#4A3F3A" stroke-width="4.5"/>
+    <path d="M36 420 Q78 398 118 418" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" opacity="0.9"/>
+    <path d="M196 422 Q242 398 286 422" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" opacity="0.9"/>
+    <path d="M366 422 Q418 398 468 420" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" opacity="0.9"/>
+    <ellipse cx="256" cy="466" rx="146" ry="9" fill="url(#lakeRipple)"/>
+
+    <!-- Joyful splash drops flying up near edges -->
+    <path d="M98 378 C86 360, 104 344, 110 364 Z" fill="#C9F2FF" stroke="#4A3F3A" stroke-width="3"/>
+    <path d="M402 364 C414 346, 396 330, 390 350 Z" fill="#C9F2FF" stroke="#4A3F3A" stroke-width="3"/>
+
+    <!-- Lush green reeds & bright tropical flowers framing bottom-left & bottom-right corners! -->
+    <g stroke="#4A3F3A" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+      <!-- Bottom-left reeds -->
+      <path d="M18 518 C12 454, 24 394, 48 352" fill="none" stroke="#439655" stroke-width="10"/>
+      <path d="M48 518 C46 462, 62 414, 88 380" fill="none" stroke="#5EB86B" stroke-width="9"/>
+      <path d="M0 518 L0 448 C34 446, 68 474, 88 518 Z" fill="#5CB86E"/>
+      <!-- Coral & sunny flowers bottom-left -->
+      <g transform="translate(56 468)">
+        <circle cx="-11" cy="-6" r="10" fill="#FF8C82"/>
+        <circle cx="11" cy="-6" r="10" fill="#FF8C82"/>
+        <circle cx="0" cy="-16" r="10" fill="#FF8C82"/>
+        <circle cx="-7" cy="9" r="10" fill="#FF8C82"/>
+        <circle cx="7" cy="9" r="10" fill="#FF8C82"/>
+        <circle cx="0" cy="-2" r="7" fill="#FFE066"/>
+      </g>
+      <!-- Bottom-right reeds -->
+      <path d="M494 518 C500 454, 488 394, 464 352" fill="none" stroke="#439655" stroke-width="10"/>
+      <path d="M464 518 C466 462, 450 414, 424 380" fill="none" stroke="#5EB86B" stroke-width="9"/>
+      <path d="M512 518 L512 448 C478 446, 444 474, 424 518 Z" fill="#5CB86E"/>
+      <!-- Sunny daisy & pink flower bottom-right -->
+      <g transform="translate(454 468)">
+        <circle cx="-11" cy="-6" r="10" fill="#FFD966"/>
+        <circle cx="11" cy="-6" r="10" fill="#FFD966"/>
+        <circle cx="0" cy="-16" r="10" fill="#FFD966"/>
+        <circle cx="-7" cy="9" r="10" fill="#FFD966"/>
+        <circle cx="7" cy="9" r="10" fill="#FFD966"/>
+        <circle cx="0" cy="-2" r="7" fill="#FF8C82"/>
+      </g>
+    </g>
+
+    <!-- Celebratory golden sparkles & confetti dots in sky -->
+    <polygon points="154,104 159,116 172,119 161,126 163,139 152,131 141,138 144,125 134,117 147,115" fill="#FFE066" stroke="#4A3F3A" stroke-width="2.5" stroke-linejoin="round"/>
+    <polygon points="358,92 363,104 376,107 365,114 367,127 356,119 345,126 348,113 338,105 351,103" fill="#FF9FB2" stroke="#4A3F3A" stroke-width="2.5" stroke-linejoin="round"/>
+    <circle cx="198" cy="76" r="6" fill="#7AD4B4"/>
+    <circle cx="316" cy="74" r="6" fill="#FF929B"/>
+    <circle cx="118" cy="176" r="5" fill="#FFE066"/>
+    <circle cx="394" cy="172" r="5" fill="#6EC0EE"/>
+  </g>
+
+  <!-- Warm rounded storybook frame border -->
+  <rect x="3" y="3" width="506" height="506" rx="42" fill="none" stroke="#4A3F3A" stroke-width="6"/>
+</svg>

@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="fisch-glow" cx="50%" cy="50%" r="46%">
+      <stop offset="0%" stop-color="#D6F3FF" stop-opacity="0.95"/>
+      <stop offset="68%" stop-color="#EDF9FF" stop-opacity="0.52"/>
+      <stop offset="100%" stop-color="#FFFDF7" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="fisch-body" x1="20%" y1="10%" x2="80%" y2="95%">
+      <stop offset="0%" stop-color="#FFB964"/>
+      <stop offset="55%" stop-color="#F68B42"/>
+      <stop offset="100%" stop-color="#E26B2E"/>
+    </linearGradient>
+    <linearGradient id="fisch-fin" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFE07D"/>
+      <stop offset="60%" stop-color="#68C8EE"/>
+      <stop offset="100%" stop-color="#48A2D4"/>
+    </linearGradient>
+    <radialGradient id="bubble-grad" cx="35%" cy="30%" r="65%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.95"/>
+      <stop offset="60%" stop-color="#BCEBFF" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#7CCCF0" stop-opacity="0.75"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="512" height="512" fill="#FFFDF7"/>
+  <circle cx="256" cy="256" r="222" fill="url(#fisch-glow)"/>
+
+  <!-- Gentle underwater pastel waves & swaying seagrass -->
+  <path d="M92 414 Q146 392 204 414 T318 414 T424 406"
+        stroke="#B0E2F5" stroke-width="4" stroke-linecap="round" fill="none" opacity="0.75"/>
+  <path d="M126 422 C116 388 134 366 122 336"
+        stroke="#78C284" stroke-width="10" stroke-linecap="round" fill="none" opacity="0.65"/>
+  <path d="M148 424 C156 396 142 378 152 356"
+        stroke="#92D296" stroke-width="8" stroke-linecap="round" fill="none" opacity="0.6"/>
+  <path d="M366 420 C376 388 358 368 370 342"
+        stroke="#78C284" stroke-width="9" stroke-linecap="round" fill="none" opacity="0.6"/>
+
+  <!-- Cute floating bubbles blown from the fish's mouth -->
+  <circle cx="404" cy="230" r="18" fill="url(#bubble-grad)" stroke="#5EAED4" stroke-width="3.5"/>
+  <ellipse cx="397" cy="222" rx="5" ry="3.2" transform="rotate(-30 397 222)" fill="#FFFFFF"/>
+
+  <circle cx="430" cy="184" r="13" fill="url(#bubble-grad)" stroke="#5EAED4" stroke-width="3"/>
+  <ellipse cx="425" cy="179" rx="3.8" ry="2.2" transform="rotate(-30 425 179)" fill="#FFFFFF"/>
+
+  <circle cx="412" cy="142" r="8" fill="url(#bubble-grad)" stroke="#5EAED4" stroke-width="2.5"/>
+  <circle cx="409" cy="139" r="2.2" fill="#FFFFFF"/>
+
+  <!-- Slightly angled joyful swimming fish -->
+  <g transform="rotate(-5 246 258)">
+    <!-- Heart-shaped swaying tail fin -->
+    <path d="M158 260 C118 220 74 188 68 214 C62 242 82 254 96 260 C82 266 62 278 68 306 C74 332 118 300 158 260 Z"
+          fill="url(#fisch-fin)" stroke="#4A3F3A" stroke-width="5.5" stroke-linejoin="round"/>
+    <path d="M140 260 L92 224 M136 260 L86 260 M140 260 L92 296"
+          stroke="#4A3F3A" stroke-width="2.8" stroke-linecap="round" opacity="0.45"/>
+
+    <!-- Top dorsal fin -->
+    <path d="M188 188 C196 132 238 118 264 132 C282 142 294 156 302 182 Z"
+          fill="url(#fisch-fin)" stroke="#4A3F3A" stroke-width="5.2" stroke-linejoin="round"/>
+    <path d="M214 176 L216 142 M242 174 L248 136 M270 176 L278 148"
+          stroke="#4A3F3A" stroke-width="2.8" stroke-linecap="round" opacity="0.4"/>
+
+    <!-- Bottom pelvic & anal fins -->
+    <path d="M196 322 C194 358 224 374 244 356 L252 332 Z"
+          fill="url(#fisch-fin)" stroke="#4A3F3A" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M276 326 C282 356 308 366 320 344 L318 322 Z"
+          fill="#FFE07D" stroke="#4A3F3A" stroke-width="4.8" stroke-linejoin="round"/>
+
+    <!-- Plump rounded tropical fish body -->
+    <ellipse cx="262" cy="260" rx="126" ry="92" fill="url(#fisch-body)" stroke="#4A3F3A" stroke-width="5.8"/>
+
+    <!-- Bright tropical blue & yellow stripes -->
+    <path d="M214 175 C192 222 192 298 214 345 C230 348 242 350 250 350 C228 298 228 222 250 170 C238 170 226 172 214 175 Z"
+          fill="#5EC2EB" stroke="#4A3F3A" stroke-width="4"/>
+    <path d="M286 171 C268 222 268 298 286 349 C298 346 310 342 318 338 C302 294 302 226 318 182 C308 177 296 174 286 171 Z"
+          fill="#FFE27D" stroke="#4A3F3A" stroke-width="4"/>
+    <!-- Bright yellow stripe near tail -->
+    <path d="M166 206 C154 240 154 280 166 314 C174 322 182 328 190 332 C176 286 176 234 190 188 C182 192 174 198 166 206 Z"
+          fill="#FFE27D" stroke="#4A3F3A" stroke-width="3.8"/>
+
+    <!-- Cute little side pectoral fin -->
+    <path d="M282 268 C258 260 232 276 242 302 C252 324 278 308 292 288 Z"
+          fill="#FFD86B" stroke="#4A3F3A" stroke-width="4.5" stroke-linejoin="round"/>
+    <path d="M276 280 L254 292 M280 286 L264 300" stroke="#D18824" stroke-width="2.6" stroke-linecap="round"/>
+
+    <!-- Soft golden belly gleam -->
+    <path d="M226 332 Q278 344 334 326" stroke="#FFE9B2" stroke-width="6" stroke-linecap="round" fill="none" opacity="0.65"/>
+
+    <!-- Rosy cheek -->
+    <ellipse cx="332" cy="272" rx="14" ry="9" fill="#F49398" opacity="0.65"/>
+
+    <!-- Big adorable sparkling eye -->
+    <circle cx="334" cy="238" r="22" fill="#FFFFFF" stroke="#4A3F3A" stroke-width="4.5"/>
+    <circle cx="340" cy="240" r="12.5" fill="#2A2424"/>
+    <circle cx="335" cy="234" r="5" fill="#FFFFFF"/>
+    <circle cx="345" cy="246" r="2.2" fill="#FFFFFF"/>
+
+    <!-- Happy little kissy-smiling lips -->
+    <path d="M366 266 C378 262 390 264 388 274 C386 282 372 286 356 282"
+          fill="#F99F8B" stroke="#4A3F3A" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M358 274 Q372 278 384 272" stroke="#4A3F3A" stroke-width="3" stroke-linecap="round" fill="none"/>
+  </g>
+</svg>

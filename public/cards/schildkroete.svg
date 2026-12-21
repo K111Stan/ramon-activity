@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="turtle-glow" cx="50%" cy="56%" r="44%">
+      <stop offset="0%" stop-color="#E7F6DC" stop-opacity="0.9"/>
+      <stop offset="68%" stop-color="#F6F9E8" stop-opacity="0.48"/>
+      <stop offset="100%" stop-color="#FFFDF7" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="turtle-skin" x1="30%" y1="0%" x2="70%" y2="100%">
+      <stop offset="0%" stop-color="#A6DF7B"/>
+      <stop offset="60%" stop-color="#76BF5B"/>
+      <stop offset="100%" stop-color="#539A42"/>
+    </linearGradient>
+    <radialGradient id="turtle-shell" cx="42%" cy="32%" r="65%">
+      <stop offset="0%" stop-color="#B6A566"/>
+      <stop offset="55%" stop-color="#8B7D48"/>
+      <stop offset="100%" stop-color="#645834"/>
+    </radialGradient>
+    <linearGradient id="turtle-rim" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#E9D49A"/>
+      <stop offset="100%" stop-color="#C8AF70"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="512" height="512" fill="#FFFDF7"/>
+  <circle cx="256" cy="276" r="218" fill="url(#turtle-glow)"/>
+
+  <!-- Ground wash, grass tufts & little pebble -->
+  <ellipse cx="256" cy="396" rx="192" ry="30" fill="#E3DFCA" opacity="0.62"/>
+  <ellipse cx="106" cy="400" rx="16" ry="9" fill="#CFCAB8" stroke="#8F8876" stroke-width="2.5"/>
+  <path d="M138 394 Q130 374 124 368 M144 396 Q148 378 154 372 M398 392 Q404 372 412 366 M390 392 Q384 374 378 368"
+        stroke="#86BA6E" stroke-width="4" stroke-linecap="round" fill="none"/>
+  <circle cx="426" cy="382" r="5" fill="#F9C6CE"/>
+  <circle cx="426" cy="382" r="2" fill="#FAD25E"/>
+
+  <!-- Cute little pointed tail -->
+  <path d="M110 326 C88 326 76 340 72 346 C86 350 104 348 118 342 Z"
+        fill="url(#turtle-skin)" stroke="#4A3F3A" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Back chunky turtle legs -->
+  <path d="M144 330 C128 352 126 382 140 394 C158 400 184 398 188 380 L192 336 Z"
+        fill="#5DA849" stroke="#4A3F3A" stroke-width="5.2" stroke-linejoin="round"/>
+  <path d="M276 330 C268 352 268 382 282 394 C300 400 324 398 328 380 L328 336 Z"
+        fill="#5DA849" stroke="#4A3F3A" stroke-width="5.2" stroke-linejoin="round"/>
+
+  <!-- Front chunky turtle legs (foreground) -->
+  <path d="M162 332 C152 356 150 388 164 402 C182 408 210 406 214 388 L218 338 Z"
+        fill="url(#turtle-skin)" stroke="#4A3F3A" stroke-width="5.5" stroke-linejoin="round"/>
+  <path d="M294 332 C288 356 288 388 302 402 C320 408 348 406 352 388 L348 338 Z"
+        fill="url(#turtle-skin)" stroke="#4A3F3A" stroke-width="5.5" stroke-linejoin="round"/>
+  <!-- Cute rounded toenails -->
+  <path d="M196 398 C202 396 206 398 206 403 M208 394 C214 392 216 396 214 400" stroke="#4A3F3A" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+  <path d="M334 398 C340 396 344 398 344 403 M346 394 C352 392 354 396 352 400" stroke="#4A3F3A" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+
+  <!-- Warm yellow-beige underside plastron -->
+  <path d="M114 332 C154 360 326 360 364 330 L348 314 L128 314 Z"
+        fill="#EFE0A8" stroke="#4A3F3A" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Gentle extended neck & adorable head -->
+  <path d="M338 302 C368 292 384 268 386 244 L350 240 C342 264 328 276 312 282 Z"
+        fill="url(#turtle-skin)" stroke="#4A3F3A" stroke-width="5.2" stroke-linejoin="round"/>
+  <ellipse cx="404" cy="222" rx="58" ry="50" fill="url(#turtle-skin)" stroke="#4A3F3A" stroke-width="5.5"/>
+
+  <!-- Rosy cheek -->
+  <ellipse cx="412" cy="238" rx="14" ry="8.5" fill="#F59BA2" opacity="0.62"/>
+  <!-- Gentle sparkling eyes -->
+  <circle cx="424" cy="208" r="11" fill="#2B2420"/>
+  <circle cx="421" cy="204" r="4" fill="#FFFFFF"/>
+  <circle cx="428" cy="212" r="1.8" fill="#FFFFFF"/>
+  <!-- Tiny cute brow & nostril -->
+  <path d="M412 188 Q424 182 434 188" stroke="#447F36" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+  <circle cx="450" cy="218" r="2.8" fill="#447F36"/>
+  <!-- Sweet gentle turtle smile -->
+  <path d="M416 246 Q436 258 456 240" stroke="#4A3F3A" stroke-width="4.2" stroke-linecap="round" fill="none"/>
+
+  <!-- Big domed patterned shell -->
+  <path d="M104 320 C104 202 164 148 242 148 C320 148 378 202 378 320 Z"
+        fill="url(#turtle-shell)" stroke="#4A3F3A" stroke-width="5.8" stroke-linejoin="round"/>
+
+  <!-- Decorative hexagonal & rounded warm olive/brown shell scutes -->
+  <polygon points="242,188 286,214 286,260 242,286 198,260 198,214"
+           fill="#9E9053" stroke="#53492A" stroke-width="4.5" stroke-linejoin="round"/>
+  <path d="M198 214 L152 198 L194 166 L242 188 Z"
+        fill="#7E7241" stroke="#53492A" stroke-width="4.2" stroke-linejoin="round"/>
+  <path d="M286 214 L332 198 L290 166 L242 188 Z"
+        fill="#7E7241" stroke="#53492A" stroke-width="4.2" stroke-linejoin="round"/>
+  <path d="M198 260 L150 284 L126 244 L152 198 L198 214 Z"
+        fill="#8E8149" stroke="#53492A" stroke-width="4.2" stroke-linejoin="round"/>
+  <path d="M286 260 L334 284 L358 244 L332 198 L286 214 Z"
+        fill="#8E8149" stroke="#53492A" stroke-width="4.2" stroke-linejoin="round"/>
+  <path d="M198 260 L242 286 L242 316 L156 316 L150 284 Z"
+        fill="#A89A5D" stroke="#53492A" stroke-width="4.2" stroke-linejoin="round"/>
+  <path d="M286 260 L242 286 L242 316 L328 316 L334 284 Z"
+        fill="#A89A5D" stroke="#53492A" stroke-width="4.2" stroke-linejoin="round"/>
+  <!-- Soft golden shell highlight -->
+  <ellipse cx="222" cy="212" rx="22" ry="11" transform="rotate(-20 222 212)" fill="#D6C78A" opacity="0.5"/>
+
+  <!-- Cute scalloped shell rim -->
+  <path d="M96 320 C96 306 112 302 126 308 C144 300 168 302 182 308 C206 300 278 300 302 308 C318 302 342 300 358 308 C372 302 386 306 386 320 C386 334 366 340 344 338 L138 338 C114 340 96 334 96 320 Z"
+        fill="url(#turtle-rim)" stroke="#4A3F3A" stroke-width="5.2" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="hase-glow" cx="50%" cy="54%" r="45%">
+      <stop offset="0%" stop-color="#FFEAF0" stop-opacity="0.88"/>
+      <stop offset="68%" stop-color="#F1F9E8" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#FFFDF7" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="hase-fur" x1="30%" y1="0%" x2="70%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="65%" stop-color="#F7F1EA"/>
+      <stop offset="100%" stop-color="#E7DDD2"/>
+    </linearGradient>
+    <linearGradient id="hase-ear-pink" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#F8B4C2"/>
+      <stop offset="100%" stop-color="#FFDCE2"/>
+    </linearGradient>
+    <linearGradient id="carrot-grad" x1="0%" y1="20%" x2="100%" y2="80%">
+      <stop offset="0%" stop-color="#FFA54F"/>
+      <stop offset="55%" stop-color="#F47C2C"/>
+      <stop offset="100%" stop-color="#D9611A"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="512" height="512" fill="#FFFDF7"/>
+  <circle cx="256" cy="268" r="218" fill="url(#hase-glow)"/>
+
+  <!-- Meadow shadow & little daisies -->
+  <ellipse cx="256" cy="430" rx="146" ry="26" fill="#E4DCCE" opacity="0.6"/>
+  <path d="M124 422 Q118 400 112 394 M130 424 Q134 404 140 398 M378 424 Q384 404 390 398 M370 424 Q366 406 360 400"
+        stroke="#8BBF78" stroke-width="4" stroke-linecap="round" fill="none"/>
+  <g transform="translate(150,410)">
+    <circle cx="0" cy="-6" r="5" fill="#FFFFFF" stroke="#E0C8C8" stroke-width="1.5"/>
+    <circle cx="6" cy="0" r="5" fill="#FFFFFF" stroke="#E0C8C8" stroke-width="1.5"/>
+    <circle cx="0" cy="6" r="5" fill="#FFFFFF" stroke="#E0C8C8" stroke-width="1.5"/>
+    <circle cx="-6" cy="0" r="5" fill="#FFFFFF" stroke="#E0C8C8" stroke-width="1.5"/>
+    <circle cx="0" cy="0" r="4" fill="#FAD25E"/>
+  </g>
+  <g transform="translate(382,412) scale(0.85)">
+    <circle cx="0" cy="-6" r="5" fill="#FFFFFF" stroke="#E0C8C8" stroke-width="1.5"/>
+    <circle cx="6" cy="0" r="5" fill="#FFFFFF" stroke="#E0C8C8" stroke-width="1.5"/>
+    <circle cx="0" cy="6" r="5" fill="#FFFFFF" stroke="#E0C8C8" stroke-width="1.5"/>
+    <circle cx="-6" cy="0" r="5" fill="#FFFFFF" stroke="#E0C8C8" stroke-width="1.5"/>
+    <circle cx="0" cy="0" r="4" fill="#FAD25E"/>
+  </g>
+
+  <!-- Tall fluffy bunny ears -->
+  <!-- Left ear -->
+  <path d="M214 176 C188 118 166 54 198 44 C228 36 244 106 242 172 Z"
+        fill="url(#hase-fur)" stroke="#4A3F3A" stroke-width="5.5" stroke-linejoin="round"/>
+  <path d="M218 158 C198 114 186 70 202 64 C218 58 228 106 228 156 Z"
+        fill="url(#hase-ear-pink)"/>
+  <!-- Right ear (slightly tilted playfully) -->
+  <path d="M294 176 C318 118 348 58 318 46 C288 34 268 106 268 172 Z"
+        fill="url(#hase-fur)" stroke="#4A3F3A" stroke-width="5.5" stroke-linejoin="round"/>
+  <path d="M290 158 C308 114 326 74 312 66 C296 58 282 106 282 156 Z"
+        fill="url(#hase-ear-pink)"/>
+
+  <!-- Fluffy cotton puff tail peeking on side -->
+  <circle cx="332" cy="390" r="24" fill="url(#hase-fur)" stroke="#4A3F3A" stroke-width="5"/>
+
+  <!-- Big cute sitting hind feet -->
+  <ellipse cx="192" cy="410" rx="40" ry="22" fill="url(#hase-fur)" stroke="#4A3F3A" stroke-width="5.2"/>
+  <ellipse cx="316" cy="410" rx="40" ry="22" fill="url(#hase-fur)" stroke="#4A3F3A" stroke-width="5.2"/>
+  <ellipse cx="182" cy="412" rx="13" ry="9" fill="#F8C6D0" opacity="0.72"/>
+  <ellipse cx="326" cy="412" rx="13" ry="9" fill="#F8C6D0" opacity="0.72"/>
+
+  <!-- Plump fluffy white body -->
+  <path d="M174 282 C156 328 162 396 202 418 C228 428 284 428 310 418 C350 396 356 328 338 282 Z"
+        fill="url(#hase-fur)" stroke="#4A3F3A" stroke-width="5.5" stroke-linejoin="round"/>
+
+  <!-- Big fluffy round head -->
+  <ellipse cx="256" cy="224" rx="92" ry="78" fill="url(#hase-fur)" stroke="#4A3F3A" stroke-width="5.5"/>
+  <!-- Cute head fluff tuft -->
+  <path d="M240 152 Q256 132 272 152" fill="url(#hase-fur)" stroke="#4A3F3A" stroke-width="4.5" stroke-linecap="round"/>
+
+  <!-- Rosy cheeks -->
+  <ellipse cx="196" cy="242" rx="18" ry="11" fill="#F8A8B6" opacity="0.6"/>
+  <ellipse cx="316" cy="242" rx="18" ry="11" fill="#F8A8B6" opacity="0.6"/>
+
+  <!-- Big warm glossy eyes -->
+  <circle cx="220" cy="216" r="16.5" fill="#2E2522"/>
+  <circle cx="292" cy="216" r="16.5" fill="#2E2522"/>
+  <circle cx="214" cy="210" r="6" fill="#FFFFFF"/>
+  <circle cx="226" cy="222" r="2.5" fill="#FFFFFF"/>
+  <circle cx="286" cy="210" r="6" fill="#FFFFFF"/>
+  <circle cx="298" cy="222" r="2.5" fill="#FFFFFF"/>
+
+  <!-- Tiny pink heart nose & sweet bunny smile -->
+  <path d="M246 238 C246 232 266 232 266 238 C266 244 259 250 256 250 C253 250 246 244 246 238 Z"
+        fill="#F294A4" stroke="#4A3F3A" stroke-width="3.2" stroke-linejoin="round"/>
+  <path d="M256 250 L256 258 M256 258 Q246 268 236 260 M256 258 Q266 268 276 260"
+        stroke="#4A3F3A" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+  <!-- Cute tiny bunny whiskers -->
+  <path d="M188 242 L156 238 M188 252 L158 256 M324 242 L356 238 M324 252 L354 256"
+        stroke="#9A8B84" stroke-width="2.8" stroke-linecap="round"/>
+
+  <!-- Bright orange carrot with leafy green top held in paws -->
+  <g transform="rotate(-18 256 346)">
+    <!-- Leafy carrot greens -->
+    <path d="M256 300 C242 268 232 256 244 248 C254 252 256 274 256 294 Z"
+          fill="#6FC25B" stroke="#4A3F3A" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M256 300 C252 262 260 244 270 246 C278 256 268 276 256 296 Z"
+          fill="#85D16B" stroke="#4A3F3A" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M258 302 C272 276 286 262 294 272 C294 282 274 294 258 302 Z"
+          fill="#5EAE4C" stroke="#4A3F3A" stroke-width="4" stroke-linejoin="round"/>
+    <!-- Carrot body -->
+    <path d="M226 312 C226 294 286 294 286 312 L264 402 C260 416 252 416 248 402 Z"
+          fill="url(#carrot-grad)" stroke="#4A3F3A" stroke-width="4.8" stroke-linejoin="round"/>
+    <!-- Carrot texture lines -->
+    <path d="M236 328 L254 328 M256 348 L272 348 M244 368 L260 368"
+          stroke="#C24F14" stroke-width="3.2" stroke-linecap="round" opacity="0.65"/>
+  </g>
+
+  <!-- Soft rounded bunny paws hugging the carrot -->
+  <ellipse cx="212" cy="340" rx="24" ry="18" transform="rotate(-14 212 340)" fill="url(#hase-fur)" stroke="#4A3F3A" stroke-width="4.8"/>
+  <ellipse cx="298" cy="350" rx="24" ry="18" transform="rotate(14 298 350)" fill="url(#hase-fur)" stroke="#4A3F3A" stroke-width="4.8"/>
+</svg>

@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="sternGlow" cx="50%" cy="50%" r="52%">
+      <stop offset="0%" stop-color="#FFF09C" stop-opacity="0.88"/>
+      <stop offset="48%" stop-color="#FFF6C8" stop-opacity="0.5"/>
+      <stop offset="78%" stop-color="#FFFBE4" stop-opacity="0.2"/>
+      <stop offset="100%" stop-color="#FFFDF7" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="sternBody" cx="38%" cy="34%" r="68%">
+      <stop offset="0%" stop-color="#FFF6B3"/>
+      <stop offset="46%" stop-color="#FFD954"/>
+      <stop offset="100%" stop-color="#F2A933"/>
+    </radialGradient>
+    <radialGradient id="sternCheek" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#F79489" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#F79489" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="dotWarm" cx="40%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#FFF7BD"/>
+      <stop offset="100%" stop-color="#F8BF49"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Cream-white picture-book background -->
+  <rect width="512" height="512" fill="#FFFDF7"/>
+
+  <!-- Soft warm radiant halo -->
+  <circle cx="256" cy="256" r="228" fill="url(#sternGlow)"/>
+  <circle cx="256" cy="256" r="146" fill="#FFEC9E" opacity="0.28"/>
+
+  <!-- Little sparkle satellite rays & dots -->
+  <g fill="url(#dotWarm)">
+    <circle cx="102" cy="144" r="9"/>
+    <circle cx="412" cy="148" r="8"/>
+    <circle cx="416" cy="368" r="10"/>
+    <circle cx="96" cy="354" r="7.5"/>
+    <circle cx="146" cy="96" r="5" opacity="0.75"/>
+    <circle cx="364" cy="96" r="5.5" opacity="0.75"/>
+    <circle cx="256" cy="436" r="6" opacity="0.7"/>
+    <circle cx="76" cy="252" r="5.5" opacity="0.65"/>
+    <circle cx="436" cy="258" r="5.5" opacity="0.65"/>
+  </g>
+
+  <!-- Tiny diamond twinkle stars around the main star -->
+  <g fill="#FFE073" stroke="#4A3F3A" stroke-width="2.6" stroke-linejoin="round">
+    <path d="M126 306 L132 320 L146 326 L132 332 L126 346 L120 332 L106 326 L120 320 Z"/>
+    <path d="M388 188 L393 200 L405 205 L393 210 L388 222 L383 210 L371 205 L383 200 Z"/>
+    <path d="M256 64 L260 76 L272 80 L260 84 L256 96 L252 84 L240 80 L252 76 Z"/>
+  </g>
+
+  <!-- Plump cheerful rounded five-pointed star -->
+  <path d="M256 106
+           C268 106, 288 168, 304 182
+           C318 194, 386 190, 396 206
+           C406 222, 352 266, 344 282
+           C336 300, 360 364, 344 378
+           C328 392, 276 350, 256 350
+           C236 350, 184 392, 168 378
+           C152 364, 176 300, 168 282
+           C160 266, 106 222, 116 206
+           C126 190, 194 194, 208 182
+           C224 168, 244 106, 256 106 Z"
+        fill="url(#sternBody)" stroke="#4A3F3A" stroke-width="5.8" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Soft creamy sunlit highlights along upper star points -->
+  <path d="M242 132 C232 154, 224 176, 212 188" fill="none" stroke="#FFF9D2" stroke-width="9" stroke-linecap="round" opacity="0.72"/>
+  <path d="M136 212 C154 206, 178 206, 196 206" fill="none" stroke="#FFF9D2" stroke-width="8" stroke-linecap="round" opacity="0.65"/>
+  <ellipse cx="256" cy="206" rx="18" ry="10" fill="#FFF8CC" opacity="0.45"/>
+
+  <!-- Subtle warm lower shading -->
+  <path d="M188 354 C216 334, 296 334, 324 354" fill="none" stroke="#E29128" stroke-width="7" stroke-linecap="round" opacity="0.28"/>
+
+  <!-- Rosy watercolor cheeks -->
+  <ellipse cx="206" cy="274" rx="17" ry="11.5" fill="url(#sternCheek)"/>
+  <ellipse cx="306" cy="274" rx="17" ry="11.5" fill="url(#sternCheek)"/>
+
+  <!-- Cheerful friendly eyes with sparkles -->
+  <g fill="#4A3F3A">
+    <ellipse cx="228" cy="252" rx="7.5" ry="9.5"/>
+    <ellipse cx="284" cy="252" rx="7.5" ry="9.5"/>
+  </g>
+  <circle cx="230.5" cy="248.5" r="2.6" fill="#FFFDF7"/>
+  <circle cx="286.5" cy="248.5" r="2.6" fill="#FFFDF7"/>
+
+  <!-- Tiny warm happy smile -->
+  <path d="M236 276 C246 292, 266 292, 276 276" fill="none" stroke="#4A3F3A" stroke-width="5" stroke-linecap="round"/>
+</svg>

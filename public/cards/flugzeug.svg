@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="bg-glow" cx="50%" cy="46%" r="54%">
+      <stop offset="0%" stop-color="#DCF2FF"/>
+      <stop offset="68%" stop-color="#F6FAFC"/>
+      <stop offset="100%" stop-color="#FFFDF7"/>
+    </radialGradient>
+    <linearGradient id="plane-blue" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#84D0FC"/>
+      <stop offset="52%" stop-color="#4AA2E3"/>
+      <stop offset="100%" stop-color="#2E7EC2"/>
+    </linearGradient>
+    <linearGradient id="plane-yellow" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFF08C"/>
+      <stop offset="60%" stop-color="#FBD046"/>
+      <stop offset="100%" stop-color="#E2A924"/>
+    </linearGradient>
+    <linearGradient id="cockpit-glass" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E6FAFF"/>
+      <stop offset="100%" stop-color="#9BE0FC"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Cream-white sky storybook background -->
+  <rect width="512" height="512" fill="#FFFDF7"/>
+  <circle cx="256" cy="256" r="224" fill="url(#bg-glow)"/>
+
+  <!-- Background fluffy white clouds -->
+  <g fill="#FFFFFF" stroke="#4A3F3A" stroke-width="5" stroke-linejoin="round" opacity="0.96">
+    <!-- Top-left cloud -->
+    <path d="M56 156 C44 156 38 144 46 134 C46 116 66 106 82 114 C94 98 124 102 132 122 C148 124 152 146 138 156 Z"/>
+    <!-- Bottom-right big cloud -->
+    <path d="M312 396 C296 396 288 380 298 368 C298 346 322 334 344 344 C360 320 400 324 412 350 C432 352 438 380 420 394 Z"/>
+    <!-- Little trailing cloud puff bottom-left -->
+    <path d="M74 374 C64 374 60 362 68 354 C70 340 88 334 100 342 C112 334 132 344 130 360 C138 366 134 374 124 374 Z"/>
+  </g>
+  <!-- Soft pastel blue cloud undersides -->
+  <path d="M58 149 L132 149" stroke="#D8EEF9" stroke-width="6" stroke-linecap="round"/>
+  <path d="M314 388 L412 388" stroke="#D8EEF9" stroke-width="7" stroke-linecap="round"/>
+
+  <!-- Playful looping dotted sky trail behind tail -->
+  <path d="M58 312 Q96 326 118 296" fill="none" stroke="#9FCDE8" stroke-width="5" stroke-linecap="round" stroke-dasharray="10 12"/>
+
+  <!-- Chubby blue-and-yellow propeller airplane flying slightly upward-right -->
+  <g transform="rotate(-12 256 250)">
+    <!-- Back top wing behind cockpit -->
+    <path d="M224 218 L278 134 C290 118 320 120 326 142 L310 218 Z"
+          fill="#F5C438" stroke="#4A3F3A" stroke-width="6.5" stroke-linejoin="round"/>
+
+    <!-- Vertical tail fin -->
+    <path d="M126 244 L104 166 C100 150 120 144 136 154 L176 226 Z"
+          fill="url(#plane-yellow)" stroke="#4A3F3A" stroke-width="7" stroke-linejoin="round"/>
+    <!-- Tail fin red accent stripe -->
+    <path d="M114 196 L154 196" stroke="#EE5B61" stroke-width="10" stroke-linecap="round"/>
+
+    <!-- Horizontal mini tail wing -->
+    <ellipse cx="122" cy="248" rx="34" ry="12" fill="#4AA2E3" stroke="#4A3F3A" stroke-width="5.5"/>
+
+    <!-- Little landing gear wheel tucked underneath -->
+    <line x1="252" y1="306" x2="256" y2="338" stroke="#4A3F3A" stroke-width="6.5" stroke-linecap="round"/>
+    <circle cx="256" cy="346" r="18" fill="#4F5864" stroke="#4A3F3A" stroke-width="5.5"/>
+    <circle cx="256" cy="346" r="7" fill="#FFD154" stroke="#4A3F3A" stroke-width="3.5"/>
+
+    <!-- Chubby rounded main airplane fuselage -->
+    <path d="M106 248 C112 214 186 202 276 202 C356 202 406 220 406 260 C406 298 356 314 276 314 C186 314 114 294 106 248 Z"
+          fill="url(#plane-blue)" stroke="#4A3F3A" stroke-width="7.5" stroke-linejoin="round"/>
+
+    <!-- Sunny yellow belly stripe along fuselage -->
+    <path d="M126 276 C178 294 282 296 392 280 C376 304 334 314 276 314 C194 314 140 298 126 276 Z"
+          fill="url(#plane-yellow)" stroke="#4A3F3A" stroke-width="5" stroke-linejoin="round"/>
+
+    <!-- Glossy white sky highlight along upper fuselage -->
+    <path d="M178 220 Q268 206 350 220" fill="none" stroke="#C5EAFF" stroke-width="10" stroke-linecap="round" opacity="0.65"/>
+
+    <!-- Cozy rounded cockpit dome & passenger portholes -->
+    <path d="M236 206 C244 172 286 168 312 182 C328 190 334 202 336 212 C304 204 266 204 236 206 Z"
+          fill="url(#cockpit-glass)" stroke="#4A3F3A" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M258 194 L276 178" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" opacity="0.8"/>
+
+    <!-- Two cheerful round passenger windows -->
+    <circle cx="204" cy="248" r="14" fill="url(#cockpit-glass)" stroke="#4A3F3A" stroke-width="5"/>
+    <circle cx="199" cy="243" r="4" fill="#FFFFFF" opacity="0.85"/>
+    <circle cx="242" cy="248" r="14" fill="url(#cockpit-glass)" stroke="#4A3F3A" stroke-width="5"/>
+    <circle cx="237" cy="243" r="4" fill="#FFFFFF" opacity="0.85"/>
+
+    <!-- Foreground plump yellow wing -->
+    <path d="M214 274 L318 266 L296 336 C288 358 256 364 242 346 L204 294 C198 286 204 275 214 274 Z"
+          fill="url(#plane-yellow)" stroke="#4A3F3A" stroke-width="7" stroke-linejoin="round"/>
+    <!-- Red rounded wing tip stripe -->
+    <path d="M232 326 C248 336 276 334 294 324" fill="none" stroke="#EE5B61" stroke-width="10" stroke-linecap="round"/>
+
+    <!-- Cute red nose spinner cone -->
+    <path d="M388 232 C416 236 426 248 426 260 C426 272 416 284 388 288 Z"
+          fill="#EE5B61" stroke="#4A3F3A" stroke-width="6.5" stroke-linejoin="round"/>
+
+    <!-- Spinning propeller blades + joyful motion blur ring -->
+    <ellipse cx="424" cy="260" rx="16" ry="74" fill="#FFFFFF" opacity="0.45" stroke="#4A3F3A" stroke-width="3" stroke-dasharray="14 10"/>
+    <path d="M416 242 C412 204 422 182 430 184 C438 186 436 218 428 248 Z"
+          fill="#EBF2F7" stroke="#4A3F3A" stroke-width="5.5" stroke-linejoin="round"/>
+    <path d="M418 274 C414 304 422 336 430 334 C438 332 436 300 428 270 Z"
+          fill="#EBF2F7" stroke="#4A3F3A" stroke-width="5.5" stroke-linejoin="round"/>
+    <!-- Nose hub cap -->
+    <circle cx="422" cy="260" r="14" fill="#FFD154" stroke="#4A3F3A" stroke-width="5.5"/>
+    <circle cx="418" cy="255" r="4" fill="#FFFFFF" opacity="0.85"/>
+  </g>
+</svg>

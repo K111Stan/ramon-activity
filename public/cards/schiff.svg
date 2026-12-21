@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="bg-glow" cx="50%" cy="46%" r="54%">
+      <stop offset="0%" stop-color="#E2F5FC"/>
+      <stop offset="68%" stop-color="#FBF8EE"/>
+      <stop offset="100%" stop-color="#FFFDF7"/>
+    </radialGradient>
+    <linearGradient id="hull-wood" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#D9985A"/>
+      <stop offset="55%" stop-color="#B9753E"/>
+      <stop offset="100%" stop-color="#8C5226"/>
+    </linearGradient>
+    <linearGradient id="sail-cream" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFDF5"/>
+      <stop offset="100%" stop-color="#F6EBD4"/>
+    </linearGradient>
+    <linearGradient id="wave-back" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#86D0F7"/>
+      <stop offset="100%" stop-color="#4FA4E3"/>
+    </linearGradient>
+    <linearGradient id="wave-front" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#5EB6EC"/>
+      <stop offset="100%" stop-color="#3585C9"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Cream-white storybook background -->
+  <rect width="512" height="512" fill="#FFFDF7"/>
+  <circle cx="256" cy="256" r="224" fill="url(#bg-glow)"/>
+
+  <!-- Cheerful warm little sun peeking top-left -->
+  <g stroke="#4A3F3A" stroke-width="4" stroke-linecap="round">
+    <circle cx="112" cy="116" r="28" fill="#FFE066"/>
+    <line x1="112" y1="74" x2="112" y2="62"/>
+    <line x1="70" y1="116" x2="58" y2="116"/>
+    <line x1="82" y1="86" x2="73" y2="77"/>
+    <line x1="142" y1="86" x2="151" y2="77"/>
+    <line x1="154" y1="116" x2="166" y2="116"/>
+  </g>
+  <!-- Cute tiny distant seagull shapes -->
+  <path d="M366 116 Q378 104 390 116 Q402 104 414 116" fill="none" stroke="#4A3F3A" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.72"/>
+  <path d="M412 146 Q420 138 428 146 Q436 138 444 146" fill="none" stroke="#4A3F3A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity="0.62"/>
+
+  <!-- Back layered blue ocean wave -->
+  <path d="M48 362 Q96 336 144 362 T240 362 T336 362 T432 362 Q456 350 468 364 C462 414 380 448 256 448 C132 448 54 414 48 362 Z"
+        fill="url(#wave-back)" stroke="#4A3F3A" stroke-width="6" stroke-linejoin="round"/>
+
+  <!-- Charming tilted wooden sailboat bobbing gently on waves -->
+  <g transform="rotate(-3 256 264)">
+    <!-- Tall wooden mast -->
+    <rect x="246" y="76" width="16" height="248" rx="8" fill="#A66B3B" stroke="#4A3F3A" stroke-width="6.5"/>
+
+    <!-- Cheerful sunny yellow pennant flag fluttering at mast top -->
+    <path d="M254 80 L194 98 L254 118 Z" fill="#FFD154" stroke="#4A3F3A" stroke-width="5.5" stroke-linejoin="round"/>
+
+    <!-- Coral-and-cream striped main big sail (right side) -->
+    <clipPath id="clip-main-sail">
+      <path d="M262 110 C342 152 384 226 392 292 L262 292 Z"/>
+    </clipPath>
+    <g clip-path="url(#clip-main-sail)">
+      <rect x="256" y="106" width="144" height="192" fill="url(#sail-cream)"/>
+      <!-- Coral horizontal stripes -->
+      <rect x="256" y="142" width="144" height="32" fill="#F2726B"/>
+      <rect x="256" y="206" width="144" height="32" fill="#F2726B"/>
+      <rect x="256" y="266" width="144" height="32" fill="#F2726B"/>
+      <!-- Soft billowing shadow near mast -->
+      <path d="M262 110 Q294 200 262 292 L284 292 Q314 200 274 116 Z" fill="#B58D78" opacity="0.18"/>
+    </g>
+    <path d="M262 110 C342 152 384 226 392 292 L262 292 Z" fill="none" stroke="#4A3F3A" stroke-width="7" stroke-linejoin="round"/>
+
+    <!-- Smaller playful jib sail (left side) -->
+    <path d="M242 134 C180 184 134 236 118 292 L242 292 Z"
+          fill="#FFFDF5" stroke="#4A3F3A" stroke-width="7" stroke-linejoin="round"/>
+    <!-- Sunny coral accent stripe on jib sail -->
+    <path d="M168 236 L242 236 L242 262 L144 262 Z" fill="#F2726B" stroke="#4A3F3A" stroke-width="4" opacity="0.92"/>
+    <path d="M242 134 C180 184 134 236 118 292 L242 292 Z" fill="none" stroke="#4A3F3A" stroke-width="7" stroke-linejoin="round"/>
+
+    <!-- Horizontal wooden boom bar -->
+    <rect x="242" y="286" width="160" height="14" rx="7" fill="#A66B3B" stroke="#4A3F3A" stroke-width="5.5"/>
+
+    <!-- Plump curved wooden boat hull -->
+    <path d="M84 316 C140 326 372 326 428 316 C406 378 354 404 256 404 C158 404 106 378 84 316 Z"
+          fill="url(#hull-wood)" stroke="#4A3F3A" stroke-width="7.5" stroke-linejoin="round"/>
+    <!-- Cream-white decorative hull stripe -->
+    <path d="M98 338 Q256 350 414 338" fill="none" stroke="#FFF4D8" stroke-width="9" stroke-linecap="round" opacity="0.88"/>
+    <!-- Little plank seam line -->
+    <path d="M126 368 Q256 380 386 368" fill="none" stroke="#6E3D1C" stroke-width="4" stroke-linecap="round" opacity="0.5"/>
+
+    <!-- Cute brass porthole windows on hull -->
+    <g stroke="#4A3F3A" stroke-width="5">
+      <circle cx="192" cy="356" r="13" fill="#B6ECFF"/>
+      <circle cx="256" cy="360" r="13" fill="#B6ECFF"/>
+      <circle cx="320" cy="356" r="13" fill="#B6ECFF"/>
+    </g>
+    <g fill="#FFFFFF" opacity="0.85">
+      <circle cx="188" cy="352" r="4"/>
+      <circle cx="252" cy="356" r="4"/>
+      <circle cx="316" cy="352" r="4"/>
+    </g>
+  </g>
+
+  <!-- Foreground gentle layered blue ocean wave hugging the boat bottom -->
+  <path d="M40 388 Q88 360 136 388 T232 388 T328 388 T424 388 Q452 374 472 388 C452 436 372 464 256 464 C140 464 60 436 40 388 Z"
+        fill="url(#wave-front)" stroke="#4A3F3A" stroke-width="6.5" stroke-linejoin="round"/>
+  <!-- Cute crisp white foam highlight ripples -->
+  <g fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" opacity="0.8">
+    <path d="M98 408 Q128 398 158 408"/>
+    <path d="M222 420 Q256 410 290 420"/>
+    <path d="M350 406 Q380 396 410 406"/>
+  </g>
+</svg>

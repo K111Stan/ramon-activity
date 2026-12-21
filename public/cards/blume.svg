@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="blumeBg" cx="50%" cy="46%" r="52%">
+      <stop offset="0%" stop-color="#FFEAF0" stop-opacity="0.7"/>
+      <stop offset="60%" stop-color="#FFF7E8" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#FFFDF7" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="blumeShadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#B9C7A7" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#B9C7A7" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="petalGrad" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#FFD1DC"/>
+      <stop offset="55%" stop-color="#FF9EB5"/>
+      <stop offset="100%" stop-color="#EC7090"/>
+    </linearGradient>
+    <linearGradient id="petalCoral" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#FFC4BA"/>
+      <stop offset="55%" stop-color="#FA968A"/>
+      <stop offset="100%" stop-color="#E46F6B"/>
+    </linearGradient>
+    <radialGradient id="centerGrad" cx="38%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#FFF29D"/>
+      <stop offset="50%" stop-color="#FFD651"/>
+      <stop offset="100%" stop-color="#F2AA34"/>
+    </radialGradient>
+    <linearGradient id="leafGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#A7DC7E"/>
+      <stop offset="100%" stop-color="#5BA850"/>
+    </linearGradient>
+    <linearGradient id="stemGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#6CB55C"/>
+      <stop offset="55%" stop-color="#85CA6E"/>
+      <stop offset="100%" stop-color="#589B4D"/>
+    </linearGradient>
+    <radialGradient id="blumeCheek" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#F48A7E" stop-opacity="0.78"/>
+      <stop offset="100%" stop-color="#F48A7E" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Cream-white picture-book background -->
+  <rect width="512" height="512" fill="#FFFDF7"/>
+  <circle cx="256" cy="228" r="222" fill="url(#blumeBg)"/>
+
+  <!-- Little ground shadow & grass tuft -->
+  <ellipse cx="262" cy="442" rx="92" ry="18" fill="url(#blumeShadow)"/>
+
+  <!-- Floating pollen sparkles -->
+  <circle cx="106" cy="146" r="4.5" fill="#F9CE60" opacity="0.65"/>
+  <circle cx="408" cy="132" r="5" fill="#FF9EB5" opacity="0.6"/>
+  <circle cx="418" cy="252" r="3.5" fill="#A7DC7E" opacity="0.65"/>
+  <circle cx="96" cy="264" r="3.8" fill="#F9CE60" opacity="0.55"/>
+
+  <!-- Gently curved green stem -->
+  <path d="M256 266 C264 328, 260 388, 250 438 C248 446, 262 448, 264 440 C276 388, 280 328, 272 266 Z"
+        fill="url(#stemGrad)" stroke="#4A3F3A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Left rounded leaf -->
+  <g transform="translate(260, 366)">
+    <path d="M-2 6 C-34 -18, -96 -26, -118 -6 C-102 32, -52 44, -2 18 Z"
+          fill="url(#leafGrad)" stroke="#4A3F3A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M-8 10 C-38 0, -70 -2, -98 -2" fill="none" stroke="#46813E" stroke-width="3.2" stroke-linecap="round" opacity="0.65"/>
+    <path d="M-42 6 C-48 16, -54 22, -62 24" fill="none" stroke="#46813E" stroke-width="2.4" stroke-linecap="round" opacity="0.5"/>
+    <path d="M-66 -4 C-68 -10, -74 -13, -82 -12" fill="none" stroke="#C5ED9F" stroke-width="4" stroke-linecap="round" opacity="0.7"/>
+  </g>
+
+  <!-- Right rounded leaf -->
+  <g transform="translate(268, 344)">
+    <path d="M2 8 C34 -22, 92 -34, 114 -14 C100 28, 48 40, 2 18 Z"
+          fill="url(#leafGrad)" stroke="#4A3F3A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M8 10 C38 -2, 68 -6, 94 -8" fill="none" stroke="#46813E" stroke-width="3.2" stroke-linecap="round" opacity="0.65"/>
+    <path d="M40 2 C48 12, 54 18, 62 20" fill="none" stroke="#46813E" stroke-width="2.4" stroke-linecap="round" opacity="0.5"/>
+    <path d="M58 -10 C66 -15, 76 -16, 86 -14" fill="none" stroke="#C5ED9F" stroke-width="4" stroke-linecap="round" opacity="0.7"/>
+  </g>
+
+  <!-- Tiny grass blades at base -->
+  <path d="M248 442 C240 426, 232 418, 224 416" fill="none" stroke="#62AB55" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M266 442 C276 426, 286 418, 294 418" fill="none" stroke="#62AB55" stroke-width="4.5" stroke-linecap="round"/>
+
+  <!-- Blooming daisy petals (8 plump alternating pink & coral petals) -->
+  <g transform="translate(256, 206)" stroke="#4A3F3A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M0 -42 C-42 -58, -46 -136, 0 -138 C46 -136, 42 -58, 0 -42 Z" fill="url(#petalGrad)" transform="rotate(0)"/>
+    <path d="M0 -42 C-42 -58, -46 -136, 0 -138 C46 -136, 42 -58, 0 -42 Z" fill="url(#petalCoral)" transform="rotate(45)"/>
+    <path d="M0 -42 C-42 -58, -46 -136, 0 -138 C46 -136, 42 -58, 0 -42 Z" fill="url(#petalGrad)" transform="rotate(90)"/>
+    <path d="M0 -42 C-42 -58, -46 -136, 0 -138 C46 -136, 42 -58, 0 -42 Z" fill="url(#petalCoral)" transform="rotate(135)"/>
+    <path d="M0 -42 C-42 -58, -46 -136, 0 -138 C46 -136, 42 -58, 0 -42 Z" fill="url(#petalGrad)" transform="rotate(180)"/>
+    <path d="M0 -42 C-42 -58, -46 -136, 0 -138 C46 -136, 42 -58, 0 -42 Z" fill="url(#petalCoral)" transform="rotate(225)"/>
+    <path d="M0 -42 C-42 -58, -46 -136, 0 -138 C46 -136, 42 -58, 0 -42 Z" fill="url(#petalGrad)" transform="rotate(270)"/>
+    <path d="M0 -42 C-42 -58, -46 -136, 0 -138 C46 -136, 42 -58, 0 -42 Z" fill="url(#petalCoral)" transform="rotate(315)"/>
+
+    <!-- Soft inner petal highlights -->
+    <ellipse cx="0" cy="-102" rx="12" ry="18" fill="#FFE8EE" stroke="none" opacity="0.55" transform="rotate(0)"/>
+    <ellipse cx="0" cy="-102" rx="12" ry="18" fill="#FFE8EE" stroke="none" opacity="0.5" transform="rotate(90)"/>
+    <ellipse cx="0" cy="-102" rx="12" ry="18" fill="#FFE6E0" stroke="none" opacity="0.45" transform="rotate(315)"/>
+    <ellipse cx="0" cy="-102" rx="12" ry="18" fill="#FFE6E0" stroke="none" opacity="0.45" transform="rotate(45)"/>
+  </g>
+
+  <!-- Sunny yellow smiling center -->
+  <circle cx="256" cy="206" r="62" fill="url(#centerGrad)" stroke="#4A3F3A" stroke-width="5.2"/>
+  <path d="M214 184 C222 164, 240 154, 260 154" fill="none" stroke="#FFF9C8" stroke-width="9" stroke-linecap="round" opacity="0.72"/>
+
+  <!-- Rosy cheeks -->
+  <ellipse cx="222" cy="218" rx="13" ry="9" fill="url(#blumeCheek)"/>
+  <ellipse cx="290" cy="218" rx="13" ry="9" fill="url(#blumeCheek)"/>
+
+  <!-- Happy eyes with highlights -->
+  <g fill="#4A3F3A">
+    <ellipse cx="236" cy="198" rx="6" ry="7.5"/>
+    <ellipse cx="276" cy="198" rx="6" ry="7.5"/>
+  </g>
+  <circle cx="238" cy="195" r="2.2" fill="#FFFDF7"/>
+  <circle cx="278" cy="195" r="2.2" fill="#FFFDF7"/>
+
+  <!-- Sweet smiling mouth -->
+  <path d="M238 220 C246 234, 266 234, 274 220" fill="none" stroke="#4A3F3A" stroke-width="4.5" stroke-linecap="round"/>
+</svg>

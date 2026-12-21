@@ -1,0 +1,178 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="bgGlow" cx="50%" cy="42%" r="54%">
+      <stop offset="0%" stop-color="#E7F7FD"/>
+      <stop offset="68%" stop-color="#F6FBF7"/>
+      <stop offset="100%" stop-color="#FFFDF7"/>
+    </radialGradient>
+    <linearGradient id="waterBack" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#8FD8F4"/>
+      <stop offset="100%" stop-color="#4AAFD9"/>
+    </linearGradient>
+    <linearGradient id="waterFront" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#6CC9EE" stop-opacity="0.92"/>
+      <stop offset="100%" stop-color="#3898C9" stop-opacity="0.96"/>
+    </linearGradient>
+    <radialGradient id="skin" cx="42%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#FFE4CA"/>
+      <stop offset="70%" stop-color="#F9C9A2"/>
+      <stop offset="100%" stop-color="#EDAE85"/>
+    </radialGradient>
+    <radialGradient id="hair" cx="40%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#B97B4C"/>
+      <stop offset="65%" stop-color="#965D36"/>
+      <stop offset="100%" stop-color="#764626"/>
+    </radialGradient>
+    <linearGradient id="floatie" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFBE6B"/>
+      <stop offset="55%" stop-color="#FF8C42"/>
+      <stop offset="100%" stop-color="#E8662B"/>
+    </linearGradient>
+    <linearGradient id="swimsuit" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#7ED9A4"/>
+      <stop offset="100%" stop-color="#47B57C"/>
+    </linearGradient>
+    <radialGradient id="cheek" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#F68E8B" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#F68E8B" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="goggleGlass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#E6FAFF" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#8FD8F4" stop-opacity="0.25"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Cream-white background -->
+  <rect width="512" height="512" fill="#FFFDF7"/>
+  <circle cx="256" cy="252" r="218" fill="url(#bgGlow)"/>
+
+  <!-- Cheerful sunlit bubbles/sparkles in sky -->
+  <circle cx="102" cy="136" r="14" fill="#BFEBFB" stroke="#4A3F3A" stroke-width="3" opacity="0.85"/>
+  <circle cx="97" cy="131" r="4" fill="#FFFFFF"/>
+  <circle cx="408" cy="128" r="11" fill="#BFEBFB" stroke="#4A3F3A" stroke-width="2.5" opacity="0.85"/>
+  <circle cx="404" cy="124" r="3" fill="#FFFFFF"/>
+  <circle cx="382" cy="96" r="6" fill="#FFD97D"/>
+  <circle cx="136" cy="98" r="5" fill="#FFD97D"/>
+
+  <!-- Back water pool shape -->
+  <ellipse cx="256" cy="346" rx="204" ry="86" fill="url(#waterBack)" stroke="#4A3F3A" stroke-width="5"/>
+  <ellipse cx="256" cy="322" rx="184" ry="52" fill="#B9EAFB" opacity="0.55"/>
+
+  <!-- Soft wavy splash behind child -->
+  <path d="M98 296 C88 262, 108 242, 126 266 C132 276, 134 290, 128 302" fill="#C9EFFC" stroke="#4A3F3A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M416 294 C428 258, 404 238, 386 264 C380 274, 378 288, 384 300" fill="#C9EFFC" stroke="#4A3F3A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Kicking water spray droplets -->
+  <path d="M78 250 C70 232, 86 218, 92 238 C95 246, 86 254, 78 250 Z" fill="#9EE1F8" stroke="#4A3F3A" stroke-width="3.5"/>
+  <path d="M434 246 C444 228, 426 214, 420 234 C417 242, 426 250, 434 246 Z" fill="#9EE1F8" stroke="#4A3F3A" stroke-width="3.5"/>
+  <circle cx="64" cy="284" r="6" fill="#A9E5FA" stroke="#4A3F3A" stroke-width="3"/>
+  <circle cx="448" cy="280" r="6" fill="#A9E5FA" stroke="#4A3F3A" stroke-width="3"/>
+
+  <!-- Child torso in water -->
+  <path d="M188 332 C192 286, 212 272, 256 272 C300 272, 320 286, 324 332 Z" fill="url(#swimsuit)" stroke="#4A3F3A" stroke-width="5" stroke-linejoin="round"/>
+  <!-- Cute stripes on swimsuit -->
+  <path d="M196 306 Q256 318 316 306" fill="none" stroke="#FFFDF7" stroke-width="7" stroke-linecap="round" opacity="0.75"/>
+  <path d="M192 325 Q256 336 320 325" fill="none" stroke="#FFD97D" stroke-width="6" stroke-linecap="round" opacity="0.85"/>
+
+  <!-- Left arm reaching playfully out -->
+  <path d="M196 292 C164 282, 134 260, 126 238 C120 222, 136 212, 148 224 C162 240, 182 256, 206 266" fill="url(#skin)" stroke="#4A3F3A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Left hand fingers -->
+  <circle cx="128" cy="224" r="14" fill="url(#skin)" stroke="#4A3F3A" stroke-width="4.5"/>
+  <path d="M119 218 C114 210, 122 206, 126 214" fill="url(#skin)" stroke="#4A3F3A" stroke-width="3.5" stroke-linecap="round"/>
+
+  <!-- Left orange inflatable armband / floatie -->
+  <g transform="translate(174 264) rotate(-26)">
+    <rect x="-24" y="-26" width="48" height="52" rx="18" fill="url(#floatie)" stroke="#4A3F3A" stroke-width="4.5"/>
+    <path d="M-12 -18 Q-4 -20 4 -18" fill="none" stroke="#FFE4B5" stroke-width="4" stroke-linecap="round"/>
+    <ellipse cx="0" cy="-2" rx="10" ry="6" fill="#FF7030" opacity="0.4"/>
+    <circle cx="0" cy="14" r="4" fill="#FFE0A3" stroke="#4A3F3A" stroke-width="2.5"/>
+  </g>
+
+  <!-- Right arm reaching playfully out -->
+  <path d="M316 292 C348 282, 378 260, 386 238 C392 222, 376 212, 364 224 C350 240, 330 256, 306 266" fill="url(#skin)" stroke="#4A3F3A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Right hand -->
+  <circle cx="384" cy="224" r="14" fill="url(#skin)" stroke="#4A3F3A" stroke-width="4.5"/>
+  <path d="M393 218 C398 210, 390 206, 386 214" fill="url(#skin)" stroke="#4A3F3A" stroke-width="3.5" stroke-linecap="round"/>
+
+  <!-- Right orange inflatable armband / floatie -->
+  <g transform="translate(338 264) rotate(26)">
+    <rect x="-24" y="-26" width="48" height="52" rx="18" fill="url(#floatie)" stroke="#4A3F3A" stroke-width="4.5"/>
+    <path d="M-12 -18 Q-4 -20 4 -18" fill="none" stroke="#FFE4B5" stroke-width="4" stroke-linecap="round"/>
+    <ellipse cx="0" cy="-2" rx="10" ry="6" fill="#FF7030" opacity="0.4"/>
+    <circle cx="0" cy="14" r="4" fill="#FFE0A3" stroke="#4A3F3A" stroke-width="2.5"/>
+  </g>
+
+  <!-- Neck -->
+  <rect x="238" y="250" width="36" height="30" rx="14" fill="url(#skin)" stroke="#4A3F3A" stroke-width="4.5"/>
+
+  <!-- Ears -->
+  <circle cx="176" cy="196" r="18" fill="url(#skin)" stroke="#4A3F3A" stroke-width="4.5"/>
+  <circle cx="178" cy="197" r="8" fill="#F2AE91" opacity="0.65"/>
+  <circle cx="336" cy="196" r="18" fill="url(#skin)" stroke="#4A3F3A" stroke-width="4.5"/>
+  <circle cx="334" cy="197" r="8" fill="#F2AE91" opacity="0.65"/>
+
+  <!-- Head -->
+  <circle cx="256" cy="190" r="82" fill="url(#skin)" stroke="#4A3F3A" stroke-width="5"/>
+
+  <!-- Hair (fluffy storybook curls) -->
+  <path d="M174 188 C168 136, 200 98, 256 98 C312 98, 344 136, 338 188 C326 164, 306 146, 274 148 C258 148, 240 132, 224 148 C206 150, 186 166, 174 188 Z" fill="url(#hair)" stroke="#4A3F3A" stroke-width="5" stroke-linejoin="round"/>
+  <!-- Cute hair tuft on top -->
+  <path d="M242 102 C238 82, 260 76, 268 96 C276 82, 294 90, 282 106" fill="url(#hair)" stroke="#4A3F3A" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M206 122 Q232 108 260 112" fill="none" stroke="#CC9264" stroke-width="4" stroke-linecap="round" opacity="0.7"/>
+
+  <!-- Swimming goggles resting on forehead -->
+  <path d="M180 156 Q256 140 332 156" fill="none" stroke="#48B2DE" stroke-width="10" stroke-linecap="round"/>
+  <path d="M180 156 Q256 140 332 156" fill="none" stroke="#4A3F3A" stroke-width="4" stroke-linecap="round" opacity="0.5"/>
+  <rect x="200" y="132" width="46" height="30" rx="14" fill="url(#goggleGlass)" stroke="#4A3F3A" stroke-width="4"/>
+  <rect x="266" y="132" width="46" height="30" rx="14" fill="url(#goggleGlass)" stroke="#4A3F3A" stroke-width="4"/>
+  <rect x="205" y="136" width="36" height="22" rx="10" fill="none" stroke="#5EC8EE" stroke-width="4"/>
+  <rect x="271" y="136" width="36" height="22" rx="10" fill="none" stroke="#5EC8EE" stroke-width="4"/>
+  <line x1="246" y1="147" x2="266" y2="147" stroke="#5EC8EE" stroke-width="6" stroke-linecap="round"/>
+  <line x1="246" y1="147" x2="266" y2="147" stroke="#4A3F3A" stroke-width="3" stroke-linecap="round"/>
+  <path d="M210 140 L220 140" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" opacity="0.85"/>
+  <path d="M276 140 L286 140" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" opacity="0.85"/>
+
+  <!-- Cute rosy cheeks -->
+  <ellipse cx="204" cy="214" rx="19" ry="12" fill="url(#cheek)"/>
+  <ellipse cx="308" cy="214" rx="19" ry="12" fill="url(#cheek)"/>
+
+  <!-- Happy shining eyes -->
+  <ellipse cx="222" cy="196" rx="9" ry="10.5" fill="#4A3F3A"/>
+  <circle cx="219" cy="192" r="3.5" fill="#FFFFFF"/>
+  <circle cx="225" cy="200" r="1.6" fill="#FFFFFF"/>
+  <ellipse cx="290" cy="196" rx="9" ry="10.5" fill="#4A3F3A"/>
+  <circle cx="287" cy="192" r="3.5" fill="#FFFFFF"/>
+  <circle cx="293" cy="200" r="1.6" fill="#FFFFFF"/>
+
+  <!-- Happy eyebrows -->
+  <path d="M210 177 Q222 170 234 176" fill="none" stroke="#4A3F3A" stroke-width="3.8" stroke-linecap="round"/>
+  <path d="M278 176 Q290 170 302 177" fill="none" stroke="#4A3F3A" stroke-width="3.8" stroke-linecap="round"/>
+
+  <!-- Little button nose -->
+  <path d="M250 208 Q256 214 262 208" fill="none" stroke="#D18E6A" stroke-width="3.5" stroke-linecap="round"/>
+
+  <!-- Big joyful grin -->
+  <path d="M232 222 C240 248, 272 248, 280 222 Z" fill="#F07C78" stroke="#4A3F3A" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M238 223 L274 223 C272 230, 240 230, 238 223 Z" fill="#FFFFFF"/>
+  <ellipse cx="256" cy="236" rx="11" ry="6" fill="#FFABA6"/>
+
+  <!-- Foreground water wave overlapping chest -->
+  <path d="M58 342 C96 314, 134 318, 174 338 C210 356, 234 320, 266 334 C298 348, 326 320, 368 336 C404 350, 434 322, 456 342 C452 406, 370 434, 256 434 C142 434, 62 406, 58 342 Z" fill="url(#waterFront)" stroke="#4A3F3A" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Sparkling white foam curls & highlights on water -->
+  <path d="M98 344 Q128 328 158 342" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" opacity="0.85"/>
+  <path d="M212 354 Q248 336 278 352" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" opacity="0.85"/>
+  <path d="M332 344 Q366 330 400 344" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" opacity="0.85"/>
+  <path d="M148 386 Q204 402 264 388" fill="none" stroke="#BFEBFB" stroke-width="5" stroke-linecap="round" opacity="0.8"/>
+  <path d="M294 396 Q344 404 382 384" fill="none" stroke="#BFEBFB" stroke-width="5" stroke-linecap="round" opacity="0.8"/>
+
+  <!-- Little yellow rubber duck friend bobbing nearby -->
+  <g transform="translate(384 350) rotate(-6)">
+    <ellipse cx="0" cy="8" rx="22" ry="15" fill="#FFE066" stroke="#4A3F3A" stroke-width="4"/>
+    <path d="M-12 6 C-4 -2, 8 4, 4 14" fill="#FFD13B" stroke="#4A3F3A" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="-12" cy="-8" r="13" fill="#FFE066" stroke="#4A3F3A" stroke-width="4"/>
+    <path d="M-23 -8 L-34 -4 L-23 0 Z" fill="#FF8C42" stroke="#4A3F3A" stroke-width="3" stroke-linejoin="round"/>
+    <circle cx="-16" cy="-10" r="2.8" fill="#4A3F3A"/>
+    <circle cx="-17" cy="-11" r="1" fill="#FFFFFF"/>
+  </g>
+</svg>

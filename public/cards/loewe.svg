@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="loewe-glow" cx="50%" cy="50%" r="45%">
+      <stop offset="0%" stop-color="#FFF0C4" stop-opacity="0.9"/>
+      <stop offset="68%" stop-color="#FFF8E2" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#FFFDF7" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="loewe-mane" cx="45%" cy="40%" r="58%">
+      <stop offset="0%" stop-color="#F29F3D"/>
+      <stop offset="60%" stop-color="#D87424"/>
+      <stop offset="100%" stop-color="#B6561A"/>
+    </radialGradient>
+    <linearGradient id="loewe-fur" x1="30%" y1="10%" x2="70%" y2="95%">
+      <stop offset="0%" stop-color="#FFE18F"/>
+      <stop offset="55%" stop-color="#F6BE5B"/>
+      <stop offset="100%" stop-color="#E29E3B"/>
+    </linearGradient>
+    <radialGradient id="loewe-belly" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#FFF8DF"/>
+      <stop offset="100%" stop-color="#FFE6AE"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="512" height="512" fill="#FFFDF7"/>
+  <circle cx="256" cy="256" r="222" fill="url(#loewe-glow)"/>
+
+  <!-- Warm savanna ground shadow & grass tufts -->
+  <ellipse cx="256" cy="432" rx="146" ry="26" fill="#E8D8B8" opacity="0.6"/>
+  <path d="M126 426 Q120 404 114 398 M132 426 Q136 406 142 400 M382 426 Q388 408 394 402 M376 426 Q370 408 364 404"
+        stroke="#A4BF70" stroke-width="4.2" stroke-linecap="round" fill="none"/>
+
+  <!-- Cute curved tail with fluffy dark amber tuft -->
+  <path d="M314 378 C366 376 398 344 394 294"
+        stroke="#4A3F3A" stroke-width="20" stroke-linecap="round" fill="none"/>
+  <path d="M314 378 C366 376 398 344 394 294"
+        stroke="#F4BA56" stroke-width="10" stroke-linecap="round" fill="none"/>
+  <path d="M394 296 C378 282 376 260 394 252 C412 258 416 282 400 296 Z"
+        fill="url(#loewe-mane)" stroke="#4A3F3A" stroke-width="4.8" stroke-linejoin="round"/>
+
+  <!-- Sitting back legs -->
+  <ellipse cx="188" cy="382" rx="44" ry="44" fill="url(#loewe-fur)" stroke="#4A3F3A" stroke-width="5.5"/>
+  <ellipse cx="308" cy="382" rx="44" ry="44" fill="url(#loewe-fur)" stroke="#4A3F3A" stroke-width="5.5"/>
+
+  <!-- Rounded cub torso -->
+  <path d="M180 286 C170 330 172 392 198 422 C226 436 270 436 298 422 C324 392 326 330 316 286 Z"
+        fill="url(#loewe-fur)" stroke="#4A3F3A" stroke-width="5.5" stroke-linejoin="round"/>
+  <path d="M210 296 C200 336 204 392 222 420 C240 430 256 430 274 420 C292 392 296 336 286 296 Z"
+        fill="url(#loewe-belly)"/>
+
+  <!-- Front legs & plump paws -->
+  <path d="M208 328 C206 364 202 398 206 420 C208 430 238 432 242 418 C246 398 242 362 240 336"
+        fill="url(#loewe-fur)" stroke="#4A3F3A" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M288 328 C290 364 294 398 290 420 C288 430 258 432 254 418 C250 398 254 362 256 336"
+        fill="url(#loewe-fur)" stroke="#4A3F3A" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="222" cy="420" rx="20" ry="13" fill="#FFE8B6" stroke="#4A3F3A" stroke-width="4.5"/>
+  <ellipse cx="274" cy="420" rx="20" ry="13" fill="#FFE8B6" stroke="#4A3F3A" stroke-width="4.5"/>
+  <path d="M216 418 L216 428 M228 418 L228 428 M268 418 L268 428 M280 418 L280 428"
+        stroke="#4A3F3A" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Big fluffy scalloped golden-amber mane -->
+  <path d="M248 64
+           C270 64 286 76 292 92
+           C314 84 336 96 340 118
+           C362 122 378 140 370 164
+           C390 176 394 202 376 220
+           C388 240 378 266 354 274
+           C354 296 332 316 308 310
+           C296 330 268 336 248 324
+           C228 336 200 330 188 310
+           C164 316 142 296 142 274
+           C118 266 108 240 120 220
+           C102 202 106 176 126 164
+           C118 140 134 122 156 118
+           C160 96 182 84 204 92
+           C210 76 226 64 248 64 Z"
+        fill="url(#loewe-mane)" stroke="#4A3F3A" stroke-width="5.5" stroke-linejoin="round"/>
+  <!-- Inner mane highlights for fluffy volume -->
+  <path d="M236 86 Q248 76 262 88 M160 136 Q152 146 162 158 M336 136 Q344 146 334 158 M142 216 Q134 234 146 248 M354 216 Q362 234 350 248"
+        stroke="#F5A84A" stroke-width="5.5" stroke-linecap="round" fill="none" opacity="0.6"/>
+
+  <!-- Round friendly ears peeking out of the mane -->
+  <circle cx="176" cy="136" r="24" fill="url(#loewe-fur)" stroke="#4A3F3A" stroke-width="5"/>
+  <circle cx="178" cy="138" r="12" fill="#E89D8B"/>
+  <circle cx="320" cy="136" r="24" fill="url(#loewe-fur)" stroke="#4A3F3A" stroke-width="5"/>
+  <circle cx="318" cy="138" r="12" fill="#E89D8B"/>
+
+  <!-- Lion cub face -->
+  <path d="M168 206 C168 148 204 128 248 128 C292 128 328 148 328 206 C328 258 292 284 248 284 C204 284 168 258 168 206 Z"
+        fill="url(#loewe-fur)" stroke="#4A3F3A" stroke-width="5.2"/>
+  <!-- Cute tuft of hair on forehead -->
+  <path d="M234 134 C242 120 256 122 260 134" fill="url(#loewe-fur)" stroke="#4A3F3A" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Cream rounded muzzle -->
+  <ellipse cx="228" cy="240" rx="28" ry="22" fill="url(#loewe-belly)"/>
+  <ellipse cx="268" cy="240" rx="28" ry="22" fill="url(#loewe-belly)"/>
+  <ellipse cx="248" cy="252" rx="26" ry="18" fill="url(#loewe-belly)"/>
+
+  <!-- Rosy cheeks -->
+  <ellipse cx="192" cy="230" rx="15" ry="9" fill="#F49AA0" opacity="0.58"/>
+  <ellipse cx="304" cy="230" rx="15" ry="9" fill="#F49AA0" opacity="0.58"/>
+
+  <!-- Sweet sparkling eyes -->
+  <circle cx="212" cy="196" r="16" fill="#2E2420"/>
+  <circle cx="284" cy="196" r="16" fill="#2E2420"/>
+  <circle cx="207" cy="190" r="5.8" fill="#FFFFFF"/>
+  <circle cx="218" cy="202" r="2.4" fill="#FFFFFF"/>
+  <circle cx="279" cy="190" r="5.8" fill="#FFFFFF"/>
+  <circle cx="290" cy="202" r="2.4" fill="#FFFFFF"/>
+
+  <!-- Soft eyebrows -->
+  <path d="M198 172 Q212 164 224 172 M272 172 Q284 164 298 172"
+        stroke="#8C5222" stroke-width="4" stroke-linecap="round" fill="none"/>
+
+  <!-- Rounded triangle nose -->
+  <path d="M234 222 C234 214 262 214 262 222 C262 232 252 240 248 240 C244 240 234 232 234 222 Z"
+        fill="#6A453A" stroke="#4A3F3A" stroke-width="3.5" stroke-linejoin="round"/>
+  <ellipse cx="244" cy="221" rx="4.5" ry="2.2" fill="#A67E70"/>
+
+  <!-- Happy cub smile -->
+  <path d="M248 240 L248 248 M248 248 Q236 262 222 250 M248 248 Q260 262 274 250"
+        stroke="#4A3F3A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <!-- Cute tiny whiskers & muzzle dots -->
+  <circle cx="222" cy="238" r="2.2" fill="#9E7454"/>
+  <circle cx="216" cy="244" r="2.2" fill="#9E7454"/>
+  <circle cx="274" cy="238" r="2.2" fill="#9E7454"/>
+  <circle cx="280" cy="244" r="2.2" fill="#9E7454"/>
+  <path d="M204 236 L176 232 M204 246 L178 250 M292 236 L320 232 M292 246 L318 250"
+        stroke="#4A3F3A" stroke-width="2.8" stroke-linecap="round" opacity="0.72"/>
+</svg>

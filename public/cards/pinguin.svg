@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="ping-glow" cx="50%" cy="50%" r="45%">
+      <stop offset="0%" stop-color="#DCF1FF" stop-opacity="0.92"/>
+      <stop offset="68%" stop-color="#EEF8FF" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#FFFDF7" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ping-back" x1="30%" y1="0%" x2="70%" y2="100%">
+      <stop offset="0%" stop-color="#586A84"/>
+      <stop offset="55%" stop-color="#404F67"/>
+      <stop offset="100%" stop-color="#2F3B4F"/>
+    </linearGradient>
+    <radialGradient id="ping-belly" cx="50%" cy="40%" r="58%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="75%" stop-color="#F2F7FB"/>
+      <stop offset="100%" stop-color="#DCE8F2"/>
+    </radialGradient>
+    <linearGradient id="ping-beak" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#FFD068"/>
+      <stop offset="100%" stop-color="#F09736"/>
+    </linearGradient>
+    <linearGradient id="snow-patch" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="65%" stop-color="#E4F2FC"/>
+      <stop offset="100%" stop-color="#C4E0F2"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="512" height="512" fill="#FFFDF7"/>
+  <circle cx="256" cy="252" r="220" fill="url(#ping-glow)"/>
+
+  <!-- Gentle floating snowflakes -->
+  <g stroke="#B8DCF2" stroke-width="3.5" stroke-linecap="round">
+    <path d="M112 128 L112 156 M98 142 L126 142 M102 132 L122 152 M122 132 L102 152"/>
+    <path d="M398 110 L398 134 M386 122 L410 122 M390 114 L406 130 M406 114 L390 130"/>
+  </g>
+  <circle cx="148" cy="96" r="5" fill="#C9E5F7"/>
+  <circle cx="372" cy="186" r="4.5" fill="#C9E5F7"/>
+  <circle cx="96" cy="240" r="5.5" fill="#D2EAF9"/>
+  <circle cx="424" cy="264" r="4" fill="#D2EAF9"/>
+
+  <!-- Soft icy snow patch -->
+  <ellipse cx="256" cy="416" rx="176" ry="38" fill="url(#snow-patch)" stroke="#9CC4DC" stroke-width="3.5"/>
+  <ellipse cx="256" cy="414" rx="92" ry="18" fill="#A9CBE0" opacity="0.4"/>
+  <!-- Cute rounded snow mounds -->
+  <path d="M108 408 C114 388 148 386 164 404" fill="#FFFFFF" stroke="#B7D6EA" stroke-width="3" stroke-linecap="round"/>
+  <path d="M352 406 C366 390 398 392 406 410" fill="#FFFFFF" stroke="#B7D6EA" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Playful flapping motion lines -->
+  <path d="M74 226 Q66 244 74 264 M438 226 Q446 244 438 264"
+        stroke="#A4C8DE" stroke-width="4" stroke-linecap="round" fill="none"/>
+
+  <!-- Happy orange webbed feet -->
+  <g stroke="#4A3F3A" stroke-width="5" stroke-linejoin="round">
+    <path d="M214 396 C192 396 168 406 168 418 C168 428 190 430 206 426 C214 432 232 428 232 414 C232 402 224 396 214 396 Z" fill="url(#ping-beak)"/>
+    <path d="M298 396 C320 396 344 406 344 418 C344 428 322 430 306 426 C298 432 280 428 280 414 C280 402 288 396 298 396 Z" fill="url(#ping-beak)"/>
+  </g>
+
+  <!-- Flapping flippers raised joyfully -->
+  <path d="M164 264 C118 242 84 208 94 184 C104 166 138 192 178 236 Z"
+        fill="url(#ping-back)" stroke="#4A3F3A" stroke-width="5.5" stroke-linejoin="round"/>
+  <path d="M348 264 C394 242 428 208 418 184 C408 166 374 192 334 236 Z"
+        fill="url(#ping-back)" stroke="#4A3F3A" stroke-width="5.5" stroke-linejoin="round"/>
+  <!-- Soft light edge under flippers -->
+  <path d="M108 196 Q128 218 154 244" stroke="#7A8FA8" stroke-width="4" stroke-linecap="round" fill="none" opacity="0.65"/>
+  <path d="M404 196 Q384 218 358 244" stroke="#7A8FA8" stroke-width="4" stroke-linecap="round" fill="none" opacity="0.65"/>
+
+  <!-- Chubby baby penguin body -->
+  <path d="M256 98 C192 98 156 144 150 226 C144 304 152 384 202 406 C228 416 284 416 310 406 C360 384 368 304 362 226 C356 144 320 98 256 98 Z"
+        fill="url(#ping-back)" stroke="#4A3F3A" stroke-width="5.5" stroke-linejoin="round"/>
+
+  <!-- Cute baby fluff tufts on top of head -->
+  <path d="M242 102 C240 84 252 78 256 94 C260 76 274 82 268 102"
+        fill="url(#ping-back)" stroke="#4A3F3A" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/>
+
+  <!-- Heart-shaped soft white face & chubby belly -->
+  <path d="M256 154
+           C236 124 188 128 182 174
+           C178 202 192 224 204 236
+           C180 264 170 318 184 364
+           C196 398 228 408 256 408
+           C284 408 316 398 328 364
+           C342 318 332 264 308 236
+           C320 224 334 202 330 174
+           C324 128 276 124 256 154 Z"
+        fill="url(#ping-belly)"/>
+
+  <!-- Cozy pastel striped scarf -->
+  <path d="M180 232 C210 258 302 258 332 232 L338 256 C302 282 210 282 174 256 Z"
+        fill="#EF7D83" stroke="#4A3F3A" stroke-width="4.8" stroke-linejoin="round"/>
+  <!-- Scarf cream stripes -->
+  <path d="M214 252 L210 272 M256 258 L256 278 M298 252 L302 272"
+        stroke="#FFF0D8" stroke-width="7" stroke-linecap="round"/>
+  <!-- Hanging scarf tail -->
+  <path d="M292 262 L316 266 L326 322 L298 328 Z"
+        fill="#EF7D83" stroke="#4A3F3A" stroke-width="4.5" stroke-linejoin="round"/>
+  <path d="M298 292 L320 288 M301 308 L322 304" stroke="#FFF0D8" stroke-width="6" stroke-linecap="round"/>
+  <!-- Scarf fringe -->
+  <path d="M302 328 L300 340 M312 326 L312 340 M322 324 L324 338"
+        stroke="#4A3F3A" stroke-width="3.5" stroke-linecap="round"/>
+
+  <!-- Rosy cheeks -->
+  <ellipse cx="198" cy="206" rx="16" ry="10" fill="#F59FA6" opacity="0.62"/>
+  <ellipse cx="314" cy="206" rx="16" ry="10" fill="#F59FA6" opacity="0.62"/>
+
+  <!-- Sparkling cute penguin eyes -->
+  <circle cx="218" cy="182" r="15" fill="#2A2628"/>
+  <circle cx="294" cy="182" r="15" fill="#2A2628"/>
+  <circle cx="213" cy="176" r="5.5" fill="#FFFFFF"/>
+  <circle cx="224" cy="188" r="2.3" fill="#FFFFFF"/>
+  <circle cx="289" cy="176" r="5.5" fill="#FFFFFF"/>
+  <circle cx="300" cy="188" r="2.3" fill="#FFFFFF"/>
+
+  <!-- Happy rounded orange beak -->
+  <path d="M236 196 C236 186 276 186 276 196 C276 208 262 222 256 222 C250 222 236 208 236 196 Z"
+        fill="url(#ping-beak)" stroke="#4A3F3A" stroke-width="4.5" stroke-linejoin="round"/>
+  <path d="M242 198 Q256 208 270 198" stroke="#4A3F3A" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+  <ellipse cx="249" cy="193" rx="6" ry="2.8" fill="#FFE8A6"/>
+</svg>

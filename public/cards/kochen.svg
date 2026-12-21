@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="bgGlow" cx="50%" cy="46%" r="54%">
+      <stop offset="0%" stop-color="#FFF0DF"/>
+      <stop offset="68%" stop-color="#FFF8EC"/>
+      <stop offset="100%" stop-color="#FFFDF7"/>
+    </radialGradient>
+    <radialGradient id="skin" cx="42%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#FFE4CA"/>
+      <stop offset="70%" stop-color="#F8C8A2"/>
+      <stop offset="100%" stop-color="#EBA980"/>
+    </radialGradient>
+    <linearGradient id="chefHat" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#F1ECE4"/>
+    </linearGradient>
+    <linearGradient id="potRed" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#E9534B"/>
+      <stop offset="35%" stop-color="#FF7F73"/>
+      <stop offset="78%" stop-color="#EC564E"/>
+      <stop offset="100%" stop-color="#C83E37"/>
+    </linearGradient>
+    <linearGradient id="soup" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFD470"/>
+      <stop offset="100%" stop-color="#F3A63B"/>
+    </linearGradient>
+    <linearGradient id="apron" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#EFE9DF"/>
+    </linearGradient>
+    <radialGradient id="cheek" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#F78D8B" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#F78D8B" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Cream-white background -->
+  <rect width="512" height="512" fill="#FFFDF7"/>
+  <circle cx="256" cy="256" r="218" fill="url(#bgGlow)"/>
+
+  <!-- Cozy kitchen table surface / shadow -->
+  <ellipse cx="256" cy="436" rx="164" ry="18" fill="#E8D8C6" opacity="0.7"/>
+
+  <!-- Soft steam swirls rising from soup pot -->
+  <path d="M196 296 C182 272, 206 258, 194 236" fill="none" stroke="#DDE7EB" stroke-width="8" stroke-linecap="round"/>
+  <path d="M318 294 C332 270, 308 254, 322 232" fill="none" stroke="#DDE7EB" stroke-width="8" stroke-linecap="round"/>
+  <path d="M352 308 C366 286, 344 274, 358 252" fill="none" stroke="#DDE7EB" stroke-width="7" stroke-linecap="round" opacity="0.8"/>
+
+  <!-- Child torso behind pot -->
+  <path d="M180 318 C180 258, 212 246, 256 246 C300 246, 332 258, 332 318 Z" fill="#82D1B2" stroke="#4A3F3A" stroke-width="5" stroke-linejoin="round"/>
+  <!-- Cute white apron front -->
+  <path d="M214 252 L298 252 L310 316 L202 316 Z" fill="url(#apron)" stroke="#4A3F3A" stroke-width="4.5" stroke-linejoin="round"/>
+  <line x1="224" y1="246" x2="224" y2="258" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round"/>
+  <line x1="288" y1="246" x2="288" y2="258" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round"/>
+
+  <!-- Left arm steadying pot handle -->
+  <path d="M196 266 C164 282, 148 312, 148 338" fill="none" stroke="#4A3F3A" stroke-width="26" stroke-linecap="round"/>
+  <path d="M196 266 C164 282, 148 312, 148 338" fill="none" stroke="url(#skin)" stroke-width="17" stroke-linecap="round"/>
+
+  <!-- Right arm holding wooden spoon -->
+  <path d="M316 266 C348 278, 358 250, 342 230" fill="none" stroke="#4A3F3A" stroke-width="26" stroke-linecap="round"/>
+  <path d="M316 266 C348 278, 358 250, 342 230" fill="none" stroke="url(#skin)" stroke-width="17" stroke-linecap="round"/>
+
+  <!-- Wooden spoon stirring in pot -->
+  <g>
+    <path d="M348 214 L256 322" stroke="#4A3F3A" stroke-width="17" stroke-linecap="round"/>
+    <path d="M348 214 L256 322" stroke="#D39760" stroke-width="8.5" stroke-linecap="round"/>
+  </g>
+  <!-- Right hand gripping spoon -->
+  <circle cx="338" cy="228" r="14" fill="url(#skin)" stroke="#4A3F3A" stroke-width="4.5"/>
+
+  <!-- Ears & Neck -->
+  <rect x="240" y="232" width="32" height="24" rx="10" fill="url(#skin)" stroke="#4A3F3A" stroke-width="4.5"/>
+  <circle cx="182" cy="184" r="15" fill="url(#skin)" stroke="#4A3F3A" stroke-width="4.5"/>
+  <circle cx="330" cy="184" r="15" fill="url(#skin)" stroke="#4A3F3A" stroke-width="4.5"/>
+
+  <!-- Child Head -->
+  <circle cx="256" cy="182" r="70" fill="url(#skin)" stroke="#4A3F3A" stroke-width="5"/>
+
+  <!-- Soft peeking hair curls beneath chef hat -->
+  <path d="M188 168 C184 134, 212 122, 256 122 C300 122, 328 134, 324 168 C312 152, 294 146, 276 148 C264 140, 246 140, 232 148 C216 146, 200 152, 188 168 Z" fill="#8C5835" stroke="#4A3F3A" stroke-width="4.5" stroke-linejoin="round"/>
+
+  <!-- Fluffy white chef hat (Toque) -->
+  <path d="M196 130 C166 120, 168 78, 204 76 C214 48, 250 40, 266 56 C290 42, 324 60, 316 86 C346 92, 344 128, 314 132 Z" fill="url(#chefHat)" stroke="#4A3F3A" stroke-width="5" stroke-linejoin="round"/>
+  <!-- Chef hat band -->
+  <path d="M194 114 Q256 102 318 114 L318 138 Q256 126 194 138 Z" fill="url(#chefHat)" stroke="#4A3F3A" stroke-width="5" stroke-linejoin="round"/>
+  <!-- Soft pleats inside puff -->
+  <path d="M226 104 Q224 84 236 74" fill="none" stroke="#D9D1C5" stroke-width="4" stroke-linecap="round"/>
+  <path d="M258 98 Q258 76 266 66" fill="none" stroke="#D9D1C5" stroke-width="4" stroke-linecap="round"/>
+  <path d="M290 104 Q296 86 292 74" fill="none" stroke="#D9D1C5" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Rosy cheeks -->
+  <ellipse cx="212" cy="204" rx="17" ry="10" fill="url(#cheek)"/>
+  <ellipse cx="300" cy="204" rx="17" ry="10" fill="url(#cheek)"/>
+
+  <!-- Happy sparkling eyes -->
+  <ellipse cx="226" cy="186" rx="8.5" ry="9.5" fill="#4A3F3A"/>
+  <circle cx="223" cy="182" r="3.2" fill="#FFFFFF"/>
+  <ellipse cx="286" cy="186" rx="8.5" ry="9.5" fill="#4A3F3A"/>
+  <circle cx="283" cy="182" r="3.2" fill="#FFFFFF"/>
+
+  <!-- Raised happy eyebrows -->
+  <path d="M214 169 Q226 163 238 169" fill="none" stroke="#4A3F3A" stroke-width="3.6" stroke-linecap="round"/>
+  <path d="M274 169 Q286 163 298 169" fill="none" stroke="#4A3F3A" stroke-width="3.6" stroke-linecap="round"/>
+
+  <!-- Cute button nose -->
+  <path d="M250 198 Q256 204 262 198" fill="none" stroke="#CC8866" stroke-width="3.4" stroke-linecap="round"/>
+
+  <!-- Sweet joyful smile -->
+  <path d="M234 212 C244 234, 268 234, 278 212" fill="#F07C78" stroke="#4A3F3A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Big cozy red cooking pot -->
+  <!-- Handles -->
+  <path d="M162 340 C134 336, 134 372, 162 368" fill="none" stroke="#4A3F3A" stroke-width="14" stroke-linecap="round"/>
+  <path d="M162 340 C134 336, 134 372, 162 368" fill="none" stroke="#7A706C" stroke-width="6" stroke-linecap="round"/>
+  <path d="M350 340 C378 336, 378 372, 350 368" fill="none" stroke="#4A3F3A" stroke-width="14" stroke-linecap="round"/>
+  <path d="M350 340 C378 336, 378 372, 350 368" fill="none" stroke="#7A706C" stroke-width="6" stroke-linecap="round"/>
+
+  <!-- Left hand holding left handle -->
+  <circle cx="146" cy="340" r="14" fill="url(#skin)" stroke="#4A3F3A" stroke-width="4.5"/>
+
+  <!-- Pot body -->
+  <path d="M158 318 L354 318 L346 402 C344 422, 326 432, 256 432 C186 432, 168 422, 166 402 Z" fill="url(#potRed)" stroke="#4A3F3A" stroke-width="5" stroke-linejoin="round"/>
+  <!-- Cute shiny highlight on pot -->
+  <path d="M188 352 L192 400" stroke="#FFB4AD" stroke-width="10" stroke-linecap="round" opacity="0.65"/>
+
+  <!-- Pot rim & warm bubbling golden soup inside -->
+  <ellipse cx="256" cy="318" rx="98" ry="26" fill="#D5463E" stroke="#4A3F3A" stroke-width="5"/>
+  <ellipse cx="256" cy="318" rx="88" ry="19" fill="url(#soup)" stroke="#4A3F3A" stroke-width="3.5"/>
+  <!-- Little carrot slices & herbs floating in soup -->
+  <ellipse cx="222" cy="316" rx="10" ry="5" fill="#FF7B3B" stroke="#4A3F3A" stroke-width="2.5"/>
+  <ellipse cx="294" cy="322" rx="9" ry="4.5" fill="#6BCB77" stroke="#4A3F3A" stroke-width="2.5"/>
+  <circle cx="256" cy="312" r="5" fill="#FFF2B2"/>
+  <circle cx="272" cy="324" r="4" fill="#FFF2B2"/>
+  <!-- Re-draw tip of spoon dipping into soup -->
+  <path d="M272 302 L254 322" stroke="#4A3F3A" stroke-width="15" stroke-linecap="round"/>
+  <path d="M272 302 L254 322" stroke="#D39760" stroke-width="7.5" stroke-linecap="round"/>
+  <!-- Soup ripple around spoon -->
+  <path d="M242 322 Q256 328 270 322" fill="none" stroke="#FFF2B2" stroke-width="3.5" stroke-linecap="round"/>
+</svg>

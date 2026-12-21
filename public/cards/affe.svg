@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="affe-glow" cx="50%" cy="50%" r="45%">
+      <stop offset="0%" stop-color="#E7F6D8" stop-opacity="0.88"/>
+      <stop offset="66%" stop-color="#FFF5E2" stop-opacity="0.48"/>
+      <stop offset="100%" stop-color="#FFFDF7" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="affe-fur" x1="30%" y1="5%" x2="70%" y2="95%">
+      <stop offset="0%" stop-color="#B87E52"/>
+      <stop offset="55%" stop-color="#9A623B"/>
+      <stop offset="100%" stop-color="#7B4928"/>
+    </linearGradient>
+    <radialGradient id="affe-skin" cx="50%" cy="40%" r="58%">
+      <stop offset="0%" stop-color="#FFEAD0"/>
+      <stop offset="70%" stop-color="#F7CFA2"/>
+      <stop offset="100%" stop-color="#E8B682"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="512" height="512" fill="#FFFDF7"/>
+  <circle cx="256" cy="258" r="220" fill="url(#affe-glow)"/>
+
+  <!-- Ground shadow & playful leaves -->
+  <ellipse cx="252" cy="432" rx="140" ry="24" fill="#DDD2BC" opacity="0.58"/>
+  <path d="M116 420 Q106 394 128 386 Q134 408 116 420 Z" fill="#8CC470" stroke="#4A3F3A" stroke-width="3.2" stroke-linejoin="round"/>
+  <path d="M388 422 Q404 400 388 388 Q376 408 388 422 Z" fill="#9FD180" stroke="#4A3F3A" stroke-width="3.2" stroke-linejoin="round"/>
+
+  <!-- Playful curly monkey tail -->
+  <path d="M306 362 C368 362 414 328 412 268 C410 218 370 202 356 226 C344 246 362 268 380 258"
+        stroke="#4A3F3A" stroke-width="24" stroke-linecap="round" fill="none"/>
+  <path d="M306 362 C368 362 414 328 412 268 C410 218 370 202 356 226 C344 246 362 268 380 258"
+        stroke="#9A623B" stroke-width="14" stroke-linecap="round" fill="none"/>
+
+  <!-- Cute sitting legs & monkey feet -->
+  <path d="M188 356 C158 362 142 388 156 410 C168 428 206 426 220 404"
+        fill="url(#affe-fur)" stroke="#4A3F3A" stroke-width="5.5" stroke-linejoin="round"/>
+  <ellipse cx="164" cy="404" rx="22" ry="18" fill="url(#affe-skin)" stroke="#4A3F3A" stroke-width="4.5"/>
+  <path d="M304 356 C334 362 350 388 336 410 C324 428 286 426 272 404"
+        fill="url(#affe-fur)" stroke="#4A3F3A" stroke-width="5.5" stroke-linejoin="round"/>
+  <ellipse cx="328" cy="404" rx="22" ry="18" fill="url(#affe-skin)" stroke="#4A3F3A" stroke-width="4.5"/>
+
+  <!-- Little toe creases -->
+  <circle cx="158" cy="408" r="5" fill="#E3AE7A"/>
+  <circle cx="170" cy="410" r="4" fill="#E3AE7A"/>
+  <circle cx="334" cy="408" r="5" fill="#E3AE7A"/>
+  <circle cx="322" cy="410" r="4" fill="#E3AE7A"/>
+
+  <!-- Waving playful left arm -->
+  <path d="M188 282 C142 268 112 246 108 216"
+        stroke="#4A3F3A" stroke-width="34" stroke-linecap="round" fill="none"/>
+  <path d="M188 282 C142 268 112 246 108 216"
+        stroke="#9A623B" stroke-width="23" stroke-linecap="round" fill="none"/>
+  <circle cx="104" cy="210" r="18" fill="url(#affe-skin)" stroke="#4A3F3A" stroke-width="4.8"/>
+  <path d="M92 204 L84 196 M104 196 L102 186 M116 202 L122 194" stroke="#4A3F3A" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Main rounded body -->
+  <ellipse cx="246" cy="340" rx="76" ry="82" fill="url(#affe-fur)" stroke="#4A3F3A" stroke-width="5.5"/>
+  <!-- Warm cream belly patch -->
+  <ellipse cx="246" cy="352" rx="50" ry="58" fill="url(#affe-skin)"/>
+
+  <!-- Right arm resting cheerfully on tummy -->
+  <path d="M306 286 C334 316 322 356 288 366"
+        stroke="#4A3F3A" stroke-width="34" stroke-linecap="round" fill="none"/>
+  <path d="M306 286 C334 316 322 356 288 366"
+        stroke="#9A623B" stroke-width="23" stroke-linecap="round" fill="none"/>
+  <circle cx="282" cy="368" r="17" fill="url(#affe-skin)" stroke="#4A3F3A" stroke-width="4.8"/>
+
+  <!-- Big adorable round monkey ears -->
+  <circle cx="144" cy="186" r="40" fill="url(#affe-fur)" stroke="#4A3F3A" stroke-width="5.5"/>
+  <circle cx="148" cy="186" r="24" fill="url(#affe-skin)" stroke="#D49C6A" stroke-width="3"/>
+  <circle cx="348" cy="186" r="40" fill="url(#affe-fur)" stroke="#4A3F3A" stroke-width="5.5"/>
+  <circle cx="344" cy="186" r="24" fill="url(#affe-skin)" stroke="#D49C6A" stroke-width="3"/>
+
+  <!-- Monkey head -->
+  <ellipse cx="246" cy="186" rx="92" ry="86" fill="url(#affe-fur)" stroke="#4A3F3A" stroke-width="5.5"/>
+
+  <!-- Cute hair tuft on top -->
+  <path d="M226 106 C232 76 250 74 250 100 C258 76 276 82 266 108"
+        fill="url(#affe-fur)" stroke="#4A3F3A" stroke-width="4.8" stroke-linejoin="round" stroke-linecap="round"/>
+
+  <!-- Classic heart-shaped monkey face mask -->
+  <path d="M246 144
+           C222 118 176 132 178 176
+           C178 196 184 206 182 216
+           C176 248 208 268 246 268
+           C284 268 316 248 310 216
+           C308 206 314 196 314 176
+           C316 132 270 118 246 144 Z"
+        fill="url(#affe-skin)"/>
+
+  <!-- Rosy cheeks -->
+  <ellipse cx="198" cy="212" rx="16" ry="10" fill="#F29496" opacity="0.58"/>
+  <ellipse cx="294" cy="212" rx="16" ry="10" fill="#F29496" opacity="0.58"/>
+
+  <!-- Big glossy happy eyes -->
+  <circle cx="216" cy="182" r="17" fill="#2E221D"/>
+  <circle cx="276" cy="182" r="17" fill="#2E221D"/>
+  <circle cx="210" cy="176" r="6" fill="#FFFFFF"/>
+  <circle cx="222" cy="189" r="2.5" fill="#FFFFFF"/>
+  <circle cx="270" cy="176" r="6" fill="#FFFFFF"/>
+  <circle cx="282" cy="189" r="2.5" fill="#FFFFFF"/>
+
+  <!-- Cute soft eyebrows -->
+  <path d="M202 156 Q216 148 228 156 M264 156 Q276 148 290 156"
+        stroke="#6B4022" stroke-width="3.8" stroke-linecap="round" fill="none"/>
+
+  <!-- Cute monkey nostrils -->
+  <path d="M236 206 Q239 202 242 206 M250 206 Q253 202 256 206"
+        stroke="#6B4022" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+
+  <!-- Big cheerful smile -->
+  <path d="M210 222 C226 248 266 248 282 222"
+        stroke="#4A3F3A" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+</svg>

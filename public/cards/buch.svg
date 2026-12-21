@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="bg-glow" cx="50%" cy="50%" r="52%">
+      <stop offset="0%" stop-color="#F1F8EC"/>
+      <stop offset="68%" stop-color="#FBF8EE"/>
+      <stop offset="100%" stop-color="#FFFDF7"/>
+    </radialGradient>
+    <linearGradient id="cover-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF9A8B"/>
+      <stop offset="100%" stop-color="#EE6B6E"/>
+    </linearGradient>
+    <linearGradient id="page-left" x1="100%" y1="0%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="#EFE4CD"/>
+      <stop offset="18%" stop-color="#FFFDF6"/>
+      <stop offset="100%" stop-color="#FCF7EA"/>
+    </linearGradient>
+    <linearGradient id="page-right" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#EFE4CD"/>
+      <stop offset="18%" stop-color="#FFFDF6"/>
+      <stop offset="100%" stop-color="#FCF7EA"/>
+    </linearGradient>
+    <linearGradient id="sky-patch-l" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#CBEFFF"/>
+      <stop offset="100%" stop-color="#F2FBFF"/>
+    </linearGradient>
+    <linearGradient id="sky-patch-r" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#E7E0FF"/>
+      <stop offset="100%" stop-color="#FFF7E4"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Cream-white storybook background -->
+  <rect width="512" height="512" fill="#FFFDF7"/>
+  <circle cx="256" cy="256" r="224" fill="url(#bg-glow)"/>
+
+  <!-- Ground shadow under open book -->
+  <ellipse cx="256" cy="396" rx="188" ry="24" fill="#E3DFCF" opacity="0.72"/>
+
+  <!-- Floating storybook magic stars above the book -->
+  <g stroke="#4A3F3A" stroke-width="4" stroke-linejoin="round">
+    <path d="M168 112 L175 129 L194 131 L180 143 L184 162 L168 152 L152 162 L156 143 L142 131 L161 129 Z" fill="#FFE066"/>
+    <path d="M258 76 L263 89 L277 90 L266 99 L270 113 L258 105 L246 113 L250 99 L239 90 L253 89 Z" fill="#90DCF7"/>
+    <path d="M352 104 L358 118 L374 120 L362 130 L366 146 L352 137 L338 146 L342 130 L330 120 L346 118 Z" fill="#FFABAB"/>
+  </g>
+  <circle cx="212" cy="96" r="6" fill="#FFD166"/>
+  <circle cx="308" cy="92" r="5.5" fill="#9BE29A"/>
+  <circle cx="122" cy="138" r="5" fill="#C6A4F7"/>
+  <circle cx="394" cy="140" r="5.5" fill="#87CEF5"/>
+
+  <!-- Slightly tilted open picture book -->
+  <g transform="rotate(-2 256 276)">
+    <!-- Reddish coral hard cover base -->
+    <path d="M50 182 Q152 160 256 196 Q360 160 462 182 L472 372 Q364 352 256 388 Q148 352 40 372 Z"
+          fill="url(#cover-grad)" stroke="#4A3F3A" stroke-width="7.5" stroke-linejoin="round"/>
+    <!-- Center spine bulge -->
+    <path d="M236 380 Q256 394 276 380 L272 192 Q256 202 240 192 Z"
+          fill="#DA575D" stroke="#4A3F3A" stroke-width="5.5" stroke-linejoin="round"/>
+
+    <!-- Stacked side page edges -->
+    <path d="M58 360 Q156 338 256 372 L256 356 Q156 322 62 344 Z" fill="#EFE4CC" stroke="#4A3F3A" stroke-width="4.5" stroke-linejoin="round"/>
+    <path d="M454 360 Q356 338 256 372 L256 356 Q356 322 450 344 Z" fill="#EFE4CC" stroke="#4A3F3A" stroke-width="4.5" stroke-linejoin="round"/>
+
+    <!-- Left open cream page -->
+    <path d="M68 172 Q160 144 256 184 L256 358 Q160 322 62 346 Z"
+          fill="url(#page-left)" stroke="#4A3F3A" stroke-width="6.5" stroke-linejoin="round"/>
+
+    <!-- Right open cream page -->
+    <path d="M444 172 Q352 144 256 184 L256 358 Q352 322 450 346 Z"
+          fill="url(#page-right)" stroke="#4A3F3A" stroke-width="6.5" stroke-linejoin="round"/>
+
+    <!-- LEFT PAGE DOODLE: Happy hills, smiling sun, rainbow arc & tiny fluffy cloud -->
+    <clipPath id="clip-left-page">
+      <path d="M84 186 Q162 162 240 196 L239 338 Q162 308 80 328 Z"/>
+    </clipPath>
+    <g clip-path="url(#clip-left-page)">
+      <!-- Soft pastel sky box -->
+      <path d="M84 186 Q162 162 240 196 L239 338 Q162 308 80 328 Z" fill="url(#sky-patch-l)"/>
+      <!-- Rainbow doodle arc -->
+      <g fill="none" stroke-linecap="round">
+        <path d="M98 286 A68 68 0 0 1 232 288" stroke="#FF7E82" stroke-width="11"/>
+        <path d="M109 288 A57 57 0 0 1 221 289" stroke="#FFCE5C" stroke-width="11"/>
+        <path d="M120 289 A46 46 0 0 1 210 290" stroke="#7ED987" stroke-width="11"/>
+        <path d="M131 290 A35 35 0 0 1 199 291" stroke="#6BBFF0" stroke-width="11"/>
+      </g>
+      <!-- Rolling friendly hills -->
+      <path d="M74 288 Q128 248 188 284 Q216 298 244 286 L244 344 L74 344 Z" fill="#82D485" stroke="#4A3F3A" stroke-width="4.5"/>
+      <path d="M122 318 Q186 270 246 300 L246 346 L122 346 Z" fill="#5FBC70" stroke="#4A3F3A" stroke-width="4.5"/>
+      <!-- Tiny cheerful flowers on hill -->
+      <circle cx="114" cy="296" r="6" fill="#FF9EAB"/>
+      <circle cx="114" cy="296" r="2.5" fill="#FFE66D"/>
+      <circle cx="196" cy="306" r="6" fill="#FFE66D"/>
+      <circle cx="196" cy="306" r="2.5" fill="#FF8C8C"/>
+      <!-- Cute sun -->
+      <circle cx="118" cy="208" r="18" fill="#FFD954" stroke="#4A3F3A" stroke-width="3.5"/>
+      <!-- Soft cloud -->
+      <path d="M174 214 Q174 202 186 202 Q194 190 208 198 Q222 198 222 212 Q222 220 212 220 L182 220 Q174 220 174 214 Z" fill="#FFFFFF" stroke="#4A3F3A" stroke-width="3"/>
+    </g>
+    <!-- Hand-drawn frame border on left picture -->
+    <path d="M84 186 Q162 162 240 196 L239 338 Q162 308 80 328 Z" fill="none" stroke="#4A3F3A" stroke-width="3.5" stroke-linejoin="round" opacity="0.6"/>
+
+    <!-- RIGHT PAGE DOODLE: Twinkling stars, crescent moon, little hill & cute doodles (no text!) -->
+    <clipPath id="clip-right-page">
+      <path d="M272 196 Q350 162 428 186 L432 328 Q350 308 273 338 Z"/>
+    </clipPath>
+    <g clip-path="url(#clip-right-page)">
+      <path d="M272 196 Q350 162 428 186 L432 328 Q350 308 273 338 Z" fill="url(#sky-patch-r)"/>
+      <!-- Cute sleepy golden crescent moon -->
+      <path d="M358 202 A28 28 0 1 0 388 242 A22 22 0 1 1 358 202 Z" fill="#FFE066" stroke="#4A3F3A" stroke-width="3.5" stroke-linejoin="round"/>
+      <!-- Colorful stars inside page -->
+      <path d="M306 208 L311 220 L324 221 L314 230 L317 243 L306 236 L295 243 L298 230 L288 221 L301 220 Z" fill="#FF98A0" stroke="#4A3F3A" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M396 196 L399 205 L408 206 L401 212 L403 221 L396 216 L389 221 L391 212 L384 206 L393 205 Z" fill="#8CD8FF" stroke="#4A3F3A" stroke-width="2.5" stroke-linejoin="round"/>
+      <circle cx="332" cy="252" r="5" fill="#FFE066"/>
+      <circle cx="302" cy="264" r="4.5" fill="#9BE29A"/>
+      <circle cx="404" cy="256" r="5" fill="#FFABAB"/>
+      <!-- Rolling night hills -->
+      <path d="M268 292 Q324 260 378 288 Q410 272 440 290 L440 348 L268 348 Z" fill="#82D485" stroke="#4A3F3A" stroke-width="4.5"/>
+      <path d="M268 310 Q346 276 438 308 L438 348 L268 348 Z" fill="#63BE74" stroke="#4A3F3A" stroke-width="4.5"/>
+      <!-- Tiny decorative color dots on right hill -->
+      <circle cx="312" cy="304" r="6" fill="#C6A4F7"/>
+      <circle cx="312" cy="304" r="2.5" fill="#FFF2A8"/>
+      <circle cx="384" cy="302" r="6" fill="#87CEF5"/>
+      <circle cx="384" cy="302" r="2.5" fill="#FFF2A8"/>
+    </g>
+    <path d="M272 196 Q350 162 428 186 L432 328 Q350 308 273 338 Z" fill="none" stroke="#4A3F3A" stroke-width="3.5" stroke-linejoin="round" opacity="0.6"/>
+
+    <!-- Cute golden ribbon bookmark poking down -->
+    <path d="M248 358 L264 358 L268 418 L256 406 L244 418 Z" fill="#FFD15C" stroke="#4A3F3A" stroke-width="4.5" stroke-linejoin="round"/>
+  </g>
+</svg>

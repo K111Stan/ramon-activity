@@ -1,0 +1,159 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="baumBg" cx="50%" cy="46%" r="54%">
+      <stop offset="0%" stop-color="#EDF7E4" stop-opacity="0.78"/>
+      <stop offset="65%" stop-color="#FFFDF7" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#FFFDF7" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="baumShadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#A8B899" stop-opacity="0.52"/>
+      <stop offset="70%" stop-color="#C5D2B5" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#C5D2B5" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="trunkGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#9A6944"/>
+      <stop offset="45%" stop-color="#B9845B"/>
+      <stop offset="100%" stop-color="#845636"/>
+    </linearGradient>
+    <radialGradient id="canopyBack" cx="45%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#76BC62"/>
+      <stop offset="100%" stop-color="#4A8C42"/>
+    </radialGradient>
+    <radialGradient id="canopyMain" cx="38%" cy="32%" r="68%">
+      <stop offset="0%" stop-color="#B5E38A"/>
+      <stop offset="48%" stop-color="#7CC665"/>
+      <stop offset="100%" stop-color="#529B47"/>
+    </radialGradient>
+    <radialGradient id="canopyPuff" cx="35%" cy="30%" r="68%">
+      <stop offset="0%" stop-color="#C6EE9B"/>
+      <stop offset="55%" stop-color="#8AD070"/>
+      <stop offset="100%" stop-color="#5AA54D"/>
+    </radialGradient>
+    <radialGradient id="appleGrad" cx="35%" cy="32%" r="68%">
+      <stop offset="0%" stop-color="#FF8F7F"/>
+      <stop offset="45%" stop-color="#E64F43"/>
+      <stop offset="100%" stop-color="#B5332A"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Cream-white picture-book background -->
+  <rect width="512" height="512" fill="#FFFDF7"/>
+  <circle cx="256" cy="242" r="228" fill="url(#baumBg)"/>
+
+  <!-- Cozy grassy ground patch & soft shadow -->
+  <ellipse cx="256" cy="436" rx="132" ry="24" fill="url(#baumShadow)"/>
+  <ellipse cx="256" cy="430" rx="88" ry="14" fill="#B5D993" opacity="0.65"/>
+
+  <!-- Warm brown storybook trunk with gentle roots -->
+  <path d="M222 284
+           C222 336, 218 394, 198 424
+           C195 429, 200 434, 210 434
+           C228 434, 240 432, 256 432
+           C272 432, 286 434, 304 434
+           C314 434, 319 429, 315 423
+           C296 394, 290 336, 290 284 Z"
+        fill="url(#trunkGrad)" stroke="#4A3F3A" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Soft bark grain & cute little knot hole -->
+  <path d="M236 330 C235 362, 232 390, 224 414" fill="none" stroke="#75492B" stroke-width="3" stroke-linecap="round" opacity="0.45"/>
+  <path d="M274 334 C275 364, 279 390, 286 414" fill="none" stroke="#75492B" stroke-width="3" stroke-linecap="round" opacity="0.45"/>
+  <ellipse cx="256" cy="368" rx="10" ry="13" fill="#6F4A30" stroke="#4A3F3A" stroke-width="3"/>
+  <ellipse cx="254" cy="366" rx="5" ry="7" fill="#523522" opacity="0.7"/>
+
+  <!-- Little grass blades & tiny daisies around the base -->
+  <g stroke="#4A3F3A" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M188 432 C180 416, 174 408, 166 406" fill="none" stroke="#5EA44F" stroke-width="4.5"/>
+    <path d="M198 432 C194 414, 192 406, 194 398" fill="none" stroke="#6FB85D" stroke-width="4.5"/>
+    <path d="M316 432 C324 416, 330 408, 338 406" fill="none" stroke="#5EA44F" stroke-width="4.5"/>
+    <path d="M308 432 C312 414, 314 406, 312 400" fill="none" stroke="#6FB85D" stroke-width="4.5"/>
+  </g>
+  <circle cx="176" cy="422" r="5" fill="#FFFDF7" stroke="#E8B949" stroke-width="2.5"/>
+  <circle cx="332" cy="424" r="4.5" fill="#FFFDF7" stroke="#E8B949" stroke-width="2.2"/>
+
+  <!-- Back canopy depth layer -->
+  <path d="M126 266
+           C92 252, 90 198, 128 176
+           C124 128, 172 90, 218 104
+           C242 66, 304 66, 326 108
+           C374 98, 412 138, 400 184
+           C430 208, 420 264, 380 278
+           C354 316, 294 316, 256 300
+           C214 318, 152 312, 126 266 Z"
+        fill="url(#canopyBack)" stroke="#4A3F3A" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Main lush leafy canopy silhouette -->
+  <path d="M138 256
+           C102 246, 98 192, 134 170
+           C132 124, 176 88, 222 102
+           C248 64, 308 66, 328 108
+           C372 102, 406 142, 392 184
+           C422 208, 410 258, 370 270
+           C342 302, 292 304, 256 286
+           C220 304, 166 298, 138 256 Z"
+        fill="url(#canopyMain)"/>
+
+  <!-- Layered storybook leafy puffs for warm watercolor volume -->
+  <circle cx="204" cy="158" r="56" fill="url(#canopyPuff)" opacity="0.8"/>
+  <circle cx="302" cy="152" r="52" fill="url(#canopyPuff)" opacity="0.72"/>
+  <circle cx="256" cy="212" r="64" fill="url(#canopyPuff)" opacity="0.65"/>
+
+  <!-- Delicate rounded inner leaf-puff arcs (picture-book pencil lines) -->
+  <path d="M148 214 C146 184, 168 164, 194 166" fill="none" stroke="#4F9043" stroke-width="3.6" stroke-linecap="round" opacity="0.45"/>
+  <path d="M228 134 C244 106, 282 104, 304 128" fill="none" stroke="#4F9043" stroke-width="3.6" stroke-linecap="round" opacity="0.45"/>
+  <path d="M312 224 C332 208, 360 212, 370 232" fill="none" stroke="#4F9043" stroke-width="3.6" stroke-linecap="round" opacity="0.45"/>
+
+  <!-- Soft sunlit top highlights -->
+  <path d="M158 148 C170 120, 198 106, 224 114" fill="none" stroke="#E5F7BE" stroke-width="9" stroke-linecap="round" opacity="0.68"/>
+  <path d="M250 96 C272 84, 300 88, 316 106" fill="none" stroke="#E5F7BE" stroke-width="9" stroke-linecap="round" opacity="0.65"/>
+
+  <!-- Cute bright shiny red apples nestled in the canopy -->
+  <!-- Apple 1 (top left) -->
+  <g transform="translate(182, 164)">
+    <path d="M0 -18 L2 -26" stroke="#4A3F3A" stroke-width="3" stroke-linecap="round"/>
+    <path d="M2 -22 C10 -28, 16 -22, 10 -16 C6 -16, 4 -18, 2 -22 Z" fill="#8DD16D" stroke="#4A3F3A" stroke-width="2.2"/>
+    <circle cx="0" cy="0" r="19" fill="url(#appleGrad)" stroke="#4A3F3A" stroke-width="3.8"/>
+    <ellipse cx="-6" cy="-6" rx="4.5" ry="6.5" fill="#FFFDF7" opacity="0.65" transform="rotate(20 -6 -6)"/>
+  </g>
+
+  <!-- Apple 2 (top right) -->
+  <g transform="translate(310, 148)">
+    <path d="M0 -16 L-2 -24" stroke="#4A3F3A" stroke-width="3" stroke-linecap="round"/>
+    <path d="M-2 -20 C6 -26, 12 -20, 7 -15 C3 -15, 0 -17, -2 -20 Z" fill="#8DD16D" stroke="#4A3F3A" stroke-width="2.2"/>
+    <circle cx="0" cy="0" r="17" fill="url(#appleGrad)" stroke="#4A3F3A" stroke-width="3.8"/>
+    <ellipse cx="-5" cy="-5" rx="4" ry="5.5" fill="#FFFDF7" opacity="0.65" transform="rotate(20 -5 -5)"/>
+  </g>
+
+  <!-- Apple 3 (center) -->
+  <g transform="translate(254, 212)">
+    <path d="M0 -18 L2 -26" stroke="#4A3F3A" stroke-width="3" stroke-linecap="round"/>
+    <path d="M2 -22 C9 -27, 15 -22, 10 -16 C6 -16, 4 -18, 2 -22 Z" fill="#8DD16D" stroke="#4A3F3A" stroke-width="2.2"/>
+    <circle cx="0" cy="0" r="18" fill="url(#appleGrad)" stroke="#4A3F3A" stroke-width="3.8"/>
+    <ellipse cx="-5.5" cy="-6" rx="4.2" ry="6" fill="#FFFDF7" opacity="0.65" transform="rotate(20 -5.5 -6)"/>
+  </g>
+
+  <!-- Apple 4 (lower left) -->
+  <g transform="translate(174, 248)">
+    <path d="M0 -15 L1 -22" stroke="#4A3F3A" stroke-width="2.8" stroke-linecap="round"/>
+    <circle cx="0" cy="0" r="16" fill="url(#appleGrad)" stroke="#4A3F3A" stroke-width="3.6"/>
+    <ellipse cx="-5" cy="-5" rx="3.8" ry="5.2" fill="#FFFDF7" opacity="0.65" transform="rotate(20 -5 -5)"/>
+  </g>
+
+  <!-- Apple 5 (lower right) -->
+  <g transform="translate(338, 232)">
+    <path d="M0 -16 L-1 -23" stroke="#4A3F3A" stroke-width="2.8" stroke-linecap="round"/>
+    <path d="M-1 -20 C6 -25, 12 -20, 7 -15 C3 -15, 1 -17, -1 -20 Z" fill="#8DD16D" stroke="#4A3F3A" stroke-width="2.2"/>
+    <circle cx="0" cy="0" r="17" fill="url(#appleGrad)" stroke="#4A3F3A" stroke-width="3.6"/>
+    <ellipse cx="-5" cy="-5" rx="4" ry="5.5" fill="#FFFDF7" opacity="0.65" transform="rotate(20 -5 -5)"/>
+  </g>
+
+  <!-- Outer soft crisp outline re-stroked lightly around whole canopy silhouette -->
+  <path d="M126 266
+           C92 252, 90 198, 128 176
+           C124 128, 172 90, 218 104
+           C242 66, 304 66, 326 108
+           C374 98, 412 138, 400 184
+           C430 208, 420 264, 380 278
+           C354 316, 294 316, 256 300
+           C214 318, 152 312, 126 266 Z"
+        fill="none" stroke="#4A3F3A" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
