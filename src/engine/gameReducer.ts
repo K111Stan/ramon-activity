@@ -14,6 +14,7 @@ export const DEFAULT_SETTINGS: GameSettings = {
   mode: 'teams',
   boardLength: 'medium',
   timerSeconds: 0,
+  adultTimerSeconds: 30,
   soundEnabled: true,
   voiceEnabled: true,
   teamFigures: { 'team-1': 'elephant', 'team-2': 'elephant' },
@@ -21,11 +22,22 @@ export const DEFAULT_SETTINGS: GameSettings = {
 };
 
 export const DEFAULT_PLAYERS: Player[] = [
-  { id: 'p1', name: 'Lina', teamId: 'team-1', elephantColor: 'blue', figure: DEFAULT_INDIVIDUAL_FIGURES[0] },
-  { id: 'p2', name: 'Ramon', teamId: 'team-2', elephantColor: 'coral', figure: DEFAULT_INDIVIDUAL_FIGURES[1] },
-  { id: 'p3', name: 'Mia', teamId: 'team-1', elephantColor: 'sun', figure: DEFAULT_INDIVIDUAL_FIGURES[2] },
-  { id: 'p4', name: 'Ben', teamId: 'team-2', elephantColor: 'mint', figure: DEFAULT_INDIVIDUAL_FIGURES[3] },
+  { id: 'p1', name: 'Lina', teamId: 'team-1', elephantColor: 'blue', figure: DEFAULT_INDIVIDUAL_FIGURES[0], ageGroup: 'child' },
+  { id: 'p2', name: 'Ramon', teamId: 'team-2', elephantColor: 'coral', figure: DEFAULT_INDIVIDUAL_FIGURES[1], ageGroup: 'child' },
+  { id: 'p3', name: 'Mia', teamId: 'team-1', elephantColor: 'sun', figure: DEFAULT_INDIVIDUAL_FIGURES[2], ageGroup: 'child' },
+  { id: 'p4', name: 'Ben', teamId: 'team-2', elephantColor: 'mint', figure: DEFAULT_INDIVIDUAL_FIGURES[3], ageGroup: 'child' },
 ];
+
+export function isAdultPlayer(player: Player): boolean {
+  return player.ageGroup === 'adult';
+}
+
+export function getEffectiveTimerSeconds(player: Player, settings: GameSettings): number {
+  if (isAdultPlayer(player)) {
+    return settings.adultTimerSeconds ?? 30;
+  }
+  return settings.timerSeconds;
+}
 
 export function createInitialState(): GameState {
   return {
@@ -114,8 +126,10 @@ function startGame(
   players: Player[],
   rng: () => number,
 ): GameState {
-  const safePlayers =
-    players.length > 0 ? players.map((p) => ({ ...p })) : DEFAULT_PLAYERS.map((p) => ({ ...p }));
+  const safePlayers: Player[] =
+    players.length > 0
+      ? players.map((p) => ({ ...p, ageGroup: p.ageGroup ?? 'child' }))
+      : DEFAULT_PLAYERS.map((p) => ({ ...p, ageGroup: p.ageGroup ?? 'child' }));
   const board = createBoard(settings.boardLength);
   const drawPile = shuffleCards(CARDS, rng);
 
@@ -178,6 +192,7 @@ function startGame(
     phase: 'BOARD',
     settings: {
       ...settings,
+      adultTimerSeconds: settings.adultTimerSeconds ?? 30,
       ...(settings.teamFigures ? { teamFigures: { ...settings.teamFigures } } : {}),
     },
     players: finalPlayers,

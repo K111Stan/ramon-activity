@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="blitzBg" cx="50%" cy="56%" r="52%">
+      <stop offset="0%" stop-color="#FFF2B8" stop-opacity="0.9"/>
+      <stop offset="62%" stop-color="#FFFDF7" stop-opacity="0.48"/>
+      <stop offset="100%" stop-color="#FFFDF7" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="boltGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFE66D" stop-opacity="0.68"/>
+      <stop offset="60%" stop-color="#FFF2B2" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#FFFDF7" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="stormCloud" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#E6EFF7"/>
+      <stop offset="52%" stop-color="#B7CBE0"/>
+      <stop offset="100%" stop-color="#87A1BD"/>
+    </linearGradient>
+    <linearGradient id="boltGrad" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#FFF8A6"/>
+      <stop offset="48%" stop-color="#FFD93D"/>
+      <stop offset="100%" stop-color="#F5A623"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Cream-white picture-book background -->
+  <rect width="512" height="512" fill="#FFFDF7"/>
+  <circle cx="256" cy="264" r="224" fill="url(#blitzBg)"/>
+
+  <!-- Warm glowing aura behind lightning bolt -->
+  <ellipse cx="254" cy="328" rx="126" ry="126" fill="url(#boltGlow)"/>
+
+  <!-- Bright glowing golden-yellow lightning bolt striking playfully down -->
+  <path d="M234 218
+           L304 218
+           C312 218, 316 226, 312 234
+           L278 296
+           L326 296
+           C336 296, 340 308, 332 316
+           L226 436
+           C218 446, 204 438, 208 426
+           L232 346
+           L188 346
+           C178 346, 174 334, 180 326
+           L224 226
+           C226 221, 230 218, 234 218 Z"
+        fill="url(#boltGrad)" stroke="#4A3F3A" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Bright crisp white-yellow core highlight inside bolt -->
+  <path d="M242 236 L282 236 L252 308 L294 308 L230 398 L250 330 L204 330 Z"
+        fill="#FFFCE0" opacity="0.65"/>
+
+  <!-- Cozy fluffy gray-blue storm cloud hovering above -->
+  <path d="M138 258
+           C98 258, 72 230, 76 194
+           C80 164, 104 142, 136 142
+           C144 98, 184 72, 230 78
+           C258 54, 308 58, 332 90
+           C368 88, 398 114, 398 150
+           C426 160, 438 192, 426 222
+           C416 248, 390 258, 358 258 Z"
+        fill="url(#stormCloud)" stroke="#4A3F3A" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Soft deeper blue-gray pillowy shade along bottom of cloud -->
+  <path d="M110 236 C140 248, 180 248, 214 238 C248 248, 294 248, 326 238 C356 248, 386 244, 406 230"
+        fill="none" stroke="#6E89A6" stroke-width="11" stroke-linecap="round" opacity="0.46"/>
+
+  <!-- Bright pale highlights on top cloud puffs -->
+  <path d="M156 132 C164 100, 196 84, 224 90" fill="none" stroke="#F8FCFF" stroke-width="10.5" stroke-linecap="round" opacity="0.88"/>
+  <path d="M248 84 C272 68, 304 72, 320 92" fill="none" stroke="#F8FCFF" stroke-width="10.5" stroke-linecap="round" opacity="0.88"/>
+  <path d="M348 106 C370 110, 384 126, 386 144" fill="none" stroke="#F8FCFF" stroke-width="8" stroke-linecap="round" opacity="0.78"/>
+  <path d="M94 186 C96 168, 110 156, 128 154" fill="none" stroke="#F8FCFF" stroke-width="7.5" stroke-linecap="round" opacity="0.78"/>
+
+  <!-- Soft inner puff contour arcs -->
+  <path d="M136 142 C152 144, 166 152, 174 162" fill="none" stroke="#7690AD" stroke-width="3.6" stroke-linecap="round" opacity="0.58"/>
+  <path d="M332 90 C326 104, 328 118, 336 128" fill="none" stroke="#7690AD" stroke-width="3.6" stroke-linecap="round" opacity="0.55"/>
+
+  <!-- Subtle warm golden reflection cast by lightning onto underside of cloud -->
+  <path d="M214 252 C238 256, 272 256, 296 252" fill="none" stroke="#FFE98A" stroke-width="6" stroke-linecap="round" opacity="0.72"/>
+
+  <!-- Tiny playful golden 4-point sparkles dancing around the lightning bolt -->
+  <g fill="#FFE05D" stroke="#4A3F3A" stroke-width="2.8" stroke-linejoin="round">
+    <path d="M150 282 L156 298 L172 304 L156 310 L150 326 L144 310 L128 304 L144 298 Z"/>
+    <path d="M366 322 L371 335 L384 340 L371 345 L366 358 L361 345 L348 340 L361 335 Z"/>
+    <path d="M328 400 L332 410 L342 414 L332 418 L328 428 L324 418 L314 414 L324 410 Z"/>
+  </g>
+  <!-- Tiny electric dot sparkles -->
+  <circle cx="148" cy="378" r="6" fill="#FFD93D" stroke="#4A3F3A" stroke-width="2.6"/>
+  <circle cx="386" cy="284" r="5" fill="#FFF08A" stroke="#4A3F3A" stroke-width="2.4"/>
+  <circle cx="182" cy="414" r="4.2" fill="#FFD93D" opacity="0.8"/>
+</svg>

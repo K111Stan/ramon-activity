@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="bergBg" cx="50%" cy="46%" r="54%">
+      <stop offset="0%" stop-color="#DFF1FC" stop-opacity="0.9"/>
+      <stop offset="65%" stop-color="#FFFDF7" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#FFFDF7" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="bergShadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#9CB39A" stop-opacity="0.45"/>
+      <stop offset="70%" stop-color="#C0D1BD" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#C0D1BD" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="mtnLight" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#94B5C9"/>
+      <stop offset="100%" stop-color="#6B90A8"/>
+    </linearGradient>
+    <linearGradient id="mtnDark" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6C92A8"/>
+      <stop offset="100%" stop-color="#4B7088"/>
+    </linearGradient>
+    <linearGradient id="mtnSideLeft" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#9BBAC9"/>
+      <stop offset="100%" stop-color="#699187"/>
+    </linearGradient>
+    <linearGradient id="mtnSideRight" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#80B39A"/>
+      <stop offset="100%" stop-color="#568C74"/>
+    </linearGradient>
+    <linearGradient id="snowGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#E4F2FC"/>
+    </linearGradient>
+    <linearGradient id="hillFront" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#9DD87C"/>
+      <stop offset="100%" stop-color="#5FA64F"/>
+    </linearGradient>
+    <linearGradient id="hillBack" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#89C972"/>
+      <stop offset="100%" stop-color="#549649"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Cream-white picture-book background -->
+  <rect width="512" height="512" fill="#FFFDF7"/>
+  <circle cx="256" cy="242" r="228" fill="url(#bergBg)"/>
+
+  <!-- Subtle sky sparkles -->
+  <circle cx="386" cy="118" r="5" fill="#F9CE62" opacity="0.72"/>
+  <circle cx="404" cy="138" r="3" fill="#A2D0F4" opacity="0.7"/>
+  <circle cx="98" cy="184" r="4" fill="#A2D0F4" opacity="0.68"/>
+
+  <!-- Cute fluffy tiny cloud drifting left of main peak -->
+  <g transform="translate(86, 114)">
+    <path d="M22 48
+             C8 48, 0 38, 6 28
+             C8 14, 24 8, 36 16
+             C48 4, 72 8, 76 24
+             C90 24, 94 48, 76 48 Z"
+          fill="#FFFFFF" stroke="#4A3F3A" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M26 20 C34 15, 44 16, 50 22" fill="none" stroke="#DCEFFC" stroke-width="4" stroke-linecap="round"/>
+  </g>
+
+  <!-- Soft ground shadow beneath foothills -->
+  <ellipse cx="256" cy="414" rx="188" ry="22" fill="url(#bergShadow)"/>
+
+  <!-- Left smaller layered mountain peak -->
+  <g>
+    <path d="M56 384 L138 220 C144 208, 158 208, 164 220 L246 384 Z"
+          fill="url(#mtnSideLeft)" stroke="#4A3F3A" stroke-width="5.5" stroke-linejoin="round"/>
+    <!-- Snow cap on left peak -->
+    <path d="M122 254 L138 220 C144 208, 158 208, 164 220 L182 256 C172 268, 160 264, 152 254 C144 268, 130 268, 122 254 Z"
+          fill="url(#snowGrad)" stroke="#4A3F3A" stroke-width="4.5" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Right smaller layered mountain peak -->
+  <g>
+    <path d="M266 384 L350 232 C356 220, 370 220, 376 232 L456 384 Z"
+          fill="url(#mtnSideRight)" stroke="#4A3F3A" stroke-width="5.5" stroke-linejoin="round"/>
+    <!-- Snow cap on right peak -->
+    <path d="M333 266 L350 232 C356 220, 370 220, 376 232 L394 266 C384 278, 372 272, 363 262 C354 276, 342 278, 333 266 Z"
+          fill="url(#snowGrad)" stroke="#4A3F3A" stroke-width="4.5" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Majestic tall center mountain peak -->
+  <g>
+    <!-- Sunlit left slope -->
+    <path d="M106 392 L242 118 C248 106, 264 106, 270 118 L256 392 Z"
+          fill="url(#mtnLight)" stroke="#4A3F3A" stroke-width="5.8" stroke-linejoin="round"/>
+    <!-- Shaded cool slate-blue right slope -->
+    <path d="M256 392 L242 118 C248 106, 264 106, 270 118 L406 392 Z"
+          fill="url(#mtnDark)" stroke="#4A3F3A" stroke-width="5.8" stroke-linejoin="round"/>
+    <!-- Center ridge line highlight -->
+    <path d="M256 196 L256 346" fill="none" stroke="#4A3F3A" stroke-width="4" stroke-linecap="round" opacity="0.5"/>
+    <!-- Bright white scalloped snow cap on main peak -->
+    <path d="M200 202
+             L242 118
+             C248 106, 264 106, 270 118
+             L312 202
+             C298 220, 282 214, 274 200
+             C264 222, 244 224, 232 200
+             C222 218, 208 218, 200 202 Z"
+          fill="url(#snowGrad)" stroke="#4A3F3A" stroke-width="5.2" stroke-linejoin="round"/>
+    <!-- Subtle icy blue shade on right side of snow cap -->
+    <path d="M256 112 L270 118 L312 202 C298 216, 284 212, 274 200 C268 212, 262 216, 256 218 Z"
+          fill="#CBE4F7" opacity="0.55"/>
+    <!-- Crisp bright snow outline re-stroke -->
+    <path d="M200 202
+             L242 118
+             C248 106, 264 106, 270 118
+             L312 202
+             C298 220, 282 214, 274 200
+             C264 222, 244 224, 232 200
+             C222 218, 208 218, 200 202 Z"
+          fill="none" stroke="#4A3F3A" stroke-width="5.2" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Friendly rolling lush green meadow foothills -->
+  <path d="M52 386 C116 336, 198 338, 266 376 C332 338, 408 336, 460 386 C460 400, 444 410, 418 410 L94 410 C68 410, 52 400, 52 386 Z"
+        fill="url(#hillBack)" stroke="#4A3F3A" stroke-width="5.5" stroke-linejoin="round"/>
+  <path d="M76 410 C156 358, 356 358, 436 410 Z"
+        fill="url(#hillFront)" stroke="#4A3F3A" stroke-width="5.2" stroke-linejoin="round"/>
+
+  <!-- Cute tiny pine trees on the green meadow slopes -->
+  <g stroke="#4A3F3A" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round">
+    <!-- Left tiny pine -->
+    <path d="M126 372 L126 392" stroke-width="5"/>
+    <path d="M104 374 L126 338 L148 374 Z" fill="#5BA852"/>
+    <path d="M109 354 L126 324 L143 354 Z" fill="#77C363"/>
+    <!-- Right tiny pine -->
+    <path d="M386 372 L386 392" stroke-width="5"/>
+    <path d="M364 374 L386 338 L408 374 Z" fill="#5BA852"/>
+    <path d="M369 354 L386 324 L403 354 Z" fill="#77C363"/>
+  </g>
+</svg>

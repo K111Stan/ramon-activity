@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="pilzBg" cx="50%" cy="48%" r="52%">
+      <stop offset="0%" stop-color="#EEF7E4" stop-opacity="0.88"/>
+      <stop offset="65%" stop-color="#FFFDF7" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#FFFDF7" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="pilzShadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#A6B796" stop-opacity="0.52"/>
+      <stop offset="70%" stop-color="#C6D3B8" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#C6D3B8" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="stemCream" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFFDF5"/>
+      <stop offset="56%" stop-color="#F6E8D0"/>
+      <stop offset="100%" stop-color="#DEC6A4"/>
+    </linearGradient>
+    <radialGradient id="capRed" cx="38%" cy="32%" r="72%">
+      <stop offset="0%" stop-color="#FF907D"/>
+      <stop offset="46%" stop-color="#EE493E"/>
+      <stop offset="86%" stop-color="#C92E2B"/>
+      <stop offset="100%" stop-color="#A82324"/>
+    </radialGradient>
+    <linearGradient id="gillGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#DFC4A2"/>
+      <stop offset="100%" stop-color="#FBF0DC"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Cream-white picture-book background -->
+  <rect width="512" height="512" fill="#FFFDF7"/>
+  <circle cx="256" cy="252" r="224" fill="url(#pilzBg)"/>
+
+  <!-- Subtle sparkles -->
+  <circle cx="110" cy="148" r="5" fill="#F9CC62" opacity="0.72"/>
+  <circle cx="404" cy="162" r="5.5" fill="#F8A39A" opacity="0.65"/>
+  <circle cx="418" cy="188" r="3" fill="#F9CC62" opacity="0.68"/>
+
+  <!-- Soft meadow ground shadow & patch -->
+  <ellipse cx="256" cy="422" rx="134" ry="22" fill="url(#pilzShadow)"/>
+  <ellipse cx="256" cy="416" rx="92" ry="14" fill="#B2D990" opacity="0.7"/>
+
+  <!-- Classic storybook red toadstool mushroom -->
+  <!-- Plump cream stem -->
+  <path d="M214 258
+           C212 314, 198 368, 196 398
+           C195 418, 224 424, 256 424
+           C288 424, 317 418, 316 398
+           C314 368, 300 314, 298 258 Z"
+        fill="url(#stemCream)" stroke="#4A3F3A" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Soft shadow cast under cap onto top of stem -->
+  <path d="M214 268 C236 292, 276 292, 298 268 L298 256 L214 256 Z"
+        fill="#CEAF8B" opacity="0.58"/>
+
+  <!-- Gentle vertical cream shading & highlight on stem -->
+  <path d="M224 294 C222 332, 214 368, 214 396" fill="none" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round" opacity="0.75"/>
+  <path d="M284 316 C286 346, 292 374, 294 394" fill="none" stroke="#CBB08D" stroke-width="6" stroke-linecap="round" opacity="0.38"/>
+
+  <!-- Cream-ivory ribbed underside of mushroom cap -->
+  <ellipse cx="256" cy="252" rx="146" ry="38"
+           fill="url(#gillGrad)" stroke="#4A3F3A" stroke-width="5.5"/>
+  <!-- Cute delicate radial gill lines under cap -->
+  <g stroke="#B89874" stroke-width="2.6" stroke-linecap="round" opacity="0.62">
+    <path d="M138 252 L198 258"/>
+    <path d="M168 274 L212 264"/>
+    <path d="M206 284 L224 268"/>
+    <path d="M374 252 L314 258"/>
+    <path d="M344 274 L300 264"/>
+    <path d="M306 284 L288 268"/>
+  </g>
+
+  <!-- Big plump domed bright red toadstool cap -->
+  <path d="M98 250
+           C98 158, 166 94, 256 94
+           C346 94, 414 158, 414 250
+           C414 264, 396 266, 378 260
+           C342 246, 300 238, 256 238
+           C212 238, 170 246, 134 260
+           C116 266, 98 264, 98 250 Z"
+        fill="url(#capRed)" stroke="#4A3F3A" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Subtle darker red curved shade on right lower rim -->
+  <path d="M340 138 C382 164, 398 206, 396 244"
+        fill="none" stroke="#921D1D" stroke-width="14" stroke-linecap="round" opacity="0.22"/>
+
+  <!-- Glossy soft white highlight on upper left of cap -->
+  <path d="M134 202 C148 152, 190 120, 238 116"
+        fill="none" stroke="#FFFDF7" stroke-width="14" stroke-linecap="round" opacity="0.45"/>
+
+  <!-- Iconic plump cream-white polka dots wrapping naturally around cap -->
+  <g fill="#FFFBF0" stroke="#4A3F3A" stroke-width="3.6" stroke-linejoin="round">
+    <ellipse cx="256" cy="144" rx="28" ry="20"/>
+    <ellipse cx="176" cy="176" rx="24" ry="20" transform="rotate(-24 176 176)"/>
+    <ellipse cx="338" cy="180" rx="22" ry="18" transform="rotate(26 338 180)"/>
+    <ellipse cx="256" cy="204" rx="22" ry="17"/>
+    <ellipse cx="130" cy="226" rx="14" ry="18" transform="rotate(14 130 226)"/>
+    <ellipse cx="380" cy="224" rx="13" ry="17" transform="rotate(-14 380 224)"/>
+  </g>
+  <!-- Subtle pale highlight inside top dot -->
+  <ellipse cx="248" cy="138" rx="10" ry="6" fill="#FFFFFF" opacity="0.8"/>
+
+  <!-- Cute grassy tuft & tiny meadow daisies around stem base -->
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M196 418 C184 398, 174 388, 162 384" stroke="#4A3F3A" stroke-width="9"/>
+    <path d="M196 418 C184 398, 174 388, 162 384" stroke="#64B252" stroke-width="5"/>
+    <path d="M206 420 C200 398, 198 384, 200 374" stroke="#4A3F3A" stroke-width="9"/>
+    <path d="M206 420 C200 398, 198 384, 200 374" stroke="#80CA66" stroke-width="5"/>
+
+    <path d="M314 418 C326 398, 336 388, 348 384" stroke="#4A3F3A" stroke-width="9"/>
+    <path d="M314 418 C326 398, 336 388, 348 384" stroke="#64B252" stroke-width="5"/>
+    <path d="M304 420 C310 398, 314 386, 314 376" stroke="#4A3F3A" stroke-width="9"/>
+    <path d="M304 420 C310 398, 314 386, 314 376" stroke="#80CA66" stroke-width="5"/>
+  </g>
+  <!-- Little daisies -->
+  <g transform="translate(172, 412)">
+    <circle cx="0" cy="-6" r="4.5" fill="#FFFDF7" stroke="#4A3F3A" stroke-width="2"/>
+    <circle cx="6" cy="-1" r="4.5" fill="#FFFDF7" stroke="#4A3F3A" stroke-width="2"/>
+    <circle cx="4" cy="6" r="4.5" fill="#FFFDF7" stroke="#4A3F3A" stroke-width="2"/>
+    <circle cx="-4" cy="6" r="4.5" fill="#FFFDF7" stroke="#4A3F3A" stroke-width="2"/>
+    <circle cx="-6" cy="-1" r="4.5" fill="#FFFDF7" stroke="#4A3F3A" stroke-width="2"/>
+    <circle cx="0" cy="0" r="4.2" fill="#FFD152" stroke="#4A3F3A" stroke-width="2"/>
+  </g>
+  <g transform="translate(342, 414)">
+    <circle cx="0" cy="-5" r="4" fill="#FFFDF7" stroke="#4A3F3A" stroke-width="1.8"/>
+    <circle cx="5" cy="-1" r="4" fill="#FFFDF7" stroke="#4A3F3A" stroke-width="1.8"/>
+    <circle cx="3" cy="5" r="4" fill="#FFFDF7" stroke="#4A3F3A" stroke-width="1.8"/>
+    <circle cx="-3" cy="5" r="4" fill="#FFFDF7" stroke="#4A3F3A" stroke-width="1.8"/>
+    <circle cx="-5" cy="-1" r="4" fill="#FFFDF7" stroke="#4A3F3A" stroke-width="1.8"/>
+    <circle cx="0" cy="0" r="3.6" fill="#FFD152" stroke="#4A3F3A" stroke-width="1.8"/>
+  </g>
+</svg>

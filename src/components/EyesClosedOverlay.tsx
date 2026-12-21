@@ -6,8 +6,24 @@ export interface EyesClosedOverlayProps {
   activePlayer: Player;
   otherPlayers: Player[];
   cardColor: TileColor;
+  adultTimerSeconds?: number;
   onConfirmEyesClosed: () => void;
   onReplayVoice: () => void;
+}
+
+function ClockIcon() {
+  return (
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <circle cx="12" cy="12" r="9.25" fill="#FFFFFF" stroke="currentColor" strokeWidth="2.3" />
+      <path
+        d="M12 7.2V12L15.4 13.8"
+        stroke="currentColor"
+        strokeWidth="2.3"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
 }
 
 function ClosedEyesIcon({ color }: { color: string }) {
@@ -80,10 +96,12 @@ export function EyesClosedOverlay({
   activePlayer,
   otherPlayers,
   cardColor,
+  adultTimerSeconds,
   onConfirmEyesClosed,
   onReplayVoice,
 }: EyesClosedOverlayProps) {
   const colorMeta = TILE_COLOR_META[cardColor];
+  const hasAdultTimer = adultTimerSeconds !== undefined && adultTimerSeconds > 0;
 
   const frameStyle = {
     '--eyes-accent': colorMeta.hex,
@@ -139,9 +157,18 @@ export function EyesClosedOverlay({
               </div>
             )}
 
-            <div className="tf-eyes-target-badge" style={targetStyle}>
-              <FootprintIcon color={colorMeta.hex} />
-              <span>Ziel: nächstes {colorMeta.name}-Feld</span>
+            <div className="tf-eyes-badges">
+              <div className="tf-eyes-target-badge" style={targetStyle}>
+                <FootprintIcon color={colorMeta.hex} />
+                <span>Ziel: nächstes {colorMeta.name}-Feld</span>
+              </div>
+
+              {hasAdultTimer && (
+                <div className="tf-timer-pill-adult" role="note">
+                  <ClockIcon />
+                  <span>Zeitlimit: {adultTimerSeconds} s (Erwachsene)</span>
+                </div>
+              )}
             </div>
           </div>
         </div>

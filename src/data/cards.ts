@@ -131,4 +131,62 @@ export const CARDS: GameCard[] = [
   { id: 'baum', word: 'BAUM', category: 'food-nature', color: 'yellow', imagePath: './cards/baum.svg' },
   { id: 'mond', word: 'MOND', category: 'food-nature', color: 'green', imagePath: './cards/mond.svg' },
   { id: 'stern', word: 'STERN', category: 'food-nature', color: 'blue', imagePath: './cards/stern.svg' },
+
+  // --- Expansion Pack (+48 cards -> 96 total) ---
+
+  // Animals +12
+  { id: 'giraffe', word: 'GIRAFFE', category: 'animals', color: 'red', imagePath: './cards/giraffe.svg' },
+  { id: 'kuh', word: 'KUH', category: 'animals', color: 'yellow', imagePath: './cards/kuh.svg' },
+  { id: 'schwein', word: 'SCHWEIN', category: 'animals', color: 'green', imagePath: './cards/schwein.svg' },
+  { id: 'ente', word: 'ENTE', category: 'animals', color: 'blue', imagePath: './cards/ente.svg' },
+  { id: 'pferd', word: 'PFERD', category: 'animals', color: 'red', imagePath: './cards/pferd.svg' },
+  { id: 'krokodil', word: 'KROKODIL', category: 'animals', color: 'yellow', imagePath: './cards/krokodil.svg' },
+  { id: 'eule', word: 'EULE', category: 'animals', color: 'green', imagePath: './cards/eule.svg' },
+  { id: 'baer', word: 'BÄR', category: 'animals', color: 'blue', imagePath: './cards/baer.svg' },
+  { id: 'marienkaefer', word: 'MARIENKÄFER', category: 'animals', color: 'red', imagePath: './cards/marienkaefer.svg' },
+  { id: 'delfin', word: 'DELFIN', category: 'animals', color: 'yellow', imagePath: './cards/delfin.svg' },
+  { id: 'schaf', word: 'SCHAF', category: 'animals', color: 'green', imagePath: './cards/schaf.svg' },
+  { id: 'schlange', word: 'SCHLANGE', category: 'animals', color: 'blue', imagePath: './cards/schlange.svg' },
+
+  // Actions +12
+  { id: 'huepfen', word: 'HÜPFEN', category: 'actions', color: 'red', imagePath: './cards/huepfen.svg' },
+  { id: 'klatschen', word: 'KLATSCHEN', category: 'actions', color: 'yellow', imagePath: './cards/klatschen.svg' },
+  { id: 'lachen', word: 'LACHEN', category: 'actions', color: 'green', imagePath: './cards/lachen.svg' },
+  { id: 'lesen', word: 'LESEN', category: 'actions', color: 'blue', imagePath: './cards/lesen.svg' },
+  { id: 'essen', word: 'ESSEN', category: 'actions', color: 'red', imagePath: './cards/essen.svg' },
+  { id: 'trinken', word: 'TRINKEN', category: 'actions', color: 'yellow', imagePath: './cards/trinken.svg' },
+  { id: 'telefonieren', word: 'TELEFONIEREN', category: 'actions', color: 'green', imagePath: './cards/telefonieren.svg' },
+  { id: 'klettern', word: 'KLETTERN', category: 'actions', color: 'blue', imagePath: './cards/klettern.svg' },
+  { id: 'bauen', word: 'BAUEN', category: 'actions', color: 'red', imagePath: './cards/bauen.svg' },
+  { id: 'winken', word: 'WINKEN', category: 'actions', color: 'yellow', imagePath: './cards/winken.svg' },
+  { id: 'rennen', word: 'RENNEN', category: 'actions', color: 'green', imagePath: './cards/rennen.svg' },
+  { id: 'giessen', word: 'GIESSEN', category: 'actions', color: 'blue', imagePath: './cards/giessen.svg' },
+
+  // Objects & Vehicles +12
+  { id: 'feuerwehr', word: 'FEUERWEHR', category: 'objects', color: 'red', imagePath: './cards/feuerwehr.svg' },
+  { id: 'bagger', word: 'BAGGER', category: 'objects', color: 'yellow', imagePath: './cards/bagger.svg' },
+  { id: 'traktor', word: 'TRAKTOR', category: 'objects', color: 'green', imagePath: './cards/traktor.svg' },
+  { id: 'fahrrad', word: 'FAHRRAD', category: 'objects', color: 'blue', imagePath: './cards/fahrrad.svg' },
+  { id: 'trommel', word: 'TROMMEL', category: 'objects', color: 'red', imagePath: './cards/trommel.svg' },
+  { id: 'schluessel', word: 'SCHLÜSSEL', category: 'objects', color: 'yellow', imagePath: './cards/schluessel.svg' },
+  { id: 'brille', word: 'BRILLE', category: 'objects', color: 'green', imagePath: './cards/brille.svg' },
+  { id: 'uhr', word: 'UHR', category: 'objects', color: 'blue', imagePath: './cards/uhr.svg' },
+  { id: 'bett', word: 'BETT', category: 'objects', color: 'red', imagePath: './cards/bett.svg' },
+  { id: 'stiefel', word: 'STIEFEL', category: 'objects', color: 'yellow', imagePath: './cards/stiefel.svg' },
+  { id: 'rucksack', word: 'RUCKSACK', category: 'objects', color: 'green', imagePath: './cards/rucksack.svg' },
+  { id: 'schloss', word: 'SCHLOSS', category: 'objects', color: 'blue', imagePath: './cards/schloss.svg' },
+
+  // Food & Nature +12
+  { id: 'erdbeere', word: 'ERDBEERE', category: 'food-nature', color: 'red', imagePath: './cards/erdbeere.svg' },
+  { id: 'kaese', word: 'KÄSE', category: 'food-nature', color: 'yellow', imagePath: './cards/kaese.svg' },
+  { id: 'brezel', word: 'BREZEL', category: 'food-nature', color: 'green', imagePath: './cards/brezel.svg' },
+  { id: 'karotte', word: 'KAROTTE', category: 'food-nature', color: 'blue', imagePath: './cards/karotte.svg' },
+  { id: 'wassermelone', word: 'WASSERMELONE', category: 'food-nature', color: 'red', imagePath: './cards/wassermelone.svg' },
+  { id: 'wolke', word: 'WOLKE', category: 'food-nature', color: 'yellow', imagePath: './cards/wolke.svg' },
+  { id: 'pilz', word: 'PILZ', category: 'food-nature', color: 'green', imagePath: './cards/pilz.svg' },
+  { id: 'berg', word: 'BERG', category: 'food-nature', color: 'blue', imagePath: './cards/berg.svg' },
+  { id: 'kirsche', word: 'KIRSCHE', category: 'food-nature', color: 'red', imagePath: './cards/kirsche.svg' },
+  { id: 'mais', word: 'MAIS', category: 'food-nature', color: 'yellow', imagePath: './cards/mais.svg' },
+  { id: 'palme', word: 'PALME', category: 'food-nature', color: 'green', imagePath: './cards/palme.svg' },
+  { id: 'blitz', word: 'BLITZ', category: 'food-nature', color: 'blue', imagePath: './cards/blitz.svg' },
 ];

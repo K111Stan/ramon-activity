@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="bg-glow" cx="50%" cy="48%" r="52%">
+      <stop offset="0%" stop-color="#EAF6FD"/>
+      <stop offset="68%" stop-color="#F6FAEE"/>
+      <stop offset="100%" stop-color="#FFFDF7"/>
+    </radialGradient>
+    <linearGradient id="boot-yellow" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFF085"/>
+      <stop offset="50%" stop-color="#FFD23F"/>
+      <stop offset="100%" stop-color="#E5A21B"/>
+    </linearGradient>
+    <linearGradient id="boot-yellow-back" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFE46E"/>
+      <stop offset="60%" stop-color="#F0BC2A"/>
+      <stop offset="100%" stop-color="#CE8C16"/>
+    </linearGradient>
+    <linearGradient id="trim-red" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FF8682"/>
+      <stop offset="100%" stop-color="#D93F48"/>
+    </linearGradient>
+    <linearGradient id="puddle-blue" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#A8E4FF"/>
+      <stop offset="100%" stop-color="#60BDF0"/>
+    </linearGradient>
+    <linearGradient id="drop-blue" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#B8EEFF"/>
+      <stop offset="100%" stop-color="#4AAEE8"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Cream-white storybook background -->
+  <rect width="512" height="512" fill="#FFFDF7"/>
+  <circle cx="256" cy="256" r="224" fill="url(#bg-glow)"/>
+
+  <!-- Ground shadow under puddle -->
+  <ellipse cx="256" cy="408" rx="196" ry="28" fill="#DCE8EE" opacity="0.65"/>
+
+  <!-- Cute shiny blue rain puddle with ripple ring -->
+  <g>
+    <ellipse cx="256" cy="396" rx="184" ry="30" fill="url(#puddle-blue)" stroke="#4A3F3A" stroke-width="5.5"/>
+    <ellipse cx="256" cy="396" rx="152" ry="18" fill="none" stroke="#DFF5FF" stroke-width="4.5" opacity="0.75"/>
+    <path d="M116 396 Q142 384 166 390" fill="none" stroke="#FFFFFF" stroke-width="5.5" stroke-linecap="round" opacity="0.85"/>
+    <path d="M372 404 Q394 402 410 394" fill="none" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" opacity="0.8"/>
+  </g>
+
+  <!-- Cute glossy floating raindrops -->
+  <g stroke="#4A3F3A" stroke-width="4.5" stroke-linejoin="round">
+    <path d="M98 76 C98 76 78 104 78 118 C78 130 87 138 98 138 C109 138 118 130 118 118 C118 104 98 76 98 76 Z" fill="url(#drop-blue)"/>
+    <path d="M398 92 C398 92 382 114 382 126 C382 135 389 142 398 142 C407 142 414 135 414 126 C414 114 398 92 398 92 Z" fill="url(#drop-blue)"/>
+    <path d="M432 166 C432 166 420 182 420 192 C420 199 425 204 432 204 C439 204 444 199 444 192 C444 182 432 166 432 166 Z" fill="url(#drop-blue)"/>
+  </g>
+  <g fill="#FFFFFF" opacity="0.85">
+    <circle cx="92" cy="118" r="4"/>
+    <circle cx="393" cy="126" r="3.2"/>
+    <circle cx="428" cy="192" r="2.6"/>
+  </g>
+
+  <!-- Back yellow rain boot (slightly angled left) -->
+  <g transform="translate(178, 256) rotate(-7)">
+    <!-- Pull-loop tab at back -->
+    <path d="M-46 -110 C-68 -116 -70 -84 -48 -84" fill="none" stroke="#4A3F3A" stroke-width="11" stroke-linecap="round"/>
+    <path d="M-46 -110 C-68 -116 -70 -84 -48 -84" fill="none" stroke="#EE545C" stroke-width="5" stroke-linecap="round"/>
+
+    <!-- Boot body (back) -->
+    <path d="M-46 -108 L44 -108 L46 36 C46 52 54 60 72 64 C112 72 132 90 126 118 C122 132 108 138 88 138 L-48 138 C-62 138 -66 128 -64 114 L-54 68 Z"
+          fill="url(#boot-yellow-back)" stroke="#4A3F3A" stroke-width="7.5" stroke-linejoin="round"/>
+
+    <!-- Red sole & heel strip -->
+    <path d="M-64 114 L126 114 C128 128 114 138 88 138 L-48 138 C-62 138 -66 128 -64 114 Z"
+          fill="url(#trim-red)" stroke="#4A3F3A" stroke-width="6.5" stroke-linejoin="round"/>
+    <!-- Little heel notch -->
+    <path d="M-4 138 L-4 128 L14 128 L14 138" fill="url(#puddle-blue)" stroke="#4A3F3A" stroke-width="4" stroke-linejoin="round"/>
+
+    <!-- Glossy shine streaks -->
+    <path d="M-24 -76 L-28 42" stroke="#FFF9C4" stroke-width="12" stroke-linecap="round" opacity="0.72"/>
+    <path d="M62 84 Q88 84 102 96" fill="none" stroke="#FFF9C4" stroke-width="8" stroke-linecap="round" opacity="0.72"/>
+
+    <!-- Coral-red rubber top cuff trim -->
+    <rect x="-54" y="-122" width="106" height="28" rx="14" fill="url(#trim-red)" stroke="#4A3F3A" stroke-width="7"/>
+    <line x1="-38" y1="-112" x2="36" y2="-112" stroke="#FFC4C2" stroke-width="5" stroke-linecap="round" opacity="0.65"/>
+  </g>
+
+  <!-- Front yellow rain boot (proudly facing right) -->
+  <g transform="translate(274, 266) rotate(4)">
+    <!-- Pull-loop tab at back -->
+    <path d="M-46 -110 C-68 -116 -70 -84 -48 -84" fill="none" stroke="#4A3F3A" stroke-width="11" stroke-linecap="round"/>
+    <path d="M-46 -110 C-68 -116 -70 -84 -48 -84" fill="none" stroke="#EE545C" stroke-width="5" stroke-linecap="round"/>
+
+    <!-- Boot body (front) -->
+    <path d="M-46 -108 L44 -108 L46 36 C46 52 54 60 72 64 C112 72 132 90 126 118 C122 132 108 138 88 138 L-48 138 C-62 138 -66 128 -64 114 L-54 68 Z"
+          fill="url(#boot-yellow)" stroke="#4A3F3A" stroke-width="7.5" stroke-linejoin="round"/>
+
+    <!-- Red sole & heel strip -->
+    <path d="M-64 114 L126 114 C128 128 114 138 88 138 L-48 138 C-62 138 -66 128 -64 114 Z"
+          fill="url(#trim-red)" stroke="#4A3F3A" stroke-width="6.5" stroke-linejoin="round"/>
+    <!-- Little heel notch -->
+    <path d="M-4 138 L-4 128 L14 128 L14 138" fill="url(#puddle-blue)" stroke="#4A3F3A" stroke-width="4" stroke-linejoin="round"/>
+
+    <!-- Cute subtle glossy rubber highlights -->
+    <path d="M-24 -76 L-28 42" stroke="#FFFAD0" stroke-width="14" stroke-linecap="round" opacity="0.82"/>
+    <path d="M62 84 Q88 84 102 96" fill="none" stroke="#FFFAD0" stroke-width="9" stroke-linecap="round" opacity="0.82"/>
+    <circle cx="-28" cy="64" r="6" fill="#FFFAD0" opacity="0.82"/>
+
+    <!-- Coral-red rubber top cuff trim -->
+    <rect x="-54" y="-122" width="106" height="28" rx="14" fill="url(#trim-red)" stroke="#4A3F3A" stroke-width="7"/>
+    <line x1="-38" y1="-112" x2="36" y2="-112" stroke="#FFC4C2" stroke-width="5.5" stroke-linecap="round" opacity="0.72"/>
+  </g>
+</svg>

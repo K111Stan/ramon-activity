@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="karotteBg" cx="50%" cy="50%" r="52%">
+      <stop offset="0%" stop-color="#EAF7E2" stop-opacity="0.88"/>
+      <stop offset="65%" stop-color="#FFFDF7" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#FFFDF7" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="karotteShadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#B9B09A" stop-opacity="0.45"/>
+      <stop offset="70%" stop-color="#D4CCB8" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#D4CCB8" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="carrotGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFB15C"/>
+      <stop offset="44%" stop-color="#F77F2C"/>
+      <stop offset="100%" stop-color="#D6581A"/>
+    </linearGradient>
+    <linearGradient id="tuftBack" x1="0%" y1="100%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="#489140"/>
+      <stop offset="100%" stop-color="#76C461"/>
+    </linearGradient>
+    <linearGradient id="tuftFront" x1="0%" y1="100%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="#5DAE4C"/>
+      <stop offset="100%" stop-color="#A6E07B"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Cream-white picture-book background -->
+  <rect width="512" height="512" fill="#FFFDF7"/>
+  <circle cx="256" cy="256" r="224" fill="url(#karotteBg)"/>
+
+  <!-- Subtle sparkles around carrot -->
+  <circle cx="116" cy="212" r="5" fill="#F9CC5C" opacity="0.7"/>
+  <circle cx="104" cy="236" r="3" fill="#F79D68" opacity="0.65"/>
+  <circle cx="394" cy="306" r="5.5" fill="#A0D981" opacity="0.72"/>
+  <circle cx="406" cy="332" r="3" fill="#F9CC5C" opacity="0.65"/>
+
+  <!-- Soft ground shadow -->
+  <ellipse cx="242" cy="430" rx="118" ry="20" fill="url(#karotteShadow)"/>
+
+  <!-- Cheerful carrot rotated diagonally for lively storybook charm -->
+  <g transform="rotate(34 256 266)">
+    <!-- Back leafy green stem tufts -->
+    <path d="M242 152
+             C212 128, 178 106, 178 82
+             C178 60, 200 54, 212 72
+             C206 42, 224 30, 238 48
+             C248 64, 250 106, 252 150 Z"
+          fill="url(#tuftBack)" stroke="#4A3F3A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M270 152
+             C300 128, 334 106, 334 82
+             C334 60, 312 54, 300 72
+             C306 42, 288 30, 274 48
+             C264 64, 262 106, 260 150 Z"
+          fill="url(#tuftBack)" stroke="#4A3F3A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Main lush center leafy green tuft -->
+    <path d="M256 154
+             C236 124, 222 86, 230 56
+             C234 40, 246 42, 250 56
+             C248 30, 264 30, 262 56
+             C266 42, 278 40, 282 56
+             C290 86, 276 124, 256 154 Z"
+          fill="url(#tuftFront)" stroke="#4A3F3A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Cute extra front curled side sprigs -->
+    <path d="M250 156 C230 144, 212 128, 210 110 C222 108, 240 120, 254 148 Z"
+          fill="#8FD56F" stroke="#4A3F3A" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M262 156 C282 144, 300 128, 302 110 C290 108, 272 120, 258 148 Z"
+          fill="#8FD56F" stroke="#4A3F3A" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Leaf vein details -->
+    <path d="M256 138 L256 64" fill="none" stroke="#3F7E37" stroke-width="3" stroke-linecap="round" opacity="0.5"/>
+    <path d="M238 134 C224 108, 214 90, 206 76" fill="none" stroke="#3F7E37" stroke-width="2.6" stroke-linecap="round" opacity="0.45"/>
+    <path d="M274 134 C288 108, 298 90, 306 76" fill="none" stroke="#3F7E37" stroke-width="2.6" stroke-linecap="round" opacity="0.45"/>
+
+    <!-- Plump bright orange carrot body -->
+    <path d="M188 186
+             C186 158, 218 142, 256 142
+             C294 142, 326 158, 324 186
+             C322 246, 296 364, 272 426
+             C266 440, 246 440, 240 426
+             C216 364, 190 246, 188 186 Z"
+          fill="url(#carrotGrad)" stroke="#4A3F3A" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Gentle shaded rim along right side -->
+    <path d="M304 198 C298 258, 280 348, 266 406"
+          fill="none" stroke="#B64412" stroke-width="11" stroke-linecap="round" opacity="0.22"/>
+
+    <!-- Glossy soft highlight along left shoulder & side -->
+    <path d="M214 192 C214 234, 224 288, 236 336"
+          fill="none" stroke="#FFE2AE" stroke-width="12" stroke-linecap="round" opacity="0.68"/>
+    <circle cx="212" cy="172" r="5.5" fill="#FFFDF7" opacity="0.72"/>
+
+    <!-- Soft rounded collar dimple where stem meets top -->
+    <path d="M234 156 C248 164, 264 164, 278 156"
+          fill="none" stroke="#B84915" stroke-width="3.6" stroke-linecap="round" opacity="0.45"/>
+
+    <!-- Cheerful horizontal carrot creases alternating left and right -->
+    <g fill="none" stroke="#B84915" stroke-width="4.4" stroke-linecap="round" opacity="0.58">
+      <path d="M198 214 C216 218, 234 218, 246 214"/>
+      <path d="M268 238 C286 242, 304 240, 316 234"/>
+      <path d="M204 268 C222 272, 238 272, 250 268"/>
+      <path d="M262 296 C278 300, 294 298, 304 292"/>
+      <path d="M218 326 C234 330, 246 329, 256 326"/>
+      <path d="M258 358 C270 360, 280 359, 288 354"/>
+      <path d="M234 388 C244 391, 252 390, 260 387"/>
+    </g>
+  </g>
+</svg>

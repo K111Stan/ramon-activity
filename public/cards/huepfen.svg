@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="bgGlow" cx="50%" cy="42%" r="54%">
+      <stop offset="0%" stop-color="#FFF6D6"/>
+      <stop offset="65%" stop-color="#ECFAF3"/>
+      <stop offset="100%" stop-color="#FFFDF7"/>
+    </radialGradient>
+    <radialGradient id="skin" cx="42%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#FFE6CE"/>
+      <stop offset="70%" stop-color="#F8C8A2"/>
+      <stop offset="100%" stop-color="#EBA87F"/>
+    </radialGradient>
+    <radialGradient id="hair" cx="40%" cy="28%" r="70%">
+      <stop offset="0%" stop-color="#8A5E42"/>
+      <stop offset="65%" stop-color="#694530"/>
+      <stop offset="100%" stop-color="#4A2F20"/>
+    </radialGradient>
+    <linearGradient id="shirt" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFE066"/>
+      <stop offset="100%" stop-color="#FFB733"/>
+    </linearGradient>
+    <linearGradient id="shorts" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#69D2C4"/>
+      <stop offset="100%" stop-color="#3FA99D"/>
+    </linearGradient>
+    <linearGradient id="shoe" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FF837A"/>
+      <stop offset="100%" stop-color="#E4564E"/>
+    </linearGradient>
+    <radialGradient id="cheek" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FF8388" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#FF8388" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="512" height="512" fill="#FFFDF7"/>
+  <circle cx="256" cy="256" r="218" fill="url(#bgGlow)"/>
+
+  <!-- Ground shadow far beneath jumping child -->
+  <ellipse cx="256" cy="444" rx="92" ry="15" fill="#DCE9DC" opacity="0.85"/>
+  <ellipse cx="256" cy="444" rx="54" ry="8" fill="#C9DEC9" opacity="0.65"/>
+
+  <!-- Curved dotted jump trail arcing below -->
+  <path d="M108 424 C132 372, 184 358, 224 416" fill="none" stroke="#F6B951" stroke-width="5.5" stroke-linecap="round" stroke-dasharray="10 12"/>
+  <path d="M236 420 C268 386, 304 388, 326 424" fill="none" stroke="#6AC8BA" stroke-width="5.5" stroke-linecap="round" stroke-dasharray="10 12"/>
+  <!-- Little takeoff dust puffs -->
+  <circle cx="102" cy="432" r="10" fill="#FFFFFF" stroke="#DCE5DE" stroke-width="3"/>
+  <circle cx="116" cy="434" r="7" fill="#FFFFFF"/>
+  <circle cx="332" cy="432" r="9" fill="#FFFFFF" stroke="#DCE5DE" stroke-width="3"/>
+  <circle cx="344" cy="434" r="6" fill="#FFFFFF"/>
+
+  <!-- Vertical springy jump motion lines -->
+  <path d="M132 308 Q126 334 134 358" fill="none" stroke="#FFD166" stroke-width="5" stroke-linecap="round" stroke-dasharray="12 10"/>
+  <path d="M380 304 Q388 330 378 356" fill="none" stroke="#7AD4C4" stroke-width="5" stroke-linecap="round" stroke-dasharray="12 10"/>
+  <path d="M256 364 L256 410" fill="none" stroke="#F79E92" stroke-width="5" stroke-linecap="round" stroke-dasharray="9 11"/>
+
+  <!-- Cheerful sparkles -->
+  <polygon points="104,132 110,146 125,149 113,158 116,173 103,164 90,172 93,157 82,148 97,145" fill="#FFD966" stroke="#4A3F3A" stroke-width="3" stroke-linejoin="round"/>
+  <polygon points="408,144 413,156 426,158 416,166 419,179 407,171 396,178 399,165 389,157 402,155" fill="#7CD4C4" stroke="#4A3F3A" stroke-width="3" stroke-linejoin="round"/>
+  <circle cx="146" cy="96" r="7" fill="#FF9494"/>
+  <circle cx="364" cy="92" r="6" fill="#FFD966"/>
+  <circle cx="408" cy="248" r="6" fill="#FFB26B"/>
+  <circle cx="96" cy="246" r="5" fill="#7CD4C4"/>
+
+  <!-- Raised joyful arms -->
+  <path d="M214 218 C176 196, 154 162, 148 118" fill="none" stroke="#4A3F3A" stroke-width="26" stroke-linecap="round"/>
+  <path d="M214 218 C176 196, 154 162, 148 118" fill="none" stroke="url(#skin)" stroke-width="17" stroke-linecap="round"/>
+  <circle cx="146" cy="112" r="14" fill="url(#skin)" stroke="#4A3F3A" stroke-width="4.5"/>
+
+  <path d="M298 218 C336 196, 358 162, 364 118" fill="none" stroke="#4A3F3A" stroke-width="26" stroke-linecap="round"/>
+  <path d="M298 218 C336 196, 358 162, 364 118" fill="none" stroke="url(#skin)" stroke-width="17" stroke-linecap="round"/>
+  <circle cx="366" cy="112" r="14" fill="url(#skin)" stroke="#4A3F3A" stroke-width="4.5"/>
+
+  <!-- Tucked mid-air jumping legs -->
+  <path d="M226 300 L196 336 L216 370" fill="none" stroke="#4A3F3A" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M226 300 L196 336 L216 370" fill="none" stroke="url(#skin)" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <path d="M286 300 L318 334 L298 370" fill="none" stroke="#4A3F3A" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M286 300 L318 334 L298 370" fill="none" stroke="url(#skin)" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- White socks & bouncy red sneakers -->
+  <path d="M198 372 C192 384, 202 398, 222 396 C236 394, 240 382, 232 370 C222 362, 204 364, 198 372 Z" fill="url(#shoe)" stroke="#4A3F3A" stroke-width="4.5" stroke-linejoin="round"/>
+  <path d="M200 386 Q216 394 234 386" fill="none" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M280 370 C274 382, 278 394, 292 396 C312 398, 322 384, 316 372 C310 364, 292 362, 280 370 Z" fill="url(#shoe)" stroke="#4A3F3A" stroke-width="4.5" stroke-linejoin="round"/>
+  <path d="M278 386 Q296 394 314 386" fill="none" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round"/>
+
+  <!-- Teal shorts -->
+  <path d="M210 278 L302 278 L314 316 C302 326, 278 326, 264 314 L256 304 L248 314 C234 326, 210 326, 198 316 Z" fill="url(#shorts)" stroke="#4A3F3A" stroke-width="4.5" stroke-linejoin="round"/>
+
+  <!-- Sunny striped shirt -->
+  <path d="M212 206 C228 198, 284 198, 300 206 L306 280 C278 290, 234 290, 206 280 Z" fill="url(#shirt)" stroke="#4A3F3A" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M208 242 Q256 250 304 242" fill="none" stroke="#FF8B61" stroke-width="11"/>
+  <path d="M208 262 Q256 270 304 262" fill="none" stroke="#FFFDF7" stroke-width="7"/>
+  <!-- Short sleeves -->
+  <ellipse cx="204" cy="216" rx="18" ry="15" transform="rotate(-24 204 216)" fill="#FFE066" stroke="#4A3F3A" stroke-width="4.5"/>
+  <ellipse cx="308" cy="216" rx="18" ry="15" transform="rotate(24 308 216)" fill="#FFE066" stroke="#4A3F3A" stroke-width="4.5"/>
+
+  <!-- Neck & Ears -->
+  <rect x="242" y="186" width="28" height="22" rx="9" fill="url(#skin)" stroke="#4A3F3A" stroke-width="4.5"/>
+  <circle cx="192" cy="144" r="14" fill="url(#skin)" stroke="#4A3F3A" stroke-width="4.5"/>
+  <circle cx="320" cy="144" r="14" fill="url(#skin)" stroke="#4A3F3A" stroke-width="4.5"/>
+
+  <!-- Head -->
+  <circle cx="256" cy="138" r="64" fill="url(#skin)" stroke="#4A3F3A" stroke-width="5"/>
+
+  <!-- Bouncy curly hair flying slightly up in the jump -->
+  <circle cx="212" cy="88" r="22" fill="url(#hair)" stroke="#4A3F3A" stroke-width="4.5"/>
+  <circle cx="242" cy="72" r="24" fill="url(#hair)" stroke="#4A3F3A" stroke-width="4.5"/>
+  <circle cx="274" cy="74" r="24" fill="url(#hair)" stroke="#4A3F3A" stroke-width="4.5"/>
+  <circle cx="302" cy="92" r="21" fill="url(#hair)" stroke="#4A3F3A" stroke-width="4.5"/>
+  <path d="M192 138 C192 88, 224 68, 256 68 C288 68, 320 88, 320 138 C306 116, 286 106, 266 110 C252 112, 238 102, 222 114 C208 116, 198 126, 192 138 Z" fill="url(#hair)" stroke="#4A3F3A" stroke-width="4.5" stroke-linejoin="round"/>
+  <path d="M226 86 Q256 76 286 86" fill="none" stroke="#A6785A" stroke-width="4" stroke-linecap="round" opacity="0.65"/>
+
+  <!-- Rosy cheeks -->
+  <ellipse cx="216" cy="156" rx="15" ry="9" fill="url(#cheek)"/>
+  <ellipse cx="296" cy="156" rx="15" ry="9" fill="url(#cheek)"/>
+
+  <!-- Bright happy smiling eyes -->
+  <ellipse cx="232" cy="140" rx="7.5" ry="9" fill="#4A3F3A"/>
+  <circle cx="229" cy="136" r="3" fill="#FFFFFF"/>
+  <ellipse cx="280" cy="140" rx="7.5" ry="9" fill="#4A3F3A"/>
+  <circle cx="277" cy="136" r="3" fill="#FFFFFF"/>
+  <path d="M222 124 Q232 116 242 123" fill="none" stroke="#4A3F3A" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M270 123 Q280 116 290 124" fill="none" stroke="#4A3F3A" stroke-width="3.5" stroke-linecap="round"/>
+
+  <!-- Cute nose -->
+  <path d="M251 150 Q256 155 261 150" fill="none" stroke="#CC8866" stroke-width="3.2" stroke-linecap="round"/>
+
+  <!-- Big joyful open smile -->
+  <path d="M234 164 C242 188, 270 188, 278 164 Z" fill="#EC6E75" stroke="#4A3F3A" stroke-width="4" stroke-linejoin="round"/>
+  <ellipse cx="256" cy="177" rx="10" ry="5.5" fill="#FFADB2"/>
+</svg>

@@ -12,7 +12,9 @@ import {
   createInitialState,
   gameReducer,
   getActivePlayer,
+  getEffectiveTimerSeconds,
   getOtherPlayers,
+  isAdultPlayer,
 } from './engine/gameReducer';
 import type { ActivityType, GameSettings, Player } from './types/game';
 import {
@@ -23,6 +25,7 @@ import {
   playGentleMiss,
   playSuccessFanfare,
   playTimerEnd,
+  playTimerTick,
   playVictoryFanfare,
   speakGerman,
   stopSpeech,
@@ -37,6 +40,8 @@ export function App() {
 
   const activePlayer = getActivePlayer(state);
   const otherPlayers = getOtherPlayers(state);
+  const activeIsAdult = isAdultPlayer(activePlayer);
+  const effectiveTimerSeconds = getEffectiveTimerSeconds(activePlayer, state.settings);
 
   const speakEyesClosed = useCallback(() => {
     const names = otherPlayers.map((player) => player.name).join(', ');
@@ -80,10 +85,10 @@ export function App() {
       playCardFlip(state.settings.soundEnabled);
       if (state.currentCard) {
         const colorName = TILE_COLOR_META[state.currentCard.color].label;
-        speakGerman(
-          `Nur für ${activePlayer.name}. Das Bild für ein ${colorName} Feld ist bereit.`,
-          state.settings.voiceEnabled,
-        );
+        const message = activeIsAdult
+          ? `Nur für ${activePlayer.name}. Erwachsenen-Runde: Du hast ${effectiveTimerSeconds} Sekunden Zeit! Das Bild für ein ${colorName} Feld ist bereit.`
+          : `Nur für ${activePlayer.name}. Das Bild für ein ${colorName} Feld ist bereit.`;
+        speakGerman(message, state.settings.voiceEnabled);
       }
     } else if (state.phase === 'ACTION_PHASE') {
       const activityHint =
@@ -92,10 +97,10 @@ export function App() {
           : state.currentActivity === 'mime'
             ? 'Pantomime'
             : 'Erklären';
-      speakGerman(
-        `Augen auf! Jetzt wird geraten! ${activityHint}!`,
-        state.settings.voiceEnabled,
-      );
+      const message = activeIsAdult
+        ? `Augen auf! Jetzt wird geraten! ${activityHint}! Achtung ${activePlayer.name}, deine ${effectiveTimerSeconds} Sekunden laufen!`
+        : `Augen auf! Jetzt wird geraten! ${activityHint}!`;
+      speakGerman(message, state.settings.voiceEnabled);
     } else if (state.phase === 'VICTORY') {
       if (!prevVictoryRef.current) {
         prevVictoryRef.current = true;
@@ -106,7 +111,9 @@ export function App() {
       prevVictoryRef.current = false;
     }
   }, [
+    activeIsAdult,
     activePlayer.name,
+    effectiveTimerSeconds,
     speakEyesClosed,
     state.currentActivity,
     state.currentCard,
@@ -205,8 +212,17 @@ export function App() {
 
   const handleTimerEnd = useCallback(() => {
     playTimerEnd(state.settings.soundEnabled);
-    speakGerman('Die Zeit ist um, ihr dürft aber noch zu Ende raten!', state.settings.voiceEnabled);
-  }, [state.settings.soundEnabled, state.settings.voiceEnabled]);
+    speakGerman(
+      activeIsAdult
+        ? 'Stopp! Die Zeit ist abgelaufen!'
+        : 'Die Zeit ist um, ihr dürft aber noch zu Ende raten!',
+      state.settings.voiceEnabled,
+    );
+  }, [activeIsAdult, state.settings.soundEnabled, state.settings.voiceEnabled]);
+
+  const handleTimerTick = useCallback(() => {
+    playTimerTick(state.settings.soundEnabled);
+  }, [state.settings.soundEnabled]);
 
   const handleToggleSound = useCallback(() => {
     dispatch({ type: 'TOGGLE_SOUND' });
@@ -276,6 +292,7 @@ export function App() {
             activePlayer={activePlayer}
             otherPlayers={otherPlayers}
             cardColor={state.currentCard.color}
+            adultTimerSeconds={activeIsAdult ? effectiveTimerSeconds : undefined}
             onConfirmEyesClosed={handleConfirmEyesClosed}
             onReplayVoice={speakEyesClosed}
           />
@@ -285,6 +302,8 @@ export function App() {
           <CardRevealModal
             card={state.currentCard}
             activePlayer={activePlayer}
+            isAdult={activeIsAdult}
+            effectiveTimerSeconds={effectiveTimerSeconds}
             onSelectActivity={handleSelectActivity}
             onSkipCard={handleSkipCard}
             onSpeakWord={speakCurrentWord}
@@ -296,10 +315,12 @@ export function App() {
             card={state.currentCard}
             activity={state.currentActivity}
             activePlayer={activePlayer}
-            timerSeconds={state.settings.timerSeconds}
+            timerSeconds={effectiveTimerSeconds}
+            isAdult={activeIsAdult}
             onResolveRound={handleResolveRound}
             onSpeakWord={speakCurrentWord}
             onTimerEnd={handleTimerEnd}
+            onTimerTick={handleTimerTick}
           />
         )}
 

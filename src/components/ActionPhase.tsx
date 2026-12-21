@@ -1,17 +1,19 @@
 import { useEffect, useRef, useState } from 'react';
 import type { CSSProperties, PointerEvent as ReactPointerEvent } from 'react';
 import { ELEPHANT_COLOR_META, TILE_COLOR_META } from '../data/cards';
-import type { ActivityType, GameCard, Player, TimerOption } from '../types/game';
+import type { ActivityType, GameCard, Player } from '../types/game';
 import { DrawingCanvas } from './DrawingCanvas';
 
 export interface ActionPhaseProps {
   card: GameCard;
   activity: ActivityType;
   activePlayer: Player;
-  timerSeconds: TimerOption;
+  timerSeconds: number;
+  isAdult: boolean;
   onResolveRound: (guessed: boolean) => void;
   onSpeakWord: () => void;
   onTimerEnd: () => void;
+  onTimerTick?: () => void;
 }
 
 const ACTIVITY_LABELS: Record<ActivityType, string> = {
@@ -137,9 +139,11 @@ export function ActionPhase({
   activity,
   activePlayer,
   timerSeconds,
+  isAdult,
   onResolveRound,
   onSpeakWord,
   onTimerEnd,
+  onTimerTick,
 }: ActionPhaseProps) {
   const colorMeta = TILE_COLOR_META[card.color];
   const playerMeta = ELEPHANT_COLOR_META[activePlayer.elephantColor];
@@ -149,30 +153,72 @@ export function ActionPhase({
   const totalMs = timerSeconds * 1000;
   const [remainingMs, setRemainingMs] = useState(totalMs);
   const timerEndedRef = useRef(false);
+  const lastTickedSecRef = useRef<number | null>(null);
+  const autoFailTimerRef = useRef<number | null>(null);
+  const resolvedRef = useRef(false);
+
   const onTimerEndRef = useRef(onTimerEnd);
   onTimerEndRef.current = onTimerEnd;
+  const onTimerTickRef = useRef(onTimerTick);
+  onTimerTickRef.current = onTimerTick;
+  const onResolveRoundRef = useRef(onResolveRound);
+  onResolveRoundRef.current = onResolveRound;
+
+  const clearAutoFailTimer = () => {
+    if (autoFailTimerRef.current !== null) {
+      window.clearTimeout(autoFailTimerRef.current);
+      autoFailTimerRef.current = null;
+    }
+  };
 
   useEffect(() => {
     setRemainingMs(timerSeconds * 1000);
     timerEndedRef.current = false;
+    lastTickedSecRef.current = null;
+    resolvedRef.current = false;
+    clearAutoFailTimer();
 
-    if (timerSeconds <= 0) return;
+    if (timerSeconds <= 0) {
+      return () => {
+        clearAutoFailTimer();
+      };
+    }
 
     const endTime = Date.now() + timerSeconds * 1000;
     const intervalId = window.setInterval(() => {
       const next = Math.max(0, endTime - Date.now());
       setRemainingMs(next);
+
+      if (isAdult && next > 0) {
+        const remainingSec = Math.ceil(next / 1000);
+        if (remainingSec <= 5 && remainingSec >= 1 && lastTickedSecRef.current !== remainingSec) {
+          lastTickedSecRef.current = remainingSec;
+          onTimerTickRef.current?.();
+        }
+      }
+
       if (next === 0 && !timerEndedRef.current) {
         timerEndedRef.current = true;
         window.clearInterval(intervalId);
         onTimerEndRef.current();
+
+        if (isAdult && !resolvedRef.current) {
+          autoFailTimerRef.current = window.setTimeout(() => {
+            autoFailTimerRef.current = null;
+            if (!resolvedRef.current) {
+              resolvedRef.current = true;
+              onResolveRoundRef.current(false);
+            }
+          }, 900);
+        }
       }
     }, 250);
 
     return () => {
       window.clearInterval(intervalId);
+      clearAutoFailTimer();
     };
-  }, [timerSeconds, card.id]);
+  }, [timerSeconds, card.id, isAdult]);
 
   // Safety guarantee: never leave the secret peek card open if focus leaves or the holding finger lifts.
   useEffect(() => {
@@ -211,8 +257,31 @@ export function ActionPhase({
   };
 
   const progress = totalMs > 0 ? Math.max(0, Math.min(1, remainingMs / totalMs)) : 0;
-  const timerColor = progress > 0.45 ? '#58B970' : progress > 0.18 ? '#F2B938' : '#EE8444';
   const timerDone = timerSeconds > 0 && remainingMs === 0;
+  const timerUrgent = isAdult && timerSeconds > 0 && remainingMs > 0 && remainingMs <= 5000;
+  const timerColor = timerUrgent
+    ? '#EE5D5B'
+    : progress > 0.45
+      ? '#58B970'
+      : progress > 0.18
+        ? '#F2B938'
+        : '#EE8444';
+
+  const handleResolveClick = (guessed: boolean) => {
+    if (resolvedRef.current) return;
+    if (guessed && isAdult && timerDone) return;
+    resolvedRef.current = true;
+    clearAutoFailTimer();
+    onResolveRound(guessed);
+  };
+
+  const timerClassName = timerDone
+    ? isAdult
+      ? 'tf-timer tf-timer--done tf-timer--adult-done'
+      : 'tf-timer tf-timer--done'
+    : timerUrgent
+      ? 'tf-timer tf-timer--urgent'
+      : 'tf-timer';
 
   const peekCardStyle = {
     '--card-accent': colorMeta.hex,
@@ -239,6 +308,10 @@ export function ActionPhase({
               />
               <span>{activePlayer.name}</span>
             </span>
+
+            {isAdult && timerSeconds > 0 && (
+              <span className="tf-pill tf-pill--adult">Erwachsener · Schnellrunde</span>
+            )}
 
             <span className="tf-pill tf-pill--uppercase">{ACTIVITY_LABELS[activity]}</span>
 
@@ -275,14 +348,10 @@ export function ActionPhase({
       </header>
 
       {timerSeconds > 0 && (
-        <div
-          className={timerDone ? 'tf-timer tf-timer--done' : 'tf-timer'}
-          role="status"
-          aria-live="polite"
-        >
+        <div className={timerClassName} role="status" aria-live="polite">
           {timerDone ? (
             <span className="tf-timer-done-msg">
-              Zeit um – ihr dürft aber noch zu Ende raten!
+              {isAdult ? 'Zeit abgelaufen!' : 'Zeit um – ihr dürft aber noch zu Ende raten!'}
             </span>
           ) : (
             <>
@@ -345,7 +414,7 @@ export function ActionPhase({
         <button
           type="button"
           className="tf-btn tf-btn--amber"
-          onClick={() => onResolveRound(false)}
+          onClick={() => handleResolveClick(false)}
         >
           <CrossSoftIcon />
           <span>Nicht erraten</span>
@@ -354,7 +423,8 @@ export function ActionPhase({
         <button
           type="button"
           className="tf-btn tf-btn--green"
-          onClick={() => onResolveRound(true)}
+          disabled={isAdult && timerDone}
+          onClick={() => handleResolveClick(true)}
         >
           <CheckIcon />
           <span>Erraten!</span>

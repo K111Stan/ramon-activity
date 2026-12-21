@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="bgGlow" cx="50%" cy="46%" r="54%">
+      <stop offset="0%" stop-color="#EAF9F2"/>
+      <stop offset="68%" stop-color="#FFF8E3"/>
+      <stop offset="100%" stop-color="#FFFDF7"/>
+    </radialGradient>
+    <radialGradient id="skin" cx="42%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#FFE6CE"/>
+      <stop offset="70%" stop-color="#F8C8A2"/>
+      <stop offset="100%" stop-color="#EBA87F"/>
+    </radialGradient>
+    <radialGradient id="hair" cx="40%" cy="28%" r="70%">
+      <stop offset="0%" stop-color="#C96F44"/>
+      <stop offset="65%" stop-color="#A6522C"/>
+      <stop offset="100%" stop-color="#783619"/>
+    </radialGradient>
+    <linearGradient id="overalls" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#7BA6E8"/>
+      <stop offset="100%" stop-color="#4E7BC4"/>
+    </linearGradient>
+    <linearGradient id="phoneRed" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FF7F73"/>
+      <stop offset="55%" stop-color="#F04F4E"/>
+      <stop offset="100%" stop-color="#C93338"/>
+    </linearGradient>
+    <radialGradient id="cheek" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FF8388" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#FF8388" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="512" height="512" fill="#FFFDF7"/>
+  <circle cx="256" cy="256" r="218" fill="url(#bgGlow)"/>
+
+  <!-- Ground shadow -->
+  <ellipse cx="256" cy="442" rx="122" ry="16" fill="#DFE7E2" opacity="0.8"/>
+
+  <!-- Playful curved sound waves radiating from red handset -->
+  <path d="M368 148 C392 162, 398 194, 384 218" fill="none" stroke="#6AC8BA" stroke-width="6.5" stroke-linecap="round"/>
+  <path d="M390 128 C424 150, 434 198, 412 234" fill="none" stroke="#FFD166" stroke-width="6" stroke-linecap="round"/>
+  <path d="M412 108 C456 138, 466 202, 438 250" fill="none" stroke="#FF929B" stroke-width="5" stroke-linecap="round" stroke-dasharray="10 10"/>
+
+  <!-- Cheerful floating sparkles & tiny heart -->
+  <polygon points="122,126 128,138 141,141 131,149 134,162 122,155 110,162 113,149 103,141 116,138" fill="#FFD966" stroke="#4A3F3A" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M126 240 C118 228, 102 234, 106 246 C110 256, 126 264, 126 264 C126 264, 142 256, 146 246 C150 234, 134 228, 126 240 Z" fill="#FF9FB2" stroke="#4A3F3A" stroke-width="3" stroke-linejoin="round"/>
+  <circle cx="164" cy="86" r="6" fill="#7CD4C4"/>
+  <circle cx="386" cy="296" r="6" fill="#FFD966"/>
+
+  <!-- Playful curly red phone cord looping down from handset bottom -->
+  <path d="M342 248 C356 266, 392 262, 376 286 C360 310, 404 306, 386 330 C368 354, 412 350, 396 376 C382 398, 420 402, 418 426" fill="none" stroke="#4A3F3A" stroke-width="13" stroke-linecap="round"/>
+  <path d="M342 248 C356 266, 392 262, 376 286 C360 310, 404 306, 386 330 C368 354, 412 350, 396 376 C382 398, 420 402, 418 426" fill="none" stroke="#F04F4E" stroke-width="6.5" stroke-linecap="round"/>
+
+  <!-- Torso & warm yellow shirt under blue denim overalls -->
+  <path d="M168 430 L176 306 C178 266, 210 256, 256 256 C302 256, 334 266, 336 306 L344 430 Z" fill="#FFE066" stroke="#4A3F3A" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M196 294 L316 294 L334 430 L178 430 Z" fill="url(#overalls)" stroke="#4A3F3A" stroke-width="4.5" stroke-linejoin="round"/>
+  <rect x="206" y="258" width="22" height="44" rx="8" fill="url(#overalls)" stroke="#4A3F3A" stroke-width="4.5"/>
+  <rect x="284" y="258" width="22" height="44" rx="8" fill="url(#overalls)" stroke="#4A3F3A" stroke-width="4.5"/>
+  <circle cx="217" cy="296" r="6" fill="#FFD966" stroke="#4A3F3A" stroke-width="3"/>
+  <circle cx="295" cy="296" r="6" fill="#FFD966" stroke="#4A3F3A" stroke-width="3"/>
+  <!-- Cute front pocket -->
+  <path d="M234 342 L278 342 L278 378 C278 390, 234 390, 234 378 Z" fill="#6894DC" stroke="#4A3F3A" stroke-width="3.8" stroke-linejoin="round"/>
+
+  <!-- Left arm resting cheerfully at side -->
+  <path d="M178 292 C142 320, 146 356, 174 370" fill="none" stroke="#4A3F3A" stroke-width="26" stroke-linecap="round"/>
+  <path d="M178 292 C142 320, 146 356, 174 370" fill="none" stroke="url(#skin)" stroke-width="17" stroke-linecap="round"/>
+  <circle cx="176" cy="370" r="15" fill="url(#skin)" stroke="#4A3F3A" stroke-width="4.5"/>
+
+  <!-- Neck & left ear -->
+  <rect x="238" y="236" width="36" height="28" rx="11" fill="url(#skin)" stroke="#4A3F3A" stroke-width="4.5"/>
+  <circle cx="178" cy="176" r="15" fill="url(#skin)" stroke="#4A3F3A" stroke-width="4.5"/>
+  <circle cx="332" cy="176" r="15" fill="url(#skin)" stroke="#4A3F3A" stroke-width="4.5"/>
+
+  <!-- Curly auburn hair tufts -->
+  <circle cx="196" cy="122" r="24" fill="url(#hair)" stroke="#4A3F3A" stroke-width="4.5"/>
+  <circle cx="226" cy="96" r="25" fill="url(#hair)" stroke="#4A3F3A" stroke-width="4.5"/>
+  <circle cx="264" cy="90" r="26" fill="url(#hair)" stroke="#4A3F3A" stroke-width="4.5"/>
+  <circle cx="300" cy="108" r="24" fill="url(#hair)" stroke="#4A3F3A" stroke-width="4.5"/>
+  <circle cx="322" cy="138" r="22" fill="url(#hair)" stroke="#4A3F3A" stroke-width="4.5"/>
+
+  <!-- Head -->
+  <circle cx="256" cy="172" r="74" fill="url(#skin)" stroke="#4A3F3A" stroke-width="5"/>
+
+  <!-- Hair bangs -->
+  <path d="M182 168 C180 112, 214 86, 256 86 C298 86, 332 112, 330 168 C316 142, 296 128, 272 132 C254 134, 238 122, 222 136 C204 140, 192 152, 182 168 Z" fill="url(#hair)" stroke="#4A3F3A" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M216 110 Q256 96 294 110" fill="none" stroke="#DF8D62" stroke-width="4" stroke-linecap="round" opacity="0.65"/>
+
+  <!-- Rosy cheeks -->
+  <ellipse cx="212" cy="192" rx="17" ry="10" fill="url(#cheek)"/>
+  <ellipse cx="298" cy="192" rx="17" ry="10" fill="url(#cheek)"/>
+
+  <!-- Friendly sparkling eyes -->
+  <ellipse cx="228" cy="172" rx="7.5" ry="9" fill="#4A3F3A"/>
+  <circle cx="225" cy="168" r="3" fill="#FFFFFF"/>
+  <ellipse cx="282" cy="172" rx="7.5" ry="9" fill="#4A3F3A"/>
+  <circle cx="279" cy="168" r="3" fill="#FFFFFF"/>
+  <path d="M216 156 Q228 148 240 156" fill="none" stroke="#4A3F3A" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M270 156 Q282 148 294 156" fill="none" stroke="#4A3F3A" stroke-width="3.5" stroke-linecap="round"/>
+
+  <!-- Cute nose & friendly chatting smile -->
+  <path d="M250 184 Q256 189 262 184" fill="none" stroke="#CC8866" stroke-width="3.4" stroke-linecap="round"/>
+  <path d="M236 202 C246 226, 272 224, 282 200 Z" fill="#EC6E75" stroke="#4A3F3A" stroke-width="4.2" stroke-linejoin="round"/>
+  <ellipse cx="259" cy="214" rx="10" ry="5" fill="#FFADB2"/>
+
+  <!-- Right arm lifting up to hold phone handset -->
+  <path d="M332 292 C368 278, 372 238, 344 210" fill="none" stroke="#4A3F3A" stroke-width="26" stroke-linecap="round"/>
+  <path d="M332 292 C368 278, 372 238, 344 210" fill="none" stroke="url(#skin)" stroke-width="17" stroke-linecap="round"/>
+
+  <!-- Playful red retro handset phone held to ear -->
+  <g transform="translate(328 198) rotate(22)">
+    <path d="M-24 -64 C-6 -76, 18 -66, 22 -48 C24 -36, 14 -28, 6 -28 C6 -10, 6 10, 6 28 C14 28, 24 36, 22 48 C18 66, -6 76, -24 64 C-32 58, -32 42, -20 34 C-14 30, -14 22, -14 0 C-14 -22, -14 -30, -20 -34 C-32 -42, -32 -58, -24 -64 Z" fill="url(#phoneRed)" stroke="#4A3F3A" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Glossy rounded highlight along handset handle -->
+    <path d="M0 -42 C6 -22, 6 22, 0 42" fill="none" stroke="#FFADA6" stroke-width="5" stroke-linecap="round" opacity="0.8"/>
+    <ellipse cx="-14" cy="-49" rx="6" ry="9" fill="#FF9C94" opacity="0.7"/>
+    <ellipse cx="-14" cy="49" rx="6" ry="9" fill="#FF9C94" opacity="0.7"/>
+  </g>
+
+  <!-- Hand gripping the middle of the red handset -->
+  <ellipse cx="338" cy="206" rx="16" ry="14" transform="rotate(-18 338 206)" fill="url(#skin)" stroke="#4A3F3A" stroke-width="4.5"/>
+</svg>

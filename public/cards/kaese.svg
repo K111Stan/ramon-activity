@@ -1,0 +1,143 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="cheeseBg" cx="50%" cy="50%" r="52%">
+      <stop offset="0%" stop-color="#FFF4CC" stop-opacity="0.9"/>
+      <stop offset="66%" stop-color="#FFFDF7" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#FFFDF7" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="cheeseShadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#CBB38A" stop-opacity="0.5"/>
+      <stop offset="70%" stop-color="#DFCFAF" stop-opacity="0.2"/>
+      <stop offset="100%" stop-color="#DFCFAF" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="topFace" x1="10%" y1="0%" x2="90%" y2="100%">
+      <stop offset="0%" stop-color="#FFF3A6"/>
+      <stop offset="55%" stop-color="#FFDF6E"/>
+      <stop offset="100%" stop-color="#F6C343"/>
+    </linearGradient>
+    <linearGradient id="frontFace" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFDC5F"/>
+      <stop offset="55%" stop-color="#F8BE36"/>
+      <stop offset="100%" stop-color="#E59C21"/>
+    </linearGradient>
+    <linearGradient id="rindGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#EBA32F"/>
+      <stop offset="100%" stop-color="#C77A19"/>
+    </linearGradient>
+    <radialGradient id="holeDark" cx="35%" cy="35%" r="70%">
+      <stop offset="0%" stop-color="#D4881F"/>
+      <stop offset="60%" stop-color="#EB9F28"/>
+      <stop offset="100%" stop-color="#F7C248"/>
+    </radialGradient>
+    <radialGradient id="holeTop" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#DF9925"/>
+      <stop offset="70%" stop-color="#F3B838"/>
+      <stop offset="100%" stop-color="#FCD668"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Cream-white picture-book background -->
+  <rect width="512" height="512" fill="#FFFDF7"/>
+  <circle cx="256" cy="260" r="224" fill="url(#cheeseBg)"/>
+
+  <!-- Subtle warm sparkle dots -->
+  <circle cx="102" cy="202" r="5" fill="#F8C851" opacity="0.72"/>
+  <circle cx="122" cy="176" r="3" fill="#F5A86E" opacity="0.62"/>
+  <circle cx="406" cy="144" r="5.5" fill="#F8C851" opacity="0.68"/>
+  <circle cx="424" cy="174" r="3" fill="#FFE082" opacity="0.8"/>
+
+  <!-- Soft ground shadow beneath wedge -->
+  <ellipse cx="262" cy="390" rx="164" ry="26" fill="url(#cheeseShadow)"/>
+
+  <!-- Outer golden cheese rind sliver peeking on the right-back curve -->
+  <path d="M388 186
+           C406 196, 412 208, 412 222
+           L412 346
+           C412 362, 400 370, 384 368
+           L372 356 L372 206 Z"
+        fill="url(#rindGrad)" stroke="#4A3F3A" stroke-width="5.5" stroke-linejoin="round"/>
+
+  <!-- Top sloped sunny face of the wedge -->
+  <path d="M98 308
+           L254 134
+           C264 122, 282 120, 298 126
+           C342 142, 376 168, 396 194
+           C404 204, 398 216, 384 220
+           L102 318
+           C94 320, 91 314, 98 308 Z"
+        fill="url(#topFace)" stroke="#4A3F3A" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Soft sunlit highlight strip across top edge -->
+  <path d="M138 286 L258 150 C272 138, 292 138, 316 148"
+        fill="none" stroke="#FFFBE0" stroke-width="10" stroke-linecap="round" opacity="0.72"/>
+
+  <!-- Foreshortened oval Swiss holes on top face -->
+  <g transform="translate(274, 178) rotate(-14)">
+    <ellipse cx="0" cy="0" rx="28" ry="14" fill="url(#holeTop)" stroke="#C9831D" stroke-width="2.5"/>
+    <path d="M-21 5 C-10 13, 12 13, 22 4" fill="none" stroke="#FFE98A" stroke-width="3" stroke-linecap="round" opacity="0.65"/>
+  </g>
+  <g transform="translate(332, 188) rotate(8)">
+    <ellipse cx="0" cy="0" rx="16" ry="9" fill="url(#holeTop)" stroke="#C9831D" stroke-width="2.2"/>
+  </g>
+  <g transform="translate(202, 232) rotate(-18)">
+    <ellipse cx="0" cy="0" rx="20" ry="10" fill="url(#holeTop)" stroke="#C9831D" stroke-width="2.2"/>
+    <path d="M-14 4 C-6 9, 8 9, 15 3" fill="none" stroke="#FFE98A" stroke-width="2.5" stroke-linecap="round" opacity="0.6"/>
+  </g>
+  <g transform="translate(290, 224) rotate(-8)">
+    <ellipse cx="0" cy="0" rx="12" ry="6.5" fill="url(#holeTop)" stroke="#C9831D" stroke-width="2"/>
+  </g>
+
+  <!-- Main front cut face (with cute scalloped edge notches) -->
+  <path d="M94 316
+           C94 310, 100 306, 108 304
+           L176 280
+           C178 298, 206 296, 206 270
+           L302 238
+           C306 258, 336 254, 334 226
+           L384 210
+           C394 206, 400 214, 400 226
+           L400 350
+           C400 366, 390 374, 374 374
+           L292 372
+           C288 352, 256 352, 254 372
+           L108 368
+           C96 368, 92 360, 92 346 Z"
+        fill="url(#frontFace)" stroke="#4A3F3A" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Subtle darker shading along lower edge of front face -->
+  <path d="M114 358 L244 361 M302 362 L378 364"
+        fill="none" stroke="#CE8118" stroke-width="6" stroke-linecap="round" opacity="0.32"/>
+
+  <!-- Crisp rim highlight right beneath the top ridge -->
+  <path d="M112 313 L166 294 M218 276 L292 252 M344 234 L384 220"
+        fill="none" stroke="#FFF4B5" stroke-width="5.5" stroke-linecap="round" opacity="0.72"/>
+
+  <!-- Classic round 3D Swiss cheese holes on front face -->
+  <!-- Big center-right hole -->
+  <g transform="translate(328, 304)">
+    <circle cx="0" cy="0" r="30" fill="url(#holeDark)" stroke="#4A3F3A" stroke-width="3.6"/>
+    <path d="M-21 15 C-12 28, 16 28, 25 10" fill="none" stroke="#FFE27A" stroke-width="4" stroke-linecap="round" opacity="0.58"/>
+  </g>
+  <!-- Medium left hole -->
+  <g transform="translate(216, 326)">
+    <circle cx="0" cy="0" r="22" fill="url(#holeDark)" stroke="#4A3F3A" stroke-width="3.4"/>
+    <path d="M-15 10 C-8 19, 10 19, 17 7" fill="none" stroke="#FFE27A" stroke-width="3.2" stroke-linecap="round" opacity="0.58"/>
+  </g>
+  <!-- Cute small hole near nose -->
+  <g transform="translate(136, 336)">
+    <circle cx="0" cy="0" r="12" fill="url(#holeDark)" stroke="#4A3F3A" stroke-width="3"/>
+    <path d="M-8 6 C-4 10, 5 10, 9 4" fill="none" stroke="#FFE27A" stroke-width="2.2" stroke-linecap="round" opacity="0.55"/>
+  </g>
+  <!-- Small upper-center hole -->
+  <g transform="translate(266, 290)">
+    <circle cx="0" cy="0" r="14" fill="url(#holeDark)" stroke="#4A3F3A" stroke-width="3"/>
+    <path d="M-9 7 C-4 12, 6 12, 11 5" fill="none" stroke="#FFE27A" stroke-width="2.4" stroke-linecap="round" opacity="0.55"/>
+  </g>
+  <!-- Tiny playful dot hole -->
+  <circle cx="368" cy="258" r="8" fill="url(#holeDark)" stroke="#4A3F3A" stroke-width="2.6"/>
+
+  <!-- Small yummy cheese crumbles beside the wedge -->
+  <circle cx="80" cy="374" r="7" fill="#FFDD63" stroke="#4A3F3A" stroke-width="3"/>
+  <circle cx="102" cy="388" r="4.5" fill="#F8BF3A" stroke="#4A3F3A" stroke-width="2.5"/>
+  <circle cx="424" cy="376" r="6" fill="#FFDD63" stroke="#4A3F3A" stroke-width="2.8"/>
+</svg>

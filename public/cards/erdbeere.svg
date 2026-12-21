@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="strawBg" cx="50%" cy="48%" r="52%">
+      <stop offset="0%" stop-color="#FFE6E4" stop-opacity="0.88"/>
+      <stop offset="65%" stop-color="#FFFDF7" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#FFFDF7" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="strawShadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#C8A29C" stop-opacity="0.48"/>
+      <stop offset="70%" stop-color="#DCC2BC" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#DCC2BC" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="berryGrad" cx="34%" cy="30%" r="72%">
+      <stop offset="0%" stop-color="#FF9685"/>
+      <stop offset="42%" stop-color="#F14E4E"/>
+      <stop offset="82%" stop-color="#D4323B"/>
+      <stop offset="100%" stop-color="#B02330"/>
+    </radialGradient>
+    <linearGradient id="leafLight" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#A8E27D"/>
+      <stop offset="55%" stop-color="#6DBE59"/>
+      <stop offset="100%" stop-color="#489340"/>
+    </linearGradient>
+    <linearGradient id="leafDark" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7ECA63"/>
+      <stop offset="100%" stop-color="#3E8238"/>
+    </linearGradient>
+    <linearGradient id="stemGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#8CCB6A"/>
+      <stop offset="100%" stop-color="#4D9442"/>
+    </linearGradient>
+    <linearGradient id="seedGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFF2A8"/>
+      <stop offset="100%" stop-color="#F0B93A"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Cream-white picture-book background -->
+  <rect width="512" height="512" fill="#FFFDF7"/>
+  <circle cx="256" cy="252" r="224" fill="url(#strawBg)"/>
+
+  <!-- Subtle sparkles around berry -->
+  <circle cx="108" cy="186" r="5" fill="#F9C95C" opacity="0.72"/>
+  <circle cx="96" cy="210" r="3" fill="#F69E98" opacity="0.65"/>
+  <circle cx="404" cy="196" r="5.5" fill="#F9C95C" opacity="0.68"/>
+  <circle cx="418" cy="222" r="3.2" fill="#9DD682" opacity="0.68"/>
+  <circle cx="384" cy="364" r="4" fill="#F6A29B" opacity="0.58"/>
+
+  <!-- Soft ground shadow -->
+  <ellipse cx="262" cy="432" rx="112" ry="22" fill="url(#strawShadow)"/>
+
+  <!-- Plump strawberry tilted playfully -->
+  <g transform="rotate(-7 256 268)">
+    <!-- Back leafy calyx tips peeking behind shoulders -->
+    <path d="M180 166 C144 134, 132 106, 152 94 C172 106, 200 128, 224 152 Z"
+          fill="url(#leafDark)" stroke="#4A3F3A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M332 166 C368 134, 380 106, 360 94 C340 106, 312 128, 288 152 Z"
+          fill="url(#leafDark)" stroke="#4A3F3A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Plump heart-shaped strawberry body -->
+    <path d="M256 146
+             C202 134, 138 156, 128 220
+             C118 286, 166 368, 226 410
+             C244 422, 268 422, 286 410
+             C346 368, 394 286, 384 220
+             C374 156, 310 134, 256 146 Z"
+          fill="url(#berryGrad)" stroke="#4A3F3A" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Warm lower-right shaded crescent inside body -->
+    <path d="M352 248 C356 306, 318 366, 274 398"
+          fill="none" stroke="#9B1F2B" stroke-width="14" stroke-linecap="round" opacity="0.22"/>
+
+    <!-- Soft lighter upper-left blush -->
+    <ellipse cx="192" cy="236" rx="40" ry="62" fill="#FF9D8E" opacity="0.34" transform="rotate(-16 192 236)"/>
+
+    <!-- Glossy white highlights -->
+    <path d="M162 214 C158 242, 164 274, 178 298"
+          fill="none" stroke="#FFFDF7" stroke-width="14" stroke-linecap="round" opacity="0.72"/>
+    <ellipse cx="194" cy="322" rx="7" ry="11" fill="#FFFDF7" opacity="0.65" transform="rotate(-24 194 322)"/>
+    <circle cx="172" cy="196" r="5" fill="#FFFDF7" opacity="0.78"/>
+
+    <!-- Cute golden teardrop seeds arranged in staggered rows -->
+    <g stroke="#B85327" stroke-width="1.8" stroke-linejoin="round" fill="url(#seedGrad)">
+      <!-- Row 1 -->
+      <path d="M196 208 C201 218, 200 226, 194 226 C188 226, 187 218, 196 208 Z" transform="rotate(-18 194 218)"/>
+      <path d="M256 206 C261 216, 260 224, 254 224 C248 224, 247 216, 256 206 Z"/>
+      <path d="M316 208 C321 218, 320 226, 314 226 C308 226, 307 218, 316 208 Z" transform="rotate(18 314 218)"/>
+      <!-- Row 2 -->
+      <path d="M166 250 C171 260, 170 268, 164 268 C158 268, 157 260, 166 250 Z" transform="rotate(-22 164 260)"/>
+      <path d="M224 252 C229 262, 228 270, 222 270 C216 270, 215 262, 224 252 Z" transform="rotate(-8 222 262)"/>
+      <path d="M286 252 C291 262, 290 270, 284 270 C278 270, 277 262, 286 252 Z" transform="rotate(8 284 262)"/>
+      <path d="M346 248 C351 258, 350 266, 344 266 C338 266, 337 258, 346 248 Z" transform="rotate(22 344 258)"/>
+      <!-- Row 3 -->
+      <path d="M194 298 C199 308, 198 316, 192 316 C186 316, 185 308, 194 298 Z" transform="rotate(-16 192 308)"/>
+      <path d="M256 298 C261 308, 260 316, 254 316 C248 316, 247 308, 256 298 Z"/>
+      <path d="M318 298 C323 308, 322 316, 316 316 C310 316, 309 308, 318 298 Z" transform="rotate(16 316 308)"/>
+      <!-- Row 4 -->
+      <path d="M222 344 C227 354, 226 361, 220 361 C214 361, 213 354, 222 344 Z" transform="rotate(-12 220 353)"/>
+      <path d="M288 344 C293 354, 292 361, 286 361 C280 361, 279 354, 288 344 Z" transform="rotate(12 286 353)"/>
+      <!-- Row 5 -->
+      <path d="M256 378 C260 387, 259 393, 254 393 C249 393, 248 387, 256 378 Z"/>
+    </g>
+
+    <!-- Front cute wavy leafy green cap -->
+    <path d="M256 146
+             C240 162, 226 184, 220 198
+             C202 184, 186 172, 168 176
+             C150 180, 138 190, 136 178
+             C134 164, 152 146, 178 138
+             C206 130, 232 130, 256 146 Z"
+          fill="url(#leafLight)" stroke="#4A3F3A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M256 146
+             C272 162, 286 184, 292 198
+             C310 184, 326 172, 344 176
+             C362 180, 374 190, 376 178
+             C378 164, 360 146, 334 138
+             C306 130, 280 130, 256 146 Z"
+          fill="url(#leafLight)" stroke="#4A3F3A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M256 146
+             C236 158, 224 180, 234 192
+             C242 200, 250 188, 256 184
+             C262 188, 270 200, 278 192
+             C288 180, 276 158, 256 146 Z"
+          fill="url(#leafLight)" stroke="#4A3F3A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Soft leaf veins & highlights -->
+    <path d="M240 150 C210 146, 180 152, 160 166" fill="none" stroke="#3F7D38" stroke-width="3" stroke-linecap="round" opacity="0.5"/>
+    <path d="M272 150 C302 146, 332 152, 352 166" fill="none" stroke="#3F7D38" stroke-width="3" stroke-linecap="round" opacity="0.5"/>
+    <path d="M256 154 L256 178" fill="none" stroke="#3F7D38" stroke-width="3" stroke-linecap="round" opacity="0.45"/>
+    <path d="M180 146 C198 139, 218 137, 232 141" fill="none" stroke="#D9F5B5" stroke-width="5.5" stroke-linecap="round" opacity="0.72"/>
+    <path d="M280 141 C298 137, 318 140, 332 147" fill="none" stroke="#D9F5B5" stroke-width="5.5" stroke-linecap="round" opacity="0.7"/>
+
+    <!-- Plump curved green stem -->
+    <path d="M246 144 C244 114, 252 84, 274 70 C282 65, 294 74, 286 84 C272 100, 268 122, 268 144 Z"
+          fill="url(#stemGrad)" stroke="#4A3F3A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M255 128 C255 110, 262 92, 274 81" fill="none" stroke="#C6EEA0" stroke-width="4.5" stroke-linecap="round" opacity="0.72"/>
+  </g>
+</svg>

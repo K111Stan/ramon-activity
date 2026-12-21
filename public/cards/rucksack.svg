@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="bg-glow" cx="50%" cy="48%" r="52%">
+      <stop offset="0%" stop-color="#E7F8F1"/>
+      <stop offset="68%" stop-color="#F6FAF4"/>
+      <stop offset="100%" stop-color="#FFFDF7"/>
+    </radialGradient>
+    <linearGradient id="mint-main" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#9CEAD0"/>
+      <stop offset="52%" stop-color="#60CAA9"/>
+      <stop offset="100%" stop-color="#3EA386"/>
+    </linearGradient>
+    <linearGradient id="coral-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFA596"/>
+      <stop offset="52%" stop-color="#F27267"/>
+      <stop offset="100%" stop-color="#CF4E46"/>
+    </linearGradient>
+    <linearGradient id="star-gold" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFF59D"/>
+      <stop offset="100%" stop-color="#F2B82E"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Cream-white storybook background -->
+  <rect width="512" height="512" fill="#FFFDF7"/>
+  <circle cx="256" cy="256" r="224" fill="url(#bg-glow)"/>
+
+  <!-- Ground shadow -->
+  <ellipse cx="256" cy="422" rx="154" ry="18" fill="#DCE5DF" opacity="0.72"/>
+
+  <!-- Playful sparkle dots -->
+  <g fill="#FFD166">
+    <circle cx="102" cy="148" r="6"/>
+    <circle cx="412" cy="158" r="6.5"/>
+    <circle cx="430" cy="292" r="5"/>
+  </g>
+  <circle cx="88" cy="274" r="5.5" fill="#FF9E8E"/>
+
+  <!-- Cheerful mint-and-coral kindergarten backpack -->
+  <g>
+    <!-- Padded mint shoulder straps peeking behind bottom corners -->
+    <path d="M126 300 C84 316 74 374 96 402 C110 420 138 412 146 392"
+          fill="url(#mint-main)" stroke="#4A3F3A" stroke-width="7" stroke-linejoin="round"/>
+    <path d="M386 300 C428 316 438 374 416 402 C402 420 374 412 366 392"
+          fill="url(#mint-main)" stroke="#4A3F3A" stroke-width="7" stroke-linejoin="round"/>
+
+    <!-- Cute side pocket bumps (left & right) -->
+    <path d="M126 266 C94 266 86 286 86 324 C86 364 98 386 126 386 Z"
+          fill="url(#coral-grad)" stroke="#4A3F3A" stroke-width="7" stroke-linejoin="round"/>
+    <path d="M386 266 C418 266 426 286 426 324 C426 364 414 386 386 386 Z"
+          fill="url(#coral-grad)" stroke="#4A3F3A" stroke-width="7" stroke-linejoin="round"/>
+
+    <!-- Top coral carry handle loop -->
+    <path d="M214 130 C214 70 298 70 298 130"
+          fill="none" stroke="#4A3F3A" stroke-width="26" stroke-linecap="round"/>
+    <path d="M214 130 C214 70 298 70 298 130"
+          fill="none" stroke="url(#coral-grad)" stroke-width="13" stroke-linecap="round"/>
+
+    <!-- Main plump rounded mint backpack body -->
+    <path d="M124 238 C124 146 178 108 256 108 C334 108 388 146 388 238 L394 374 C394 404 374 418 340 418 L172 418 C138 418 118 404 118 374 Z"
+          fill="url(#mint-main)" stroke="#4A3F3A" stroke-width="8" stroke-linejoin="round"/>
+
+    <!-- Soft top glossy highlight across mint arch -->
+    <path d="M168 158 C206 124 306 124 344 158" fill="none" stroke="#CEF7E8" stroke-width="11" stroke-linecap="round" opacity="0.72"/>
+
+    <!-- Cute arched main zipper line near top -->
+    <path d="M138 228 C144 158 192 132 256 132 C320 132 368 158 374 228"
+          fill="none" stroke="#4A3F3A" stroke-width="5.5" stroke-dasharray="10 8" stroke-linecap="round"/>
+    <!-- Metallic top zipper slider & yellow dangling pull -->
+    <g transform="translate(332, 166) rotate(32)">
+      <rect x="-8" y="-6" width="16" height="12" rx="4" fill="#E6E1D6" stroke="#4A3F3A" stroke-width="3.5"/>
+      <rect x="-4" y="6" width="8" height="22" rx="4" fill="#FFD154" stroke="#4A3F3A" stroke-width="3.5"/>
+    </g>
+
+    <!-- Plump golden star patch stitched onto upper front! -->
+    <g transform="translate(256, 206)">
+      <polygon points="0,-38 11,-13 38,-10 17,9 23,36 0,21 -23,36 -17,9 -38,-10 -11,-13"
+               fill="url(#star-gold)" stroke="#4A3F3A" stroke-width="5.5" stroke-linejoin="round"/>
+      <!-- Tiny glossy highlight on star -->
+      <circle cx="-6" cy="-12" r="4" fill="#FFFFFF" opacity="0.85"/>
+    </g>
+
+    <!-- Coral bottom trim accent band -->
+    <path d="M119 366 L393 366 L394 378 C394 404 374 418 340 418 L172 418 C138 418 118 404 118 378 Z"
+          fill="url(#coral-grad)" stroke="#4A3F3A" stroke-width="7" stroke-linejoin="round"/>
+
+    <!-- Cheerful chunky coral front zip pocket -->
+    <path d="M158 298 C158 272 178 262 204 262 L308 262 C334 262 354 272 354 298 L354 358 C354 378 338 390 318 390 L194 390 C174 390 158 378 158 358 Z"
+          fill="url(#coral-grad)" stroke="#4A3F3A" stroke-width="7.5" stroke-linejoin="round"/>
+    <!-- Highlight sheen along pocket top -->
+    <path d="M188 278 L324 278" stroke="#FFC8BE" stroke-width="7" stroke-linecap="round" opacity="0.72"/>
+
+    <!-- Front pocket zipper flap line -->
+    <path d="M174 308 L338 308" stroke="#4A3F3A" stroke-width="6" stroke-linecap="round"/>
+    <path d="M176 308 L336 308" stroke="#FFF2D6" stroke-width="2.5" stroke-dasharray="6 6" stroke-linecap="round"/>
+    <!-- Front pocket shiny zipper pull tab -->
+    <g transform="translate(298, 308)">
+      <rect x="-7" y="-5" width="14" height="10" rx="3" fill="#E8EEF2" stroke="#4A3F3A" stroke-width="3.5"/>
+      <line x1="0" y1="6" x2="0" y2="26" stroke="#4A3F3A" stroke-width="4.5" stroke-linecap="round"/>
+      <circle cx="0" cy="30" r="9" fill="#FFD154" stroke="#4A3F3A" stroke-width="4"/>
+      <circle cx="-2.5" cy="27.5" r="2.5" fill="#FFFFFF" opacity="0.88"/>
+    </g>
+
+    <!-- Cute little white name tag / badge rectangle (blank, NO letters!) -->
+    <rect x="190" y="330" width="54" height="32" rx="8" fill="#FFFDF7" stroke="#4A3F3A" stroke-width="4.5"/>
+    <line x1="202" y1="342" x2="232" y2="342" stroke="#C8DFD6" stroke-width="4" stroke-linecap="round"/>
+    <line x1="202" y1="352" x2="224" y2="352" stroke="#C8DFD6" stroke-width="4" stroke-linecap="round"/>
+  </g>
+</svg>

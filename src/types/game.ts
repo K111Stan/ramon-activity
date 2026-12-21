@@ -20,6 +20,10 @@ export interface GameCard {
 
 export type ElephantColor = 'blue' | 'coral' | 'sun' | 'mint';
 
+export type PlayerAgeGroup = 'child' | 'adult';
+
+export type AdultTimerOption = 20 | 30 | 45;
+
 export type FigureType =
   | 'elephant'
   | 'lion'
@@ -39,6 +43,7 @@ export interface Player {
   teamId: string;
   elephantColor: ElephantColor;
   figure?: FigureType;
+  ageGroup?: PlayerAgeGroup;
 }
 
 export interface ElephantToken {
@@ -80,6 +85,7 @@ export interface GameSettings {
   mode: GameMode;
   boardLength: BoardLength;
   timerSeconds: TimerOption;
+  adultTimerSeconds?: AdultTimerOption;
   soundEnabled: boolean;
   voiceEnabled: boolean;
   teamFigures?: { 'team-1': FigureType; 'team-2': FigureType };

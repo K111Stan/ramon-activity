@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="mari-glow" cx="50%" cy="50%" r="45%">
+      <stop offset="0%" stop-color="#FFE6E2" stop-opacity="0.92"/>
+      <stop offset="68%" stop-color="#FFF4F2" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#FFFDF7" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="mari-leaf" x1="15%" y1="10%" x2="85%" y2="90%">
+      <stop offset="0%" stop-color="#A8E67A"/>
+      <stop offset="55%" stop-color="#6CC454"/>
+      <stop offset="100%" stop-color="#489A42"/>
+    </linearGradient>
+    <radialGradient id="mari-shell" cx="38%" cy="30%" r="68%">
+      <stop offset="0%" stop-color="#FF7268"/>
+      <stop offset="55%" stop-color="#E9423E"/>
+      <stop offset="100%" stop-color="#BF2A2A"/>
+    </radialGradient>
+    <linearGradient id="mari-head" x1="30%" y1="0%" x2="70%" y2="100%">
+      <stop offset="0%" stop-color="#584C48"/>
+      <stop offset="100%" stop-color="#362E2B"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="512" height="512" fill="#FFFDF7"/>
+  <circle cx="256" cy="256" r="222" fill="url(#mari-glow)"/>
+
+  <!-- Cheerful big green garden leaf underneath the ladybug -->
+  <g transform="rotate(-12 256 320)">
+    <path d="M84 364 C112 276 236 226 416 254 C428 256 436 270 426 284 C372 376 234 426 98 386 C86 382 80 374 84 364 Z"
+          fill="url(#mari-leaf)" stroke="#4A3F3A" stroke-width="5.5" stroke-linejoin="round"/>
+    <!-- Leaf stem -->
+    <path d="M88 374 C64 388 46 398 36 412" stroke="#4A3F3A" stroke-width="11" stroke-linecap="round" fill="none"/>
+    <path d="M88 374 C64 388 46 398 36 412" stroke="#6CC454" stroke-width="5" stroke-linecap="round" fill="none"/>
+    <!-- Gentle leaf veins -->
+    <path d="M108 366 Q262 316 408 270" stroke="#3F8238" stroke-width="4" stroke-linecap="round" fill="none" opacity="0.58"/>
+    <path d="M174 344 L162 308 M234 326 L224 282 M298 308 L292 266 M218 332 L246 364 M286 312 L316 340"
+          stroke="#3F8238" stroke-width="3.2" stroke-linecap="round" fill="none" opacity="0.45"/>
+    <!-- Tiny cute sparkling dewdrop -->
+    <circle cx="386" cy="296" r="8" fill="#D4F2FC" stroke="#6AB8D4" stroke-width="2.5"/>
+    <circle cx="383" cy="293" r="2.8" fill="#FFFFFF"/>
+  </g>
+
+  <!-- Soft floating sparkle dots -->
+  <circle cx="122" cy="144" r="5" fill="#F8B4AE"/>
+  <circle cx="394" cy="126" r="4.5" fill="#FAD27A"/>
+  <circle cx="412" cy="154" r="3" fill="#FAD27A"/>
+
+  <!-- Cute tilted plump ladybug -->
+  <g transform="rotate(-14 256 244)">
+    <!-- Ground shadow on the leaf -->
+    <ellipse cx="260" cy="348" rx="116" ry="26" fill="#2E682B" opacity="0.32"/>
+
+    <!-- Tiny cute curved ladybug legs -->
+    <g stroke="#4A3F3A" stroke-width="9" stroke-linecap="round" fill="none">
+      <path d="M168 214 Q142 198 134 182"/>
+      <path d="M150 258 Q120 254 110 242"/>
+      <path d="M162 302 Q132 308 124 322"/>
+      <path d="M344 214 Q370 198 378 182"/>
+      <path d="M362 258 Q392 254 402 242"/>
+      <path d="M350 302 Q380 308 388 322"/>
+    </g>
+
+    <!-- Cute rounded curling antennae -->
+    <path d="M230 132 C216 96 190 86 184 102" stroke="#4A3F3A" stroke-width="6.5" stroke-linecap="round" fill="none"/>
+    <circle cx="182" cy="104" r="9" fill="#4A3F3A"/>
+    <path d="M282 132 C296 96 322 86 328 102" stroke="#4A3F3A" stroke-width="6.5" stroke-linecap="round" fill="none"/>
+    <circle cx="330" cy="104" r="9" fill="#4A3F3A"/>
+
+    <!-- Friendly rounded dark charcoal ladybug head -->
+    <ellipse cx="256" cy="164" rx="68" ry="52" fill="url(#mari-head)" stroke="#4A3F3A" stroke-width="5.5"/>
+
+    <!-- Bright cheerful smiling face on ladybug head -->
+    <circle cx="230" cy="156" r="13.5" fill="#FFFFFF"/>
+    <circle cx="282" cy="156" r="13.5" fill="#FFFFFF"/>
+    <circle cx="231" cy="156" r="7.5" fill="#2A2220"/>
+    <circle cx="281" cy="156" r="7.5" fill="#2A2220"/>
+    <circle cx="228" cy="152" r="3" fill="#FFFFFF"/>
+    <circle cx="278" cy="152" r="3" fill="#FFFFFF"/>
+    <!-- Rosy cheeks -->
+    <ellipse cx="212" cy="176" rx="11" ry="6.5" fill="#F48A94" opacity="0.7"/>
+    <ellipse cx="300" cy="176" rx="11" ry="6.5" fill="#F48A94" opacity="0.7"/>
+    <!-- Sweet happy smile -->
+    <path d="M238 176 Q256 190 274 176" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" fill="none"/>
+
+    <!-- Big glossy bright red domed ladybug shell -->
+    <ellipse cx="256" cy="272" rx="114" ry="102" fill="url(#mari-shell)" stroke="#4A3F3A" stroke-width="5.8"/>
+
+    <!-- Cute wing split line down the middle -->
+    <path d="M256 184 L256 372" stroke="#4A3F3A" stroke-width="5.8" stroke-linecap="round"/>
+
+    <!-- Adorable rounded black polka dots on wings -->
+    <g fill="#3E3432">
+      <circle cx="204" cy="228" r="19"/>
+      <circle cx="182" cy="288" r="17"/>
+      <circle cx="218" cy="332" r="15"/>
+      <circle cx="308" cy="228" r="19"/>
+      <circle cx="330" cy="288" r="17"/>
+      <circle cx="294" cy="332" r="15"/>
+    </g>
+
+    <!-- Soft scalloped wing collar overlap -->
+    <path d="M196 190 Q256 212 316 190" fill="none" stroke="#4A3F3A" stroke-width="5.5" stroke-linecap="round"/>
+
+    <!-- Glossy white picture-book highlights on shell -->
+    <ellipse cx="210" cy="212" rx="22" ry="10" transform="rotate(-28 210 212)" fill="#FFFFFF" opacity="0.45"/>
+    <circle cx="182" cy="240" r="6" fill="#FFFFFF" opacity="0.4"/>
+  </g>
+</svg>

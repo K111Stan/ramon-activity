@@ -1,0 +1,153 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="bgGlow" cx="50%" cy="46%" r="54%">
+      <stop offset="0%" stop-color="#EEFAEB"/>
+      <stop offset="68%" stop-color="#FFF8DE"/>
+      <stop offset="100%" stop-color="#FFFDF7"/>
+    </radialGradient>
+    <radialGradient id="skin" cx="42%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#FFE6CE"/>
+      <stop offset="70%" stop-color="#F8C8A2"/>
+      <stop offset="100%" stop-color="#EBA87F"/>
+    </radialGradient>
+    <radialGradient id="hair" cx="40%" cy="28%" r="70%">
+      <stop offset="0%" stop-color="#6A493A"/>
+      <stop offset="65%" stop-color="#4A3126"/>
+      <stop offset="100%" stop-color="#312018"/>
+    </radialGradient>
+    <linearGradient id="overalls" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#7EA6E0"/>
+      <stop offset="100%" stop-color="#4E78B8"/>
+    </linearGradient>
+    <linearGradient id="canGreen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#7CE089"/>
+      <stop offset="100%" stop-color="#46B05B"/>
+    </linearGradient>
+    <radialGradient id="petalRed" cx="50%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#FF8F8C"/>
+      <stop offset="100%" stop-color="#E64A52"/>
+    </radialGradient>
+    <radialGradient id="cheek" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FF8388" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#FF8388" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="512" height="512" fill="#FFFDF7"/>
+  <circle cx="256" cy="256" r="218" fill="url(#bgGlow)"/>
+
+  <!-- Grassy garden mound & rich soil patch under flower -->
+  <ellipse cx="256" cy="434" rx="184" ry="26" fill="#C2E6A1" stroke="#4A3F3A" stroke-width="4"/>
+  <ellipse cx="392" cy="428" rx="54" ry="14" fill="#9E714C" stroke="#4A3F3A" stroke-width="3.5"/>
+  <path d="M98 430 Q104 414 112 428 M116 432 Q122 418 128 430" fill="none" stroke="#5EA652" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Cheerful sparkles -->
+  <polygon points="104,130 109,142 122,145 112,152 115,165 104,157 93,165 96,152 86,145 99,142" fill="#FFD966" stroke="#4A3F3A" stroke-width="2.5" stroke-linejoin="round"/>
+  <circle cx="442" cy="212" r="6" fill="#FFD966"/>
+  <circle cx="338" cy="128" r="6" fill="#82D4FA"/>
+
+  <!-- Blooming big red flower (right side) -->
+  <g>
+    <!-- Green stem -->
+    <path d="M392 424 C392 390, 398 358, 392 328" fill="none" stroke="#4A3F3A" stroke-width="14" stroke-linecap="round"/>
+    <path d="M392 424 C392 390, 398 358, 392 328" fill="none" stroke="#62B85E" stroke-width="7" stroke-linecap="round"/>
+    <!-- Two plump green leaves -->
+    <path d="M392 386 C360 380, 350 356, 370 346 C386 352, 392 370, 392 386 Z" fill="#6AC964" stroke="#4A3F3A" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M394 374 C424 368, 434 344, 414 334 C400 340, 394 360, 394 374 Z" fill="#6AC964" stroke="#4A3F3A" stroke-width="4" stroke-linejoin="round"/>
+    <!-- Big rounded red petals -->
+    <g transform="translate(392 308)">
+      <circle cx="0" cy="-32" r="21" fill="url(#petalRed)" stroke="#4A3F3A" stroke-width="4.5"/>
+      <circle cx="30" cy="-11" r="21" fill="url(#petalRed)" stroke="#4A3F3A" stroke-width="4.5"/>
+      <circle cx="19" cy="24" r="21" fill="url(#petalRed)" stroke="#4A3F3A" stroke-width="4.5"/>
+      <circle cx="-19" cy="24" r="21" fill="url(#petalRed)" stroke="#4A3F3A" stroke-width="4.5"/>
+      <circle cx="-30" cy="-11" r="21" fill="url(#petalRed)" stroke="#4A3F3A" stroke-width="4.5"/>
+      <!-- Sunny yellow flower center -->
+      <circle cx="0" cy="0" r="20" fill="#FFD966" stroke="#4A3F3A" stroke-width="4.5"/>
+      <circle cx="-6" cy="-5" r="2.8" fill="#E69E24"/>
+      <circle cx="6" cy="-5" r="2.8" fill="#E69E24"/>
+      <circle cx="0" cy="6" r="2.8" fill="#E69E24"/>
+    </g>
+  </g>
+
+  <!-- Cheerful child watering the flower (left side) -->
+  <!-- Legs & sunny yellow rainboots -->
+  <rect x="116" y="346" width="24" height="58" rx="10" fill="url(#overalls)" stroke="#4A3F3A" stroke-width="4.5"/>
+  <rect x="156" y="346" width="24" height="58" rx="10" fill="url(#overalls)" stroke="#4A3F3A" stroke-width="4.5"/>
+  <path d="M108 394 L144 394 L144 422 C144 428, 102 428, 102 420 C102 412, 110 412, 108 394 Z" fill="#FFD966" stroke="#4A3F3A" stroke-width="4.5" stroke-linejoin="round"/>
+  <path d="M150 394 L186 394 L186 418 C196 420, 198 428, 182 428 L150 428 Z" fill="#FFD966" stroke="#4A3F3A" stroke-width="4.5" stroke-linejoin="round"/>
+
+  <!-- Striped peach shirt & denim overalls -->
+  <path d="M104 260 C112 232, 134 224, 156 224 C178 224, 198 232, 204 260 L206 348 L100 348 Z" fill="#FFE0C2" stroke="#4A3F3A" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M114 266 L194 266 L204 352 L102 352 Z" fill="url(#overalls)" stroke="#4A3F3A" stroke-width="4.5" stroke-linejoin="round"/>
+  <rect x="122" y="232" width="16" height="40" rx="6" fill="url(#overalls)" stroke="#4A3F3A" stroke-width="4"/>
+  <rect x="168" y="232" width="16" height="40" rx="6" fill="url(#overalls)" stroke="#4A3F3A" stroke-width="4"/>
+  <circle cx="130" cy="268" r="5" fill="#FFD966" stroke="#4A3F3A" stroke-width="2.5"/>
+  <circle cx="176" cy="268" r="5" fill="#FFD966" stroke="#4A3F3A" stroke-width="2.5"/>
+
+  <!-- Back arm holding top handle of watering can -->
+  <path d="M178 248 C202 236, 218 226, 234 214" fill="none" stroke="#4A3F3A" stroke-width="22" stroke-linecap="round"/>
+  <path d="M178 248 C202 236, 218 226, 234 214" fill="none" stroke="url(#skin)" stroke-width="14" stroke-linecap="round"/>
+
+  <!-- Bright green watering can tilted toward the blooming flower -->
+  <g transform="translate(248 236) rotate(32)">
+    <!-- Back curved handle -->
+    <path d="M-32 -22 C-66 -26, -66 28, -32 24" fill="none" stroke="#4A3F3A" stroke-width="14" stroke-linecap="round"/>
+    <path d="M-32 -22 C-66 -26, -66 28, -32 24" fill="none" stroke="#5ED071" stroke-width="7" stroke-linecap="round"/>
+    <!-- Top handle -->
+    <path d="M-24 -32 C-14 -56, 22 -56, 30 -32" fill="none" stroke="#4A3F3A" stroke-width="14" stroke-linecap="round"/>
+    <path d="M-24 -32 C-14 -56, 22 -56, 30 -32" fill="none" stroke="#5ED071" stroke-width="7" stroke-linecap="round"/>
+    <!-- Long angled spout -->
+    <path d="M26 6 L78 -28 L88 -14 L32 24 Z" fill="url(#canGreen)" stroke="#4A3F3A" stroke-width="4.5" stroke-linejoin="round"/>
+    <!-- Sprinkler rose head -->
+    <ellipse cx="86" cy="-24" rx="10" ry="18" transform="rotate(-32 86 -24)" fill="#FFD966" stroke="#4A3F3A" stroke-width="4.2"/>
+    <!-- Can body -->
+    <rect x="-38" y="-32" width="76" height="68" rx="16" fill="url(#canGreen)" stroke="#4A3F3A" stroke-width="5"/>
+    <!-- Cute white highlight stripe & tiny yellow flower sticker -->
+    <path d="M-24 -16 L-24 20" fill="none" stroke="#C5F7CC" stroke-width="6" stroke-linecap="round" opacity="0.7"/>
+    <circle cx="4" cy="2" r="9" fill="#FFFDF7" stroke="#4A3F3A" stroke-width="2.5"/>
+    <circle cx="4" cy="2" r="4" fill="#FFD966"/>
+  </g>
+
+  <!-- Sparkling blue water drops arcing clearly down onto the red flower -->
+  <g fill="#6EC6F0" stroke="#4A3F3A" stroke-width="2.6" stroke-linejoin="round">
+    <path d="M342 252 C338 263, 336 269, 344 273 C350 269, 348 261, 342 252 Z"/>
+    <path d="M358 238 C354 249, 352 255, 360 259 C366 255, 364 247, 358 238 Z"/>
+    <path d="M376 226 C373 237, 371 243, 379 246 C385 243, 383 235, 376 226 Z"/>
+    <path d="M354 278 C350 288, 348 294, 356 297 C362 294, 360 286, 354 278 Z"/>
+    <path d="M376 258 C372 269, 370 275, 378 278 C384 275, 382 267, 376 258 Z"/>
+    <path d="M398 242 C395 253, 393 259, 401 262 C407 259, 405 251, 398 242 Z"/>
+  </g>
+  <circle cx="348" cy="306" r="4.5" fill="#8CD8FF"/>
+  <circle cx="412" cy="272" r="4.5" fill="#8CD8FF"/>
+  <circle cx="332" cy="282" r="4" fill="#8CD8FF"/>
+
+  <!-- Front arm holding back handle of watering can -->
+  <path d="M124 258 C144 282, 174 268, 200 242" fill="none" stroke="#4A3F3A" stroke-width="22" stroke-linecap="round"/>
+  <path d="M124 258 C144 282, 174 268, 200 242" fill="none" stroke="url(#skin)" stroke-width="14" stroke-linecap="round"/>
+  <circle cx="204" cy="240" r="12" fill="url(#skin)" stroke="#4A3F3A" stroke-width="4.2"/>
+  <circle cx="234" cy="212" r="12" fill="url(#skin)" stroke="#4A3F3A" stroke-width="4.2"/>
+
+  <!-- Neck & Head -->
+  <rect x="142" y="206" width="26" height="22" rx="8" fill="url(#skin)" stroke="#4A3F3A" stroke-width="4.5"/>
+  <circle cx="102" cy="172" r="13" fill="url(#skin)" stroke="#4A3F3A" stroke-width="4.5"/>
+  <circle cx="156" cy="166" r="58" fill="url(#skin)" stroke="#4A3F3A" stroke-width="5"/>
+
+  <!-- Cute bob hair with sunny daisy hairclip -->
+  <path d="M98 172 C92 118, 124 98, 162 100 C192 102, 214 124, 212 152 C196 134, 176 128, 156 134 C134 138, 114 152, 98 172 Z" fill="url(#hair)" stroke="#4A3F3A" stroke-width="5" stroke-linejoin="round"/>
+  <g transform="translate(122 126)">
+    <circle cx="0" cy="-8" r="5.5" fill="#FFFDF7" stroke="#4A3F3A" stroke-width="2"/>
+    <circle cx="8" cy="-2" r="5.5" fill="#FFFDF7" stroke="#4A3F3A" stroke-width="2"/>
+    <circle cx="5" cy="7" r="5.5" fill="#FFFDF7" stroke="#4A3F3A" stroke-width="2"/>
+    <circle cx="-5" cy="7" r="5.5" fill="#FFFDF7" stroke="#4A3F3A" stroke-width="2"/>
+    <circle cx="-8" cy="-2" r="5.5" fill="#FFFDF7" stroke="#4A3F3A" stroke-width="2"/>
+    <circle cx="0" cy="0" r="5" fill="#FFD966"/>
+  </g>
+
+  <!-- Rosy cheek & joyful face smiling at the flower -->
+  <ellipse cx="170" cy="184" rx="14" ry="9" fill="url(#cheek)"/>
+  <ellipse cx="188" cy="166" rx="7.5" ry="9" fill="#4A3F3A"/>
+  <circle cx="190" cy="162" r="2.8" fill="#FFFFFF"/>
+  <path d="M178 150 Q188 143 198 150" fill="none" stroke="#4A3F3A" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M204 174 Q212 178 204 184" fill="none" stroke="#CC8866" stroke-width="3.2" stroke-linecap="round"/>
+  <path d="M176 190 C186 208, 202 204, 206 188" fill="#EC6E75" stroke="#4A3F3A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

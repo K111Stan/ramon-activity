@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="melonBg" cx="50%" cy="50%" r="52%">
+      <stop offset="0%" stop-color="#FFE6EA" stop-opacity="0.88"/>
+      <stop offset="65%" stop-color="#FFFDF7" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#FFFDF7" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="melonShadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#B99FA0" stop-opacity="0.46"/>
+      <stop offset="70%" stop-color="#D6C2C2" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#D6C2C2" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="rindGreen" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#84CC68"/>
+      <stop offset="55%" stop-color="#58AB49"/>
+      <stop offset="100%" stop-color="#3C8135"/>
+    </linearGradient>
+    <linearGradient id="rindWhite" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFDF3"/>
+      <stop offset="100%" stop-color="#E7F2D0"/>
+    </linearGradient>
+    <radialGradient id="melonFlesh" cx="46%" cy="34%" r="74%">
+      <stop offset="0%" stop-color="#FF948E"/>
+      <stop offset="48%" stop-color="#F15058"/>
+      <stop offset="100%" stop-color="#CE303D"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Cream-white picture-book background -->
+  <rect width="512" height="512" fill="#FFFDF7"/>
+  <circle cx="256" cy="258" r="224" fill="url(#melonBg)"/>
+
+  <!-- Subtle sparkles & tiny juicy pink dots -->
+  <circle cx="106" cy="182" r="5" fill="#F8A1A6" opacity="0.72"/>
+  <circle cx="94" cy="204" r="3" fill="#9BD782" opacity="0.7"/>
+  <circle cx="404" cy="164" r="5.5" fill="#F9CC62" opacity="0.7"/>
+  <circle cx="418" cy="190" r="3.2" fill="#F8A1A6" opacity="0.68"/>
+  <circle cx="254" cy="112" r="4" fill="#F57A82" opacity="0.55"/>
+
+  <!-- Soft ground shadow -->
+  <ellipse cx="260" cy="402" rx="146" ry="24" fill="url(#melonShadow)"/>
+
+  <!-- Watermelon wedge slice tilted joyfully -->
+  <g transform="rotate(-14 256 268)">
+    <!-- Back rounded thickness of juicy red top peeking slightly for 3D wedge feel -->
+    <path d="M84 224 L428 224 L420 202 C416 196, 408 194, 400 194 L112 194 C104 194, 96 196, 92 202 Z"
+          fill="#D93F4A" stroke="#4A3F3A" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M114 203 L398 203" fill="none" stroke="#FFADA6" stroke-width="4.5" stroke-linecap="round" opacity="0.65"/>
+
+    <!-- Outer green curved rind -->
+    <path d="M74 220
+             C78 338, 158 408, 256 408
+             C354 408, 434 338, 438 220
+             Z"
+          fill="url(#rindGreen)" stroke="#4A3F3A" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Cute darker green watermelon rind stripes -->
+    <path d="M142 362 C156 350, 168 348, 178 358 C184 374, 172 384, 156 380 Z"
+          fill="#377730" opacity="0.55"/>
+    <path d="M234 388 C246 376, 266 376, 278 388 C276 402, 236 402, 234 388 Z"
+          fill="#377730" opacity="0.55"/>
+    <path d="M334 358 C344 348, 356 350, 370 362 C356 380, 344 384, 334 358 Z"
+          fill="#377730" opacity="0.55"/>
+
+    <!-- Soft pale highlight along lower-left curve of green rind -->
+    <path d="M114 316 C138 358, 182 386, 224 394"
+          fill="none" stroke="#A6E289" stroke-width="8" stroke-linecap="round" opacity="0.5"/>
+
+    <!-- Crisp cream-white pith rind layer -->
+    <path d="M98 220
+             C102 318, 170 378, 256 378
+             C342 378, 410 318, 414 220
+             Z"
+          fill="url(#rindWhite)" stroke="#4A3F3A" stroke-width="4.5" stroke-linejoin="round"/>
+
+    <!-- Juicy rosy-red watermelon flesh -->
+    <path d="M118 220
+             C122 302, 180 356, 256 356
+             C332 356, 390 302, 394 220
+             Z"
+          fill="url(#melonFlesh)" stroke="#4A3F3A" stroke-width="4.5" stroke-linejoin="round"/>
+
+    <!-- Soft glossy highlights on the red flesh -->
+    <path d="M148 240 L216 240" fill="none" stroke="#FFC4BF" stroke-width="9" stroke-linecap="round" opacity="0.62"/>
+    <path d="M150 264 C162 292, 184 316, 214 330" fill="none" stroke="#FFADA6" stroke-width="7" stroke-linecap="round" opacity="0.48"/>
+    <circle cx="236" cy="240" r="4.5" fill="#FFFDF7" opacity="0.72"/>
+
+    <!-- Cute dark teardrop seeds radiating playfully -->
+    <g fill="#4A3F3A">
+      <!-- Outer lower arc of seeds -->
+      <path d="M180 284 C187 294, 185 304, 178 304 C171 304, 169 294, 180 284 Z" transform="rotate(34 178 294)"/>
+      <path d="M216 312 C223 322, 221 332, 214 332 C207 332, 205 322, 216 312 Z" transform="rotate(18 214 322)"/>
+      <path d="M256 318 C263 328, 261 338, 254 338 C247 338, 245 328, 256 318 Z"/>
+      <path d="M296 312 C303 322, 301 332, 294 332 C287 332, 285 322, 296 312 Z" transform="rotate(-18 294 322)"/>
+      <path d="M332 284 C339 294, 337 304, 330 304 C323 304, 321 294, 332 284 Z" transform="rotate(-34 330 294)"/>
+      <!-- Inner upper seeds -->
+      <path d="M204 260 C210 269, 208 278, 202 278 C196 278, 194 269, 204 260 Z" transform="rotate(24 202 269)"/>
+      <path d="M256 266 C262 275, 260 284, 254 284 C248 284, 246 275, 256 266 Z"/>
+      <path d="M308 260 C314 269, 312 278, 306 278 C300 278, 298 269, 308 260 Z" transform="rotate(-24 306 269)"/>
+    </g>
+
+    <!-- Tiny specular shine dot inside each seed -->
+    <g fill="#FFFDF7" opacity="0.72">
+      <circle cx="177" cy="291" r="2.1"/>
+      <circle cx="212" cy="319" r="2.1"/>
+      <circle cx="253" cy="325" r="2.1"/>
+      <circle cx="292" cy="319" r="2.1"/>
+      <circle cx="328" cy="291" r="2.1"/>
+      <circle cx="201" cy="267" r="1.9"/>
+      <circle cx="253" cy="272" r="1.9"/>
+      <circle cx="304" cy="267" r="1.9"/>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="bgGlow" cx="50%" cy="46%" r="54%">
+      <stop offset="0%" stop-color="#FFF2DC"/>
+      <stop offset="68%" stop-color="#FFF9EB"/>
+      <stop offset="100%" stop-color="#FFFDF7"/>
+    </radialGradient>
+    <radialGradient id="skin" cx="42%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#FFE6CE"/>
+      <stop offset="70%" stop-color="#F8C8A2"/>
+      <stop offset="100%" stop-color="#EBA87F"/>
+    </radialGradient>
+    <radialGradient id="hair" cx="40%" cy="28%" r="70%">
+      <stop offset="0%" stop-color="#5B4136"/>
+      <stop offset="65%" stop-color="#422E26"/>
+      <stop offset="100%" stop-color="#2D1F19"/>
+    </radialGradient>
+    <linearGradient id="shirt" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFE066"/>
+      <stop offset="100%" stop-color="#F5B841"/>
+    </linearGradient>
+    <linearGradient id="bowl" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#6DD1C6"/>
+      <stop offset="100%" stop-color="#42A69B"/>
+    </linearGradient>
+    <linearGradient id="table" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#E8BE8E"/>
+      <stop offset="100%" stop-color="#C99662"/>
+    </linearGradient>
+    <radialGradient id="cheek" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FF8388" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#FF8388" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="512" height="512" fill="#FFFDF7"/>
+  <circle cx="256" cy="256" r="218" fill="url(#bgGlow)"/>
+
+  <!-- Cheerful sparkles -->
+  <circle cx="116" cy="146" r="7" fill="#FFD966"/>
+  <circle cx="394" cy="142" r="6" fill="#FF929B"/>
+  <polygon points="104,224 109,235 121,237 111,244 114,256 104,249 94,256 97,244 87,237 99,235" fill="#7CD4C4" stroke="#4A3F3A" stroke-width="2.5" stroke-linejoin="round"/>
+
+  <!-- Torso & shirt behind table -->
+  <path d="M168 378 L176 286 C178 248, 210 238, 256 238 C302 238, 334 248, 336 286 L344 378 Z" fill="url(#shirt)" stroke="#4A3F3A" stroke-width="5" stroke-linejoin="round"/>
+  <!-- Cute rounded pastel bib -->
+  <path d="M214 252 C226 266, 286 266, 298 252 L308 318 C308 346, 204 346, 204 318 Z" fill="#FFF6EC" stroke="#4A3F3A" stroke-width="4.2" stroke-linejoin="round"/>
+  <circle cx="256" cy="296" r="9" fill="#FF8C82"/>
+  <circle cx="242" cy="284" r="5" fill="#7CD4C4"/>
+  <circle cx="270" cy="284" r="5" fill="#FFD966"/>
+
+  <!-- Left arm resting near bowl -->
+  <path d="M180 286 C142 308, 134 344, 168 364" fill="none" stroke="#4A3F3A" stroke-width="26" stroke-linecap="round"/>
+  <path d="M180 286 C142 308, 134 344, 168 364" fill="none" stroke="url(#skin)" stroke-width="17" stroke-linecap="round"/>
+
+  <!-- Neck & Ears -->
+  <rect x="238" y="218" width="36" height="28" rx="11" fill="url(#skin)" stroke="#4A3F3A" stroke-width="4.5"/>
+  <circle cx="178" cy="164" r="15" fill="url(#skin)" stroke="#4A3F3A" stroke-width="4.5"/>
+  <circle cx="334" cy="164" r="15" fill="url(#skin)" stroke="#4A3F3A" stroke-width="4.5"/>
+
+  <!-- Head -->
+  <circle cx="256" cy="158" r="74" fill="url(#skin)" stroke="#4A3F3A" stroke-width="5"/>
+
+  <!-- Cute messy tuft hair -->
+  <path d="M182 156 C180 96, 214 72, 256 72 C298 72, 332 96, 330 156 C318 130, 298 116, 272 120 C254 122, 238 110, 220 124 C202 128, 190 140, 182 156 Z" fill="url(#hair)" stroke="#4A3F3A" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M244 74 C248 58, 266 56, 268 74" fill="url(#hair)" stroke="#4A3F3A" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M214 96 Q256 82 296 96" fill="none" stroke="#7A5A4B" stroke-width="4" stroke-linecap="round" opacity="0.65"/>
+
+  <!-- Rosy cheeks -->
+  <ellipse cx="210" cy="178" rx="17" ry="10" fill="url(#cheek)"/>
+  <ellipse cx="302" cy="178" rx="17" ry="10" fill="url(#cheek)"/>
+
+  <!-- Happy eyes -->
+  <ellipse cx="228" cy="160" rx="7.5" ry="9" fill="#4A3F3A"/>
+  <circle cx="225" cy="156" r="3" fill="#FFFFFF"/>
+  <ellipse cx="284" cy="160" rx="7.5" ry="9" fill="#4A3F3A"/>
+  <circle cx="281" cy="156" r="3" fill="#FFFFFF"/>
+  <path d="M216 144 Q228 136 240 144" fill="none" stroke="#4A3F3A" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M272 144 Q284 136 296 144" fill="none" stroke="#4A3F3A" stroke-width="3.5" stroke-linecap="round"/>
+
+  <!-- Cute nose -->
+  <path d="M250 172 Q256 177 262 172" fill="none" stroke="#CC8866" stroke-width="3.4" stroke-linecap="round"/>
+
+  <!-- Yum happy open mouth ready for spoon -->
+  <path d="M236 188 C244 212, 268 212, 276 188 Z" fill="#EC6E75" stroke="#4A3F3A" stroke-width="4.2" stroke-linejoin="round"/>
+  <ellipse cx="256" cy="201" rx="9" ry="5" fill="#FFADB2"/>
+
+  <!-- Cozy wooden tabletop -->
+  <rect x="64" y="366" width="384" height="72" rx="22" fill="url(#table)" stroke="#4A3F3A" stroke-width="5"/>
+  <ellipse cx="256" cy="442" rx="164" ry="12" fill="#EBD8C0" opacity="0.75"/>
+
+  <!-- Soft shadow under bowl -->
+  <ellipse cx="242" cy="402" rx="78" ry="12" fill="#B58250" opacity="0.55"/>
+
+  <!-- Left hand resting on table edge -->
+  <circle cx="164" cy="364" r="15" fill="url(#skin)" stroke="#4A3F3A" stroke-width="4.5"/>
+
+  <!-- Yummy warm food bowl -->
+  <path d="M168 332 C168 394, 200 404, 242 404 C284 404, 316 394, 316 332 Z" fill="url(#bowl)" stroke="#4A3F3A" stroke-width="5" stroke-linejoin="round"/>
+  <!-- Cute stripes & polka dots on bowl -->
+  <path d="M174 360 Q242 372 310 360" fill="none" stroke="#FFFDF7" stroke-width="8"/>
+  <circle cx="204" cy="382" r="5" fill="#FFD966"/>
+  <circle cx="242" cy="386" r="5" fill="#FF929B"/>
+  <circle cx="280" cy="382" r="5" fill="#FFD966"/>
+  <!-- Rim & warm food inside -->
+  <ellipse cx="242" cy="332" rx="74" ry="19" fill="#FFFDF7" stroke="#4A3F3A" stroke-width="5"/>
+  <ellipse cx="242" cy="334" rx="64" ry="14" fill="#FFBA52"/>
+  <!-- Cute peas & carrots -->
+  <circle cx="212" cy="332" r="6" fill="#77C96B" stroke="#4A3F3A" stroke-width="2"/>
+  <circle cx="236" cy="338" r="5.5" fill="#FF7B54" stroke="#4A3F3A" stroke-width="2"/>
+  <circle cx="264" cy="332" r="6" fill="#77C96B" stroke="#4A3F3A" stroke-width="2"/>
+  <circle cx="282" cy="338" r="5" fill="#FFF3C4"/>
+  <circle cx="226" cy="326" r="4.5" fill="#FFF3C4"/>
+
+  <!-- Warm wavy steam wisps -->
+  <path d="M216 306 C206 292, 224 282, 214 268" fill="none" stroke="#F0DFCA" stroke-width="5" stroke-linecap="round"/>
+  <path d="M250 302 C240 288, 258 278, 248 262" fill="none" stroke="#F0DFCA" stroke-width="5" stroke-linecap="round"/>
+  <path d="M282 308 C272 294, 290 284, 280 270" fill="none" stroke="#F0DFCA" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- Right arm lifting a yummy spoonful toward smile -->
+  <path d="M332 288 C374 300, 384 268, 342 248" fill="none" stroke="#4A3F3A" stroke-width="26" stroke-linecap="round"/>
+  <path d="M332 288 C374 300, 384 268, 342 248" fill="none" stroke="url(#skin)" stroke-width="17" stroke-linecap="round"/>
+
+  <!-- Shiny spoon with warm golden food -->
+  <g transform="translate(306 226) rotate(22)">
+    <rect x="-10" y="-5" width="66" height="10" rx="5" fill="#DCE3E8" stroke="#4A3F3A" stroke-width="3.8"/>
+    <ellipse cx="-18" cy="0" rx="20" ry="12" fill="#E9EFF2" stroke="#4A3F3A" stroke-width="4"/>
+    <ellipse cx="-18" cy="-4" rx="14" ry="8" fill="#FFBA52" stroke="#4A3F3A" stroke-width="2.5"/>
+    <circle cx="-22" cy="-5" r="3.5" fill="#77C96B"/>
+  </g>
+  <!-- Hand gripping spoon -->
+  <circle cx="338" cy="242" r="15" fill="url(#skin)" stroke="#4A3F3A" stroke-width="4.5"/>
+</svg>

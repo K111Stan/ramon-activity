@@ -1,0 +1,174 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="bg-glow" cx="50%" cy="48%" r="52%">
+      <stop offset="0%" stop-color="#E8F6FD"/>
+      <stop offset="68%" stop-color="#F6F9F2"/>
+      <stop offset="100%" stop-color="#FFFDF7"/>
+    </radialGradient>
+    <linearGradient id="frame-blue" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#7CD1FA"/>
+      <stop offset="55%" stop-color="#45ACE8"/>
+      <stop offset="100%" stop-color="#2D85C4"/>
+    </linearGradient>
+    <linearGradient id="coral-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FF9E8E"/>
+      <stop offset="55%" stop-color="#F46E64"/>
+      <stop offset="100%" stop-color="#D44D46"/>
+    </linearGradient>
+    <linearGradient id="basket-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFE49E"/>
+      <stop offset="100%" stop-color="#E4AE56"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Cream-white storybook background -->
+  <rect width="512" height="512" fill="#FFFDF7"/>
+  <circle cx="256" cy="256" r="224" fill="url(#bg-glow)"/>
+
+  <!-- Ground shadow -->
+  <ellipse cx="256" cy="408" rx="192" ry="16" fill="#DFE4DC" opacity="0.72"/>
+
+  <!-- Subtle little grass/daisy accents -->
+  <g transform="translate(86, 400)">
+    <path d="M-8 6 Q-4 -8 0 6 Q4 -12 8 6" fill="none" stroke="#89C97E" stroke-width="5" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(426, 398)">
+    <circle cx="-4" cy="0" r="4" fill="#FFD97D"/>
+    <circle cx="4" cy="0" r="4" fill="#FFD97D"/>
+    <circle cx="0" cy="-4" r="4" fill="#FFD97D"/>
+    <circle cx="0" cy="4" r="4" fill="#FFD97D"/>
+    <circle cx="0" cy="0" r="2.8" fill="#F46E64"/>
+  </g>
+
+  <!-- Rear spoked wheel -->
+  <g transform="translate(138, 330)">
+    <!-- Spokes -->
+    <g stroke="#B8C2CC" stroke-width="3.5" stroke-linecap="round">
+      <line x1="-60" y1="0" x2="60" y2="0"/>
+      <line x1="0" y1="-60" x2="0" y2="60"/>
+      <line x1="-42" y1="-42" x2="42" y2="42"/>
+      <line x1="42" y1="-42" x2="-42" y2="42"/>
+      <line x1="-55" y1="-23" x2="55" y2="23"/>
+      <line x1="55" y1="-23" x2="-55" y2="23"/>
+      <line x1="-23" y1="-55" x2="23" y2="55"/>
+      <line x1="23" y1="-55" x2="-23" y2="55"/>
+    </g>
+    <!-- Tire & cream inner rim -->
+    <circle cx="0" cy="0" r="70" fill="none" stroke="#4A3F3A" stroke-width="18"/>
+    <circle cx="0" cy="0" r="70" fill="none" stroke="#5A636E" stroke-width="7"/>
+    <circle cx="0" cy="0" r="57" fill="none" stroke="#FFF8EA" stroke-width="5"/>
+    <!-- Tire shine arc -->
+    <path d="M-46 -52 A70 70 0 0 1 -10 -69" fill="none" stroke="#8C97A4" stroke-width="4" stroke-linecap="round"/>
+    <!-- Coral hub cap -->
+    <circle cx="0" cy="0" r="14" fill="url(#coral-grad)" stroke="#4A3F3A" stroke-width="4.5"/>
+    <circle cx="0" cy="0" r="5" fill="#FFFDF7"/>
+  </g>
+
+  <!-- Front spoked wheel -->
+  <g transform="translate(374, 330)">
+    <g stroke="#B8C2CC" stroke-width="3.5" stroke-linecap="round">
+      <line x1="-60" y1="0" x2="60" y2="0"/>
+      <line x1="0" y1="-60" x2="0" y2="60"/>
+      <line x1="-42" y1="-42" x2="42" y2="42"/>
+      <line x1="42" y1="-42" x2="-42" y2="42"/>
+      <line x1="-55" y1="-23" x2="55" y2="23"/>
+      <line x1="55" y1="-23" x2="-55" y2="23"/>
+      <line x1="-23" y1="-55" x2="23" y2="55"/>
+      <line x1="23" y1="-55" x2="-23" y2="55"/>
+    </g>
+    <circle cx="0" cy="0" r="70" fill="none" stroke="#4A3F3A" stroke-width="18"/>
+    <circle cx="0" cy="0" r="70" fill="none" stroke="#5A636E" stroke-width="7"/>
+    <circle cx="0" cy="0" r="57" fill="none" stroke="#FFF8EA" stroke-width="5"/>
+    <path d="M-46 -52 A70 70 0 0 1 -10 -69" fill="none" stroke="#8C97A4" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="0" cy="0" r="14" fill="url(#coral-grad)" stroke="#4A3F3A" stroke-width="4.5"/>
+    <circle cx="0" cy="0" r="5" fill="#FFFDF7"/>
+  </g>
+
+  <!-- Cute coral fenders hugging wheel tops -->
+  <path d="M62 296 A84 84 0 0 1 198 268" fill="none" stroke="#4A3F3A" stroke-width="18" stroke-linecap="round"/>
+  <path d="M62 296 A84 84 0 0 1 198 268" fill="none" stroke="url(#coral-grad)" stroke-width="9" stroke-linecap="round"/>
+
+  <path d="M312 268 A84 84 0 0 1 446 292" fill="none" stroke="#4A3F3A" stroke-width="18" stroke-linecap="round"/>
+  <path d="M312 268 A84 84 0 0 1 446 292" fill="none" stroke="url(#coral-grad)" stroke-width="9" stroke-linecap="round"/>
+
+  <!-- Sky-blue kids bicycle frame (step-through friendly) -->
+  <!-- Frame outline layer -->
+  <g fill="none" stroke="#4A3F3A" stroke-width="22" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M138 330 L242 330 L328 228"/>
+    <path d="M138 330 L204 232"/>
+    <path d="M242 330 L192 184"/>
+    <path d="M374 330 L314 166"/>
+  </g>
+  <!-- Frame bright sky-blue fill layer -->
+  <g fill="none" stroke="url(#frame-blue)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M138 330 L242 330 L328 228"/>
+    <path d="M138 330 L204 232"/>
+    <path d="M242 330 L192 184"/>
+    <path d="M374 330 L314 166"/>
+  </g>
+  <!-- Cute curved top tube -->
+  <path d="M204 232 Q256 268 320 202" fill="none" stroke="#4A3F3A" stroke-width="20" stroke-linecap="round"/>
+  <path d="M204 232 Q256 268 320 202" fill="none" stroke="url(#frame-blue)" stroke-width="10" stroke-linecap="round"/>
+
+  <!-- Shiny silver handlebar stem & swept-back handlebar -->
+  <path d="M314 166 Q308 148 286 146 L266 148" fill="none" stroke="#4A3F3A" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M314 166 Q308 148 286 146 L266 148" fill="none" stroke="#DCE5ED" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Coral handlebar grip -->
+  <rect x="242" y="138" width="38" height="20" rx="10" transform="rotate(-4 261 148)" fill="url(#coral-grad)" stroke="#4A3F3A" stroke-width="5.5"/>
+
+  <!-- Cute golden bell with tiny ring arcs -->
+  <g transform="translate(298, 128)">
+    <rect x="-3" y="4" width="6" height="10" rx="2" fill="#4A3F3A"/>
+    <path d="M-13 0 A13 13 0 0 1 13 0 Z" fill="#FFD452" stroke="#4A3F3A" stroke-width="4.5" stroke-linejoin="round"/>
+    <rect x="-15" y="0" width="30" height="6" rx="3" fill="#E6E0D0" stroke="#4A3F3A" stroke-width="3.5"/>
+    <circle cx="-4" cy="-6" r="2.8" fill="#FFF9CF"/>
+    <!-- Little joyful ring motion lines -->
+    <path d="M-18 -18 Q-22 -12 -20 -6" fill="none" stroke="#F4B936" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M18 -18 Q22 -12 20 -6" fill="none" stroke="#F4B936" stroke-width="3.5" stroke-linecap="round"/>
+  </g>
+
+  <!-- Woven honey-yellow front basket with cheerful daisy peeking out -->
+  <g transform="translate(342, 180)">
+    <!-- Mounting straps -->
+    <line x1="-14" y1="6" x2="8" y2="12" stroke="#4A3F3A" stroke-width="7" stroke-linecap="round"/>
+    <line x1="-14" y1="24" x2="8" y2="28" stroke="#4A3F3A" stroke-width="7" stroke-linecap="round"/>
+    <!-- Cute daisy flower peeking out -->
+    <path d="M36 6 Q38 -12 44 -20" fill="none" stroke="#64B865" stroke-width="5" stroke-linecap="round"/>
+    <g transform="translate(46, -24)">
+      <circle cx="0" cy="-9" r="7" fill="#FFFFFF" stroke="#4A3F3A" stroke-width="3"/>
+      <circle cx="9" cy="-3" r="7" fill="#FFFFFF" stroke="#4A3F3A" stroke-width="3"/>
+      <circle cx="5" cy="8" r="7" fill="#FFFFFF" stroke="#4A3F3A" stroke-width="3"/>
+      <circle cx="-5" cy="8" r="7" fill="#FFFFFF" stroke="#4A3F3A" stroke-width="3"/>
+      <circle cx="-9" cy="-3" r="7" fill="#FFFFFF" stroke="#4A3F3A" stroke-width="3"/>
+      <circle cx="0" cy="0" r="6" fill="#FFD154" stroke="#4A3F3A" stroke-width="2.5"/>
+    </g>
+    <!-- Basket body -->
+    <path d="M4 2 L68 6 L60 58 C58 66 52 68 44 68 L18 68 C10 68 6 64 4 56 Z"
+          fill="url(#basket-grad)" stroke="#4A3F3A" stroke-width="5.5" stroke-linejoin="round"/>
+    <!-- Basket weave lines -->
+    <g stroke="#B88232" stroke-width="3.2" stroke-linecap="round">
+      <line x1="6" y1="24" x2="64" y2="27"/>
+      <line x1="6" y1="42" x2="62" y2="45"/>
+      <line x1="20" y1="6" x2="20" y2="66"/>
+      <line x1="36" y1="6" x2="36" y2="66"/>
+      <line x1="52" y1="6" x2="48" y2="66"/>
+    </g>
+    <!-- Basket top rim -->
+    <rect x="-1" y="-2" width="74" height="12" rx="6" fill="#F2C066" stroke="#4A3F3A" stroke-width="5"/>
+  </g>
+
+  <!-- Plump coral seat/saddle -->
+  <path d="M150 182 C150 166 174 166 196 168 C218 170 232 178 228 190 C224 198 196 196 176 196 C158 196 150 192 150 182 Z"
+        fill="url(#coral-grad)" stroke="#4A3F3A" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M168 178 L206 179" stroke="#FFC4B8" stroke-width="4.5" stroke-linecap="round" opacity="0.78"/>
+
+  <!-- Pedal sprocket & crank arm -->
+  <g transform="translate(242, 330)">
+    <circle cx="0" cy="0" r="24" fill="#FFFDF7" stroke="#4A3F3A" stroke-width="5.5"/>
+    <circle cx="0" cy="0" r="14" fill="url(#coral-grad)" stroke="#4A3F3A" stroke-width="4"/>
+    <line x1="0" y1="0" x2="22" y2="30" stroke="#4A3F3A" stroke-width="8" stroke-linecap="round"/>
+    <line x1="0" y1="0" x2="22" y2="30" stroke="#DCE5ED" stroke-width="3" stroke-linecap="round"/>
+    <rect x="8" y="25" width="32" height="13" rx="6" fill="#FFD154" stroke="#4A3F3A" stroke-width="4.5"/>
+  </g>
+</svg>

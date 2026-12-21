@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="pferd-glow" cx="50%" cy="50%" r="45%">
+      <stop offset="0%" stop-color="#FCECD4" stop-opacity="0.92"/>
+      <stop offset="68%" stop-color="#FDF6E9" stop-opacity="0.48"/>
+      <stop offset="100%" stop-color="#FFFDF7" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="pferd-coat" x1="25%" y1="0%" x2="75%" y2="100%">
+      <stop offset="0%" stop-color="#D4955F"/>
+      <stop offset="55%" stop-color="#B97542"/>
+      <stop offset="100%" stop-color="#96582C"/>
+    </linearGradient>
+    <linearGradient id="pferd-mane" x1="20%" y1="0%" x2="80%" y2="100%">
+      <stop offset="0%" stop-color="#76472A"/>
+      <stop offset="60%" stop-color="#58321C"/>
+      <stop offset="100%" stop-color="#402312"/>
+    </linearGradient>
+    <radialGradient id="pferd-muzzle" cx="50%" cy="40%" r="58%">
+      <stop offset="0%" stop-color="#F6DFC4"/>
+      <stop offset="100%" stop-color="#DEC09E"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="512" height="512" fill="#FFFDF7"/>
+  <circle cx="256" cy="256" r="222" fill="url(#pferd-glow)"/>
+
+  <!-- Warm meadow ground shadow & grass tufts -->
+  <ellipse cx="256" cy="436" rx="164" ry="24" fill="#D5E3C2" opacity="0.7"/>
+  <path d="M122 430 Q116 408 108 400 M130 430 Q134 410 140 404 M388 430 Q394 408 402 400 M380 430 Q374 410 368 404"
+        stroke="#7FB35C" stroke-width="4.2" stroke-linecap="round" fill="none"/>
+
+  <!-- Fluffy flowing dark brown pony tail -->
+  <path d="M352 318 C398 310 426 346 418 394 C412 414 388 424 374 408 C386 382 378 348 348 340 Z"
+        fill="url(#pferd-mane)" stroke="#4A3F3A" stroke-width="5.2" stroke-linejoin="round"/>
+  <path d="M376 334 C396 344 402 370 396 396"
+        stroke="#8F5B38" stroke-width="4.5" stroke-linecap="round" fill="none" opacity="0.65"/>
+
+  <!-- Back legs -->
+  <path d="M294 358 L298 424 C298 432 324 432 324 424 L322 358 Z"
+        fill="#A46537" stroke="#4A3F3A" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M298 416 L324 416 L324 426 C324 434 298 434 298 426 Z"
+        fill="#4F3D36" stroke="#4A3F3A" stroke-width="4.2" stroke-linejoin="round"/>
+
+  <path d="M188 358 L184 424 C184 432 210 432 210 424 L214 358 Z"
+        fill="#A46537" stroke="#4A3F3A" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M184 416 L210 416 L210 426 C210 434 184 434 184 426 Z"
+        fill="#4F3D36" stroke="#4A3F3A" stroke-width="4.2" stroke-linejoin="round"/>
+
+  <!-- Cute plump pony torso -->
+  <ellipse cx="268" cy="336" rx="102" ry="64" fill="url(#pferd-coat)" stroke="#4A3F3A" stroke-width="5.5"/>
+  <!-- Soft warm belly highlight -->
+  <ellipse cx="270" cy="368" rx="68" ry="22" fill="#E3AD78" opacity="0.55"/>
+
+  <!-- Front legs -->
+  <path d="M212 352 L212 430 C212 438 240 438 240 430 L240 356 Z"
+        fill="url(#pferd-coat)" stroke="#4A3F3A" stroke-width="5.2" stroke-linejoin="round"/>
+  <path d="M212 420 L240 420 L240 432 C240 440 212 440 212 432 Z"
+        fill="#4F3D36" stroke="#4A3F3A" stroke-width="4.2" stroke-linejoin="round"/>
+
+  <path d="M312 352 L314 430 C314 438 342 438 342 430 L338 356 Z"
+        fill="url(#pferd-coat)" stroke="#4A3F3A" stroke-width="5.2" stroke-linejoin="round"/>
+  <path d="M314 420 L342 420 L342 432 C342 440 314 440 314 432 Z"
+        fill="#4F3D36" stroke="#4A3F3A" stroke-width="4.2" stroke-linejoin="round"/>
+
+  <!-- Fluffy dark mane flowing behind neck -->
+  <path d="M254 148 C298 150 330 180 332 222 C334 252 316 278 292 288 C288 268 278 258 262 256 Z"
+        fill="url(#pferd-mane)" stroke="#4A3F3A" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Friendly arched pony neck blending smoothly into torso -->
+  <path d="M188 290 C186 240 190 194 202 156 L274 156 C286 198 290 250 284 294 C264 316 210 316 188 290 Z"
+        fill="url(#pferd-coat)" stroke="#4A3F3A" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Soft chest blend curve hiding top seam line inside body -->
+  <path d="M188 282 C210 278 264 278 288 286 L292 324 C264 342 208 338 184 316 Z"
+        fill="url(#pferd-coat)"/>
+  <!-- Gentle rounded chest contour -->
+  <path d="M189 278 C178 296 178 320 188 338"
+        stroke="#4A3F3A" stroke-width="5.5" stroke-linecap="round" fill="none"/>
+
+  <!-- Perky pointed rounded pony ears -->
+  <path d="M188 118 C174 82 186 58 206 72 C214 82 216 104 214 118 Z"
+        fill="url(#pferd-coat)" stroke="#4A3F3A" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M192 110 C186 90 192 78 202 84 C206 90 207 102 206 112 Z"
+        fill="#EBA299"/>
+
+  <path d="M262 118 C264 82 282 64 298 80 C304 92 296 112 284 126 Z"
+        fill="url(#pferd-coat)" stroke="#4A3F3A" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M268 114 C272 94 282 84 288 92 C292 100 286 112 278 122 Z"
+        fill="#EBA299"/>
+
+  <!-- Friendly warm brown pony head -->
+  <path d="M174 166 C174 116 200 94 236 94 C272 94 296 116 296 166 C296 206 286 248 236 250 C186 248 174 206 174 166 Z"
+        fill="url(#pferd-coat)" stroke="#4A3F3A" stroke-width="5.5" stroke-linejoin="round"/>
+
+  <!-- Cute white blaze stripe down forehead -->
+  <path d="M222 100 C230 98 242 98 250 100 C248 136 246 166 246 196 L226 196 C226 166 224 136 222 100 Z"
+        fill="#FFFBF2" opacity="0.92"/>
+
+  <!-- Fluffy scalloped bangs / forelock -->
+  <path d="M204 96 C214 78 248 76 266 92 C278 104 274 128 258 134 C254 116 244 112 234 126 C224 112 214 114 206 128 C196 118 196 106 204 96 Z"
+        fill="url(#pferd-mane)" stroke="#4A3F3A" stroke-width="4.8" stroke-linejoin="round"/>
+  <path d="M224 94 Q240 84 256 96" stroke="#8F5B38" stroke-width="4" stroke-linecap="round" fill="none" opacity="0.7"/>
+
+  <!-- Soft cream muzzle -->
+  <ellipse cx="236" cy="218" rx="52" ry="36" fill="url(#pferd-muzzle)" stroke="#4A3F3A" stroke-width="5"/>
+
+  <!-- Rosy cheeks -->
+  <ellipse cx="188" cy="186" rx="13" ry="8" fill="#F49AA0" opacity="0.58"/>
+  <ellipse cx="284" cy="186" rx="13" ry="8" fill="#F49AA0" opacity="0.58"/>
+
+  <!-- Sparkling cheerful eyes -->
+  <circle cx="204" cy="160" r="13.5" fill="#2E2420"/>
+  <circle cx="268" cy="160" r="13.5" fill="#2E2420"/>
+  <circle cx="199" cy="154" r="5" fill="#FFFFFF"/>
+  <circle cx="209" cy="166" r="2.2" fill="#FFFFFF"/>
+  <circle cx="263" cy="154" r="5" fill="#FFFFFF"/>
+  <circle cx="273" cy="166" r="2.2" fill="#FFFFFF"/>
+
+  <!-- Cute horse nostrils -->
+  <ellipse cx="218" cy="208" rx="6.5" ry="4.5" transform="rotate(-24 218 208)" fill="#7C563C"/>
+  <ellipse cx="254" cy="208" rx="6.5" ry="4.5" transform="rotate(24 254 208)" fill="#7C563C"/>
+
+  <!-- Big happy smile -->
+  <path d="M214 226 Q236 244 258 226" stroke="#4A3F3A" stroke-width="4.2" stroke-linecap="round" fill="none"/>
+</svg>

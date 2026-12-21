@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="bgGlow" cx="50%" cy="46%" r="54%">
+      <stop offset="0%" stop-color="#FFF5E2"/>
+      <stop offset="68%" stop-color="#EFF6FF"/>
+      <stop offset="100%" stop-color="#FFFDF7"/>
+    </radialGradient>
+    <radialGradient id="skin" cx="42%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#FFE6CE"/>
+      <stop offset="70%" stop-color="#F8C8A2"/>
+      <stop offset="100%" stop-color="#EBA87F"/>
+    </radialGradient>
+    <radialGradient id="hair" cx="40%" cy="28%" r="70%">
+      <stop offset="0%" stop-color="#9E734E"/>
+      <stop offset="65%" stop-color="#7B5536"/>
+      <stop offset="100%" stop-color="#563822"/>
+    </radialGradient>
+    <linearGradient id="shirt" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#C5A8F0"/>
+      <stop offset="100%" stop-color="#9B7AD6"/>
+    </linearGradient>
+    <linearGradient id="pants" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FF9C8A"/>
+      <stop offset="100%" stop-color="#E87260"/>
+    </linearGradient>
+    <radialGradient id="cheek" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FF8388" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#FF8388" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="512" height="512" fill="#FFFDF7"/>
+  <circle cx="256" cy="256" r="218" fill="url(#bgGlow)"/>
+
+  <!-- Playroom floor shadow -->
+  <ellipse cx="256" cy="436" rx="176" ry="20" fill="#E9DFD3" opacity="0.8"/>
+
+  <!-- Golden sparkle beside the top block being stacked -->
+  <polygon points="396,68 401,80 414,83 404,91 407,104 396,96 385,104 388,91 378,83 391,80" fill="#FFD966" stroke="#4A3F3A" stroke-width="2.5" stroke-linejoin="round"/>
+  <circle cx="428" cy="148" r="6" fill="#FF929B"/>
+  <circle cx="110" cy="142" r="7" fill="#7CD4C4"/>
+
+  <!-- Tall colorful wooden block tower (right side) -->
+  <g>
+    <!-- Wide coral-red base block -->
+    <rect x="292" y="372" width="124" height="52" rx="8" fill="#FF7F73" stroke="#4A3F3A" stroke-width="5"/>
+    <path d="M306 386 L402 386" fill="none" stroke="#FFB4AC" stroke-width="5" stroke-linecap="round" opacity="0.7"/>
+    <!-- Sunny yellow block -->
+    <rect x="304" y="320" width="100" height="52" rx="8" fill="#FFD966" stroke="#4A3F3A" stroke-width="5"/>
+    <!-- Two side-by-side blocks: mint green & sky blue -->
+    <rect x="308" y="268" width="46" height="52" rx="7" fill="#72D1B8" stroke="#4A3F3A" stroke-width="5"/>
+    <rect x="354" y="268" width="46" height="52" rx="7" fill="#6BBDF5" stroke="#4A3F3A" stroke-width="5"/>
+    <!-- Orange horizontal bridge block -->
+    <rect x="302" y="226" width="104" height="42" rx="8" fill="#FFA94D" stroke="#4A3F3A" stroke-width="5"/>
+    <path d="M316 238 L392 238" fill="none" stroke="#FFD09B" stroke-width="4" stroke-linecap="round" opacity="0.7"/>
+    <!-- Blue cube block -->
+    <rect x="322" y="168" width="64" height="58" rx="8" fill="#70C2F7" stroke="#4A3F3A" stroke-width="5"/>
+    <circle cx="354" cy="197" r="10" fill="#B6E3FF"/>
+    <!-- Red triangular roof block being carefully placed on top! -->
+    <polygon points="354,104 316,158 392,158" fill="#FF6B6B" stroke="#4A3F3A" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Small dotted drop guide under triangle block -->
+    <path d="M336 161 L336 167 M372 161 L372 167" fill="none" stroke="#F6B951" stroke-width="4" stroke-linecap="round"/>
+
+    <!-- Loose extra wooden blocks on floor -->
+    <polygon points="244,424 274,380 304,424" fill="#69D2C4" stroke="#4A3F3A" stroke-width="4.5" stroke-linejoin="round"/>
+    <rect x="418" y="388" width="38" height="36" rx="6" fill="#FFD966" stroke="#4A3F3A" stroke-width="4.5"/>
+  </g>
+
+  <!-- Cheerful kneeling child (left side) carefully placing the top block -->
+  <!-- Kneeling legs & cozy shoes -->
+  <path d="M120 356 L110 412 L196 420 L198 390 L146 382 Z" fill="url(#pants)" stroke="#4A3F3A" stroke-width="5" stroke-linejoin="round"/>
+  <ellipse cx="102" cy="408" rx="18" ry="13" transform="rotate(-12 102 408)" fill="#6BBDF5" stroke="#4A3F3A" stroke-width="4.5"/>
+
+  <!-- Striped lavender sweater torso -->
+  <path d="M132 254 C148 244, 194 246, 208 260 L212 364 L118 364 Z" fill="url(#shirt)" stroke="#4A3F3A" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M126 298 L210 298" fill="none" stroke="#FFFDF7" stroke-width="10"/>
+  <path d="M122 332 L211 332" fill="none" stroke="#FFFDF7" stroke-width="10"/>
+
+  <!-- Left arm steadying the tower -->
+  <path d="M198 274 C236 276, 266 258, 294 248" fill="none" stroke="#4A3F3A" stroke-width="24" stroke-linecap="round"/>
+  <path d="M198 274 C236 276, 266 258, 294 248" fill="none" stroke="url(#skin)" stroke-width="15" stroke-linecap="round"/>
+  <circle cx="298" cy="246" r="13" fill="url(#skin)" stroke="#4A3F3A" stroke-width="4.5"/>
+
+  <!-- Right arm reaching up to carefully set the red triangle block on top -->
+  <path d="M188 258 C216 218, 258 176, 316 146" fill="none" stroke="#4A3F3A" stroke-width="24" stroke-linecap="round"/>
+  <path d="M188 258 C216 218, 258 176, 316 146" fill="none" stroke="url(#skin)" stroke-width="15" stroke-linecap="round"/>
+  <circle cx="320" cy="144" r="13" fill="url(#skin)" stroke="#4A3F3A" stroke-width="4.5"/>
+
+  <!-- Head facing tower with joyful proud smile -->
+  <rect x="158" y="222" width="28" height="24" rx="9" fill="url(#skin)" stroke="#4A3F3A" stroke-width="4.5"/>
+  <circle cx="122" cy="186" r="14" fill="url(#skin)" stroke="#4A3F3A" stroke-width="4.5"/>
+  <circle cx="174" cy="180" r="60" fill="url(#skin)" stroke="#4A3F3A" stroke-width="5"/>
+
+  <!-- Soft sandy-brown hair -->
+  <path d="M114 184 C112 132, 146 112, 184 114 C214 116, 232 138, 232 162 C214 144, 192 140, 170 148 C146 150, 128 164, 114 184 Z" fill="url(#hair)" stroke="#4A3F3A" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M142 132 Q178 118 212 132" fill="none" stroke="#BE926B" stroke-width="4" stroke-linecap="round" opacity="0.65"/>
+
+  <!-- Rosy cheek & smiling eyes watching the tower -->
+  <ellipse cx="188" cy="198" rx="14" ry="9" fill="url(#cheek)"/>
+  <ellipse cx="204" cy="178" rx="7.5" ry="9" fill="#4A3F3A"/>
+  <circle cx="206" cy="174" r="2.8" fill="#FFFFFF"/>
+  <path d="M194 162 Q204 155 214 162" fill="none" stroke="#4A3F3A" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M222 186 Q230 190 222 196" fill="none" stroke="#CC8866" stroke-width="3.2" stroke-linecap="round"/>
+  <path d="M192 204 C202 222, 218 218, 222 202" fill="#EC6E75" stroke="#4A3F3A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

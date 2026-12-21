@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="eule-glow" cx="50%" cy="48%" r="45%">
+      <stop offset="0%" stop-color="#FFEEC8" stop-opacity="0.92"/>
+      <stop offset="68%" stop-color="#FFF7E4" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#FFFDF7" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="eule-body" x1="25%" y1="0%" x2="75%" y2="100%">
+      <stop offset="0%" stop-color="#B98456"/>
+      <stop offset="55%" stop-color="#9A663C"/>
+      <stop offset="100%" stop-color="#7A4C2A"/>
+    </linearGradient>
+    <radialGradient id="eule-belly" cx="50%" cy="40%" r="58%">
+      <stop offset="0%" stop-color="#FFF5DE"/>
+      <stop offset="70%" stop-color="#F2DFBA"/>
+      <stop offset="100%" stop-color="#DFC294"/>
+    </radialGradient>
+    <linearGradient id="eule-wing" x1="20%" y1="0%" x2="80%" y2="100%">
+      <stop offset="0%" stop-color="#9E6A40"/>
+      <stop offset="100%" stop-color="#6F4324"/>
+    </linearGradient>
+    <linearGradient id="eule-leaf" x1="20%" y1="0%" x2="80%" y2="100%">
+      <stop offset="0%" stop-color="#9CE078"/>
+      <stop offset="100%" stop-color="#58A84C"/>
+    </linearGradient>
+    <radialGradient id="eule-eye" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#FFE27A"/>
+      <stop offset="70%" stop-color="#F4B63A"/>
+      <stop offset="100%" stop-color="#DA8E20"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="512" height="512" fill="#FFFDF7"/>
+  <circle cx="256" cy="248" r="222" fill="url(#eule-glow)"/>
+
+  <!-- Cozy wooden twig branch & green leaves -->
+  <path d="M84 402 C164 388 348 386 430 404"
+        stroke="#4A3F3A" stroke-width="26" stroke-linecap="round" fill="none"/>
+  <path d="M84 402 C164 388 348 386 430 404"
+        stroke="#8C6244" stroke-width="16" stroke-linecap="round" fill="none"/>
+  <path d="M128 394 Q256 384 386 394"
+        stroke="#B08462" stroke-width="4" stroke-linecap="round" fill="none" opacity="0.7"/>
+
+  <!-- Small side twig & cute green leaves on right -->
+  <path d="M366 396 C382 372 396 362 414 358"
+        stroke="#4A3F3A" stroke-width="12" stroke-linecap="round" fill="none"/>
+  <path d="M366 396 C382 372 396 362 414 358"
+        stroke="#8C6244" stroke-width="6" stroke-linecap="round" fill="none"/>
+  <path d="M404 362 C414 334 440 326 452 338 C444 360 422 372 404 362 Z"
+        fill="url(#eule-leaf)" stroke="#4A3F3A" stroke-width="4.2" stroke-linejoin="round"/>
+  <path d="M412 358 Q430 348 442 342" stroke="#3F7E36" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+  <path d="M394 374 C396 396 416 414 432 410 C432 390 414 376 394 374 Z"
+        fill="url(#eule-leaf)" stroke="#4A3F3A" stroke-width="4.2" stroke-linejoin="round"/>
+
+  <!-- Tiny green leaf sprout on left side of branch -->
+  <path d="M116 398 C98 372 72 368 64 382 C72 402 98 408 116 398 Z"
+        fill="url(#eule-leaf)" stroke="#4A3F3A" stroke-width="4.2" stroke-linejoin="round"/>
+
+  <!-- Cozy floating sparkles -->
+  <circle cx="118" cy="148" r="5" fill="#F8D88A"/>
+  <circle cx="394" cy="136" r="4.5" fill="#F8D88A"/>
+  <circle cx="410" cy="162" r="3" fill="#FCE7B0"/>
+
+  <!-- Cozy plump wings tucked at sides -->
+  <path d="M148 238 C108 258 106 336 154 362 C164 336 168 286 168 248 Z"
+        fill="url(#eule-wing)" stroke="#4A3F3A" stroke-width="5.5" stroke-linejoin="round"/>
+  <path d="M364 238 C404 258 406 336 358 362 C348 336 344 286 344 248 Z"
+        fill="url(#eule-wing)" stroke="#4A3F3A" stroke-width="5.5" stroke-linejoin="round"/>
+
+  <!-- Main cozy round owl body -->
+  <path d="M256 106
+           C194 106 144 152 142 246
+           C140 342 184 388 256 388
+           C328 388 372 342 370 246
+           C368 152 318 106 256 106 Z"
+        fill="url(#eule-body)" stroke="#4A3F3A" stroke-width="5.8"/>
+
+  <!-- Cute feathery ear tufts -->
+  <path d="M180 128 C154 96 156 76 178 90 C188 96 198 108 206 118 Z"
+        fill="url(#eule-body)" stroke="#4A3F3A" stroke-width="5.2" stroke-linejoin="round"/>
+  <path d="M332 128 C358 96 356 76 334 90 C324 96 314 108 306 118 Z"
+        fill="url(#eule-body)" stroke="#4A3F3A" stroke-width="5.2" stroke-linejoin="round"/>
+  <!-- Seamless bridge over tuft bases -->
+  <path d="M184 114 C216 108 296 108 328 114 L322 140 L190 140 Z" fill="url(#eule-body)"/>
+
+  <!-- Warm cream patterned belly -->
+  <ellipse cx="256" cy="306" rx="82" ry="74" fill="url(#eule-belly)"/>
+  <!-- Soft scalloped feather pattern on belly -->
+  <g stroke="#B98456" stroke-width="4" stroke-linecap="round" fill="none" opacity="0.82">
+    <path d="M214 278 Q226 290 238 278 M244 278 Q256 290 268 278 M274 278 Q286 290 298 278"/>
+    <path d="M200 308 Q214 320 228 308 M234 308 Q248 320 262 308 M268 308 Q282 320 296 308"/>
+    <path d="M218 338 Q232 350 246 338 M264 338 Q278 350 292 338"/>
+  </g>
+
+  <!-- Soft scalloped facial disc mask -->
+  <circle cx="212" cy="198" r="56" fill="url(#eule-belly)" stroke="#4A3F3A" stroke-width="4.5"/>
+  <circle cx="300" cy="198" r="56" fill="url(#eule-belly)" stroke="#4A3F3A" stroke-width="4.5"/>
+  <!-- Remove inner seam line -->
+  <ellipse cx="256" cy="198" rx="48" ry="48" fill="url(#eule-belly)"/>
+
+  <!-- Big warm golden owl eyes -->
+  <circle cx="212" cy="198" r="36" fill="url(#eule-eye)" stroke="#4A3F3A" stroke-width="4.8"/>
+  <circle cx="300" cy="198" r="36" fill="url(#eule-eye)" stroke="#4A3F3A" stroke-width="4.8"/>
+  <circle cx="212" cy="198" r="21" fill="#2A2220"/>
+  <circle cx="300" cy="198" r="21" fill="#2A2220"/>
+  <!-- Expressive white eye sparkles -->
+  <circle cx="204" cy="190" r="8" fill="#FFFFFF"/>
+  <circle cx="222" cy="208" r="3.4" fill="#FFFFFF"/>
+  <circle cx="292" cy="190" r="8" fill="#FFFFFF"/>
+  <circle cx="310" cy="208" r="3.4" fill="#FFFFFF"/>
+
+  <!-- Cute rosy cheek dots -->
+  <ellipse cx="176" cy="236" rx="12" ry="7.5" fill="#F49AA0" opacity="0.58"/>
+  <ellipse cx="336" cy="236" rx="12" ry="7.5" fill="#F49AA0" opacity="0.58"/>
+
+  <!-- Cute rounded golden-orange owl beak -->
+  <path d="M240 218 C240 206 272 206 272 218 C272 232 260 248 256 248 C252 248 240 232 240 218 Z"
+        fill="#F4A238" stroke="#4A3F3A" stroke-width="4.5" stroke-linejoin="round"/>
+  <ellipse cx="251" cy="216" rx="5" ry="2.8" fill="#FFE6A4"/>
+
+  <!-- Cute little owl toes gripping the twig -->
+  <g fill="#F4A238" stroke="#4A3F3A" stroke-width="4.2">
+    <ellipse cx="210" cy="390" rx="10" ry="14"/>
+    <ellipse cx="226" cy="392" rx="10" ry="14"/>
+    <ellipse cx="242" cy="390" rx="10" ry="14"/>
+    <ellipse cx="270" cy="390" rx="10" ry="14"/>
+    <ellipse cx="286" cy="392" rx="10" ry="14"/>
+    <ellipse cx="302" cy="390" rx="10" ry="14"/>
+  </g>
+</svg>

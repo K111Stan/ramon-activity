@@ -1,0 +1,166 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="bg-glow" cx="50%" cy="48%" r="52%">
+      <stop offset="0%" stop-color="#FFF5D6"/>
+      <stop offset="68%" stop-color="#FCF8EC"/>
+      <stop offset="100%" stop-color="#FFFDF7"/>
+    </radialGradient>
+    <linearGradient id="dig-yellow" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFEA7A"/>
+      <stop offset="52%" stop-color="#FFD038"/>
+      <stop offset="100%" stop-color="#E6A11B"/>
+    </linearGradient>
+    <linearGradient id="arm-yellow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFE572"/>
+      <stop offset="100%" stop-color="#F0B124"/>
+    </linearGradient>
+    <linearGradient id="dirt-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#C88D5A"/>
+      <stop offset="60%" stop-color="#A56C3E"/>
+      <stop offset="100%" stop-color="#7F4F2B"/>
+    </linearGradient>
+    <linearGradient id="window-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E4F8FF"/>
+      <stop offset="100%" stop-color="#8FD2F5"/>
+    </linearGradient>
+    <linearGradient id="metal-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#A5B4C2"/>
+      <stop offset="100%" stop-color="#6B7A8A"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Cream-white storybook background -->
+  <rect width="512" height="512" fill="#FFFDF7"/>
+  <circle cx="256" cy="256" r="224" fill="url(#bg-glow)"/>
+
+  <!-- Ground shadow -->
+  <ellipse cx="262" cy="408" rx="206" ry="18" fill="#E6DEC8" opacity="0.72"/>
+
+  <!-- Friendly plump dirt mound on right -->
+  <g>
+    <path d="M318 408 C328 362 356 328 394 328 C432 328 462 362 472 408 Z"
+          fill="url(#dirt-grad)" stroke="#4A3F3A" stroke-width="6.5" stroke-linejoin="round"/>
+    <!-- Highlight ridge on dirt mound -->
+    <path d="M352 364 Q382 340 416 346" fill="none" stroke="#DC9E6B" stroke-width="7" stroke-linecap="round" opacity="0.65"/>
+    <!-- Cute small pebbles / dirt clods -->
+    <circle cx="372" cy="382" r="7" fill="#7F4F2B" opacity="0.55"/>
+    <circle cx="426" cy="378" r="8" fill="#7F4F2B" opacity="0.45"/>
+    <circle cx="404" cy="394" r="5" fill="#DC9E6B" opacity="0.7"/>
+    <!-- Tiny playful dirt crumbs flying near bucket -->
+    <circle cx="352" cy="316" r="6" fill="#A56C3E" stroke="#4A3F3A" stroke-width="3.5"/>
+    <circle cx="332" cy="330" r="4.5" fill="#C88D5A" stroke="#4A3F3A" stroke-width="3"/>
+    <circle cx="376" cy="306" r="4" fill="#A56C3E" stroke="#4A3F3A" stroke-width="3"/>
+  </g>
+
+  <!-- Excavator digger -->
+  <g>
+    <!-- Cute exhaust pipe & tiny white puff -->
+    <g fill="#FFFFFF" stroke="#4A3F3A" stroke-width="4" stroke-linejoin="round">
+      <circle cx="62" cy="184" r="10"/>
+      <circle cx="78" cy="198" r="7"/>
+    </g>
+    <path d="M88 264 L88 220 C88 212 96 210 100 210" fill="none" stroke="#4A3F3A" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M88 264 L88 220 C88 212 96 210 100 210" fill="none" stroke="#7E8D9B" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Curved hydraulic cylinder under boom -->
+    <line x1="226" y1="268" x2="292" y2="178" stroke="#4A3F3A" stroke-width="14" stroke-linecap="round"/>
+    <line x1="226" y1="268" x2="292" y2="178" stroke="#DCE5ED" stroke-width="6.5" stroke-linecap="round"/>
+    <line x1="226" y1="268" x2="262" y2="218" stroke="#4A3F3A" stroke-width="18" stroke-linecap="round"/>
+    <line x1="226" y1="268" x2="262" y2="218" stroke="#6B7A8A" stroke-width="9" stroke-linecap="round"/>
+
+    <!-- Second hydraulic cylinder above stick -->
+    <line x1="292" y1="126" x2="366" y2="152" stroke="#4A3F3A" stroke-width="12" stroke-linecap="round"/>
+    <line x1="292" y1="126" x2="366" y2="152" stroke="#DCE5ED" stroke-width="5" stroke-linecap="round"/>
+
+    <!-- Main curved boom arm -->
+    <path d="M214 278 C218 192 252 140 318 134 C338 132 346 154 330 166 C284 180 264 218 256 286 Z"
+          fill="url(#arm-yellow)" stroke="#4A3F3A" stroke-width="7.5" stroke-linejoin="round" stroke-linecap="round"/>
+    <!-- Boom arm gloss curve -->
+    <path d="M236 238 C242 186 266 156 306 148" fill="none" stroke="#FFF6B8" stroke-width="7" stroke-linecap="round" opacity="0.72"/>
+
+    <!-- Dipper stick arm extending to bucket -->
+    <path d="M312 138 L352 136 L400 262 L370 272 Z"
+          fill="url(#arm-yellow)" stroke="#4A3F3A" stroke-width="7" stroke-linejoin="round"/>
+    <!-- Pivot joints on arms -->
+    <circle cx="326" cy="148" r="13" fill="#6B7A8A" stroke="#4A3F3A" stroke-width="5"/>
+    <circle cx="326" cy="148" r="5" fill="#DCE5ED"/>
+    <circle cx="386" cy="264" r="11" fill="#6B7A8A" stroke="#4A3F3A" stroke-width="4.5"/>
+
+    <!-- Scoop bucket digging into mound -->
+    <path d="M372 250 L414 246 C434 252 442 280 426 306 C412 328 386 334 360 326 L342 318 L358 308 L342 296 L358 286 Z"
+          fill="url(#metal-grad)" stroke="#4A3F3A" stroke-width="6.5" stroke-linejoin="round"/>
+    <!-- Bucket teeth highlights -->
+    <path d="M388 260 C406 260 416 276 410 294" fill="none" stroke="#D2DCE6" stroke-width="6" stroke-linecap="round" opacity="0.7"/>
+    <!-- Cute scoop of dirt inside bucket -->
+    <path d="M352 292 C356 266 376 262 390 274 L384 314 C368 316 356 306 352 292 Z"
+          fill="#A56C3E" stroke="#4A3F3A" stroke-width="4.5" stroke-linejoin="round"/>
+
+    <!-- Rear rounded counterweight & main body -->
+    <rect x="64" y="254" width="194" height="90" rx="28" fill="url(#dig-yellow)" stroke="#4A3F3A" stroke-width="7.5"/>
+    <!-- Decorative coral-orange safety stripe on body -->
+    <rect x="74" y="294" width="174" height="18" rx="6" fill="#FF7C66" stroke="#4A3F3A" stroke-width="4.5"/>
+    <!-- Rear air vents -->
+    <g stroke="#4A3F3A" stroke-width="4.5" stroke-linecap="round" opacity="0.65">
+      <line x1="94" y1="274" x2="122" y2="274"/>
+      <line x1="94" y1="326" x2="122" y2="326"/>
+    </g>
+
+    <!-- Plump friendly rounded cab -->
+    <path d="M124 260 L124 176 C124 156 138 144 158 144 L212 144 C232 144 246 158 250 182 L258 260 Z"
+          fill="url(#dig-yellow)" stroke="#4A3F3A" stroke-width="7.5" stroke-linejoin="round"/>
+    <!-- Glossy cab roof highlight -->
+    <path d="M150 158 L216 158" stroke="#FFF7C0" stroke-width="7" stroke-linecap="round" opacity="0.75"/>
+
+    <!-- Cute amber safety beacon light on cab roof -->
+    <rect x="172" y="130" width="24" height="16" rx="7" fill="#FF9240" stroke="#4A3F3A" stroke-width="4.5"/>
+    <circle cx="180" cy="136" r="3" fill="#FFF7C0" opacity="0.9"/>
+
+    <!-- Big sky-blue rounded cab window -->
+    <path d="M148 168 L208 168 C220 168 228 178 232 194 L236 244 L148 244 Z"
+          fill="url(#window-grad)" stroke="#4A3F3A" stroke-width="6" stroke-linejoin="round"/>
+    <!-- Window diagonal shine lines -->
+    <path d="M168 232 L198 180" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" opacity="0.78"/>
+    <path d="M192 232 L214 192" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" opacity="0.65"/>
+
+    <!-- Boom pivot pin on body -->
+    <circle cx="236" cy="272" r="14" fill="#6B7A8A" stroke="#4A3F3A" stroke-width="5"/>
+    <circle cx="236" cy="272" r="5" fill="#DCE5ED"/>
+
+    <!-- Turntable connector pedestal -->
+    <rect x="128" y="338" width="96" height="22" rx="6" fill="#6B7A8A" stroke="#4A3F3A" stroke-width="5.5"/>
+
+    <!-- Chunky rounded caterpillar tread tracks -->
+    <rect x="52" y="346" width="248" height="62" rx="31" fill="#4D5560" stroke="#4A3F3A" stroke-width="7.5"/>
+    <!-- Inner track groove -->
+    <rect x="70" y="362" width="212" height="30" rx="15" fill="#6D7785" stroke="#4A3F3A" stroke-width="4.5"/>
+    <!-- Little track roller wheels -->
+    <g fill="#FFD038" stroke="#4A3F3A" stroke-width="4">
+      <circle cx="88" cy="377" r="12"/>
+      <circle cx="132" cy="377" r="10"/>
+      <circle cx="176" cy="377" r="10"/>
+      <circle cx="220" cy="377" r="10"/>
+      <circle cx="264" cy="377" r="12"/>
+    </g>
+    <!-- Little hub dots -->
+    <g fill="#4A3F3A">
+      <circle cx="88" cy="377" r="3.5"/>
+      <circle cx="132" cy="377" r="3"/>
+      <circle cx="176" cy="377" r="3"/>
+      <circle cx="220" cy="377" r="3"/>
+      <circle cx="264" cy="377" r="3.5"/>
+    </g>
+    <!-- Track tread ridge tick marks along top & bottom -->
+    <g stroke="#343A42" stroke-width="4" stroke-linecap="round">
+      <line x1="98" y1="350" x2="98" y2="355"/>
+      <line x1="138" y1="350" x2="138" y2="355"/>
+      <line x1="178" y1="350" x2="178" y2="355"/>
+      <line x1="218" y1="350" x2="218" y2="355"/>
+      <line x1="258" y1="350" x2="258" y2="355"/>
+      <line x1="98" y1="399" x2="98" y2="404"/>
+      <line x1="138" y1="399" x2="138" y2="404"/>
+      <line x1="178" y1="399" x2="178" y2="404"/>
+      <line x1="218" y1="399" x2="218" y2="404"/>
+      <line x1="258" y1="399" x2="258" y2="404"/>
+    </g>
+  </g>
+</svg>

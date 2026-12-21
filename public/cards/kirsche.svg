@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="kirscheBg" cx="50%" cy="48%" r="52%">
+      <stop offset="0%" stop-color="#FFE6EB" stop-opacity="0.9"/>
+      <stop offset="65%" stop-color="#FFFDF7" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#FFFDF7" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="kirscheShadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#BF969B" stop-opacity="0.46"/>
+      <stop offset="70%" stop-color="#DAC1C4" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#DAC1C4" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="cherryRed" cx="34%" cy="30%" r="72%">
+      <stop offset="0%" stop-color="#FF969A"/>
+      <stop offset="38%" stop-color="#EA354E"/>
+      <stop offset="78%" stop-color="#C41F3B"/>
+      <stop offset="100%" stop-color="#96152C"/>
+    </radialGradient>
+    <linearGradient id="cherryLeaf" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#A8E27D"/>
+      <stop offset="55%" stop-color="#69BD57"/>
+      <stop offset="100%" stop-color="#428B3C"/>
+    </linearGradient>
+    <linearGradient id="stemBrown" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#9C6F47"/>
+      <stop offset="100%" stop-color="#6E492A"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Cream-white picture-book background -->
+  <rect width="512" height="512" fill="#FFFDF7"/>
+  <circle cx="256" cy="256" r="224" fill="url(#kirscheBg)"/>
+
+  <!-- Subtle sparkles -->
+  <circle cx="102" cy="186" r="5" fill="#F9CC62" opacity="0.7"/>
+  <circle cx="92" cy="212" r="3" fill="#F59BA8" opacity="0.65"/>
+  <circle cx="412" cy="218" r="5.5" fill="#F9CC62" opacity="0.7"/>
+  <circle cx="424" cy="244" r="3" fill="#9BD782" opacity="0.68"/>
+
+  <!-- Soft ground shadows beneath each cherry -->
+  <ellipse cx="176" cy="414" rx="76" ry="18" fill="url(#kirscheShadow)"/>
+  <ellipse cx="342" cy="400" rx="74" ry="18" fill="url(#kirscheShadow)"/>
+
+  <!-- Lush bright green cherry leaf sprouting from top junction -->
+  <g transform="translate(274, 112) rotate(16)">
+    <path d="M0 0
+             C28 -36, 92 -34, 128 12
+             C86 52, 26 42, 0 0 Z"
+          fill="url(#cherryLeaf)" stroke="#4A3F3A" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Leaf midrib & gentle side veins -->
+    <path d="M8 2 C46 2, 82 6, 112 12" fill="none" stroke="#3B7A34" stroke-width="3.6" stroke-linecap="round" opacity="0.6"/>
+    <path d="M40 4 C46 -8, 56 -16, 66 -20" fill="none" stroke="#3B7A34" stroke-width="2.6" stroke-linecap="round" opacity="0.45"/>
+    <path d="M72 6 C78 -4, 88 -10, 96 -12" fill="none" stroke="#3B7A34" stroke-width="2.6" stroke-linecap="round" opacity="0.45"/>
+    <path d="M44 5 C52 16, 62 24, 72 28" fill="none" stroke="#3B7A34" stroke-width="2.6" stroke-linecap="round" opacity="0.45"/>
+    <!-- Soft sunny leaf highlight -->
+    <path d="M26 -14 C48 -24, 76 -22, 98 -8" fill="none" stroke="#E0F7BE" stroke-width="6.5" stroke-linecap="round" opacity="0.65"/>
+  </g>
+
+  <!-- Curved warm brown stems connecting both cherries -->
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Left cherry stem -->
+    <path d="M268 108 C220 156, 196 226, 186 286" stroke="#4A3F3A" stroke-width="19"/>
+    <path d="M268 108 C220 156, 196 226, 186 286" stroke="url(#stemBrown)" stroke-width="9.5"/>
+    <path d="M254 126 C220 164, 202 216, 192 260" stroke="#C5986B" stroke-width="3" opacity="0.65"/>
+
+    <!-- Right cherry stem -->
+    <path d="M268 108 C276 168, 304 226, 336 274" stroke="#4A3F3A" stroke-width="19"/>
+    <path d="M268 108 C276 168, 304 226, 336 274" stroke="url(#stemBrown)" stroke-width="9.5"/>
+    <path d="M276 132 C288 182, 310 224, 330 256" stroke="#C5986B" stroke-width="3" opacity="0.65"/>
+  </g>
+
+  <!-- Cute rounded stem junction knob -->
+  <path d="M254 102 C256 88, 276 86, 282 98 C286 108, 276 118, 266 116 C258 116, 252 110, 254 102 Z"
+        fill="url(#stemBrown)" stroke="#4A3F3A" stroke-width="5" stroke-linejoin="round"/>
+  <circle cx="264" cy="99" r="3" fill="#D5AB80" opacity="0.72"/>
+
+  <!-- Left plump glossy ruby-red cherry -->
+  <g transform="translate(176, 338) rotate(-8)">
+    <path d="M0 -62
+             C-18 -74, -56 -70, -72 -42
+             C-88 -14, -84 36, -54 60
+             C-28 80, 28 80, 54 60
+             C84 36, 88 -14, 72 -42
+             C56 -70, 18 -74, 0 -62 Z"
+          fill="url(#cherryRed)" stroke="#4A3F3A" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Cute top stem dimple arc -->
+    <path d="M-20 -58 C-8 -48, 8 -48, 20 -58" fill="none" stroke="#85152A" stroke-width="4.5" stroke-linecap="round" opacity="0.62"/>
+    <!-- Deep lower-right shade -->
+    <path d="M56 -8 C60 22, 42 48, 16 58" fill="none" stroke="#7A1124" stroke-width="11" stroke-linecap="round" opacity="0.24"/>
+    <!-- Glossy white curved highlight -->
+    <path d="M-50 -24 C-56 -4, -50 18, -38 32" fill="none" stroke="#FFFDF7" stroke-width="13" stroke-linecap="round" opacity="0.78"/>
+    <circle cx="-40" cy="-38" r="5.5" fill="#FFFDF7" opacity="0.82"/>
+  </g>
+
+  <!-- Right plump glossy ruby-red cherry -->
+  <g transform="translate(342, 324) rotate(10)">
+    <path d="M0 -60
+             C-18 -72, -54 -68, -70 -40
+             C-85 -14, -82 34, -52 58
+             C-26 78, 26 78, 52 58
+             C82 34, 85 -14, 70 -40
+             C54 -68, 18 -72, 0 -60 Z"
+          fill="url(#cherryRed)" stroke="#4A3F3A" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Cute top stem dimple arc -->
+    <path d="M-19 -56 C-7 -46, 7 -46, 19 -56" fill="none" stroke="#85152A" stroke-width="4.5" stroke-linecap="round" opacity="0.62"/>
+    <!-- Deep lower-right shade -->
+    <path d="M54 -8 C58 20, 40 46, 14 56" fill="none" stroke="#7A1124" stroke-width="11" stroke-linecap="round" opacity="0.24"/>
+    <!-- Glossy white curved highlight -->
+    <path d="M-48 -22 C-54 -2, -48 18, -36 30" fill="none" stroke="#FFFDF7" stroke-width="12.5" stroke-linecap="round" opacity="0.78"/>
+    <circle cx="-38" cy="-36" r="5" fill="#FFFDF7" opacity="0.82"/>
+  </g>
+</svg>

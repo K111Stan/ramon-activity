@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="cloudBg" cx="50%" cy="48%" r="54%">
+      <stop offset="0%" stop-color="#DCEFFF" stop-opacity="0.9"/>
+      <stop offset="65%" stop-color="#FFFDF7" stop-opacity="0.48"/>
+      <stop offset="100%" stop-color="#FFFDF7" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="cloudShadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#A8C4DC" stop-opacity="0.42"/>
+      <stop offset="70%" stop-color="#C8DCED" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#C8DCED" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="cloudBody" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="56%" stop-color="#EEF7FF"/>
+      <stop offset="100%" stop-color="#C9E4FA"/>
+    </linearGradient>
+    <linearGradient id="puffGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#D6EBFC"/>
+    </linearGradient>
+    <radialGradient id="cloudCheek" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#F8A1A6" stop-opacity="0.78"/>
+      <stop offset="100%" stop-color="#F8A1A6" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Cream-white picture-book background -->
+  <rect width="512" height="512" fill="#FFFDF7"/>
+  <circle cx="256" cy="252" r="228" fill="url(#cloudBg)"/>
+
+  <!-- Gentle sky sparkles -->
+  <circle cx="96" cy="146" r="5" fill="#9ED0FA" opacity="0.75"/>
+  <circle cx="116" cy="126" r="3" fill="#F9CE60" opacity="0.7"/>
+  <circle cx="422" cy="196" r="4.5" fill="#F9CE60" opacity="0.68"/>
+  <circle cx="404" cy="364" r="5" fill="#A6D5FC" opacity="0.72"/>
+
+  <!-- Soft drifting shadow beneath cloud -->
+  <ellipse cx="256" cy="398" rx="140" ry="20" fill="url(#cloudShadow)"/>
+
+  <!-- Floating cute mini pufflet upper right -->
+  <g transform="translate(22, -16)">
+    <path d="M358 148
+             C348 148, 342 138, 348 130
+             C350 116, 368 112, 378 122
+             C390 112, 412 118, 414 132
+             C424 134, 424 148, 412 148 Z"
+          fill="url(#puffGrad)" stroke="#4A3F3A" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M366 124 C372 119, 380 120, 384 126" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" opacity="0.8"/>
+  </g>
+
+  <!-- Floating cute mini pufflet lower left -->
+  <g transform="translate(-8, 16)">
+    <path d="M90 364
+             C82 364, 78 356, 84 348
+             C84 336, 98 332, 108 340
+             C118 334, 134 338, 134 350
+             C142 352, 142 364, 130 364 Z"
+          fill="url(#puffGrad)" stroke="#4A3F3A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Main cozy fluffy storybook cloud -->
+  <path d="M138 338
+           C96 338, 68 308, 72 268
+           C76 234, 102 212, 136 212
+           C142 162, 184 130, 234 136
+           C262 112, 314 114, 340 148
+           C378 148, 408 176, 408 214
+           C436 226, 446 262, 434 294
+           C422 326, 394 338, 362 338 Z"
+        fill="url(#cloudBody)" stroke="#4A3F3A" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Soft fluffy lower blue shading along pillowy base -->
+  <path d="M108 312 C136 326, 178 326, 214 316 C250 326, 294 326, 326 316 C358 326, 392 322, 412 304"
+        fill="none" stroke="#B7DCF7" stroke-width="12" stroke-linecap="round" opacity="0.58"/>
+
+  <!-- Gentle white cloud-puff highlights on top curves -->
+  <path d="M156 202 C164 166, 198 146, 228 152" fill="none" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round" opacity="0.9"/>
+  <path d="M250 144 C274 128, 310 132, 326 154" fill="none" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round" opacity="0.9"/>
+  <path d="M356 168 C378 172, 392 188, 394 208" fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" opacity="0.85"/>
+  <path d="M90 258 C92 238, 106 226, 126 224" fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" opacity="0.85"/>
+
+  <!-- Soft inner puff contour arcs -->
+  <path d="M136 212 C152 214, 166 222, 174 234" fill="none" stroke="#A6CEF0" stroke-width="3.6" stroke-linecap="round" opacity="0.65"/>
+  <path d="M340 148 C334 162, 336 176, 344 186" fill="none" stroke="#A6CEF0" stroke-width="3.6" stroke-linecap="round" opacity="0.6"/>
+  <path d="M408 214 C394 216, 384 224, 378 236" fill="none" stroke="#A6CEF0" stroke-width="3.6" stroke-linecap="round" opacity="0.55"/>
+
+  <!-- Tiny rosy watercolor cheeks -->
+  <ellipse cx="186" cy="272" rx="22" ry="14" fill="url(#cloudCheek)"/>
+  <ellipse cx="326" cy="272" rx="22" ry="14" fill="url(#cloudCheek)"/>
+
+  <!-- Smiling storybook eyes with tiny sparkle dots -->
+  <g fill="#4A3F3A">
+    <ellipse cx="216" cy="242" rx="9" ry="11"/>
+    <ellipse cx="296" cy="242" rx="9" ry="11"/>
+  </g>
+  <circle cx="219" cy="238" r="3.2" fill="#FFFDF7"/>
+  <circle cx="299" cy="238" r="3.2" fill="#FFFDF7"/>
+
+  <!-- Gentle joyful eyebrows -->
+  <path d="M204 220 C210 212, 222 212, 228 220" fill="none" stroke="#4A3F3A" stroke-width="3.6" stroke-linecap="round" opacity="0.75"/>
+  <path d="M284 220 C290 212, 302 212, 308 220" fill="none" stroke="#4A3F3A" stroke-width="3.6" stroke-linecap="round" opacity="0.75"/>
+
+  <!-- Big cozy smile with corner dimples -->
+  <path d="M226 270 C240 294, 272 294, 286 270" fill="none" stroke="#4A3F3A" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M220 268 C222 272, 226 272, 228 269" fill="none" stroke="#4A3F3A" stroke-width="3.2" stroke-linecap="round" opacity="0.6"/>
+  <path d="M284 269 C286 272, 290 272, 292 268" fill="none" stroke="#4A3F3A" stroke-width="3.2" stroke-linecap="round" opacity="0.6"/>
+</svg>

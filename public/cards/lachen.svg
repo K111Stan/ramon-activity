@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="bgGlow" cx="50%" cy="46%" r="54%">
+      <stop offset="0%" stop-color="#FFF7CA"/>
+      <stop offset="68%" stop-color="#FFF0EB"/>
+      <stop offset="100%" stop-color="#FFFDF7"/>
+    </radialGradient>
+    <radialGradient id="skin" cx="42%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#F2C69B"/>
+      <stop offset="70%" stop-color="#DDA270"/>
+      <stop offset="100%" stop-color="#C68452"/>
+    </radialGradient>
+    <radialGradient id="hair" cx="40%" cy="28%" r="70%">
+      <stop offset="0%" stop-color="#4A3832"/>
+      <stop offset="65%" stop-color="#352622"/>
+      <stop offset="100%" stop-color="#241916"/>
+    </radialGradient>
+    <linearGradient id="shirt" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#87DFC4"/>
+      <stop offset="100%" stop-color="#52B99E"/>
+    </linearGradient>
+    <radialGradient id="cheek" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FF7882" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#FF7882" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="512" height="512" fill="#FFFDF7"/>
+  <circle cx="256" cy="256" r="218" fill="url(#bgGlow)"/>
+
+  <!-- Ground shadow -->
+  <ellipse cx="256" cy="442" rx="124" ry="16" fill="#ECDCD0" opacity="0.78"/>
+
+  <!-- Playful giggle motion arcs & cheerful sparkles -->
+  <path d="M104 168 C84 198, 86 238, 108 266" fill="none" stroke="#FFD166" stroke-width="5.5" stroke-linecap="round"/>
+  <path d="M84 156 C58 196, 62 248, 88 284" fill="none" stroke="#FF9B9B" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="10 10"/>
+  <path d="M408 168 C428 198, 426 238, 404 266" fill="none" stroke="#FFD166" stroke-width="5.5" stroke-linecap="round"/>
+  <path d="M428 156 C454 196, 450 248, 424 284" fill="none" stroke="#FF9B9B" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="10 10"/>
+
+  <!-- Sparkles -->
+  <polygon points="142,96 148,109 162,112 151,120 154,134 142,126 130,134 133,120 122,112 136,109" fill="#FFD966" stroke="#4A3F3A" stroke-width="2.8" stroke-linejoin="round"/>
+  <polygon points="376,104 381,116 394,119 384,126 387,139 376,132 365,139 368,126 358,119 371,116" fill="#FF9FB2" stroke="#4A3F3A" stroke-width="2.8" stroke-linejoin="round"/>
+  <circle cx="204" cy="76" r="6" fill="#7CD4C4"/>
+  <circle cx="318" cy="78" r="7" fill="#FFD966"/>
+  <circle cx="122" cy="316" r="6" fill="#FFD966"/>
+  <circle cx="394" cy="316" r="6" fill="#7CD4C4"/>
+
+  <!-- Torso & joyful mint shirt -->
+  <path d="M164 432 L174 308 C178 268, 210 256, 256 256 C302 256, 334 268, 338 308 L348 432 Z" fill="url(#shirt)" stroke="#4A3F3A" stroke-width="5" stroke-linejoin="round"/>
+  <!-- Cute rounded collar & polka dots -->
+  <path d="M222 258 C234 278, 278 278, 290 258" fill="#FFFDF7" stroke="#4A3F3A" stroke-width="4" stroke-linejoin="round"/>
+  <circle cx="206" cy="332" r="7" fill="#FFFDF7" opacity="0.7"/>
+  <circle cx="304" cy="322" r="6" fill="#FFFDF7" opacity="0.7"/>
+  <circle cx="256" cy="388" r="7" fill="#FFFDF7" opacity="0.7"/>
+
+  <!-- Hands happily hugging tummy in a hearty laugh -->
+  <path d="M174 304 C138 340, 154 388, 224 374" fill="none" stroke="#4A3F3A" stroke-width="28" stroke-linecap="round"/>
+  <path d="M174 304 C138 340, 154 388, 224 374" fill="none" stroke="url(#skin)" stroke-width="19" stroke-linecap="round"/>
+  <circle cx="228" cy="372" r="15" fill="url(#skin)" stroke="#4A3F3A" stroke-width="4.5"/>
+
+  <path d="M338 304 C374 340, 358 388, 288 374" fill="none" stroke="#4A3F3A" stroke-width="28" stroke-linecap="round"/>
+  <path d="M338 304 C374 340, 358 388, 288 374" fill="none" stroke="url(#skin)" stroke-width="19" stroke-linecap="round"/>
+  <circle cx="284" cy="372" r="15" fill="url(#skin)" stroke="#4A3F3A" stroke-width="4.5"/>
+
+  <!-- Slightly tilted joyful laughing head -->
+  <g transform="translate(256 184) rotate(-6)">
+    <!-- Neck -->
+    <rect x="-18" y="60" width="36" height="32" rx="12" fill="url(#skin)" stroke="#4A3F3A" stroke-width="4.5"/>
+    <!-- Ears -->
+    <circle cx="-82" cy="8" r="17" fill="url(#skin)" stroke="#4A3F3A" stroke-width="4.5"/>
+    <circle cx="82" cy="8" r="17" fill="url(#skin)" stroke="#4A3F3A" stroke-width="4.5"/>
+
+    <!-- Fluffy curly hair halo -->
+    <circle cx="-62" cy="-42" r="28" fill="url(#hair)" stroke="#4A3F3A" stroke-width="4.5"/>
+    <circle cx="-30" cy="-68" r="30" fill="url(#hair)" stroke="#4A3F3A" stroke-width="4.5"/>
+    <circle cx="10" cy="-74" r="30" fill="url(#hair)" stroke="#4A3F3A" stroke-width="4.5"/>
+    <circle cx="48" cy="-60" r="28" fill="url(#hair)" stroke="#4A3F3A" stroke-width="4.5"/>
+    <circle cx="72" cy="-28" r="25" fill="url(#hair)" stroke="#4A3F3A" stroke-width="4.5"/>
+    <circle cx="-74" cy="-14" r="24" fill="url(#hair)" stroke="#4A3F3A" stroke-width="4.5"/>
+
+    <!-- Head -->
+    <circle cx="0" cy="0" r="80" fill="url(#skin)" stroke="#4A3F3A" stroke-width="5"/>
+
+    <!-- Cute hairline curls -->
+    <path d="M-78 -6 C-74 -62, -40 -82, 0 -82 C40 -82, 74 -62, 78 -6 C64 -34, 44 -48, 22 -44 C4 -40, -14 -52, -32 -38 C-50 -36, -66 -24, -78 -6 Z" fill="url(#hair)" stroke="#4A3F3A" stroke-width="4.5" stroke-linejoin="round"/>
+
+    <!-- Rosy cheeks -->
+    <ellipse cx="-48" cy="22" rx="19" ry="11" fill="url(#cheek)"/>
+    <ellipse cx="48" cy="22" rx="19" ry="11" fill="url(#cheek)"/>
+
+    <!-- Tightly squinted joyful laughing eyes -->
+    <path d="M-46 0 Q-31 -18 -16 0" fill="none" stroke="#4A3F3A" stroke-width="6" stroke-linecap="round"/>
+    <path d="M16 0 Q31 -18 46 0" fill="none" stroke="#4A3F3A" stroke-width="6" stroke-linecap="round"/>
+
+    <!-- Joyful little happy laugh tear-drops -->
+    <path d="M-66 4 C-74 0, -82 10, -76 16 C-70 20, -60 12, -66 4 Z" fill="#82D4FA" stroke="#4A3F3A" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M66 4 C74 0, 82 10, 76 16 C70 20, 60 12, 66 4 Z" fill="#82D4FA" stroke="#4A3F3A" stroke-width="3" stroke-linejoin="round"/>
+
+    <!-- Cute nose -->
+    <path d="M-6 12 Q0 18 6 12" fill="none" stroke="#A66A3E" stroke-width="3.5" stroke-linecap="round"/>
+
+    <!-- Huge hearty laughing mouth with white teeth & rosy tongue -->
+    <path d="M-42 22 C-34 68, 34 68, 42 22 C18 28, -18 28, -42 22 Z" fill="#E35D6A" stroke="#4A3F3A" stroke-width="4.8" stroke-linejoin="round"/>
+    <path d="M-34 25 C-14 31, 14 31, 34 25 L31 35 C12 39, -12 39, -31 35 Z" fill="#FFFDF7"/>
+    <ellipse cx="0" cy="48" rx="18" ry="10" fill="#FFADB2"/>
+  </g>
+</svg>

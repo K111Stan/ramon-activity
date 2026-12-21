@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="palmeBg" cx="50%" cy="46%" r="54%">
+      <stop offset="0%" stop-color="#E4F7F4" stop-opacity="0.9"/>
+      <stop offset="65%" stop-color="#FFFDF7" stop-opacity="0.48"/>
+      <stop offset="100%" stop-color="#FFFDF7" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="palmeShadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#C2AF8E" stop-opacity="0.48"/>
+      <stop offset="70%" stop-color="#DCCCB0" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#DCCCB0" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="sandGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFE7A6"/>
+      <stop offset="100%" stop-color="#EBC372"/>
+    </linearGradient>
+    <linearGradient id="palmTrunk" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#C69162"/>
+      <stop offset="50%" stop-color="#A67044"/>
+      <stop offset="100%" stop-color="#835231"/>
+    </linearGradient>
+    <linearGradient id="frondBack" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6EBD5C"/>
+      <stop offset="100%" stop-color="#3F893D"/>
+    </linearGradient>
+    <linearGradient id="frondFront" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#A6E27D"/>
+      <stop offset="55%" stop-color="#69BD57"/>
+      <stop offset="100%" stop-color="#428E3D"/>
+    </linearGradient>
+    <radialGradient id="coconutGrad" cx="35%" cy="32%" r="70%">
+      <stop offset="0%" stop-color="#A36E45"/>
+      <stop offset="65%" stop-color="#764B2C"/>
+      <stop offset="100%" stop-color="#56351E"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Cream-white picture-book background -->
+  <rect width="512" height="512" fill="#FFFDF7"/>
+  <circle cx="256" cy="242" r="228" fill="url(#palmeBg)"/>
+
+  <!-- Gentle tropical sparkles -->
+  <circle cx="102" cy="136" r="5" fill="#F9CE60" opacity="0.72"/>
+  <circle cx="406" cy="144" r="5.5" fill="#F9CE60" opacity="0.68"/>
+  <circle cx="422" cy="168" r="3" fill="#8CD6CC" opacity="0.7"/>
+  <circle cx="98" cy="368" r="4" fill="#9ED682" opacity="0.65"/>
+
+  <!-- Soft ground shadow beneath sandy island mound -->
+  <ellipse cx="252" cy="434" rx="146" ry="20" fill="url(#palmeShadow)"/>
+
+  <!-- Tiny sunny golden sandy beach mound -->
+  <path d="M126 426
+           C146 382, 358 382, 378 426
+           C378 436, 358 440, 252 440
+           C146 440, 126 436, 126 426 Z"
+        fill="url(#sandGrad)" stroke="#4A3F3A" stroke-width="5.5" stroke-linejoin="round"/>
+  <!-- Soft sand highlights & tiny pebble dots -->
+  <path d="M174 406 C214 394, 286 394, 326 406" fill="none" stroke="#FFF4CC" stroke-width="6.5" stroke-linecap="round" opacity="0.7"/>
+  <circle cx="184" cy="422" r="3.5" fill="#CE9F4E" opacity="0.6"/>
+  <circle cx="322" cy="420" r="4" fill="#CE9F4E" opacity="0.55"/>
+  <circle cx="294" cy="428" r="2.8" fill="#CE9F4E" opacity="0.55"/>
+
+  <!-- Playful curved tropical palm trunk -->
+  <path d="M222 406
+           C218 332, 240 250, 276 184
+           L302 192
+           C276 258, 260 336, 268 406 Z"
+        fill="url(#palmTrunk)" stroke="#4A3F3A" stroke-width="5.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Warm bark ring lines along trunk -->
+  <g fill="none" stroke="#5E3A20" stroke-width="3.6" stroke-linecap="round" opacity="0.6">
+    <path d="M225 382 C238 378, 252 380, 264 385"/>
+    <path d="M226 352 C240 348, 254 350, 266 356"/>
+    <path d="M232 322 C246 318, 260 322, 271 328"/>
+    <path d="M240 292 C254 289, 268 293, 278 300"/>
+    <path d="M250 262 C264 260, 276 264, 286 271"/>
+    <path d="M262 232 C274 230, 286 234, 294 242"/>
+    <path d="M272 206 C282 204, 292 208, 300 214"/>
+  </g>
+  <!-- Soft sunlit highlight strip along left edge of trunk -->
+  <path d="M232 392 C230 330, 250 256, 280 198" fill="none" stroke="#E0B180" stroke-width="6" stroke-linecap="round" opacity="0.5"/>
+
+  <!-- Cute grass blades peeking beside trunk base -->
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M214 406 C204 388, 194 378, 182 374" stroke="#4A3F3A" stroke-width="8.5"/>
+    <path d="M214 406 C204 388, 194 378, 182 374" stroke="#75C25F" stroke-width="4.5"/>
+    <path d="M276 406 C286 388, 296 378, 308 376" stroke="#4A3F3A" stroke-width="8.5"/>
+    <path d="M276 406 C286 388, 296 378, 308 376" stroke="#68B855" stroke-width="4.5"/>
+  </g>
+
+  <!-- Back sweeping tropical green palm fronds -->
+  <!-- Far upper-left frond -->
+  <path d="M292 178 C246 112, 166 96, 114 146 C158 148, 200 154, 238 176 Z"
+        fill="url(#frondBack)" stroke="#4A3F3A" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Far upper-right frond -->
+  <path d="M296 178 C332 108, 404 98, 446 150 C402 150, 362 156, 326 178 Z"
+        fill="url(#frondBack)" stroke="#4A3F3A" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Mid crown sweeping fronds -->
+  <!-- Sweeping lower-left frond -->
+  <path d="M290 184 C236 164, 152 178, 108 244 C156 226, 200 218, 256 218 Z"
+        fill="url(#frondFront)" stroke="#4A3F3A" stroke-width="5.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M262 192 C210 188, 162 204, 128 232" fill="none" stroke="#3B7A34" stroke-width="3.2" stroke-linecap="round" opacity="0.55"/>
+
+  <!-- Sweeping lower-right frond -->
+  <path d="M294 184 C346 164, 412 182, 442 250 C398 228, 358 218, 314 218 Z"
+        fill="url(#frondFront)" stroke="#4A3F3A" stroke-width="5.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M312 192 C356 190, 396 206, 424 236" fill="none" stroke="#3B7A34" stroke-width="3.2" stroke-linecap="round" opacity="0.55"/>
+
+  <!-- Arching top-center left frond -->
+  <path d="M292 178 C242 128, 212 92, 232 68 C268 92, 290 132, 300 176 Z"
+        fill="url(#frondFront)" stroke="#4A3F3A" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M286 162 C264 128, 246 102, 238 82" fill="none" stroke="#3B7A34" stroke-width="3" stroke-linecap="round" opacity="0.5"/>
+
+  <!-- Arching top-center right frond -->
+  <path d="M294 178 C326 124, 356 90, 384 74 C382 114, 348 152, 304 180 Z"
+        fill="url(#frondFront)" stroke="#4A3F3A" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M308 164 C336 130, 358 106, 374 88" fill="none" stroke="#3B7A34" stroke-width="3" stroke-linecap="round" opacity="0.5"/>
+
+  <!-- Sunny highlights on top fronds -->
+  <path d="M168 128 C196 122, 224 126, 248 138" fill="none" stroke="#DDF7BA" stroke-width="5.5" stroke-linecap="round" opacity="0.62"/>
+  <path d="M326 138 C350 124, 378 122, 404 130" fill="none" stroke="#DDF7BA" stroke-width="5.5" stroke-linecap="round" opacity="0.58"/>
+  <path d="M150 206 C178 188, 214 178, 246 180" fill="none" stroke="#E0F8BE" stroke-width="6" stroke-linecap="round" opacity="0.62"/>
+  <path d="M332 180 C362 178, 392 190, 412 210" fill="none" stroke="#E0F8BE" stroke-width="6" stroke-linecap="round" opacity="0.58"/>
+
+  <!-- Two plump cute coconuts nestled right beneath the crown fronds -->
+  <g stroke="#4A3F3A" stroke-width="5">
+    <circle cx="272" cy="198" r="24" fill="url(#coconutGrad)"/>
+    <circle cx="312" cy="204" r="22" fill="url(#coconutGrad)"/>
+  </g>
+  <!-- Cute coconut dimples & highlights -->
+  <g fill="#4A2B18" opacity="0.72">
+    <circle cx="264" cy="206" r="2.6"/>
+    <circle cx="274" cy="212" r="2.6"/>
+    <circle cx="308" cy="214" r="2.4"/>
+    <circle cx="318" cy="210" r="2.4"/>
+  </g>
+  <ellipse cx="264" cy="189" rx="5.5" ry="4" fill="#C99970" opacity="0.6" transform="rotate(-24 264 189)"/>
+  <ellipse cx="305" cy="196" rx="5" ry="3.5" fill="#C99970" opacity="0.6" transform="rotate(-24 305 196)"/>
+</svg>

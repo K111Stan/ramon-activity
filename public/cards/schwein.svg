@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="schwein-glow" cx="50%" cy="50%" r="45%">
+      <stop offset="0%" stop-color="#FFE0EA" stop-opacity="0.92"/>
+      <stop offset="68%" stop-color="#FFF0F5" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#FFFDF7" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="schwein-body" x1="30%" y1="0%" x2="70%" y2="100%">
+      <stop offset="0%" stop-color="#FFD0DD"/>
+      <stop offset="55%" stop-color="#FAA8BF"/>
+      <stop offset="100%" stop-color="#EA86A3"/>
+    </linearGradient>
+    <radialGradient id="schwein-belly" cx="50%" cy="40%" r="55%">
+      <stop offset="0%" stop-color="#FFE9F0"/>
+      <stop offset="100%" stop-color="#FCC2D4"/>
+    </radialGradient>
+    <linearGradient id="schwein-snout" x1="25%" y1="0%" x2="75%" y2="100%">
+      <stop offset="0%" stop-color="#FFBDD0"/>
+      <stop offset="100%" stop-color="#E67D9B"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="512" height="512" fill="#FFFDF7"/>
+  <circle cx="256" cy="256" r="222" fill="url(#schwein-glow)"/>
+
+  <!-- Warm ground shadow & playful grass tufts -->
+  <ellipse cx="256" cy="430" rx="154" ry="26" fill="#E6CFD5" opacity="0.65"/>
+  <path d="M126 424 Q120 404 112 396 M134 424 Q138 406 144 400 M384 424 Q390 404 398 396 M376 424 Q370 406 364 400"
+        stroke="#8BBF68" stroke-width="4" stroke-linecap="round" fill="none"/>
+
+  <!-- Cute floating hearts/sparkle dots -->
+  <circle cx="118" cy="154" r="5" fill="#F8B6C8"/>
+  <circle cx="394" cy="142" r="4.5" fill="#F8B6C8"/>
+  <circle cx="412" cy="166" r="3" fill="#FAD2DE"/>
+
+  <!-- Cute bouncy curly tail on the right -->
+  <path d="M356 322 C388 318 406 294 394 276 C384 260 364 272 374 288 C384 304 416 294 424 270"
+        stroke="#4A3F3A" stroke-width="14" stroke-linecap="round" fill="none"/>
+  <path d="M356 322 C388 318 406 294 394 276 C384 260 364 272 374 288 C384 304 416 294 424 270"
+        stroke="#F6A1B9" stroke-width="6.5" stroke-linecap="round" fill="none"/>
+
+  <!-- Plump back sitting legs -->
+  <ellipse cx="174" cy="378" rx="34" ry="32" fill="url(#schwein-body)" stroke="#4A3F3A" stroke-width="5.2"/>
+  <ellipse cx="338" cy="378" rx="34" ry="32" fill="url(#schwein-body)" stroke="#4A3F3A" stroke-width="5.2"/>
+
+  <!-- Little back trotters -->
+  <path d="M148 398 L178 398 L178 416 C178 424 148 424 148 416 Z"
+        fill="#8E6068" stroke="#4A3F3A" stroke-width="4.2" stroke-linejoin="round"/>
+  <path d="M334 398 L364 398 L364 416 C364 424 334 424 334 416 Z"
+        fill="#8E6068" stroke="#4A3F3A" stroke-width="4.2" stroke-linejoin="round"/>
+
+  <!-- Super plump round rosy pig body -->
+  <ellipse cx="256" cy="322" rx="126" ry="96" fill="url(#schwein-body)" stroke="#4A3F3A" stroke-width="5.8"/>
+  <ellipse cx="256" cy="340" rx="86" ry="64" fill="url(#schwein-belly)"/>
+
+  <!-- Cute chubby front legs & dark pink hooves -->
+  <path d="M196 348 L196 420 C196 430 232 430 232 420 L232 348"
+        fill="url(#schwein-body)" stroke="#4A3F3A" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M196 410 L232 410 L232 422 C232 432 196 432 196 422 Z"
+        fill="#8E6068" stroke="#4A3F3A" stroke-width="4.2" stroke-linejoin="round"/>
+  <path d="M214 410 L214 429" stroke="#4A3F3A" stroke-width="3.2" stroke-linecap="round"/>
+
+  <path d="M280 348 L280 420 C280 430 316 430 316 420 L316 348"
+        fill="url(#schwein-body)" stroke="#4A3F3A" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M280 410 L316 410 L316 422 C316 432 280 432 280 422 Z"
+        fill="#8E6068" stroke="#4A3F3A" stroke-width="4.2" stroke-linejoin="round"/>
+  <path d="M298 410 L298 429" stroke="#4A3F3A" stroke-width="3.2" stroke-linecap="round"/>
+
+  <!-- Big adorable floppy ears -->
+  <path d="M198 124 C166 96 122 106 118 144 C116 172 146 184 176 168 Z"
+        fill="url(#schwein-body)" stroke="#4A3F3A" stroke-width="5.2" stroke-linejoin="round"/>
+  <path d="M188 132 C164 114 136 122 134 146 C133 162 152 168 172 158 Z"
+        fill="#F08AA7"/>
+
+  <path d="M314 124 C346 96 390 106 394 144 C396 172 366 184 336 168 Z"
+        fill="url(#schwein-body)" stroke="#4A3F3A" stroke-width="5.2" stroke-linejoin="round"/>
+  <path d="M324 132 C348 114 376 122 378 146 C379 162 360 168 340 158 Z"
+        fill="#F08AA7"/>
+
+  <!-- Round cheerful pig head -->
+  <ellipse cx="256" cy="200" rx="108" ry="88" fill="url(#schwein-body)" stroke="#4A3F3A" stroke-width="5.8"/>
+
+  <!-- Soft highlight sheen on forehead -->
+  <ellipse cx="222" cy="140" rx="34" ry="12" transform="rotate(-16 222 140)" fill="#FFEAF0" opacity="0.7"/>
+
+  <!-- Rosy cheeks -->
+  <ellipse cx="182" cy="222" rx="18" ry="11" fill="#F27999" opacity="0.58"/>
+  <ellipse cx="330" cy="222" rx="18" ry="11" fill="#F27999" opacity="0.58"/>
+
+  <!-- Big sparkling eyes -->
+  <circle cx="206" cy="186" r="15" fill="#2E2420"/>
+  <circle cx="306" cy="186" r="15" fill="#2E2420"/>
+  <circle cx="201" cy="180" r="5.5" fill="#FFFFFF"/>
+  <circle cx="212" cy="192" r="2.3" fill="#FFFFFF"/>
+  <circle cx="301" cy="180" r="5.5" fill="#FFFFFF"/>
+  <circle cx="312" cy="192" r="2.3" fill="#FFFFFF"/>
+
+  <!-- Cute soft eyebrows -->
+  <path d="M192 162 Q206 154 218 162 M294 162 Q306 154 320 162"
+        stroke="#B8627B" stroke-width="4" stroke-linecap="round" fill="none"/>
+
+  <!-- Adorable big round pink snout -->
+  <ellipse cx="256" cy="226" rx="46" ry="34" fill="url(#schwein-snout)" stroke="#4A3F3A" stroke-width="5"/>
+  <ellipse cx="240" cy="224" rx="8.5" ry="12" fill="#8E495C"/>
+  <ellipse cx="272" cy="224" rx="8.5" ry="12" fill="#8E495C"/>
+  <ellipse cx="242" cy="204" rx="14" ry="5" fill="#FFE6EE" opacity="0.65"/>
+
+  <!-- Sweet happy smile under snout -->
+  <path d="M234 268 Q256 284 278 268" stroke="#4A3F3A" stroke-width="4.2" stroke-linecap="round" fill="none"/>
+</svg>

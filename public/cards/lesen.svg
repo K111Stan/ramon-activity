@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="bgGlow" cx="50%" cy="48%" r="54%">
+      <stop offset="0%" stop-color="#F2ECFF"/>
+      <stop offset="68%" stop-color="#FFF7E8"/>
+      <stop offset="100%" stop-color="#FFFDF7"/>
+    </radialGradient>
+    <radialGradient id="skin" cx="42%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#FFE6CE"/>
+      <stop offset="70%" stop-color="#F8C8A2"/>
+      <stop offset="100%" stop-color="#EBA87F"/>
+    </radialGradient>
+    <radialGradient id="hair" cx="40%" cy="28%" r="70%">
+      <stop offset="0%" stop-color="#9B6342"/>
+      <stop offset="65%" stop-color="#76472D"/>
+      <stop offset="100%" stop-color="#51301D"/>
+    </radialGradient>
+    <linearGradient id="sweater" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#85C7F2"/>
+      <stop offset="100%" stop-color="#5398D1"/>
+    </linearGradient>
+    <linearGradient id="bookCover" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#FF7F73"/>
+      <stop offset="100%" stop-color="#F2616D"/>
+    </linearGradient>
+    <radialGradient id="cheek" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FF8388" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#FF8388" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="512" height="512" fill="#FFFDF7"/>
+  <circle cx="256" cy="256" r="218" fill="url(#bgGlow)"/>
+
+  <!-- Cozy round floor rug -->
+  <ellipse cx="256" cy="418" rx="166" ry="36" fill="#E8D8F5" stroke="#4A3F3A" stroke-width="4"/>
+  <ellipse cx="256" cy="418" rx="134" ry="26" fill="#F5EBFC"/>
+
+  <!-- Soft imagination sparkles around child -->
+  <polygon points="118,128 123,140 136,143 126,151 128,164 117,156 106,163 109,150 99,142 112,139" fill="#FFD966" stroke="#4A3F3A" stroke-width="2.5" stroke-linejoin="round"/>
+  <polygon points="394,146 399,157 411,159 401,166 404,178 394,171 384,178 387,166 377,159 389,157" fill="#7CD4C4" stroke="#4A3F3A" stroke-width="2.5" stroke-linejoin="round"/>
+  <circle cx="152" cy="88" r="6" fill="#FF929B"/>
+  <circle cx="364" cy="96" r="7" fill="#FFD966"/>
+  <path d="M138 228 C128 214, 110 220, 114 234 C118 244, 138 254, 138 254 C138 254, 158 244, 162 234 C166 220, 148 214, 138 228 Z" fill="#FF9FB2" stroke="#4A3F3A" stroke-width="3" stroke-linejoin="round"/>
+
+  <!-- Cross-legged sitting legs -->
+  <path d="M196 350 C142 362, 128 408, 178 418 C214 424, 244 412, 256 404 C268 412, 298 424, 334 418 C384 408, 370 362, 316 350 Z" fill="#637099" stroke="#4A3F3A" stroke-width="4.5" stroke-linejoin="round"/>
+  <!-- Cute cozy mustard socks peeking out -->
+  <ellipse cx="188" cy="410" rx="22" ry="12" transform="rotate(-10 188 410)" fill="#FFD166" stroke="#4A3F3A" stroke-width="4"/>
+  <ellipse cx="324" cy="410" rx="22" ry="12" transform="rotate(10 324 410)" fill="#FFD166" stroke="#4A3F3A" stroke-width="4"/>
+
+  <!-- Cozy blue sweater torso -->
+  <path d="M188 358 L194 260 C196 228, 222 218, 256 218 C290 218, 316 228, 318 260 L324 358 Z" fill="url(#sweater)" stroke="#4A3F3A" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M222 222 Q256 240 290 222" fill="none" stroke="#FFFDF7" stroke-width="6" stroke-linecap="round"/>
+
+  <!-- Sleeves hugging gently forward to hold the book -->
+  <path d="M196 266 C160 288, 146 322, 170 338" fill="none" stroke="#4A3F3A" stroke-width="32" stroke-linecap="round"/>
+  <path d="M196 266 C160 288, 146 322, 170 338" fill="none" stroke="url(#sweater)" stroke-width="23" stroke-linecap="round"/>
+  <path d="M316 266 C352 288, 366 322, 342 338" fill="none" stroke="#4A3F3A" stroke-width="32" stroke-linecap="round"/>
+  <path d="M316 266 C352 288, 366 322, 342 338" fill="none" stroke="url(#sweater)" stroke-width="23" stroke-linecap="round"/>
+
+  <!-- Neck & Ears -->
+  <rect x="240" y="198" width="32" height="26" rx="10" fill="url(#skin)" stroke="#4A3F3A" stroke-width="4.5"/>
+  <circle cx="186" cy="154" r="14" fill="url(#skin)" stroke="#4A3F3A" stroke-width="4.5"/>
+  <circle cx="326" cy="154" r="14" fill="url(#skin)" stroke="#4A3F3A" stroke-width="4.5"/>
+
+  <!-- Head slightly tilted down toward book -->
+  <circle cx="256" cy="148" r="68" fill="url(#skin)" stroke="#4A3F3A" stroke-width="5"/>
+
+  <!-- Warm wavy hair -->
+  <path d="M188 158 C182 102, 216 74, 256 74 C296 74, 330 102, 324 158 C312 130, 294 114, 272 118 C256 120, 238 108, 220 124 C204 128, 194 142, 188 158 Z" fill="url(#hair)" stroke="#4A3F3A" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M216 96 Q256 82 296 96" fill="none" stroke="#BA7D56" stroke-width="4" stroke-linecap="round" opacity="0.65"/>
+
+  <!-- Rosy cheeks -->
+  <ellipse cx="214" cy="168" rx="16" ry="10" fill="url(#cheek)"/>
+  <ellipse cx="298" cy="168" rx="16" ry="10" fill="url(#cheek)"/>
+
+  <!-- Calm happy eyes gently looking down at the picture book -->
+  <path d="M220 156 Q230 166 240 156" fill="none" stroke="#4A3F3A" stroke-width="4.8" stroke-linecap="round"/>
+  <path d="M272 156 Q282 166 292 156" fill="none" stroke="#4A3F3A" stroke-width="4.8" stroke-linecap="round"/>
+  <path d="M218 140 Q230 134 242 140" fill="none" stroke="#4A3F3A" stroke-width="3.2" stroke-linecap="round"/>
+  <path d="M270 140 Q282 134 294 140" fill="none" stroke="#4A3F3A" stroke-width="3.2" stroke-linecap="round"/>
+
+  <!-- Cute nose & cozy gentle smile -->
+  <path d="M251 168 Q256 173 261 168" fill="none" stroke="#CC8866" stroke-width="3.2" stroke-linecap="round"/>
+  <path d="M238 184 Q256 198 274 184" fill="none" stroke="#4A3F3A" stroke-width="4.5" stroke-linecap="round"/>
+
+  <!-- Big colorful open picture book (pure pictorial shapes, NO text!) -->
+  <g transform="translate(256 322)">
+    <!-- Outer cover -->
+    <path d="M-112 -38 L-4 -22 L112 -38 L120 68 L0 86 L-120 68 Z" fill="url(#bookCover)" stroke="#4A3F3A" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Left cream page -->
+    <path d="M-104 -46 C-70 -54, -28 -50, 0 -30 L0 68 C-28 54, -70 50, -108 58 Z" fill="#FFFDF7" stroke="#4A3F3A" stroke-width="4" stroke-linejoin="round"/>
+    <!-- Right cream page -->
+    <path d="M104 -46 C70 -54, 28 -50, 0 -30 L0 68 C28 54, 70 50, 108 58 Z" fill="#FFF8EB" stroke="#4A3F3A" stroke-width="4" stroke-linejoin="round"/>
+    <!-- Tiny picture on left page: smiling sun & green hill -->
+    <path d="M-92 34 Q-52 8 -14 34 L-14 46 C-46 38, -74 38, -92 46 Z" fill="#88D98E"/>
+    <circle cx="-68" cy="-14" r="14" fill="#FFD966" stroke="#4A3F3A" stroke-width="2.5"/>
+    <circle cx="-34" cy="14" r="11" fill="#FF8C82" stroke="#4A3F3A" stroke-width="2.5"/>
+    <rect x="-37" y="25" width="6" height="10" rx="2" fill="#9E6B43"/>
+    <!-- Tiny picture on right page: pastel rainbow & blue cloud -->
+    <path d="M18 28 A34 34 0 0 1 86 28" fill="none" stroke="#FF7B7B" stroke-width="7" stroke-linecap="round"/>
+    <path d="M26 28 A26 26 0 0 1 78 28" fill="none" stroke="#FFD966" stroke-width="7" stroke-linecap="round"/>
+    <path d="M34 28 A18 18 0 0 1 70 28" fill="none" stroke="#66C2FF" stroke-width="7" stroke-linecap="round"/>
+    <circle cx="24" cy="30" r="10" fill="#D9F2FF"/>
+    <circle cx="80" cy="30" r="10" fill="#D9F2FF"/>
+    <circle cx="52" cy="-18" r="7" fill="#FF9FB2"/>
+  </g>
+
+  <!-- Cozy hands gripping left & right edges of open book -->
+  <circle cx="154" cy="336" r="15" fill="url(#skin)" stroke="#4A3F3A" stroke-width="4.5"/>
+  <circle cx="358" cy="336" r="15" fill="url(#skin)" stroke="#4A3F3A" stroke-width="4.5"/>
+</svg>

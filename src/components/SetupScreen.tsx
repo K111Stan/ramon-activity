@@ -6,12 +6,14 @@ import {
   FIGURE_META_MAP,
 } from '../data/figures';
 import type {
+  AdultTimerOption,
   BoardLength,
   ElephantColor,
   FigureType,
   GameMode,
   GameSettings,
   Player,
+  PlayerAgeGroup,
   TimerOption,
 } from '../types/game';
 import { FigureAvatar } from './GameFigures';
@@ -101,6 +103,12 @@ const TIMER_OPTIONS: Array<{ value: TimerOption; label: string }> = [
   { value: 120, label: '120 s' },
 ];
 
+const ADULT_TIMER_OPTIONS: Array<{ value: AdultTimerOption; label: string }> = [
+  { value: 20, label: '20 s' },
+  { value: 30, label: '30 s' },
+  { value: 45, label: '45 s' },
+];
+
 function pickUnusedFigure(used: Set<FigureType>, slotIndex: number): FigureType {
   return (
     DEFAULT_INDIVIDUAL_FIGURES.find((f) => !used.has(f)) ??
@@ -117,6 +125,7 @@ export function SetupScreen({
 }: SetupScreenProps) {
   const [settings, setSettings] = useState<GameSettings>(() => ({
     ...initialSettings,
+    adultTimerSeconds: initialSettings.adultTimerSeconds ?? 30,
     teamFigures: initialSettings.teamFigures ?? { ...DEFAULT_TEAM_FIGURES },
     coopFigure: initialSettings.coopFigure ?? 'elephant',
   }));
@@ -125,7 +134,7 @@ export function SetupScreen({
     const base = initialPlayers.slice(0, 4).map((player, idx) => {
       const fig = player.figure ?? pickUnusedFigure(used, idx);
       used.add(fig);
-      return { ...player, figure: fig };
+      return { ...player, figure: fig, ageGroup: player.ageGroup ?? 'child' };
     });
     if (base.length >= 2) return base;
     const needed = 2 - base.length;
@@ -139,6 +148,7 @@ export function SetupScreen({
         teamId: slot % 2 === 0 ? 'team-1' : 'team-2',
         elephantColor: ALL_ELEPHANT_COLORS[slot % ALL_ELEPHANT_COLORS.length],
         figure: fig,
+        ageGroup: 'child',
       };
     });
     return [...base, ...extras];
@@ -204,6 +214,7 @@ export function SetupScreen({
           teamId: team1Count <= team2Count ? teamOneId : teamTwoId,
           elephantColor: suggestedColor,
           figure: suggestedFigure,
+          ageGroup: 'child',
         });
       }
       return next;
@@ -212,6 +223,10 @@ export function SetupScreen({
 
   const handleNameChange = (playerId: string, name: string) => {
     setPlayers((prev) => prev.map((p) => (p.id === playerId ? { ...p, name } : p)));
+  };
+
+  const handleAgeGroupChange = (playerId: string, ageGroup: PlayerAgeGroup) => {
+    setPlayers((prev) => prev.map((p) => (p.id === playerId ? { ...p, ageGroup } : p)));
   };
 
   const handleTeamChange = (playerId: string, nextTeamId: string) => {
@@ -259,6 +274,7 @@ export function SetupScreen({
       ...p,
       name: p.name.trim() || `Spieler ${idx + 1}`,
       figure: p.figure ?? 'elephant',
+      ageGroup: p.ageGroup ?? 'child',
     }));
 
     if (settings.mode === 'teams') {
@@ -275,6 +291,7 @@ export function SetupScreen({
     onStartGame(
       {
         ...settings,
+        adultTimerSeconds: settings.adultTimerSeconds ?? 30,
         teamFigures,
         coopFigure,
       },
@@ -430,6 +447,25 @@ export function SetupScreen({
                     aria-label={`Name von Spieler ${idx + 1}`}
                   />
 
+                  <div className="ea-age-toggle" role="group" aria-label={`Rolle für ${playerLabel}`}>
+                    <button
+                      type="button"
+                      className={`ea-age-btn${player.ageGroup !== 'adult' ? ' is-selected' : ''}`}
+                      aria-pressed={player.ageGroup !== 'adult'}
+                      onClick={() => handleAgeGroupChange(player.id, 'child')}
+                    >
+                      Kind
+                    </button>
+                    <button
+                      type="button"
+                      className={`ea-age-btn is-adult${player.ageGroup === 'adult' ? ' is-selected' : ''}`}
+                      aria-pressed={player.ageGroup === 'adult'}
+                      onClick={() => handleAgeGroupChange(player.id, 'adult')}
+                    >
+                      Erwachsener
+                    </button>
+                  </div>
+
                   {settings.mode === 'teams' && (
                     <div className="ea-team-toggle" role="group" aria-label={`Team für ${playerLabel}`}>
                       <button
@@ -579,24 +615,54 @@ export function SetupScreen({
             </div>
           </section>
 
-          <section className="ea-setup-section" aria-label="Timer">
-            <h2 className="ea-setup-label">4. Sanduhr (optional)</h2>
-            <div className="ea-pill-group">
-              {TIMER_OPTIONS.map((opt) => {
-                const selected = settings.timerSeconds === opt.value;
-                return (
-                  <button
-                    key={opt.value}
-                    type="button"
-                    className={`ea-pill-btn${selected ? ' is-selected' : ''}`}
-                    aria-pressed={selected}
-                    onClick={() => setSettings((prev) => ({ ...prev, timerSeconds: opt.value }))}
-                  >
-                    {opt.label}
-                  </button>
-                );
-              })}
+          <section className="ea-setup-section" aria-label="Zeitvorgaben">
+            <h2 className="ea-setup-label">4. Zeitvorgaben</h2>
+            <div className="ea-timer-group">
+              <span className="ea-timer-sublabel">Kinder</span>
+              <div className="ea-pill-group" role="group" aria-label="Zeitvorgabe für Kinder">
+                {TIMER_OPTIONS.map((opt) => {
+                  const selected = settings.timerSeconds === opt.value;
+                  return (
+                    <button
+                      key={opt.value}
+                      type="button"
+                      className={`ea-pill-btn${selected ? ' is-selected' : ''}`}
+                      aria-pressed={selected}
+                      onClick={() => setSettings((prev) => ({ ...prev, timerSeconds: opt.value }))}
+                    >
+                      {opt.label}
+                    </button>
+                  );
+                })}
+              </div>
             </div>
+
+            <div className="ea-timer-group">
+              <span className="ea-timer-sublabel">Erwachsene (schneller!)</span>
+              <div className="ea-pill-group" role="group" aria-label="Zeitvorgabe für Erwachsene">
+                {ADULT_TIMER_OPTIONS.map((opt) => {
+                  const selected = (settings.adultTimerSeconds ?? 30) === opt.value;
+                  return (
+                    <button
+                      key={opt.value}
+                      type="button"
+                      className={`ea-pill-btn ea-pill-btn--adult${selected ? ' is-selected' : ''}`}
+                      aria-pressed={selected}
+                      onClick={() =>
+                        setSettings((prev) => ({ ...prev, adultTimerSeconds: opt.value }))
+                      }
+                    >
+                      {opt.label}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            <p className="ea-timer-hint">
+              Erwachsene sehen vor jeder Aufgabe ihr Zeitlimit – läuft es ab, zählt die Karte als
+              nicht erraten.
+            </p>
           </section>
         </div>
 

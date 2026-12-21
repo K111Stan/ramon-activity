@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="bg-glow" cx="50%" cy="48%" r="52%">
+      <stop offset="0%" stop-color="#E7F8F6"/>
+      <stop offset="68%" stop-color="#F6FBF8"/>
+      <stop offset="100%" stop-color="#FFFDF7"/>
+    </radialGradient>
+    <linearGradient id="teal-frame" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#6DD9D2"/>
+      <stop offset="55%" stop-color="#3BB3AE"/>
+      <stop offset="100%" stop-color="#248B88"/>
+    </linearGradient>
+    <linearGradient id="coral-arm" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF9C8D"/>
+      <stop offset="55%" stop-color="#F26E63"/>
+      <stop offset="100%" stop-color="#CE4C44"/>
+    </linearGradient>
+    <linearGradient id="lens-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#EEFBFF"/>
+      <stop offset="55%" stop-color="#BCEBFF"/>
+      <stop offset="100%" stop-color="#84CEF5"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Cream-white storybook background -->
+  <rect width="512" height="512" fill="#FFFDF7"/>
+  <circle cx="256" cy="256" r="224" fill="url(#bg-glow)"/>
+
+  <!-- Ground shadow -->
+  <ellipse cx="256" cy="378" rx="184" ry="18" fill="#DCE4E1" opacity="0.72"/>
+
+  <!-- Playful sparkle stars & dots -->
+  <g fill="#FFE066" stroke="#4A3F3A" stroke-width="3" stroke-linejoin="round">
+    <path d="M98 144 Q108 144 108 128 Q108 144 118 144 Q108 144 108 160 Q108 144 98 144 Z"/>
+    <path d="M398 134 Q407 134 407 118 Q407 134 416 134 Q407 134 407 150 Q407 134 398 134 Z"/>
+  </g>
+  <g fill="#FF9C8D">
+    <circle cx="152" cy="116" r="6"/>
+    <circle cx="366" cy="110" r="5.5"/>
+  </g>
+  <circle cx="428" cy="288" r="5.5" fill="#6DD9D2"/>
+  <circle cx="84" cy="296" r="5" fill="#6DD9D2"/>
+
+  <!-- Playful rounded teal/coral reading glasses -->
+  <g transform="rotate(-3 256 266)">
+    <!-- Coral arms / temples extending back behind lenses -->
+    <path d="M74 236 L146 154 C156 142 174 140 184 150 C192 158 190 172 182 180 L170 190"
+          fill="none" stroke="#4A3F3A" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M74 236 L146 154 C156 142 174 140 184 150 C192 158 190 172 182 180 L170 190"
+          fill="none" stroke="url(#coral-arm)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <path d="M438 236 L366 154 C356 142 338 140 328 150 C320 158 322 172 330 180 L342 190"
+          fill="none" stroke="#4A3F3A" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M438 236 L366 154 C356 142 338 140 328 150 C320 158 322 172 330 180 L342 190"
+          fill="none" stroke="url(#coral-arm)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Coral curved center nose bridge -->
+    <path d="M222 254 Q256 226 290 254" fill="none" stroke="#4A3F3A" stroke-width="26" stroke-linecap="round"/>
+    <path d="M222 254 Q256 226 290 254" fill="none" stroke="url(#coral-arm)" stroke-width="13" stroke-linecap="round"/>
+
+    <!-- Left rounded teal rim & glossy sky-blue lens -->
+    <g transform="translate(148, 272)">
+      <!-- Corner coral hinge tab -->
+      <rect x="-102" y="-36" width="30" height="24" rx="10" fill="url(#coral-arm)" stroke="#4A3F3A" stroke-width="6"/>
+      <!-- Outer plump teal frame -->
+      <circle cx="0" cy="0" r="88" fill="url(#teal-frame)" stroke="#4A3F3A" stroke-width="8"/>
+      <!-- Soft top gloss curve on frame -->
+      <path d="M-54 -56 A74 74 0 0 1 32 -68" fill="none" stroke="#A6EFEA" stroke-width="7" stroke-linecap="round" opacity="0.72"/>
+      <!-- Inner sky-blue glossy lens -->
+      <circle cx="0" cy="0" r="68" fill="url(#lens-grad)" stroke="#4A3F3A" stroke-width="6"/>
+      <!-- Glossy diagonal reflection stripes -->
+      <path d="M-40 24 L8 -44" stroke="#FFFFFF" stroke-width="16" stroke-linecap="round" opacity="0.78"/>
+      <path d="M-12 40 L28 -18" stroke="#FFFFFF" stroke-width="7.5" stroke-linecap="round" opacity="0.68"/>
+      <!-- Little sparkle dot on lens -->
+      <circle cx="32" cy="24" r="6" fill="#FFFFFF" opacity="0.82"/>
+    </g>
+
+    <!-- Right rounded teal rim & glossy sky-blue lens -->
+    <g transform="translate(364, 272)">
+      <!-- Corner coral hinge tab -->
+      <rect x="72" y="-36" width="30" height="24" rx="10" fill="url(#coral-arm)" stroke="#4A3F3A" stroke-width="6"/>
+      <!-- Outer plump teal frame -->
+      <circle cx="0" cy="0" r="88" fill="url(#teal-frame)" stroke="#4A3F3A" stroke-width="8"/>
+      <!-- Soft top gloss curve on frame -->
+      <path d="M-32 -68 A74 74 0 0 1 54 -56" fill="none" stroke="#A6EFEA" stroke-width="7" stroke-linecap="round" opacity="0.72"/>
+      <!-- Inner sky-blue glossy lens -->
+      <circle cx="0" cy="0" r="68" fill="url(#lens-grad)" stroke="#4A3F3A" stroke-width="6"/>
+      <!-- Glossy diagonal reflection stripes -->
+      <path d="M-40 24 L8 -44" stroke="#FFFFFF" stroke-width="16" stroke-linecap="round" opacity="0.78"/>
+      <path d="M-12 40 L28 -18" stroke="#FFFFFF" stroke-width="7.5" stroke-linecap="round" opacity="0.68"/>
+      <!-- Little sparkle dot on lens -->
+      <circle cx="32" cy="24" r="6" fill="#FFFFFF" opacity="0.82"/>
+    </g>
+
+    <!-- Cute decorative brass hinge pins on sides -->
+    <circle cx="62" cy="248" r="4.5" fill="#FFF3B8" stroke="#4A3F3A" stroke-width="2.5"/>
+    <circle cx="450" cy="248" r="4.5" fill="#FFF3B8" stroke="#4A3F3A" stroke-width="2.5"/>
+  </g>
+</svg>

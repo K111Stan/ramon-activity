@@ -5,20 +5,26 @@ Ein interaktives Familienspiel für bis zu 4 Spieler, angelehnt an **Activity Ki
 ## Funktionen
 
 - **3 Spielmodi (2–4 Spieler)**
-  - **2 Teams (Original):** Zwei Elefanten ziehen um die Wette zum Badesee.
-  - **Jeder-gegen-Jeden:** Bis zu 4 eigene Elefanten – der erratende Mitspieler bekommt einen Bonusschritt (+1)!
-  - **Kooperativ:** Alle helfen gemeinsam einem Elefanten bis zum See.
+  - **2 Teams (Original):** Zwei Spielfiguren ziehen um die Wette zum Badesee.
+  - **Jeder-gegen-Jeden:** Bis zu 4 eigene Figuren – der erratende Mitspieler bekommt einen Bonusschritt (+1)!
+  - **Kooperativ:** Alle helfen gemeinsam einer Figur bis zum See.
+- **9 wählbare Spielfiguren & Animationen**
+  - **Tiere:** Elefant (in 4 Farben), Löwe, Hase, Frosch, Katze.
+  - **Märchen & Fantasie:** Einhorn, Lebkuchenmann, Lebkuchenfrau und Mutter Gothel.
+  - Sichtbares Feld-für-Feld-Hüpfen, Charakter-Animationen und Antipp-Sounds.
+- **Kind oder Erwachsener einstellbar**
+  - Kinder spielen entspannt ohne Zeitdruck (oder mit optionaler Sanduhr: 60 / 90 / 120 s).
+  - Erwachsene erhalten **vor jeder Aufgabe eine klare Zeitvorgabe** (20 / 30 / 45 s) – läuft die Zeit ab, zählt die Karte automatisch als *nicht erraten*.
 - **Original-Spielregeln (ohne Würfel)**
   - Jede Karte hat eine Rückenfarbe (**Rot**, **Gelb**, **Grün**, **Blau**).
-  - Wird der Begriff erraten, hüpft der Elefant zum **nächsten Fußabdruck dieser Farbe** – oder direkt in den See!
+  - Wird der Begriff erraten, hüpft die Figur zum **nächsten Fußabdruck dieser Farbe** – oder direkt in den See!
   - Variable Spielplanlänge: **Kurz (12)**, **Mittel (16)** oder **Lang (24 Felder)**.
 - **Fairer Ablauf für kleine Kinder**
   - Direkt nach dem Kartenziehen erscheint der Vollbild-Hinweis **„STOPP! Augen zuhalten!“** (mit Vorlese-Stimme und Namen der Mitspieler).
-  - **48 illustrierte Begriffskarten** (Tiere, Tätigkeiten, Sachen & Fahrzeuge, Essen & Natur) – **jeder Begriff mit Kinderbuch-Bild UND Großbuchstaben-Text**.
+  - **96 illustrierte Begriffskarten** (24 Tiere, 24 Tätigkeiten, 24 Sachen & Fahrzeuge, 24 Essen & Natur) – **jeder Begriff mit Bild UND Großbuchstaben-Text**.
   - **Freie Wahl der Darstellungsart:** Pantomime, Erklären oder direkt **Zeichnen auf dem integrierten Tablet-Zeichenbrett** (Finger/Stift, 8 Farben, 3 Pinselgrößen, Radierer, Rückgängig).
   - **Gedrückt halten zum Spicken**, falls der Begriff zwischendurch vergessen wird.
-  - **Optionaler sanfter Timer:** Standardmäßig aus (kein Zeitdruck für 4-Jährige), auf Wunsch 60 / 90 / 120 Sekunden.
-  - **Vorlese-Stimme (de-DE)** und sanfte Soundeffekte separat ein-/ausschaltbar.
+  - **Automatische Ergebnis-Ansage (de-DE):** Beim Aufdecken wird das Wort und wer wie viele Felder vorrücken darf automatisch vorgelesen.
 
 ## Auf dem Tablet spielen (PWA)
 

@@ -255,6 +255,28 @@ export function playTimerEnd(enabled: boolean): void {
   });
 }
 
+export function playTimerTick(enabled: boolean): void {
+  withAudio(enabled, (ctx) => {
+    // Crisp, soft wooden tick/tock cue for the final countdown seconds
+    playTone(ctx, {
+      freq: 860,
+      endFreq: 480,
+      startOffset: 0,
+      duration: 0.048,
+      type: 'triangle',
+      volume: 0.095,
+    });
+    playTone(ctx, {
+      freq: 1420,
+      endFreq: 920,
+      startOffset: 0,
+      duration: 0.022,
+      type: 'sine',
+      volume: 0.04,
+    });
+  });
+}
+
 function getGermanVoice(synth: SpeechSynthesis): SpeechSynthesisVoice | null {
   try {
     const voices = synth.getVoices();

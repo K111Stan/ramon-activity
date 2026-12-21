@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="bgGlow" cx="50%" cy="46%" r="54%">
+      <stop offset="0%" stop-color="#FFF7D6"/>
+      <stop offset="68%" stop-color="#EAF7FF"/>
+      <stop offset="100%" stop-color="#FFFDF7"/>
+    </radialGradient>
+    <radialGradient id="skin" cx="42%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#FFE6CE"/>
+      <stop offset="70%" stop-color="#F8C8A2"/>
+      <stop offset="100%" stop-color="#EBA87F"/>
+    </radialGradient>
+    <radialGradient id="hair" cx="40%" cy="28%" r="70%">
+      <stop offset="0%" stop-color="#754D3A"/>
+      <stop offset="65%" stop-color="#563628"/>
+      <stop offset="100%" stop-color="#3B231A"/>
+    </radialGradient>
+    <linearGradient id="shirt" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#75D6C7"/>
+      <stop offset="100%" stop-color="#45AD9E"/>
+    </linearGradient>
+    <radialGradient id="cheek" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FF8388" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#FF8388" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="512" height="512" fill="#FFFDF7"/>
+  <circle cx="256" cy="256" r="218" fill="url(#bgGlow)"/>
+
+  <!-- Ground shadow -->
+  <ellipse cx="256" cy="442" rx="122" ry="16" fill="#DCE9EB" opacity="0.82"/>
+
+  <!-- Playful waving curved motion arcs on both sides of raised hand -->
+  <path d="M350 118 C362 96, 386 84, 412 88" fill="none" stroke="#FFD166" stroke-width="6.5" stroke-linecap="round"/>
+  <path d="M336 100 C354 70, 388 58, 424 66" fill="none" stroke="#FF929B" stroke-width="5" stroke-linecap="round" stroke-dasharray="10 10"/>
+  <path d="M438 142 C452 162, 452 190, 438 210" fill="none" stroke="#FFD166" stroke-width="6.5" stroke-linecap="round"/>
+  <path d="M454 132 C474 160, 474 198, 454 226" fill="none" stroke="#6EC6F0" stroke-width="5" stroke-linecap="round" stroke-dasharray="10 10"/>
+
+  <!-- Cheerful sparkles -->
+  <polygon points="122,126 128,139 142,142 131,150 134,164 122,156 110,164 113,150 102,142 116,139" fill="#FFD966" stroke="#4A3F3A" stroke-width="2.5" stroke-linejoin="round"/>
+  <circle cx="102" cy="248" r="6" fill="#FF929B"/>
+  <circle cx="144" cy="90" r="6" fill="#6EC6F0"/>
+  <circle cx="406" cy="264" r="6" fill="#FFD966"/>
+
+  <!-- Torso & joyful mint shirt -->
+  <path d="M168 430 L176 308 C178 268, 210 256, 256 256 C302 256, 334 268, 336 308 L344 430 Z" fill="url(#shirt)" stroke="#4A3F3A" stroke-width="5" stroke-linejoin="round"/>
+  <!-- Friendly yellow heart badge -->
+  <path d="M256 336 C244 316, 218 326, 224 348 C230 366, 256 384, 256 384 C256 384, 282 366, 288 348 C294 326, 268 316, 256 336 Z" fill="#FFE066" stroke="#4A3F3A" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- Left arm resting cheerfully near waist -->
+  <path d="M180 296 C140 318, 134 360, 174 378" fill="none" stroke="#4A3F3A" stroke-width="26" stroke-linecap="round"/>
+  <path d="M180 296 C140 318, 134 360, 174 378" fill="none" stroke="url(#skin)" stroke-width="17" stroke-linecap="round"/>
+  <circle cx="176" cy="378" r="15" fill="url(#skin)" stroke="#4A3F3A" stroke-width="4.5"/>
+
+  <!-- Right arm raised high waving hello -->
+  <path d="M328 296 C366 286, 386 244, 392 188" fill="none" stroke="#4A3F3A" stroke-width="26" stroke-linecap="round"/>
+  <path d="M328 296 C366 286, 386 244, 392 188" fill="none" stroke="url(#skin)" stroke-width="17" stroke-linecap="round"/>
+
+  <!-- Open friendly 5-finger waving hand -->
+  <g transform="translate(396 168) rotate(14)">
+    <path d="M-20 26 C-26 14, -26 -2, -20 -12 C-18 -18, -10 -18, -10 -8 L-10 -26 C-10 -34, -1 -36, 0 -26 L2 -30 C4 -38, 13 -38, 13 -28 L12 -8 C15 -24, 24 -22, 22 -10 L18 10 C24 4, 32 8, 28 18 C22 28, 14 34, 4 36 C-8 38, -16 34, -20 26 Z" fill="url(#skin)" stroke="#4A3F3A" stroke-width="4.5" stroke-linejoin="round"/>
+    <!-- Cute thumb side curve -->
+    <path d="M-20 20 C-32 10, -34 -2, -24 -6 C-18 -8, -14 0, -14 10" fill="url(#skin)" stroke="#4A3F3A" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Hair back pigtails/curls -->
+  <circle cx="172" cy="188" r="24" fill="url(#hair)" stroke="#4A3F3A" stroke-width="4.5"/>
+  <circle cx="332" cy="188" r="24" fill="url(#hair)" stroke="#4A3F3A" stroke-width="4.5"/>
+
+  <!-- Neck & Ears -->
+  <rect x="234" y="236" width="36" height="28" rx="11" fill="url(#skin)" stroke="#4A3F3A" stroke-width="4.5"/>
+  <circle cx="176" cy="176" r="15" fill="url(#skin)" stroke="#4A3F3A" stroke-width="4.5"/>
+  <circle cx="328" cy="176" r="15" fill="url(#skin)" stroke="#4A3F3A" stroke-width="4.5"/>
+
+  <!-- Head -->
+  <circle cx="252" cy="170" r="74" fill="url(#skin)" stroke="#4A3F3A" stroke-width="5"/>
+
+  <!-- Hair bangs + cheerful coral headband -->
+  <path d="M178 168 C176 108, 210 82, 252 82 C294 82, 328 108, 326 168 C312 142, 292 126, 268 130 C250 134, 234 122, 218 136 C200 140, 186 152, 178 168 Z" fill="url(#hair)" stroke="#4A3F3A" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M188 124 Q252 94 316 124" fill="none" stroke="#FF837A" stroke-width="11" stroke-linecap="round"/>
+  <path d="M188 124 Q252 94 316 124" fill="none" stroke="#4A3F3A" stroke-width="3" stroke-linecap="round" opacity="0.35"/>
+
+  <!-- Rosy cheeks -->
+  <ellipse cx="206" cy="190" rx="17" ry="10" fill="url(#cheek)"/>
+  <ellipse cx="298" cy="190" rx="17" ry="10" fill="url(#cheek)"/>
+
+  <!-- Friendly big sparkling eyes -->
+  <ellipse cx="224" cy="172" rx="8" ry="9.5" fill="#4A3F3A"/>
+  <circle cx="221" cy="168" r="3.2" fill="#FFFFFF"/>
+  <ellipse cx="280" cy="172" rx="8" ry="9.5" fill="#4A3F3A"/>
+  <circle cx="277" cy="168" r="3.2" fill="#FFFFFF"/>
+  <path d="M212 154 Q224 146 236 154" fill="none" stroke="#4A3F3A" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M268 154 Q280 146 292 154" fill="none" stroke="#4A3F3A" stroke-width="3.5" stroke-linecap="round"/>
+
+  <!-- Cute nose & wide welcoming smile -->
+  <path d="M246 184 Q252 189 258 184" fill="none" stroke="#CC8866" stroke-width="3.4" stroke-linecap="round"/>
+  <path d="M228 200 C238 228, 266 228, 276 200 Z" fill="#EC6E75" stroke="#4A3F3A" stroke-width="4.2" stroke-linejoin="round"/>
+  <ellipse cx="252" cy="215" rx="11" ry="5.5" fill="#FFADB2"/>
+</svg>

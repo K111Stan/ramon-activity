@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="bg-glow" cx="50%" cy="46%" r="54%">
+      <stop offset="0%" stop-color="#F2ECFD"/>
+      <stop offset="68%" stop-color="#FAF7F0"/>
+      <stop offset="100%" stop-color="#FFFDF7"/>
+    </radialGradient>
+    <linearGradient id="wall-cream" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFDF8"/>
+      <stop offset="60%" stop-color="#F5EBDC"/>
+      <stop offset="100%" stop-color="#E6D5BE"/>
+    </linearGradient>
+    <linearGradient id="wall-lavender" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F7F0FF"/>
+      <stop offset="65%" stop-color="#E3D4F5"/>
+      <stop offset="100%" stop-color="#CDB8E6"/>
+    </linearGradient>
+    <linearGradient id="roof-coral" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FF9E94"/>
+      <stop offset="55%" stop-color="#F06663"/>
+      <stop offset="100%" stop-color="#CC4344"/>
+    </linearGradient>
+    <linearGradient id="gate-wood" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#C98D56"/>
+      <stop offset="100%" stop-color="#8C5830"/>
+    </linearGradient>
+    <linearGradient id="grass-hill" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#B0E3A2"/>
+      <stop offset="100%" stop-color="#7BC274"/>
+    </linearGradient>
+    <linearGradient id="window-sky" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#DDF7FF"/>
+      <stop offset="100%" stop-color="#7FC9F2"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Cream-white storybook background -->
+  <rect width="512" height="512" fill="#FFFDF7"/>
+  <circle cx="256" cy="256" r="224" fill="url(#bg-glow)"/>
+
+  <!-- Tiny fluffy white storybook clouds -->
+  <g fill="#FFFFFF" stroke="#4A3F3A" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M56 122 C44 122 38 108 48 98 C48 82 66 76 78 86 C88 74 110 80 112 96 C124 100 122 120 106 122 Z"/>
+    <path d="M402 104 C390 104 386 92 394 84 C394 70 410 64 420 72 C430 62 448 68 450 82 C460 86 458 102 444 104 Z"/>
+  </g>
+  <!-- Twinkling little golden stars -->
+  <g fill="#FFE066">
+    <circle cx="176" cy="96" r="6"/>
+    <circle cx="348" cy="86" r="5.5"/>
+    <circle cx="424" cy="186" r="5"/>
+  </g>
+
+  <!-- Soft grassy pastel hill base -->
+  <path d="M56 416 Q256 376 456 416 Q442 440 256 442 Q70 440 56 416 Z"
+        fill="url(#grass-hill)" stroke="#4A3F3A" stroke-width="6" stroke-linejoin="round"/>
+  <ellipse cx="256" cy="414" rx="166" ry="12" fill="#5CA358" opacity="0.4"/>
+
+  <!-- Magical pastel fairy-tale castle -->
+  <g>
+    <!-- Tall center main keep tower -->
+    <g>
+      <!-- Flagpole & sunny yellow fluttering pennant -->
+      <line x1="256" y1="90" x2="256" y2="42" stroke="#4A3F3A" stroke-width="6" stroke-linecap="round"/>
+      <path d="M256 44 L306 58 L256 74 Z" fill="#FFD452" stroke="#4A3F3A" stroke-width="5" stroke-linejoin="round"/>
+      <circle cx="256" cy="40" r="7" fill="#FFD452" stroke="#4A3F3A" stroke-width="4"/>
+
+      <!-- Main central tower body -->
+      <rect x="200" y="168" width="112" height="176" rx="8" fill="url(#wall-lavender)" stroke="#4A3F3A" stroke-width="7"/>
+      <!-- Coral conical roof -->
+      <path d="M180 176 L256 80 L332 176 Z" fill="url(#roof-coral)" stroke="#4A3F3A" stroke-width="7.5" stroke-linejoin="round"/>
+      <!-- Roof gloss line -->
+      <path d="M248 102 L212 162" stroke="#FFC4C0" stroke-width="8" stroke-linecap="round" opacity="0.65"/>
+      <!-- Cute arched sky-blue window -->
+      <path d="M236 254 L236 226 A20 20 0 0 1 276 226 L276 254 Z" fill="url(#window-sky)" stroke="#4A3F3A" stroke-width="5.5" stroke-linejoin="round"/>
+      <line x1="256" y1="208" x2="256" y2="254" stroke="#4A3F3A" stroke-width="3.5"/>
+      <line x1="236" y1="232" x2="276" y2="232" stroke="#4A3F3A" stroke-width="3.5"/>
+    </g>
+
+    <!-- Left rounded turret tower -->
+    <g>
+      <line x1="126" y1="168" x2="126" y2="126" stroke="#4A3F3A" stroke-width="5.5" stroke-linecap="round"/>
+      <path d="M126 128 L166 140 L126 154 Z" fill="#82DEC2" stroke="#4A3F3A" stroke-width="4.5" stroke-linejoin="round"/>
+      <circle cx="126" cy="124" r="6" fill="#FFD452" stroke="#4A3F3A" stroke-width="3.5"/>
+
+      <rect x="86" y="236" width="80" height="176" rx="10" fill="url(#wall-cream)" stroke="#4A3F3A" stroke-width="7"/>
+      <path d="M70 242 L126 156 L182 242 Z" fill="url(#roof-coral)" stroke="#4A3F3A" stroke-width="7.5" stroke-linejoin="round"/>
+      <path d="M118 178 L92 228" stroke="#FFC4C0" stroke-width="7" stroke-linecap="round" opacity="0.65"/>
+      <!-- Arched tower window -->
+      <path d="M114 304 L114 282 A12 12 0 0 1 138 282 L138 304 Z" fill="url(#window-sky)" stroke="#4A3F3A" stroke-width="4.5"/>
+    </g>
+
+    <!-- Right rounded turret tower -->
+    <g>
+      <line x1="386" y1="168" x2="386" y2="126" stroke="#4A3F3A" stroke-width="5.5" stroke-linecap="round"/>
+      <path d="M386 128 L426 140 L386 154 Z" fill="#7AC8F5" stroke="#4A3F3A" stroke-width="4.5" stroke-linejoin="round"/>
+      <circle cx="386" cy="124" r="6" fill="#FFD452" stroke="#4A3F3A" stroke-width="3.5"/>
+
+      <rect x="346" y="236" width="80" height="176" rx="10" fill="url(#wall-cream)" stroke="#4A3F3A" stroke-width="7"/>
+      <path d="M330 242 L386 156 L442 242 Z" fill="url(#roof-coral)" stroke="#4A3F3A" stroke-width="7.5" stroke-linejoin="round"/>
+      <path d="M378 178 L352 228" stroke="#FFC4C0" stroke-width="7" stroke-linecap="round" opacity="0.65"/>
+      <!-- Arched tower window -->
+      <path d="M374 304 L374 282 A12 12 0 0 1 398 282 L398 304 Z" fill="url(#window-sky)" stroke="#4A3F3A" stroke-width="4.5"/>
+    </g>
+
+    <!-- Connecting central castle wall with friendly battlements -->
+    <path d="M150 412 L150 288 L174 288 L174 304 L198 304 L198 288 L226 288 L226 304 L256 304 L286 304 L286 288 L314 288 L314 304 L338 304 L338 288 L362 288 L362 412 Z"
+          fill="url(#wall-cream)" stroke="#4A3F3A" stroke-width="7" stroke-linejoin="round"/>
+
+    <!-- Subtle charming pastel stone brick accents -->
+    <g fill="#E3D4F5" opacity="0.75">
+      <rect x="172" y="330" width="26" height="12" rx="4"/>
+      <rect x="318" y="366" width="26" height="12" rx="4"/>
+      <rect x="102" y="354" width="24" height="11" rx="4"/>
+      <rect x="386" y="346" width="24" height="11" rx="4"/>
+    </g>
+
+    <!-- Charming stone archway framing the wooden castle gate -->
+    <path d="M206 412 L206 364 A50 50 0 0 1 306 364 L306 412 Z"
+          fill="#CBB9D9" stroke="#4A3F3A" stroke-width="6.5" stroke-linejoin="round"/>
+
+    <!-- Big cozy arched wooden gate door -->
+    <path d="M218 412 L218 366 A38 38 0 0 1 294 366 L294 412 Z"
+          fill="url(#gate-wood)" stroke="#4A3F3A" stroke-width="6" stroke-linejoin="round"/>
+    <!-- Vertical door plank lines -->
+    <line x1="256" y1="328" x2="256" y2="412" stroke="#4A3F3A" stroke-width="5"/>
+    <line x1="236" y1="336" x2="236" y2="412" stroke="#6E4422" stroke-width="2.5" opacity="0.7"/>
+    <line x1="276" y1="336" x2="276" y2="412" stroke="#6E4422" stroke-width="2.5" opacity="0.7"/>
+    <!-- Little golden door handle rings -->
+    <circle cx="244" cy="380" r="6" fill="none" stroke="#FFD452" stroke-width="4"/>
+    <circle cx="268" cy="380" r="6" fill="none" stroke="#FFD452" stroke-width="4"/>
+  </g>
+</svg>

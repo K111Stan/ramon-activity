@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="bgGlow" cx="52%" cy="46%" r="54%">
+      <stop offset="0%" stop-color="#E7F8FF"/>
+      <stop offset="68%" stop-color="#FFF7E6"/>
+      <stop offset="100%" stop-color="#FFFDF7"/>
+    </radialGradient>
+    <radialGradient id="skin" cx="42%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#FFE6CE"/>
+      <stop offset="70%" stop-color="#F8C8A2"/>
+      <stop offset="100%" stop-color="#EBA87F"/>
+    </radialGradient>
+    <radialGradient id="hair" cx="40%" cy="28%" r="70%">
+      <stop offset="0%" stop-color="#7D523A"/>
+      <stop offset="65%" stop-color="#5B3826"/>
+      <stop offset="100%" stop-color="#3E2417"/>
+    </radialGradient>
+    <linearGradient id="shirt" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FF8378"/>
+      <stop offset="100%" stop-color="#E45654"/>
+    </linearGradient>
+    <linearGradient id="shorts" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#608AD1"/>
+      <stop offset="100%" stop-color="#3D62A6"/>
+    </linearGradient>
+    <linearGradient id="shoe" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#69D2C4"/>
+      <stop offset="100%" stop-color="#3FA99D"/>
+    </linearGradient>
+    <radialGradient id="cheek" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FF8388" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#FF8388" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="512" height="512" fill="#FFFDF7"/>
+  <circle cx="256" cy="256" r="218" fill="url(#bgGlow)"/>
+
+  <!-- Ground shadow & tiny passing grass tufts -->
+  <ellipse cx="268" cy="436" rx="142" ry="15" fill="#DCE6E4" opacity="0.8"/>
+  <path d="M222 432 Q226 420 232 432 M356 432 Q360 420 366 432" fill="none" stroke="#85C77E" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Playful horizontal speed lines behind runner -->
+  <path d="M68 186 L152 186" fill="none" stroke="#7CD4C4" stroke-width="6" stroke-linecap="round"/>
+  <path d="M56 238 L168 238" fill="none" stroke="#FFD166" stroke-width="6" stroke-linecap="round"/>
+  <path d="M84 292 L158 292" fill="none" stroke="#FF9FA8" stroke-width="5.5" stroke-linecap="round"/>
+  <path d="M70 344 L132 344" fill="none" stroke="#82D4FA" stroke-width="5" stroke-linecap="round" stroke-dasharray="12 10"/>
+
+  <!-- Fluffy soft speed puffs billowing behind runner's feet -->
+  <g fill="#FFFFFF" stroke="#CFDCE0" stroke-width="3.5" stroke-linejoin="round">
+    <circle cx="102" cy="402" r="22"/>
+    <circle cx="128" cy="396" r="26"/>
+    <circle cx="156" cy="408" r="18"/>
+    <ellipse cx="128" cy="414" rx="44" ry="14" stroke="none"/>
+    <circle cx="102" cy="402" r="20" stroke="none"/>
+    <circle cx="128" cy="396" r="24" stroke="none"/>
+  </g>
+  <circle cx="72" cy="416" r="11" fill="#FFFFFF" stroke="#CFDCE0" stroke-width="3"/>
+
+  <!-- Cheerful sparkles -->
+  <polygon points="396,120 401,132 414,135 404,142 407,155 396,147 385,155 388,142 378,135 391,132" fill="#FFD966" stroke="#4A3F3A" stroke-width="2.5" stroke-linejoin="round"/>
+  <circle cx="424" cy="212" r="6" fill="#7CD4C4"/>
+
+  <!-- Running child in energetic sideways stride (facing right) -->
+  <!-- Back arm swinging forward -->
+  <path d="M294 238 L338 258 L368 230" fill="none" stroke="#4A3F3A" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M294 238 L338 258 L368 230" fill="none" stroke="url(#skin)" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="372" cy="226" r="12" fill="url(#skin)" stroke="#4A3F3A" stroke-width="4.5"/>
+
+  <!-- Back leg kicking high behind -->
+  <path d="M242 318 L188 358 L142 342" fill="none" stroke="#4A3F3A" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M242 318 L188 358 L142 342" fill="none" stroke="url(#skin)" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/>
+  <g transform="translate(132 342) rotate(-62)">
+    <path d="M-20 -6 C-22 -18, -4 -22, 18 -14 C28 -10, 28 8, 12 10 L-16 8 Z" fill="url(#shoe)" stroke="#4A3F3A" stroke-width="4.5" stroke-linejoin="round"/>
+    <path d="M-18 6 L16 6" fill="none" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round"/>
+  </g>
+
+  <!-- Front leg striding strongly forward -->
+  <path d="M276 314 L322 360 L368 412" fill="none" stroke="#4A3F3A" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M276 314 L322 360 L368 412" fill="none" stroke="url(#skin)" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/>
+  <g transform="translate(382 414) rotate(8)">
+    <path d="M-22 -8 C-20 -20, 4 -22, 24 -12 C34 -6, 32 10, 14 12 L-18 10 Z" fill="url(#shoe)" stroke="#4A3F3A" stroke-width="4.5" stroke-linejoin="round"/>
+    <path d="M-20 8 L22 8" fill="none" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round"/>
+  </g>
+
+  <!-- Sporty blue shorts angled forward -->
+  <path d="M236 286 L296 292 L310 338 L268 338 L244 330 L216 334 Z" fill="url(#shorts)" stroke="#4A3F3A" stroke-width="4.5" stroke-linejoin="round"/>
+
+  <!-- Red sporty shirt leaning forward in run -->
+  <path d="M242 222 C260 212, 294 218, 304 234 L298 296 L230 288 Z" fill="url(#shirt)" stroke="#4A3F3A" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M236 258 L302 264" fill="none" stroke="#FFFDF7" stroke-width="9"/>
+
+  <!-- Front arm pumping strongly backward -->
+  <path d="M254 242 L212 268 L178 248" fill="none" stroke="#4A3F3A" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M254 242 L212 268 L178 248" fill="none" stroke="url(#skin)" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="174" cy="244" r="12" fill="url(#skin)" stroke="#4A3F3A" stroke-width="4.5"/>
+
+  <!-- Head tilted forward with bouncy ponytail streaming behind! -->
+  <g transform="translate(292 162) rotate(12)">
+    <!-- Bouncing flowing ponytail -->
+    <path d="M-46 -22 C-86 -38, -118 -20, -134 2 C-112 10, -82 14, -52 0 Z" fill="url(#hair)" stroke="#4A3F3A" stroke-width="4.5" stroke-linejoin="round"/>
+    <circle cx="-48" cy="-12" r="9" fill="#FFD966" stroke="#4A3F3A" stroke-width="3.5"/>
+
+    <!-- Neck -->
+    <rect x="-14" y="42" width="28" height="22" rx="9" fill="url(#skin)" stroke="#4A3F3A" stroke-width="4.5"/>
+    <!-- Ear -->
+    <circle cx="-44" cy="6" r="13" fill="url(#skin)" stroke="#4A3F3A" stroke-width="4.5"/>
+    <!-- Head -->
+    <circle cx="0" cy="0" r="56" fill="url(#skin)" stroke="#4A3F3A" stroke-width="5"/>
+    <!-- Hair bangs sweeping back with wind -->
+    <path d="M-54 4 C-58 -48, -22 -64, 18 -58 C44 -54, 58 -34, 56 -12 C38 -30, 14 -34, -8 -26 C-28 -22, -44 -12, -54 4 Z" fill="url(#hair)" stroke="#4A3F3A" stroke-width="4.8" stroke-linejoin="round"/>
+    <path d="M-24 -44 Q10 -54 40 -36" fill="none" stroke="#A67456" stroke-width="4" stroke-linecap="round" opacity="0.65"/>
+    <!-- Rosy cheek -->
+    <ellipse cx="14" cy="18" rx="13" ry="8.5" fill="url(#cheek)"/>
+    <!-- Happy energetic eye -->
+    <path d="M18 -4 Q28 -16 38 -4" fill="none" stroke="#4A3F3A" stroke-width="5" stroke-linecap="round"/>
+    <!-- Cute nose & wide joyful smile -->
+    <path d="M42 4 Q48 8 42 13" fill="none" stroke="#CC8866" stroke-width="3.2" stroke-linecap="round"/>
+    <path d="M16 18 C26 36, 44 34, 48 16 Z" fill="#EC6E75" stroke="#4A3F3A" stroke-width="3.8" stroke-linejoin="round"/>
+  </g>
+</svg>

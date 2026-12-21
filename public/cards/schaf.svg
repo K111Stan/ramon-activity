@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="schaf-glow" cx="50%" cy="52%" r="45%">
+      <stop offset="0%" stop-color="#E6F5DA" stop-opacity="0.92"/>
+      <stop offset="68%" stop-color="#F2FAEC" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#FFFDF7" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="schaf-wool" cx="42%" cy="32%" r="65%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="65%" stop-color="#F7F4EC"/>
+      <stop offset="100%" stop-color="#E6E0D2"/>
+    </radialGradient>
+    <linearGradient id="schaf-face" x1="25%" y1="0%" x2="75%" y2="100%">
+      <stop offset="0%" stop-color="#9B8B82"/>
+      <stop offset="60%" stop-color="#7B6B62"/>
+      <stop offset="100%" stop-color="#60524A"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="512" height="512" fill="#FFFDF7"/>
+  <circle cx="256" cy="256" r="222" fill="url(#schaf-glow)"/>
+
+  <!-- Meadow grass shadow & cute little grass tuft -->
+  <ellipse cx="256" cy="426" rx="164" ry="26" fill="#CEE3BC" opacity="0.72"/>
+  <path d="M120 422 Q112 396 104 388 M128 422 Q128 394 134 386 M136 422 Q144 402 152 396
+           M384 422 Q390 398 398 390 M376 422 Q370 400 364 394"
+        stroke="#7BB35A" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+
+  <!-- Cute little meadow daisy -->
+  <g transform="translate(396, 408)">
+    <circle cx="0" cy="-7" r="5" fill="#FFFFFF" stroke="#4A3F3A" stroke-width="2"/>
+    <circle cx="7" cy="0" r="5" fill="#FFFFFF" stroke="#4A3F3A" stroke-width="2"/>
+    <circle cx="0" cy="7" r="5" fill="#FFFFFF" stroke="#4A3F3A" stroke-width="2"/>
+    <circle cx="-7" cy="0" r="5" fill="#FFFFFF" stroke="#4A3F3A" stroke-width="2"/>
+    <circle cx="0" cy="0" r="4.5" fill="#FAD04C"/>
+  </g>
+
+  <!-- Soft gray-brown legs & cute rounded hooves -->
+  <path d="M174 344 L170 416 C170 426 198 426 198 416 L200 344 Z"
+        fill="#6D5E56" stroke="#4A3F3A" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M210 350 L210 422 C210 432 238 432 238 422 L238 350 Z"
+        fill="url(#schaf-face)" stroke="#4A3F3A" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M276 350 L276 422 C276 432 304 432 304 422 L304 350 Z"
+        fill="url(#schaf-face)" stroke="#4A3F3A" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M314 344 L316 416 C316 426 344 426 344 416 L340 344 Z"
+        fill="#6D5E56" stroke="#4A3F3A" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Big fluffy cloud-white woolly sheep body -->
+  <path d="M126 292
+           C102 276 106 238 134 226
+           C124 194 150 162 184 166
+           C196 136 236 128 262 146
+           C288 128 330 136 342 168
+           C376 164 402 196 390 228
+           C416 242 418 282 392 298
+           C402 330 376 364 342 358
+           C328 386 286 394 260 376
+           C234 394 190 386 176 358
+           C142 362 114 328 126 292 Z"
+        fill="url(#schaf-wool)" stroke="#4A3F3A" stroke-width="5.8" stroke-linejoin="round"/>
+
+  <!-- Soft fluffy wool curl accents -->
+  <g stroke="#D4CCBC" stroke-width="4" stroke-linecap="round" fill="none">
+    <path d="M342 252 Q358 266 342 282"/>
+    <path d="M168 308 Q184 322 200 310"/>
+    <path d="M296 332 Q314 344 330 330"/>
+    <path d="M320 202 Q338 210 334 228"/>
+  </g>
+
+  <!-- Soft fluffy drooping gray-brown ears -->
+  <path d="M196 196 C158 188 132 208 138 228 C144 244 176 238 198 222 Z"
+        fill="url(#schaf-face)" stroke="#4A3F3A" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M188 202 C164 198 148 210 152 222 C156 230 174 226 190 216 Z"
+        fill="#D6A8A8"/>
+
+  <path d="M316 196 C354 188 380 208 374 228 C368 244 336 238 314 222 Z"
+        fill="url(#schaf-face)" stroke="#4A3F3A" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M324 202 C348 198 364 210 360 222 C356 230 338 226 322 216 Z"
+        fill="#D6A8A8"/>
+
+  <!-- Friendly soft gray-brown sheep face -->
+  <ellipse cx="256" cy="240" rx="68" ry="74" fill="url(#schaf-face)" stroke="#4A3F3A" stroke-width="5.5"/>
+
+  <!-- Cute fluffy white wool crown puff sitting on forehead -->
+  <path d="M206 186
+           C196 164 216 144 236 154
+           C244 134 274 134 282 154
+           C302 144 322 164 310 186
+           C294 204 222 204 206 186 Z"
+        fill="url(#schaf-wool)" stroke="#4A3F3A" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Rosy cheeks -->
+  <ellipse cx="208" cy="258" rx="13" ry="8" fill="#F49AA0" opacity="0.58"/>
+  <ellipse cx="304" cy="258" rx="13" ry="8" fill="#F49AA0" opacity="0.58"/>
+
+  <!-- Sweet bright sparkling eyes -->
+  <circle cx="226" cy="234" r="13.5" fill="#2A2220"/>
+  <circle cx="286" cy="234" r="13.5" fill="#2A2220"/>
+  <circle cx="221" cy="228" r="5" fill="#FFFFFF"/>
+  <circle cx="231" cy="239" r="2.2" fill="#FFFFFF"/>
+  <circle cx="281" cy="228" r="5" fill="#FFFFFF"/>
+  <circle cx="291" cy="239" r="2.2" fill="#FFFFFF"/>
+  <!-- Soft white eye outline highlight so eyes pop on gray-brown face -->
+  <circle cx="226" cy="234" r="16.5" fill="none" stroke="#FFFFFF" stroke-width="2.5" opacity="0.5"/>
+  <circle cx="286" cy="234" r="16.5" fill="none" stroke="#FFFFFF" stroke-width="2.5" opacity="0.5"/>
+
+  <!-- Cute little pink Y-shaped sheep nose & happy smile -->
+  <path d="M244 260 C244 252 268 252 268 260 C268 268 260 274 256 274 C252 274 244 268 244 260 Z"
+        fill="#F0B4BC" stroke="#4A3F3A" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M256 274 L256 282 M256 282 Q242 294 230 282 M256 282 Q270 294 282 282"
+        stroke="#4A3F3A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+</svg>

@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="ente-glow" cx="50%" cy="50%" r="45%">
+      <stop offset="0%" stop-color="#E2F4FF" stop-opacity="0.92"/>
+      <stop offset="68%" stop-color="#F2FAFF" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#FFFDF7" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ente-body" x1="25%" y1="0%" x2="75%" y2="100%">
+      <stop offset="0%" stop-color="#FFF08A"/>
+      <stop offset="55%" stop-color="#FFD449"/>
+      <stop offset="100%" stop-color="#F2AF29"/>
+    </linearGradient>
+    <linearGradient id="ente-bill" x1="30%" y1="0%" x2="70%" y2="100%">
+      <stop offset="0%" stop-color="#FFB258"/>
+      <stop offset="100%" stop-color="#E87A24"/>
+    </linearGradient>
+    <radialGradient id="ente-water" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#BBE8F8"/>
+      <stop offset="70%" stop-color="#8FD4EE"/>
+      <stop offset="100%" stop-color="#6FC2E4"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="512" height="512" fill="#FFFDF7"/>
+  <circle cx="256" cy="256" r="222" fill="url(#ente-glow)"/>
+
+  <!-- Cheerful blue water puddle & concentric ripples -->
+  <ellipse cx="256" cy="396" rx="188" ry="52" fill="url(#ente-water)" stroke="#68B5D4" stroke-width="3.5" opacity="0.88"/>
+  <ellipse cx="256" cy="396" rx="156" ry="38" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-dasharray="48 18 76 20" stroke-linecap="round" opacity="0.8"/>
+  <ellipse cx="256" cy="398" rx="112" ry="26" fill="none" stroke="#5EA9CA" stroke-width="3" stroke-dasharray="32 16 54 18" stroke-linecap="round" opacity="0.65"/>
+
+  <!-- Playful tiny water droplets -->
+  <circle cx="104" cy="346" r="6" fill="#9EDAF0"/>
+  <circle cx="88" cy="326" r="3.8" fill="#B9E7F7"/>
+  <circle cx="408" cy="344" r="5.5" fill="#9EDAF0"/>
+  <circle cx="426" cy="322" r="3.5" fill="#B9E7F7"/>
+
+  <!-- Little orange webbed feet gently paddling under the water line -->
+  <path d="M214 398 C196 400 182 412 188 422 C196 428 214 424 224 416 Z"
+        fill="url(#ente-bill)" stroke="#4A3F3A" stroke-width="4" stroke-linejoin="round" opacity="0.85"/>
+  <path d="M298 398 C316 400 330 412 324 422 C316 428 298 424 288 416 Z"
+        fill="url(#ente-bill)" stroke="#4A3F3A" stroke-width="4" stroke-linejoin="round" opacity="0.85"/>
+
+  <!-- Cute upturned fluffy duck tail -->
+  <path d="M328 298 C372 284 404 256 396 238 C374 238 348 250 324 268 Z"
+        fill="url(#ente-body)" stroke="#4A3F3A" stroke-width="5.5" stroke-linejoin="round"/>
+
+  <!-- Plump cheerful bright yellow duckling body -->
+  <path d="M138 318 C134 256 178 232 246 232 C318 232 362 262 362 320 C362 372 316 398 252 398 C184 398 140 370 138 318 Z"
+        fill="url(#ente-body)" stroke="#4A3F3A" stroke-width="5.8" stroke-linejoin="round"/>
+
+  <!-- Soft creamy sunlit chest glow -->
+  <ellipse cx="212" cy="316" rx="52" ry="44" fill="#FFF7BA" opacity="0.58"/>
+
+  <!-- Cute little tucked wing with scalloped feather edge -->
+  <path d="M236 288 C264 266 322 274 334 312 C320 340 278 354 242 336 C228 326 226 300 236 288 Z"
+        fill="#F7C238" stroke="#4A3F3A" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M258 310 Q278 324 298 312 M276 328 Q296 338 314 324"
+        stroke="#D9981C" stroke-width="4" stroke-linecap="round" fill="none"/>
+
+  <!-- Round cheerful duckling head -->
+  <circle cx="214" cy="182" r="78" fill="url(#ente-body)" stroke="#4A3F3A" stroke-width="5.8"/>
+  <!-- Cute fluffy baby feather tuft on top of head -->
+  <path d="M202 108 C196 86 210 78 216 98 C222 80 238 86 230 108"
+        fill="url(#ente-body)" stroke="#4A3F3A" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Top head sheen highlight -->
+  <ellipse cx="222" cy="132" rx="28" ry="12" transform="rotate(-12 222 132)" fill="#FFF8C4" opacity="0.72"/>
+
+  <!-- Rosy cheeks -->
+  <ellipse cx="164" cy="208" rx="14" ry="9" fill="#F49AA0" opacity="0.62"/>
+  <ellipse cx="256" cy="208" rx="14" ry="9" fill="#F49AA0" opacity="0.58"/>
+
+  <!-- Big glossy happy eyes -->
+  <circle cx="176" cy="176" r="13.5" fill="#2E2420"/>
+  <circle cx="232" cy="176" r="13.5" fill="#2E2420"/>
+  <circle cx="171" cy="170" r="5" fill="#FFFFFF"/>
+  <circle cx="182" cy="182" r="2.2" fill="#FFFFFF"/>
+  <circle cx="227" cy="170" r="5" fill="#FFFFFF"/>
+  <circle cx="238" cy="182" r="2.2" fill="#FFFFFF"/>
+
+  <!-- Bright friendly smiling orange bill -->
+  <path d="M168 202 C156 196 122 198 118 214 C116 228 148 238 178 232 C196 228 206 218 202 206 C198 196 180 198 168 202 Z"
+        fill="url(#ente-bill)" stroke="#4A3F3A" stroke-width="4.8" stroke-linejoin="round"/>
+  <path d="M126 216 Q160 228 194 214" stroke="#4A3F3A" stroke-width="3.6" stroke-linecap="round" fill="none"/>
+  <ellipse cx="152" cy="205" rx="10" ry="3.5" transform="rotate(-8 152 205)" fill="#FFDAA0" opacity="0.78"/>
+
+  <!-- Soft gentle water ripple curve sitting right over bottom edge of duckling -->
+  <path d="M148 394 Q196 408 252 396 Q312 410 364 394"
+        stroke="#FFFFFF" stroke-width="6.5" stroke-linecap="round" fill="none" opacity="0.88"/>
+  <path d="M156 404 Q202 416 254 405 Q306 416 356 404"
+        stroke="#62B6D8" stroke-width="4" stroke-linecap="round" fill="none" opacity="0.72"/>
+</svg>

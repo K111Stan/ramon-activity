@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="schlange-glow" cx="50%" cy="52%" r="45%">
+      <stop offset="0%" stop-color="#E4F7D8" stop-opacity="0.92"/>
+      <stop offset="68%" stop-color="#F2FBEC" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#FFFDF7" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="schlange-green" x1="20%" y1="0%" x2="80%" y2="100%">
+      <stop offset="0%" stop-color="#9BE372"/>
+      <stop offset="55%" stop-color="#65C250"/>
+      <stop offset="100%" stop-color="#459B3E"/>
+    </linearGradient>
+    <linearGradient id="schlange-yellow" x1="20%" y1="0%" x2="80%" y2="100%">
+      <stop offset="0%" stop-color="#FFF092"/>
+      <stop offset="100%" stop-color="#F4C948"/>
+    </linearGradient>
+    <linearGradient id="schlange-leaf" x1="20%" y1="0%" x2="80%" y2="100%">
+      <stop offset="0%" stop-color="#A8E67A"/>
+      <stop offset="100%" stop-color="#5BA848"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="512" height="512" fill="#FFFDF7"/>
+  <circle cx="256" cy="256" r="222" fill="url(#schlange-glow)"/>
+
+  <!-- Soft meadow ground shadow & grass tufts -->
+  <ellipse cx="256" cy="422" rx="176" ry="26" fill="#CFE3BE" opacity="0.72"/>
+  <path d="M102 414 Q94 392 86 384 M110 414 Q112 394 118 386 M402 414 Q410 392 418 384 M394 414 Q390 394 384 386"
+        stroke="#7BB35A" stroke-width="4.2" stroke-linecap="round" fill="none"/>
+
+  <!-- Cute little curled tail tip peeking on the right -->
+  <path d="M366 364 C412 356 436 330 422 308 C408 294 388 308 398 324"
+        stroke="#4A3F3A" stroke-width="26" stroke-linecap="round" fill="none"/>
+  <path d="M366 364 C412 356 436 330 422 308 C408 294 388 308 398 324"
+        stroke="url(#schlange-green)" stroke-width="15" stroke-linecap="round" fill="none"/>
+
+  <!-- Back coil of the cute curled garden snake -->
+  <ellipse cx="256" cy="316" rx="134" ry="44" fill="url(#schlange-green)" stroke="#4A3F3A" stroke-width="5.8"/>
+  <!-- Soft yellow stripes on back coil -->
+  <path d="M148 300 C158 290 174 288 182 296 L176 320 C166 318 152 314 148 300 Z" fill="url(#schlange-yellow)" opacity="0.88"/>
+  <path d="M326 292 C342 292 358 300 362 310 L352 326 C340 322 328 318 322 312 Z" fill="url(#schlange-yellow)" opacity="0.88"/>
+
+  <!-- Front big plump curled coil -->
+  <ellipse cx="256" cy="376" rx="154" ry="48" fill="url(#schlange-green)" stroke="#4A3F3A" stroke-width="5.8"/>
+  <!-- Yellow striped belly band along front coil -->
+  <path d="M126 392 C178 418 334 418 386 392 C356 420 296 424 256 424 C216 424 156 420 126 392 Z"
+        fill="url(#schlange-yellow)"/>
+  <!-- Cute rounded yellow-green pattern stripes along front coil -->
+  <g fill="url(#schlange-yellow)" opacity="0.92">
+    <ellipse cx="158" cy="356" rx="16" ry="11" transform="rotate(-18 158 356)"/>
+    <ellipse cx="212" cy="348" rx="18" ry="12" transform="rotate(-6 212 348)"/>
+    <ellipse cx="272" cy="348" rx="18" ry="12" transform="rotate(6 272 348)"/>
+    <ellipse cx="332" cy="356" rx="17" ry="11" transform="rotate(16 332 356)"/>
+  </g>
+  <!-- Cute light highlight along front coil -->
+  <path d="M138 356 Q256 328 374 356" stroke="#C8F59C" stroke-width="5" stroke-linecap="round" fill="none" opacity="0.55"/>
+
+  <!-- Little cute curving neck rising from the coils -->
+  <path d="M214 336 C206 286 214 236 228 194 L292 198 C286 244 294 290 306 336"
+        fill="url(#schlange-green)" stroke="#4A3F3A" stroke-width="5.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Smooth neck base curve tucked right onto the front coil -->
+  <path d="M210 330 C236 346 284 346 310 330"
+        fill="none" stroke="#4A3F3A" stroke-width="4.2" stroke-linecap="round" opacity="0.28"/>
+
+  <!-- Yellow striped belly panel down neck -->
+  <path d="M242 204 C236 250 238 296 246 338 C262 341 278 339 286 336 C282 294 282 248 284 206 Z"
+        fill="url(#schlange-yellow)"/>
+  <!-- Horizontal friendly belly rings -->
+  <path d="M240 238 Q262 244 282 238 M238 268 Q260 274 282 268 M240 298 Q262 304 284 298"
+        stroke="#D8A928" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+
+  <!-- Cute soft green leaf flower beside the coils -->
+  <g transform="translate(114, 386)">
+    <path d="M0 0 C-14 -16 -32 -18 -34 -4 C-26 10 -12 10 0 0 Z"
+          fill="url(#schlange-leaf)" stroke="#4A3F3A" stroke-width="3.8" stroke-linejoin="round"/>
+    <circle cx="-6" cy="-16" r="10" fill="#FFE66D" stroke="#4A3F3A" stroke-width="3.2"/>
+    <circle cx="-6" cy="-16" r="4" fill="#F29E38"/>
+  </g>
+
+  <!-- Tiny cute forked pink tongue peeking playfully from the smile -->
+  <path d="M204 196 L160 206 M170 204 L156 196 M170 204 L158 216"
+        stroke="#F47A92" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+
+  <!-- Big adorable rounded friendly garden snake head -->
+  <ellipse cx="256" cy="166" rx="82" ry="62" fill="url(#schlange-green)" stroke="#4A3F3A" stroke-width="5.8"/>
+
+  <!-- Cute soft yellow spots on forehead -->
+  <ellipse cx="256" cy="120" rx="22" ry="10" fill="url(#schlange-yellow)" opacity="0.9"/>
+  <circle cx="294" cy="132" r="9" fill="url(#schlange-yellow)" opacity="0.85"/>
+  <circle cx="218" cy="132" r="9" fill="url(#schlange-yellow)" opacity="0.85"/>
+
+  <!-- Top head sheen highlight -->
+  <ellipse cx="234" cy="122" rx="24" ry="8" transform="rotate(-14 234 122)" fill="#D8F8BA" opacity="0.58"/>
+
+  <!-- Cute raised smiling eyes -->
+  <circle cx="222" cy="154" r="18" fill="#FFFDF9" stroke="#4A3F3A" stroke-width="4.2"/>
+  <circle cx="282" cy="154" r="18" fill="#FFFDF9" stroke="#4A3F3A" stroke-width="4.2"/>
+  <circle cx="219" cy="155" r="10.5" fill="#2E2420"/>
+  <circle cx="279" cy="155" r="10.5" fill="#2E2420"/>
+  <circle cx="215" cy="150" r="4" fill="#FFFFFF"/>
+  <circle cx="224" cy="160" r="1.9" fill="#FFFFFF"/>
+  <circle cx="275" cy="150" r="4" fill="#FFFFFF"/>
+  <circle cx="284" cy="160" r="1.9" fill="#FFFFFF"/>
+
+  <!-- Rosy cheeks -->
+  <ellipse cx="198" cy="182" rx="14" ry="8.5" fill="#F49AA0" opacity="0.62"/>
+  <ellipse cx="306" cy="182" rx="14" ry="8.5" fill="#F49AA0" opacity="0.62"/>
+
+  <!-- Tiny nostril dots -->
+  <circle cx="242" cy="176" r="3" fill="#326930"/>
+  <circle cx="258" cy="176" r="3" fill="#326930"/>
+
+  <!-- Sweet wide happy smile -->
+  <path d="M196 192 Q248 220 296 192" stroke="#4A3F3A" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+</svg>

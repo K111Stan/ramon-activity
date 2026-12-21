@@ -1,0 +1,162 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="giraffe-glow" cx="50%" cy="50%" r="45%">
+      <stop offset="0%" stop-color="#FFF0C2" stop-opacity="0.92"/>
+      <stop offset="68%" stop-color="#FFF8E2" stop-opacity="0.48"/>
+      <stop offset="100%" stop-color="#FFFDF7" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="giraffe-fur" x1="25%" y1="0%" x2="75%" y2="100%">
+      <stop offset="0%" stop-color="#FFE692"/>
+      <stop offset="55%" stop-color="#F9C95A"/>
+      <stop offset="100%" stop-color="#E7A73B"/>
+    </linearGradient>
+    <linearGradient id="giraffe-spot" x1="20%" y1="0%" x2="80%" y2="100%">
+      <stop offset="0%" stop-color="#C67B3E"/>
+      <stop offset="100%" stop-color="#9A5424"/>
+    </linearGradient>
+    <radialGradient id="giraffe-muzzle" cx="50%" cy="40%" r="58%">
+      <stop offset="0%" stop-color="#FFF8E3"/>
+      <stop offset="100%" stop-color="#F4DFA9"/>
+    </radialGradient>
+    <linearGradient id="giraffe-leaf" x1="20%" y1="0%" x2="80%" y2="100%">
+      <stop offset="0%" stop-color="#A8E27A"/>
+      <stop offset="100%" stop-color="#60AD4E"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="512" height="512" fill="#FFFDF7"/>
+  <circle cx="256" cy="256" r="222" fill="url(#giraffe-glow)"/>
+
+  <!-- Warm savanna ground shadow & tiny grass tufts -->
+  <ellipse cx="258" cy="442" rx="136" ry="22" fill="#E8D8B8" opacity="0.65"/>
+  <path d="M138 436 Q132 414 124 406 M144 436 Q148 416 154 410 M372 436 Q378 414 386 406 M366 436 Q360 416 354 410"
+        stroke="#92BC66" stroke-width="4.2" stroke-linecap="round" fill="none"/>
+
+  <!-- Soft green acacia leaf tuft peeking near top-right -->
+  <g transform="translate(382, 132) scale(0.95)">
+    <path d="M-20 22 C8 8 40 0 72 -8" stroke="#8C6B4A" stroke-width="5.5" stroke-linecap="round" fill="none"/>
+    <path d="M-14 18 C-34 2 -42 -18 -28 -28 C-12 -24 -2 -4 -14 18 Z"
+          fill="url(#giraffe-leaf)" stroke="#4A3F3A" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M12 10 C4 -14 14 -34 30 -34 C38 -20 30 2 12 10 Z"
+          fill="url(#giraffe-leaf)" stroke="#4A3F3A" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M28 6 C42 -16 66 -24 76 -12 C72 6 48 16 28 6 Z"
+          fill="url(#giraffe-leaf)" stroke="#4A3F3A" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M6 14 C20 22 40 32 56 24 C54 8 32 2 6 14 Z"
+          fill="url(#giraffe-leaf)" stroke="#4A3F3A" stroke-width="4" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Playful tail swinging behind -->
+  <path d="M312 346 C348 352 368 378 362 406"
+        stroke="#4A3F3A" stroke-width="14" stroke-linecap="round" fill="none"/>
+  <path d="M312 346 C348 352 368 378 362 406"
+        stroke="#F6C355" stroke-width="6.5" stroke-linecap="round" fill="none"/>
+  <path d="M362 402 C350 408 346 424 358 432 C372 426 376 410 362 402 Z"
+        fill="url(#giraffe-spot)" stroke="#4A3F3A" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- Back legs -->
+  <path d="M286 356 L296 428 C296 436 318 436 318 428 L314 356 Z"
+        fill="#E9B044" stroke="#4A3F3A" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M294 420 L318 420 L318 430 C318 438 294 438 294 430 Z"
+        fill="#6D4735" stroke="#4A3F3A" stroke-width="4.2" stroke-linejoin="round"/>
+  <path d="M206 356 L198 428 C198 436 220 436 220 428 L226 356 Z"
+        fill="#E9B044" stroke="#4A3F3A" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M198 420 L220 420 L220 430 C220 438 198 438 198 430 Z"
+        fill="#6D4735" stroke="#4A3F3A" stroke-width="4.2" stroke-linejoin="round"/>
+
+  <!-- Short cute brown mane along back of neck -->
+  <path d="M194 148 C184 156 184 170 194 176
+           C184 184 184 198 194 206
+           C184 214 184 228 194 236
+           C184 244 184 258 194 266
+           C184 274 186 286 196 292 L212 288 L210 150 Z"
+        fill="url(#giraffe-spot)" stroke="#4A3F3A" stroke-width="4.2" stroke-linejoin="round"/>
+
+  <!-- Rounded plump giraffe body -->
+  <ellipse cx="262" cy="340" rx="74" ry="52" fill="url(#giraffe-fur)" stroke="#4A3F3A" stroke-width="5.5"/>
+  <!-- Soft cream belly highlight -->
+  <ellipse cx="256" cy="364" rx="48" ry="22" fill="#FFF3C6" opacity="0.65"/>
+
+  <!-- Front legs -->
+  <path d="M214 358 L214 434 C214 442 238 442 238 434 L240 362 Z"
+        fill="url(#giraffe-fur)" stroke="#4A3F3A" stroke-width="5.2" stroke-linejoin="round"/>
+  <path d="M214 426 L238 426 L238 436 C238 444 214 444 214 436 Z"
+        fill="#6D4735" stroke="#4A3F3A" stroke-width="4.2" stroke-linejoin="round"/>
+  <path d="M276 358 L276 434 C276 442 300 442 300 434 L302 362 Z"
+        fill="url(#giraffe-fur)" stroke="#4A3F3A" stroke-width="5.2" stroke-linejoin="round"/>
+  <path d="M276 426 L300 426 L300 436 C300 444 276 444 276 436 Z"
+        fill="#6D4735" stroke="#4A3F3A" stroke-width="4.2" stroke-linejoin="round"/>
+
+  <!-- Tall slender smiling giraffe neck -->
+  <path d="M204 316 C198 258 198 196 206 144 L256 144 C258 198 262 260 270 314 C252 332 222 332 204 316 Z"
+        fill="url(#giraffe-fur)" stroke="#4A3F3A" stroke-width="5.5" stroke-linejoin="round"/>
+  <!-- Seamless bridge over body join -->
+  <path d="M207 308 L266 306 L270 328 L208 326 Z" fill="url(#giraffe-fur)"/>
+
+  <!-- Warm brown giraffe spots on neck & body -->
+  <g fill="url(#giraffe-spot)">
+    <path d="M216 178 C228 174 236 184 230 194 C222 202 208 198 208 188 C208 182 212 180 216 178 Z"/>
+    <path d="M242 206 C252 204 256 214 252 224 C244 230 232 224 234 214 C235 210 238 207 242 206 Z"/>
+    <path d="M214 232 C226 226 238 238 230 250 C222 258 206 254 206 244 C206 238 210 234 214 232 Z"/>
+    <path d="M244 268 C256 264 264 276 258 288 C248 294 234 288 236 278 C237 272 240 270 244 268 Z"/>
+    <path d="M286 302 C304 298 318 312 310 326 C300 336 282 330 280 316 C280 308 282 304 286 302 Z"/>
+    <path d="M248 318 C264 316 272 328 266 340 C256 348 240 342 240 330 C240 324 244 320 248 318 Z"/>
+    <path d="M316 334 C328 332 334 344 328 354 C320 360 308 356 308 344 C308 338 312 335 316 334 Z"/>
+    <path d="M214 334 C224 332 230 342 226 350 C218 356 208 352 208 342 C208 338 211 335 214 334 Z"/>
+  </g>
+
+  <!-- Little rounded ossicones (horn knobs) on top of head -->
+  <path d="M212 96 L204 58" stroke="#4A3F3A" stroke-width="15" stroke-linecap="round"/>
+  <path d="M212 96 L204 58" stroke="#F6C355" stroke-width="7.5" stroke-linecap="round"/>
+  <circle cx="203" cy="54" r="10.5" fill="url(#giraffe-spot)" stroke="#4A3F3A" stroke-width="4.5"/>
+
+  <path d="M254 96 L262 58" stroke="#4A3F3A" stroke-width="15" stroke-linecap="round"/>
+  <path d="M254 96 L262 58" stroke="#F6C355" stroke-width="7.5" stroke-linecap="round"/>
+  <circle cx="263" cy="54" r="10.5" fill="url(#giraffe-spot)" stroke="#4A3F3A" stroke-width="4.5"/>
+
+  <!-- Cute leafy-shaped ears -->
+  <path d="M192 112 C164 98 144 106 146 122 C148 136 174 138 196 128 Z"
+        fill="url(#giraffe-fur)" stroke="#4A3F3A" stroke-width="4.8" stroke-linejoin="round"/>
+  <path d="M186 116 C170 110 158 114 159 121 C160 128 176 129 188 123 Z"
+        fill="#EBA299"/>
+
+  <path d="M274 112 C302 98 322 106 320 122 C318 136 292 138 270 128 Z"
+        fill="url(#giraffe-fur)" stroke="#4A3F3A" stroke-width="4.8" stroke-linejoin="round"/>
+  <path d="M280 116 C296 110 308 114 307 121 C306 128 290 129 278 123 Z"
+        fill="#EBA299"/>
+
+  <!-- Friendly rounded giraffe head -->
+  <path d="M184 128 C184 94 206 78 234 78 C262 78 286 94 288 128 C290 162 278 188 236 188 C196 188 184 162 184 128 Z"
+        fill="url(#giraffe-fur)" stroke="#4A3F3A" stroke-width="5.5" stroke-linejoin="round"/>
+
+  <!-- Cute forehead spot -->
+  <ellipse cx="234" cy="96" rx="14" ry="8" fill="url(#giraffe-spot)" opacity="0.9"/>
+  <circle cx="256" cy="108" r="6" fill="url(#giraffe-spot)" opacity="0.8"/>
+
+  <!-- Soft cream muzzle -->
+  <ellipse cx="242" cy="162" rx="44" ry="30" fill="url(#giraffe-muzzle)" stroke="#4A3F3A" stroke-width="4.8"/>
+
+  <!-- Rosy cheeks -->
+  <ellipse cx="198" cy="148" rx="11" ry="7" fill="#F49AA0" opacity="0.6"/>
+  <ellipse cx="280" cy="148" rx="11" ry="7" fill="#F49AA0" opacity="0.6"/>
+
+  <!-- Sweet sparkling eyes -->
+  <circle cx="212" cy="126" r="12" fill="#2E2420"/>
+  <circle cx="264" cy="126" r="12" fill="#2E2420"/>
+  <circle cx="208" cy="121" r="4.5" fill="#FFFFFF"/>
+  <circle cx="216" cy="131" r="2" fill="#FFFFFF"/>
+  <circle cx="260" cy="121" r="4.5" fill="#FFFFFF"/>
+  <circle cx="268" cy="131" r="2" fill="#FFFFFF"/>
+
+  <!-- Soft happy eyelashes -->
+  <path d="M201 117 L194 111 M275 117 L282 111" stroke="#4A3F3A" stroke-width="3.2" stroke-linecap="round"/>
+
+  <!-- Cute nostrils -->
+  <ellipse cx="228" cy="154" rx="5.5" ry="3.8" transform="rotate(-20 228 154)" fill="#845238"/>
+  <ellipse cx="256" cy="154" rx="5.5" ry="3.8" transform="rotate(20 256 154)" fill="#845238"/>
+
+  <!-- Gentle joyful smile -->
+  <path d="M222 170 Q242 184 262 170" stroke="#4A3F3A" stroke-width="4" stroke-linecap="round" fill="none"/>
+
+  <!-- Cute tiny golden highlight on head -->
+  <ellipse cx="214" cy="90" rx="14" ry="5" transform="rotate(-18 214 90)" fill="#FFF6C4" opacity="0.65"/>
+</svg>

@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="baer-glow" cx="50%" cy="50%" r="45%">
+      <stop offset="0%" stop-color="#FCECD6" stop-opacity="0.92"/>
+      <stop offset="68%" stop-color="#FDF6EA" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#FFFDF7" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="baer-fur" x1="25%" y1="0%" x2="75%" y2="100%">
+      <stop offset="0%" stop-color="#BE8454"/>
+      <stop offset="55%" stop-color="#9C643A"/>
+      <stop offset="100%" stop-color="#7B4B27"/>
+    </linearGradient>
+    <radialGradient id="baer-snout" cx="50%" cy="40%" r="58%">
+      <stop offset="0%" stop-color="#F6E0C2"/>
+      <stop offset="100%" stop-color="#DFBC91"/>
+    </radialGradient>
+    <radialGradient id="baer-belly" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#F2D8B8"/>
+      <stop offset="100%" stop-color="#D8B288"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="512" height="512" fill="#FFFDF7"/>
+  <circle cx="256" cy="256" r="222" fill="url(#baer-glow)"/>
+
+  <!-- Warm forest floor shadow & tiny grass tufts -->
+  <ellipse cx="256" cy="432" rx="146" ry="26" fill="#E3D4BF" opacity="0.65"/>
+  <path d="M126 424 Q120 404 112 396 M134 424 Q138 406 144 400 M386 424 Q392 404 400 396 M378 424 Q372 406 366 400"
+        stroke="#8BBF68" stroke-width="4.2" stroke-linecap="round" fill="none"/>
+
+  <!-- Cute sitting back feet with adorable paw pads -->
+  <ellipse cx="176" cy="392" rx="42" ry="34" fill="url(#baer-fur)" stroke="#4A3F3A" stroke-width="5.5"/>
+  <ellipse cx="174" cy="396" rx="22" ry="18" fill="#E5C29B"/>
+  <circle cx="160" cy="378" r="6" fill="#E5C29B"/>
+  <circle cx="174" cy="372" r="6" fill="#E5C29B"/>
+  <circle cx="188" cy="378" r="6" fill="#E5C29B"/>
+
+  <ellipse cx="336" cy="392" rx="42" ry="34" fill="url(#baer-fur)" stroke="#4A3F3A" stroke-width="5.5"/>
+  <ellipse cx="338" cy="396" rx="22" ry="18" fill="#E5C29B"/>
+  <circle cx="324" cy="378" r="6" fill="#E5C29B"/>
+  <circle cx="338" cy="372" r="6" fill="#E5C29B"/>
+  <circle cx="352" cy="378" r="6" fill="#E5C29B"/>
+
+  <!-- Cuddly round plump bear cub torso -->
+  <ellipse cx="256" cy="336" rx="102" ry="88" fill="url(#baer-fur)" stroke="#4A3F3A" stroke-width="5.8"/>
+  <ellipse cx="256" cy="348" rx="64" ry="58" fill="url(#baer-belly)"/>
+
+  <!-- Cute cuddly front arms waving gently -->
+  <path d="M172 288 C134 298 118 332 138 352 C156 368 186 346 196 322 Z"
+        fill="url(#baer-fur)" stroke="#4A3F3A" stroke-width="5.2" stroke-linejoin="round"/>
+  <path d="M340 288 C378 298 394 332 374 352 C356 368 326 346 316 322 Z"
+        fill="url(#baer-fur)" stroke="#4A3F3A" stroke-width="5.2" stroke-linejoin="round"/>
+
+  <!-- Cute round bear ears -->
+  <circle cx="176" cy="118" r="34" fill="url(#baer-fur)" stroke="#4A3F3A" stroke-width="5.5"/>
+  <circle cx="178" cy="120" r="19" fill="#E6BC92"/>
+
+  <circle cx="336" cy="118" r="34" fill="url(#baer-fur)" stroke="#4A3F3A" stroke-width="5.5"/>
+  <circle cx="334" cy="120" r="19" fill="#E6BC92"/>
+
+  <!-- Big cuddly round bear cub head -->
+  <ellipse cx="256" cy="196" rx="108" ry="92" fill="url(#baer-fur)" stroke="#4A3F3A" stroke-width="5.8"/>
+
+  <!-- Cute soft highlight sheen on top of head -->
+  <ellipse cx="222" cy="134" rx="34" ry="12" transform="rotate(-14 222 134)" fill="#DCAA7A" opacity="0.52"/>
+
+  <!-- Lighter rounded bear snout -->
+  <ellipse cx="256" cy="226" rx="48" ry="36" fill="url(#baer-snout)" stroke="#4A3F3A" stroke-width="4.5"/>
+
+  <!-- Rosy cheeks -->
+  <ellipse cx="182" cy="218" rx="17" ry="10.5" fill="#F49AA0" opacity="0.58"/>
+  <ellipse cx="330" cy="218" rx="17" ry="10.5" fill="#F49AA0" opacity="0.58"/>
+
+  <!-- Sweet sparkling eyes -->
+  <circle cx="206" cy="184" r="14.5" fill="#2E2420"/>
+  <circle cx="306" cy="184" r="14.5" fill="#2E2420"/>
+  <circle cx="201" cy="178" r="5.4" fill="#FFFFFF"/>
+  <circle cx="212" cy="190" r="2.2" fill="#FFFFFF"/>
+  <circle cx="301" cy="178" r="5.4" fill="#FFFFFF"/>
+  <circle cx="312" cy="190" r="2.2" fill="#FFFFFF"/>
+
+  <!-- Gentle rounded eyebrows -->
+  <path d="M192 162 Q206 154 218 162 M294 162 Q306 154 320 162"
+        stroke="#5E371B" stroke-width="4" stroke-linecap="round" fill="none"/>
+
+  <!-- Cute big rounded dark-brown nose -->
+  <path d="M236 210 C236 198 276 198 276 210 C276 224 262 232 256 232 C250 232 236 224 236 210 Z"
+        fill="#4A332A" stroke="#4A3F3A" stroke-width="3.5" stroke-linejoin="round"/>
+  <ellipse cx="249" cy="208" rx="7" ry="3.2" fill="#8C6D60"/>
+
+  <!-- Warm happy cub smile -->
+  <path d="M256 232 L256 240 M256 240 Q242 254 226 242 M256 240 Q270 254 286 242"
+        stroke="#4A3F3A" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+</svg>

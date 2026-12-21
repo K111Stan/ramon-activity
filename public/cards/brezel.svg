@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="brezelBg" cx="50%" cy="50%" r="52%">
+      <stop offset="0%" stop-color="#FFEAD0" stop-opacity="0.88"/>
+      <stop offset="65%" stop-color="#FFFDF7" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#FFFDF7" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="brezelShadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#B99672" stop-opacity="0.46"/>
+      <stop offset="70%" stop-color="#D5BC9F" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#D5BC9F" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="crustMain" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#E4A255"/>
+      <stop offset="45%" stop-color="#C67C38"/>
+      <stop offset="100%" stop-color="#9E5722"/>
+    </linearGradient>
+    <linearGradient id="crustArm" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ECA95C"/>
+      <stop offset="52%" stop-color="#CC803A"/>
+      <stop offset="100%" stop-color="#A65E25"/>
+    </linearGradient>
+    <linearGradient id="crustArmRight" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ECA95C"/>
+      <stop offset="52%" stop-color="#C67A35"/>
+      <stop offset="100%" stop-color="#9B5520"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Cream-white picture-book background -->
+  <rect width="512" height="512" fill="#FFFDF7"/>
+  <circle cx="256" cy="256" r="224" fill="url(#brezelBg)"/>
+
+  <!-- Subtle warm sparkle dots -->
+  <circle cx="102" cy="156" r="5" fill="#F8C764" opacity="0.7"/>
+  <circle cx="412" cy="162" r="5.5" fill="#F8C764" opacity="0.7"/>
+  <circle cx="426" cy="190" r="3" fill="#EFA56A" opacity="0.65"/>
+  <circle cx="88" cy="336" r="3.5" fill="#F4B26E" opacity="0.62"/>
+
+  <!-- Soft ground shadow -->
+  <ellipse cx="256" cy="404" rx="146" ry="24" fill="url(#brezelShadow)"/>
+
+  <!-- Plump Bavarian Pretzel (Brezel) built with layered rounded tubes for clear seamless twist -->
+  <g stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <!-- Step 1: Dark outline of whole top belly arch -->
+    <path d="M110 256 C86 154, 158 106, 256 106 C354 106, 426 154, 402 256"
+          stroke="#4A3F3A" stroke-width="74"/>
+    <!-- Step 2: Outline of right lower arm (passes under left arm) -->
+    <path d="M402 256 C418 338, 354 388, 294 344 C264 322, 232 276, 178 242 C148 224, 126 226, 108 246"
+          stroke="#4A3F3A" stroke-width="58"/>
+    <!-- Step 3: Fill right lower arm -->
+    <path d="M402 256 C418 338, 354 388, 294 344 C264 322, 232 276, 178 242 C148 224, 126 226, 108 246"
+          stroke="url(#crustArmRight)" stroke-width="46"/>
+
+    <!-- Subtle inner highlight on right lower arm -->
+    <path d="M394 276 C398 326, 356 364, 314 340"
+          stroke="#F4C178" stroke-width="8" opacity="0.58"/>
+    <path d="M180 232 C154 218, 134 218, 118 232"
+          stroke="#F4C178" stroke-width="7" opacity="0.55"/>
+
+    <!-- Step 4: Left lower arm outline crossing OVER right arm -->
+    <path d="M110 256 C94 338, 158 388, 218 344 C248 322, 280 276, 334 242 C364 224, 386 226, 404 246"
+          stroke="#4A3F3A" stroke-width="58"/>
+    <!-- Step 5: Fill left lower arm crossing OVER right arm -->
+    <path d="M110 256 C94 338, 158 388, 218 344 C248 322, 280 276, 334 242 C364 224, 386 226, 404 246"
+          stroke="url(#crustArm)" stroke-width="46"/>
+
+    <!-- Soft baked highlights on left lower arm -->
+    <path d="M118 276 C114 324, 156 362, 198 340"
+          stroke="#F6C884" stroke-width="8.5" opacity="0.62"/>
+    <path d="M250 302 C278 274, 316 244, 356 232"
+          stroke="#F6C884" stroke-width="8" opacity="0.58"/>
+
+    <!-- Small subtle dough fold shadow where left arm passes over right arm -->
+    <path d="M226 306 C236 294, 246 286, 256 278"
+          stroke="#7D4116" stroke-width="7" opacity="0.28"/>
+
+    <!-- Step 6: Top belly arch dark outline (just upper curve ending cleanly into side cheeks) -->
+    <path d="M108 242 C88 150, 158 106, 256 106 C354 106, 424 150, 404 242"
+          stroke="#4A3F3A" stroke-width="74"/>
+    <!-- Step 7: Fill top belly arch -->
+    <path d="M108 242 C88 150, 158 106, 256 106 C354 106, 424 150, 404 242"
+          stroke="url(#crustMain)" stroke-width="62"/>
+
+    <!-- Creamy glossy golden top highlight along belly arch -->
+    <path d="M126 196 C146 130, 200 100, 266 102 C314 103, 354 124, 376 164"
+          stroke="#FBE0A8" stroke-width="11" opacity="0.72"/>
+    <path d="M126 222 C122 212, 120 202, 122 192"
+          stroke="#FBE0A8" stroke-width="7" opacity="0.6"/>
+
+    <!-- Classic warm pale-cream score slit along the thick top belly -->
+    <path d="M188 122 C226 106, 286 106, 324 122"
+          stroke="#F6D18F" stroke-width="14" opacity="0.7"/>
+    <path d="M192 122 C228 108, 284 108, 320 122"
+          stroke="#9E5722" stroke-width="3" opacity="0.45"/>
+
+    <!-- Cozy symmetrical tucked shoulder seam lines -->
+    <path d="M102 256 C116 266, 134 260, 138 244"
+          stroke="#4A3F3A" stroke-width="4.8" opacity="0.82"/>
+    <path d="M410 256 C396 266, 378 260, 374 244"
+          stroke="#4A3F3A" stroke-width="4.8" opacity="0.82"/>
+  </g>
+
+  <!-- Sparkling coarse white pretzel salt crystals dusted on top & cheeks -->
+  <g fill="#FFFFFF" stroke="#8C6F56" stroke-width="2.2" stroke-linejoin="round">
+    <rect x="200" y="92" width="13" height="11" rx="2.5" transform="rotate(-18 206 97)"/>
+    <rect x="250" y="84" width="14" height="11" rx="2.5" transform="rotate(14 257 89)"/>
+    <rect x="300" y="94" width="13" height="11" rx="2.5" transform="rotate(26 306 99)"/>
+    <rect x="148" y="122" width="12" height="11" rx="2.5" transform="rotate(-32 154 127)"/>
+    <rect x="350" y="126" width="12" height="11" rx="2.5" transform="rotate(20 356 131)"/>
+    <rect x="108" y="176" width="12" height="10" rx="2.5" transform="rotate(12 114 181)"/>
+    <rect x="392" y="182" width="12" height="10" rx="2.5" transform="rotate(-24 398 187)"/>
+    <rect x="248" y="282" width="12" height="10" rx="2.5" transform="rotate(-14 254 287)"/>
+    <rect x="146" y="330" width="12" height="10" rx="2.5" transform="rotate(22 152 335)"/>
+    <rect x="348" y="326" width="12" height="10" rx="2.5" transform="rotate(-18 354 331)"/>
+  </g>
+  <!-- Tiny bright white salt glints -->
+  <g fill="#FFFFFF" opacity="0.95">
+    <circle cx="182" cy="112" r="3.2"/>
+    <circle cx="282" cy="108" r="2.8"/>
+    <circle cx="332" cy="116" r="3"/>
+    <circle cx="268" cy="272" r="3"/>
+    <circle cx="182" cy="348" r="2.8"/>
+    <circle cx="326" cy="346" r="2.8"/>
+  </g>
+</svg>

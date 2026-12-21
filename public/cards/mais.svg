@@ -1,0 +1,153 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="maisBg" cx="50%" cy="48%" r="52%">
+      <stop offset="0%" stop-color="#FBF6D4" stop-opacity="0.9"/>
+      <stop offset="65%" stop-color="#FFFDF7" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#FFFDF7" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="maisShadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#B0B591" stop-opacity="0.48"/>
+      <stop offset="70%" stop-color="#CFD3B8" stop-opacity="0.2"/>
+      <stop offset="100%" stop-color="#CFD3B8" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="cobGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFE97F"/>
+      <stop offset="48%" stop-color="#FCCB3F"/>
+      <stop offset="100%" stop-color="#E29E1C"/>
+    </linearGradient>
+    <linearGradient id="kernelGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFF49E"/>
+      <stop offset="100%" stop-color="#F4B92E"/>
+    </linearGradient>
+    <linearGradient id="huskBack" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6EB856"/>
+      <stop offset="100%" stop-color="#3E8238"/>
+    </linearGradient>
+    <linearGradient id="huskLeft" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#A6DF7B"/>
+      <stop offset="55%" stop-color="#6CBF57"/>
+      <stop offset="100%" stop-color="#489240"/>
+    </linearGradient>
+    <linearGradient id="huskRight" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#9CD972"/>
+      <stop offset="55%" stop-color="#64B651"/>
+      <stop offset="100%" stop-color="#3F843A"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Cream-white picture-book background -->
+  <rect width="512" height="512" fill="#FFFDF7"/>
+  <circle cx="256" cy="252" r="224" fill="url(#maisBg)"/>
+
+  <!-- Subtle sparkles -->
+  <circle cx="104" cy="170" r="5" fill="#F9CE60" opacity="0.72"/>
+  <circle cx="92" cy="196" r="3" fill="#9DD680" opacity="0.68"/>
+  <circle cx="408" cy="166" r="5.5" fill="#F9CE60" opacity="0.7"/>
+  <circle cx="422" cy="194" r="3.2" fill="#9DD680" opacity="0.68"/>
+
+  <!-- Soft ground shadow -->
+  <ellipse cx="256" cy="432" rx="112" ry="20" fill="url(#maisShadow)"/>
+
+  <!-- Cheerful corn cob slightly tilted for playful picture-book silhouette -->
+  <g transform="rotate(10 256 266)">
+    <!-- Back leafy green husk tips peeking behind cob -->
+    <path d="M236 392 C192 362, 160 254, 178 164 C186 124, 198 118, 212 146 C228 190, 240 278, 250 384 Z"
+          fill="url(#huskBack)" stroke="#4A3F3A" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M276 392 C320 362, 352 254, 334 164 C326 124, 314 118, 300 146 C284 190, 272 278, 262 384 Z"
+          fill="url(#huskBack)" stroke="#4A3F3A" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Plump golden corn cob base -->
+    <path d="M186 248
+             C184 150, 208 78, 256 78
+             C304 78, 328 150, 326 248
+             C324 326, 294 388, 256 388
+             C218 388, 188 326, 186 248 Z"
+          fill="url(#cobGrad)" stroke="#4A3F3A" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Plump rounded rows of sunny golden corn kernels -->
+    <g fill="url(#kernelGrad)" stroke="#C68419" stroke-width="2.6">
+      <!-- Top row -->
+      <rect x="220" y="96" width="22" height="26" rx="10"/>
+      <rect x="245" y="92" width="22" height="28" rx="10"/>
+      <rect x="270" y="96" width="22" height="26" rx="10"/>
+      <!-- Row 2 -->
+      <rect x="200" y="130" width="24" height="28" rx="10"/>
+      <rect x="228" y="128" width="26" height="30" rx="10"/>
+      <rect x="258" y="128" width="26" height="30" rx="10"/>
+      <rect x="288" y="130" width="24" height="28" rx="10"/>
+      <!-- Row 3 -->
+      <rect x="196" y="166" width="26" height="30" rx="10"/>
+      <rect x="226" y="166" width="28" height="30" rx="10"/>
+      <rect x="258" y="166" width="28" height="30" rx="10"/>
+      <rect x="290" y="166" width="26" height="30" rx="10"/>
+      <!-- Row 4 -->
+      <rect x="194" y="204" width="28" height="30" rx="10"/>
+      <rect x="226" y="204" width="28" height="30" rx="10"/>
+      <rect x="258" y="204" width="28" height="30" rx="10"/>
+      <rect x="290" y="204" width="28" height="30" rx="10"/>
+      <!-- Row 5 -->
+      <rect x="196" y="242" width="26" height="30" rx="10"/>
+      <rect x="226" y="242" width="28" height="30" rx="10"/>
+      <rect x="258" y="242" width="28" height="30" rx="10"/>
+      <rect x="290" y="242" width="26" height="30" rx="10"/>
+      <!-- Row 6 -->
+      <rect x="200" y="280" width="24" height="28" rx="10"/>
+      <rect x="228" y="280" width="26" height="28" rx="10"/>
+      <rect x="258" y="280" width="26" height="28" rx="10"/>
+      <rect x="288" y="280" width="24" height="28" rx="10"/>
+    </g>
+
+    <!-- Cute tiny specular highlights on sunlit left kernels -->
+    <g fill="#FFFDF7" opacity="0.72">
+      <circle cx="228" cy="106" r="3"/>
+      <circle cx="210" cy="140" r="3.2"/>
+      <circle cx="238" cy="138" r="3"/>
+      <circle cx="206" cy="176" r="3.2"/>
+      <circle cx="236" cy="176" r="3"/>
+      <circle cx="205" cy="214" r="3.2"/>
+      <circle cx="236" cy="214" r="3"/>
+      <circle cx="206" cy="252" r="3"/>
+      <circle cx="236" cy="252" r="2.8"/>
+      <circle cx="210" cy="290" r="2.8"/>
+    </g>
+
+    <!-- Re-stroke cob outer silhouette cleanly -->
+    <path d="M186 248
+             C184 150, 208 78, 256 78
+             C304 78, 328 150, 326 248
+             C324 326, 294 388, 256 388
+             C218 388, 188 326, 186 248 Z"
+          fill="none" stroke="#4A3F3A" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Short cute stubby corn stem at base -->
+    <path d="M242 384 L240 426 C240 434, 272 434, 272 426 L270 384 Z"
+          fill="#62AC50" stroke="#4A3F3A" stroke-width="5.5" stroke-linejoin="round"/>
+
+    <!-- Front peeling left leafy green husk -->
+    <path d="M254 402
+             C202 396, 134 334, 108 256
+             C102 238, 114 226, 128 242
+             C152 268, 198 302, 238 302
+             C258 302, 268 352, 254 402 Z"
+          fill="url(#huskLeft)" stroke="#4A3F3A" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Left husk veins & highlight -->
+    <path d="M234 382 C192 356, 148 310, 122 256" fill="none" stroke="#3D7C36" stroke-width="3.2" stroke-linecap="round" opacity="0.5"/>
+    <path d="M214 330 C180 314, 152 292, 136 266" fill="none" stroke="#DCFABF" stroke-width="5" stroke-linecap="round" opacity="0.62"/>
+
+    <!-- Front peeling right leafy green husk -->
+    <path d="M258 402
+             C310 396, 378 334, 404 256
+             C410 238, 398 226, 384 242
+             C360 268, 314 302, 274 302
+             C254 302, 244 352, 258 402 Z"
+          fill="url(#huskRight)" stroke="#4A3F3A" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Right husk veins & highlight -->
+    <path d="M278 382 C320 356, 364 310, 390 256" fill="none" stroke="#3D7C36" stroke-width="3.2" stroke-linecap="round" opacity="0.5"/>
+    <path d="M298 330 C332 314, 360 292, 376 266" fill="none" stroke="#DCFABF" stroke-width="5" stroke-linecap="round" opacity="0.56"/>
+
+    <!-- Little central front husk collar cup wrapping base -->
+    <path d="M222 396 C228 360, 242 330, 256 320 C270 330, 284 360, 290 396 C272 406, 240 406, 222 396 Z"
+          fill="#84CE66" stroke="#4A3F3A" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M256 334 L256 392" fill="none" stroke="#3F7E37" stroke-width="3" stroke-linecap="round" opacity="0.5"/>
+  </g>
+</svg>

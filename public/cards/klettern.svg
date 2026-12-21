@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="bgGlow" cx="50%" cy="46%" r="54%">
+      <stop offset="0%" stop-color="#E7F6FF"/>
+      <stop offset="68%" stop-color="#F1FBE9"/>
+      <stop offset="100%" stop-color="#FFFDF7"/>
+    </radialGradient>
+    <radialGradient id="skin" cx="42%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#FFE6CE"/>
+      <stop offset="70%" stop-color="#F8C8A2"/>
+      <stop offset="100%" stop-color="#EBA87F"/>
+    </radialGradient>
+    <radialGradient id="hair" cx="40%" cy="28%" r="70%">
+      <stop offset="0%" stop-color="#6A4837"/>
+      <stop offset="65%" stop-color="#4B3225"/>
+      <stop offset="100%" stop-color="#332017"/>
+    </radialGradient>
+    <linearGradient id="woodRail" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#E2AE74"/>
+      <stop offset="100%" stop-color="#BA824B"/>
+    </linearGradient>
+    <linearGradient id="shirt" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFA94D"/>
+      <stop offset="100%" stop-color="#F07C2E"/>
+    </linearGradient>
+    <linearGradient id="shorts" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#6C9BD2"/>
+      <stop offset="100%" stop-color="#4872AD"/>
+    </linearGradient>
+    <radialGradient id="cheek" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FF8388" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#FF8388" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="512" height="512" fill="#FFFDF7"/>
+  <circle cx="256" cy="256" r="218" fill="url(#bgGlow)"/>
+
+  <!-- Grassy playground mound -->
+  <ellipse cx="256" cy="440" rx="184" ry="28" fill="#C4E6A1" stroke="#4A3F3A" stroke-width="4"/>
+  <path d="M116 436 Q120 422 128 434 M134 436 Q138 424 146 436" fill="none" stroke="#64A858" stroke-width="4" stroke-linecap="round"/>
+  <path d="M366 436 Q372 422 380 434 M386 436 Q390 424 398 436" fill="none" stroke="#64A858" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="104" cy="436" r="5" fill="#FFFDF7"/>
+  <circle cx="104" cy="436" r="2.2" fill="#FFD966"/>
+
+  <!-- Playful sparkles & upward motion dashes -->
+  <polygon points="108,136 113,148 126,151 116,158 119,171 108,163 97,171 100,158 90,151 103,148" fill="#FFD966" stroke="#4A3F3A" stroke-width="2.5" stroke-linejoin="round"/>
+  <circle cx="408" cy="118" r="7" fill="#FF929B"/>
+  <path d="M114 292 L128 248" fill="none" stroke="#7CD4C4" stroke-width="5" stroke-linecap="round" stroke-dasharray="10 10"/>
+
+  <!-- Colorful wooden climbing frame / ladder -->
+  <g>
+    <!-- Back support wooden struts -->
+    <path d="M336 92 L416 434" fill="none" stroke="#4A3F3A" stroke-width="24" stroke-linecap="round"/>
+    <path d="M336 92 L416 434" fill="none" stroke="#A67445" stroke-width="14" stroke-linecap="round"/>
+    <path d="M262 110 L356 426" fill="none" stroke="#4A3F3A" stroke-width="22" stroke-linecap="round"/>
+    <path d="M262 110 L356 426" fill="none" stroke="#A67445" stroke-width="12" stroke-linecap="round"/>
+
+    <!-- Main angled wooden ladder rails -->
+    <path d="M242 86 L160 434" fill="none" stroke="#4A3F3A" stroke-width="26" stroke-linecap="round"/>
+    <path d="M242 86 L160 434" fill="none" stroke="url(#woodRail)" stroke-width="16" stroke-linecap="round"/>
+
+    <path d="M366 86 L284 434" fill="none" stroke="#4A3F3A" stroke-width="26" stroke-linecap="round"/>
+    <path d="M366 86 L284 434" fill="none" stroke="url(#woodRail)" stroke-width="16" stroke-linecap="round"/>
+
+    <!-- Colorful painted wooden rungs -->
+    <rect x="228" y="138" width="132" height="18" rx="9" fill="#FF7F73" stroke="#4A3F3A" stroke-width="4.5"/>
+    <rect x="214" y="206" width="132" height="18" rx="9" fill="#FFD966" stroke="#4A3F3A" stroke-width="4.5"/>
+    <rect x="198" y="274" width="132" height="18" rx="9" fill="#69D2C4" stroke="#4A3F3A" stroke-width="4.5"/>
+    <rect x="182" y="342" width="132" height="18" rx="9" fill="#77B9F2" stroke="#4A3F3A" stroke-width="4.5"/>
+    <rect x="166" y="404" width="132" height="18" rx="9" fill="#B596E8" stroke="#4A3F3A" stroke-width="4.5"/>
+
+    <!-- Decorative wooden bolts on ladder ends -->
+    <circle cx="242" cy="88" r="5" fill="#FFFDF7"/>
+    <circle cx="366" cy="88" r="5" fill="#FFFDF7"/>
+  </g>
+
+  <!-- Adventurous climbing child (left-center, climbing happily upward) -->
+  <!-- Far/upper arm reaching up to grab red top rung -->
+  <path d="M236 232 C258 198, 286 168, 304 148" fill="none" stroke="#4A3F3A" stroke-width="24" stroke-linecap="round"/>
+  <path d="M236 232 C258 198, 286 168, 304 148" fill="none" stroke="url(#skin)" stroke-width="15" stroke-linecap="round"/>
+  <circle cx="306" cy="146" r="13" fill="url(#skin)" stroke="#4A3F3A" stroke-width="4.5"/>
+
+  <!-- Far/lower leg standing firmly on blue rung -->
+  <path d="M214 316 L204 366 L220 398" fill="none" stroke="#4A3F3A" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M214 316 L204 366 L220 398" fill="none" stroke="url(#skin)" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M206 392 C202 404, 214 412, 234 408 C246 404, 246 392, 230 388 Z" fill="#FFD966" stroke="#4A3F3A" stroke-width="4.5" stroke-linejoin="round"/>
+
+  <!-- Front/bent leg climbing up onto teal rung -->
+  <path d="M236 312 L272 308 L266 346" fill="none" stroke="#4A3F3A" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M236 312 L272 308 L266 346" fill="none" stroke="url(#skin)" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M250 338 C246 350, 260 356, 280 352 C292 348, 290 336, 274 332 Z" fill="#FFD966" stroke="#4A3F3A" stroke-width="4.5" stroke-linejoin="round"/>
+
+  <!-- Blue denim shorts -->
+  <path d="M198 286 L252 286 L258 328 L194 328 Z" fill="url(#shorts)" stroke="#4A3F3A" stroke-width="4.5" stroke-linejoin="round"/>
+
+  <!-- Bright orange sporty shirt leaning forward slightly -->
+  <path d="M192 222 C208 214, 246 214, 256 226 L254 294 L192 294 Z" fill="url(#shirt)" stroke="#4A3F3A" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M194 256 L254 256" fill="none" stroke="#FFFDF7" stroke-width="7"/>
+
+  <!-- Front arm gripping yellow rung -->
+  <path d="M204 238 C222 250, 254 238, 272 216" fill="none" stroke="#4A3F3A" stroke-width="24" stroke-linecap="round"/>
+  <path d="M204 238 C222 250, 254 238, 272 216" fill="none" stroke="url(#skin)" stroke-width="15" stroke-linecap="round"/>
+  <circle cx="274" cy="214" r="13" fill="url(#skin)" stroke="#4A3F3A" stroke-width="4.5"/>
+
+  <!-- Head (proud happy 3/4 view looking up!) -->
+  <g transform="translate(216 168) rotate(-8)">
+    <rect x="-14" y="42" width="28" height="22" rx="9" fill="url(#skin)" stroke="#4A3F3A" stroke-width="4.5"/>
+    <circle cx="-46" cy="4" r="13" fill="url(#skin)" stroke="#4A3F3A" stroke-width="4.5"/>
+    <circle cx="0" cy="0" r="56" fill="url(#skin)" stroke="#4A3F3A" stroke-width="5"/>
+    <!-- Sporty tousled brown hair -->
+    <path d="M-56 2 C-58 -48, -22 -64, 14 -60 C40 -58, 56 -38, 54 -14 C38 -32, 16 -36, -6 -28 C-26 -24, -44 -14, -56 2 Z" fill="url(#hair)" stroke="#4A3F3A" stroke-width="4.5" stroke-linejoin="round"/>
+    <path d="M-12 -58 C-4 -72, 12 -70, 14 -56" fill="url(#hair)" stroke="#4A3F3A" stroke-width="4" stroke-linecap="round"/>
+    <!-- Rosy cheek -->
+    <ellipse cx="12" cy="18" rx="13" ry="8" fill="url(#cheek)"/>
+    <!-- Proud sparkling eye looking upward -->
+    <ellipse cx="26" cy="-4" rx="7" ry="8.5" fill="#4A3F3A"/>
+    <circle cx="28" cy="-8" r="2.8" fill="#FFFFFF"/>
+    <path d="M16 -20 Q26 -26 36 -18" fill="none" stroke="#4A3F3A" stroke-width="3.5" stroke-linecap="round"/>
+    <!-- Cute nose & wide proud grin -->
+    <path d="M42 6 Q48 10 42 15" fill="none" stroke="#CC8866" stroke-width="3.2" stroke-linecap="round"/>
+    <path d="M16 20 C26 38, 42 36, 46 18 Z" fill="#EC6E75" stroke="#4A3F3A" stroke-width="3.8" stroke-linejoin="round"/>
+  </g>
+</svg>

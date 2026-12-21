@@ -1,0 +1,184 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="bg-glow" cx="50%" cy="48%" r="52%">
+      <stop offset="0%" stop-color="#FFECE8"/>
+      <stop offset="68%" stop-color="#FCF8EE"/>
+      <stop offset="100%" stop-color="#FFFDF7"/>
+    </radialGradient>
+    <linearGradient id="truck-red" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FF8280"/>
+      <stop offset="50%" stop-color="#EF4B52"/>
+      <stop offset="100%" stop-color="#C8343B"/>
+    </linearGradient>
+    <linearGradient id="ladder-yellow" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFF08A"/>
+      <stop offset="55%" stop-color="#FFD048"/>
+      <stop offset="100%" stop-color="#E8A925"/>
+    </linearGradient>
+    <linearGradient id="window-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E6F8FF"/>
+      <stop offset="100%" stop-color="#8FD4F7"/>
+    </linearGradient>
+    <radialGradient id="siren-glow" cx="50%" cy="50%" r="55%">
+      <stop offset="0%" stop-color="#9BE8FF" stop-opacity="0.9"/>
+      <stop offset="50%" stop-color="#4FB6FF" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#4FB6FF" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="siren-blue" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#B0EDFF"/>
+      <stop offset="50%" stop-color="#42A5F5"/>
+      <stop offset="100%" stop-color="#2072C4"/>
+    </linearGradient>
+    <radialGradient id="headlight-glow" cx="50%" cy="50%" r="55%">
+      <stop offset="0%" stop-color="#FFFBA8"/>
+      <stop offset="60%" stop-color="#FFE055" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#FFE055" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Cream-white storybook background -->
+  <rect width="512" height="512" fill="#FFFDF7"/>
+  <circle cx="256" cy="256" r="224" fill="url(#bg-glow)"/>
+
+  <!-- Ground shadow -->
+  <ellipse cx="256" cy="404" rx="206" ry="20" fill="#E6DEC8" opacity="0.72"/>
+
+  <!-- Blue flashing siren light glow behind roof light -->
+  <circle cx="348" cy="158" r="56" fill="url(#siren-glow)"/>
+  <g stroke="#55B8FF" stroke-width="6" stroke-linecap="round">
+    <line x1="348" y1="92" x2="348" y2="108"/>
+    <line x1="306" y1="108" x2="318" y2="120"/>
+    <line x1="390" y1="108" x2="378" y2="120"/>
+    <line x1="292" y1="146" x2="308" y2="146"/>
+    <line x1="388" y1="146" x2="404" y2="146"/>
+  </g>
+
+  <!-- Headlight glow cone ahead -->
+  <ellipse cx="458" cy="316" rx="40" ry="26" fill="url(#headlight-glow)"/>
+  <path d="M446 302 L498 286 L498 342 L446 328 Z" fill="#FFF29A" opacity="0.45"/>
+
+  <!-- Speed swooshes behind truck -->
+  <path d="M36 270 L70 270" stroke="#DDD6C7" stroke-width="5" stroke-linecap="round"/>
+  <path d="M24 294 L62 294" stroke="#DDD6C7" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- Friendly bright red toy fire truck -->
+  <g>
+    <!-- Extending yellow ladder mounted on roof (angled up-left) -->
+    <g transform="translate(226, 224) rotate(22)">
+      <!-- Ladder rungs -->
+      <g stroke="#4A3F3A" stroke-width="5" stroke-linecap="round">
+        <line x1="-156" y1="-22" x2="-156" y2="8"/>
+        <line x1="-124" y1="-22" x2="-124" y2="8"/>
+        <line x1="-92" y1="-22" x2="-92" y2="8"/>
+        <line x1="-60" y1="-22" x2="-60" y2="8"/>
+        <line x1="-28" y1="-22" x2="-28" y2="8"/>
+        <line x1="4" y1="-22" x2="4" y2="8"/>
+        <line x1="36" y1="-22" x2="36" y2="8"/>
+      </g>
+      <!-- Ladder rungs yellow inner -->
+      <g stroke="#FFE066" stroke-width="3" stroke-linecap="round">
+        <line x1="-156" y1="-19" x2="-156" y2="5"/>
+        <line x1="-124" y1="-19" x2="-124" y2="5"/>
+        <line x1="-92" y1="-19" x2="-92" y2="5"/>
+        <line x1="-60" y1="-19" x2="-60" y2="5"/>
+        <line x1="-28" y1="-19" x2="-28" y2="5"/>
+        <line x1="4" y1="-19" x2="4" y2="5"/>
+        <line x1="36" y1="-19" x2="36" y2="5"/>
+      </g>
+      <!-- Back/top rail -->
+      <rect x="-182" y="-32" width="246" height="15" rx="7.5" fill="url(#ladder-yellow)" stroke="#4A3F3A" stroke-width="5.5"/>
+      <!-- Front/bottom rail -->
+      <rect x="-182" y="2" width="246" height="15" rx="7.5" fill="url(#ladder-yellow)" stroke="#4A3F3A" stroke-width="5.5"/>
+      <!-- White sheen on top rail -->
+      <line x1="-166" y1="-27" x2="48" y2="-27" stroke="#FFF9CC" stroke-width="3.5" stroke-linecap="round" opacity="0.8"/>
+    </g>
+
+    <!-- Ladder pivot turntable base on truck roof -->
+    <rect x="206" y="218" width="52" height="28" rx="10" fill="#8C9CAD" stroke="#4A3F3A" stroke-width="6"/>
+    <circle cx="232" cy="232" r="9" fill="#FFD048" stroke="#4A3F3A" stroke-width="4.5"/>
+
+    <!-- Blue flashing siren light dome on cab roof -->
+    <rect x="326" y="168" width="44" height="14" rx="5" fill="#9AAAB8" stroke="#4A3F3A" stroke-width="5"/>
+    <path d="M330 168 C330 140 366 140 366 168 Z" fill="url(#siren-blue)" stroke="#4A3F3A" stroke-width="5.5" stroke-linejoin="round"/>
+    <ellipse cx="341" cy="154" rx="4.5" ry="7" fill="#FFFFFF" opacity="0.85" transform="rotate(-18 341 154)"/>
+
+    <!-- Rear red equipment box body -->
+    <rect x="68" y="242" width="224" height="118" rx="22" fill="url(#truck-red)" stroke="#4A3F3A" stroke-width="7.5"/>
+
+    <!-- Front plump cab body -->
+    <path d="M276 360 L276 202 C276 184 290 176 308 176 L376 176 C400 176 418 192 426 226 L432 258 L442 268 C452 278 456 296 456 328 C456 348 446 360 426 360 Z"
+          fill="url(#truck-red)" stroke="#4A3F3A" stroke-width="7.5" stroke-linejoin="round"/>
+
+    <!-- Glossy roof highlight -->
+    <path d="M304 190 L376 190" stroke="#FFB8B6" stroke-width="7" stroke-linecap="round" opacity="0.72"/>
+    <path d="M96 258 L266 258" stroke="#FFB8B6" stroke-width="7" stroke-linecap="round" opacity="0.62"/>
+
+    <!-- Crisp white stripe across truck body & cab -->
+    <rect x="72" y="294" width="380" height="22" rx="4" fill="#FFFDF7" stroke="#4A3F3A" stroke-width="5"/>
+
+    <!-- Equipment roller shutter panel on rear box -->
+    <rect x="96" y="266" width="88" height="68" rx="10" fill="#DDE5EC" stroke="#4A3F3A" stroke-width="5"/>
+    <g stroke="#92A1B0" stroke-width="3.5" stroke-linecap="round">
+      <line x1="106" y1="280" x2="174" y2="280"/>
+      <line x1="106" y1="292" x2="174" y2="292"/>
+      <line x1="106" y1="304" x2="174" y2="304"/>
+      <line x1="106" y1="316" x2="174" y2="316"/>
+    </g>
+    <!-- Cute round yellow hose reel knob -->
+    <circle cx="228" cy="304" r="24" fill="#FFD048" stroke="#4A3F3A" stroke-width="5"/>
+    <circle cx="228" cy="304" r="10" fill="#EF4B52" stroke="#4A3F3A" stroke-width="4"/>
+
+    <!-- Sky-blue rounded cab side window & windshield -->
+    <path d="M308 200 L374 200 C390 200 404 212 410 236 L414 262 L308 262 Z"
+          fill="url(#window-grad)" stroke="#4A3F3A" stroke-width="6" stroke-linejoin="round"/>
+    <!-- Window diagonal shine lines -->
+    <path d="M332 252 L362 210" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" opacity="0.78"/>
+    <path d="M356 252 L380 218" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" opacity="0.65"/>
+
+    <!-- Door seam & cheerful yellow handle -->
+    <line x1="302" y1="266" x2="302" y2="356" stroke="#4A3F3A" stroke-width="4" opacity="0.45"/>
+    <rect x="316" y="276" width="22" height="9" rx="4.5" fill="#FFD048" stroke="#4A3F3A" stroke-width="3.5"/>
+
+    <!-- Side mirror -->
+    <rect x="412" y="246" width="14" height="22" rx="6" fill="#E8E2D5" stroke="#4A3F3A" stroke-width="4.5"/>
+
+    <!-- Tail light (left) -->
+    <rect x="62" y="288" width="16" height="28" rx="6" fill="#FFB25E" stroke="#4A3F3A" stroke-width="4.5"/>
+
+    <!-- Big cheerful headlight (right) -->
+    <ellipse cx="446" cy="314" rx="12" ry="18" fill="#FFF280" stroke="#4A3F3A" stroke-width="5"/>
+    <ellipse cx="443" cy="309" rx="4" ry="7" fill="#FFFFFF" opacity="0.9"/>
+
+    <!-- Sturdy cream-chrome bumpers -->
+    <rect x="58" y="340" width="42" height="22" rx="10" fill="#EAE4D3" stroke="#4A3F3A" stroke-width="5.5"/>
+    <rect x="416" y="340" width="46" height="22" rx="10" fill="#EAE4D3" stroke="#4A3F3A" stroke-width="5.5"/>
+
+    <!-- Dark wheel arches -->
+    <path d="M108 362 A54 54 0 0 1 216 362 Z" fill="#4A3F3A"/>
+    <path d="M312 362 A54 54 0 0 1 420 362 Z" fill="#4A3F3A"/>
+
+    <!-- Rear wheel -->
+    <g transform="translate(162, 360)">
+      <circle cx="0" cy="0" r="46" fill="#4F5864" stroke="#4A3F3A" stroke-width="7"/>
+      <circle cx="0" cy="0" r="25" fill="#F6F1E4" stroke="#4A3F3A" stroke-width="5.5"/>
+      <circle cx="0" cy="0" r="10" fill="#FFD048" stroke="#4A3F3A" stroke-width="4"/>
+      <path d="M-32 -14 A34 34 0 0 1 -10 -32" fill="none" stroke="#8592A3" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="0" cy="-17" r="2.8" fill="#4A3F3A"/>
+      <circle cx="17" cy="0" r="2.8" fill="#4A3F3A"/>
+      <circle cx="0" cy="17" r="2.8" fill="#4A3F3A"/>
+      <circle cx="-17" cy="0" r="2.8" fill="#4A3F3A"/>
+    </g>
+
+    <!-- Front wheel -->
+    <g transform="translate(366, 360)">
+      <circle cx="0" cy="0" r="46" fill="#4F5864" stroke="#4A3F3A" stroke-width="7"/>
+      <circle cx="0" cy="0" r="25" fill="#F6F1E4" stroke="#4A3F3A" stroke-width="5.5"/>
+      <circle cx="0" cy="0" r="10" fill="#FFD048" stroke="#4A3F3A" stroke-width="4"/>
+      <path d="M-32 -14 A34 34 0 0 1 -10 -32" fill="none" stroke="#8592A3" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="0" cy="-17" r="2.8" fill="#4A3F3A"/>
+      <circle cx="17" cy="0" r="2.8" fill="#4A3F3A"/>
+      <circle cx="0" cy="17" r="2.8" fill="#4A3F3A"/>
+      <circle cx="-17" cy="0" r="2.8" fill="#4A3F3A"/>
+    </g>
+  </g>
+</svg>

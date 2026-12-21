@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="bgGlow" cx="50%" cy="46%" r="54%">
+      <stop offset="0%" stop-color="#E4F8FF"/>
+      <stop offset="68%" stop-color="#FFF8EB"/>
+      <stop offset="100%" stop-color="#FFFDF7"/>
+    </radialGradient>
+    <radialGradient id="skin" cx="42%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#FFE6CE"/>
+      <stop offset="70%" stop-color="#F8C8A2"/>
+      <stop offset="100%" stop-color="#EBA87F"/>
+    </radialGradient>
+    <radialGradient id="hair" cx="40%" cy="28%" r="70%">
+      <stop offset="0%" stop-color="#F0C063"/>
+      <stop offset="65%" stop-color="#D79E3F"/>
+      <stop offset="100%" stop-color="#AD7827"/>
+    </radialGradient>
+    <linearGradient id="shirt" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FF8E82"/>
+      <stop offset="100%" stop-color="#E35D5B"/>
+    </linearGradient>
+    <linearGradient id="cup" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#7CDED4"/>
+      <stop offset="100%" stop-color="#4EB9B0"/>
+    </linearGradient>
+    <radialGradient id="cheek" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FF8388" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#FF8388" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="512" height="512" fill="#FFFDF7"/>
+  <circle cx="256" cy="256" r="218" fill="url(#bgGlow)"/>
+
+  <!-- Ground shadow -->
+  <ellipse cx="256" cy="442" rx="122" ry="16" fill="#DCE9EE" opacity="0.8"/>
+
+  <!-- Refreshing sparkling blue water droplets & bubbles -->
+  <path d="M124 218 C116 232, 112 242, 124 246 C136 242, 132 232, 124 218 Z" fill="#6EC6F0" stroke="#4A3F3A" stroke-width="3.2" stroke-linejoin="round"/>
+  <path d="M388 188 C380 202, 376 212, 388 216 C400 212, 396 202, 388 188 Z" fill="#6EC6F0" stroke="#4A3F3A" stroke-width="3.2" stroke-linejoin="round"/>
+  <path d="M406 276 C399 288, 396 296, 406 300 C416 296, 413 288, 406 276 Z" fill="#8CD8FF" stroke="#4A3F3A" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M108 308 C101 320, 98 328, 108 332 C118 328, 115 320, 108 308 Z" fill="#8CD8FF" stroke="#4A3F3A" stroke-width="3" stroke-linejoin="round"/>
+  <circle cx="152" cy="128" r="7" fill="#6EC6F0" opacity="0.8"/>
+  <circle cx="368" cy="122" r="8" fill="#8CD8FF" opacity="0.85"/>
+  <circle cx="144" cy="284" r="6" fill="#FFFFFF" stroke="#6EC6F0" stroke-width="2.5"/>
+  <circle cx="368" cy="252" r="7" fill="#FFFFFF" stroke="#6EC6F0" stroke-width="2.5"/>
+  <circle cx="394" cy="336" r="5" fill="#FFD966"/>
+
+  <!-- Torso & cheerful coral shirt -->
+  <path d="M168 430 L176 308 C178 268, 210 256, 256 256 C302 256, 334 268, 336 308 L344 430 Z" fill="url(#shirt)" stroke="#4A3F3A" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M174 374 Q216 364 256 376 Q296 388 338 374" fill="none" stroke="#FFFDF7" stroke-width="9" stroke-linecap="round" opacity="0.8"/>
+
+  <!-- Side hair tufts -->
+  <circle cx="182" cy="196" r="24" fill="url(#hair)" stroke="#4A3F3A" stroke-width="4.5"/>
+  <circle cx="330" cy="196" r="24" fill="url(#hair)" stroke="#4A3F3A" stroke-width="4.5"/>
+
+  <!-- Neck & Ears -->
+  <rect x="238" y="236" width="36" height="28" rx="11" fill="url(#skin)" stroke="#4A3F3A" stroke-width="4.5"/>
+  <circle cx="180" cy="176" r="15" fill="url(#skin)" stroke="#4A3F3A" stroke-width="4.5"/>
+  <circle cx="332" cy="176" r="15" fill="url(#skin)" stroke="#4A3F3A" stroke-width="4.5"/>
+
+  <!-- Head -->
+  <circle cx="256" cy="170" r="74" fill="url(#skin)" stroke="#4A3F3A" stroke-width="5"/>
+
+  <!-- Sunny golden bangs -->
+  <path d="M180 166 C178 106, 212 80, 256 80 C300 80, 334 106, 332 166 C318 140, 298 124, 272 128 C254 132, 238 120, 222 134 C204 138, 190 150, 180 166 Z" fill="url(#hair)" stroke="#4A3F3A" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M214 104 Q256 90 296 104" fill="none" stroke="#FFE094" stroke-width="4.5" stroke-linecap="round" opacity="0.75"/>
+
+  <!-- Rosy cheeks -->
+  <ellipse cx="210" cy="190" rx="17" ry="10" fill="url(#cheek)"/>
+  <ellipse cx="302" cy="190" rx="17" ry="10" fill="url(#cheek)"/>
+
+  <!-- Happy smiling eyes looking joyfully at the drink -->
+  <path d="M216 172 Q228 158 240 172" fill="none" stroke="#4A3F3A" stroke-width="5" stroke-linecap="round"/>
+  <path d="M272 172 Q284 158 296 172" fill="none" stroke="#4A3F3A" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- Cute nose -->
+  <path d="M250 184 Q256 189 262 184" fill="none" stroke="#CC8866" stroke-width="3.4" stroke-linecap="round"/>
+
+  <!-- Cute happy sipping mouth -->
+  <path d="M242 204 Q256 218 270 204" fill="#F08286" stroke="#4A3F3A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Cute pink-and-white bendy straw curving cleanly to mouth -->
+  <path d="M256 208 L256 248 C256 260, 266 268, 274 278 L280 302" fill="none" stroke="#4A3F3A" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M256 208 L256 248 C256 260, 266 268, 274 278 L280 302" fill="none" stroke="#FF8CB4" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M256 226 L256 238" fill="none" stroke="#FFFDF7" stroke-width="9" stroke-linecap="round"/>
+  <path d="M262 262 L270 272" fill="none" stroke="#FFFDF7" stroke-width="9" stroke-linecap="round"/>
+
+  <!-- Both arms curving in to hold the cute striped cup -->
+  <path d="M182 300 C150 326, 158 366, 206 364" fill="none" stroke="#4A3F3A" stroke-width="26" stroke-linecap="round"/>
+  <path d="M182 300 C150 326, 158 366, 206 364" fill="none" stroke="url(#skin)" stroke-width="17" stroke-linecap="round"/>
+  <path d="M330 300 C362 326, 354 366, 306 364" fill="none" stroke="#4A3F3A" stroke-width="26" stroke-linecap="round"/>
+  <path d="M330 300 C362 326, 354 366, 306 364" fill="none" stroke="url(#skin)" stroke-width="17" stroke-linecap="round"/>
+
+  <!-- Cute striped cup with lid -->
+  <g transform="translate(256 352)">
+    <path d="M-46 -44 L46 -44 L36 62 C35 72, -35 72, -36 62 Z" fill="url(#cup)" stroke="#4A3F3A" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Cheerful diagonal white stripes -->
+    <path d="M-41 -14 L41 -30 L39 -10 L-39 6 Z" fill="#FFFDF7" opacity="0.9"/>
+    <path d="M-38 22 L38 6 L36 26 L-36 42 Z" fill="#FFFDF7" opacity="0.9"/>
+    <!-- Glossy vertical highlight -->
+    <path d="M-28 -28 L-22 50" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" opacity="0.45"/>
+    <!-- Rounded yellow rim lid -->
+    <rect x="-52" y="-56" width="104" height="18" rx="9" fill="#FFD966" stroke="#4A3F3A" stroke-width="4.5"/>
+  </g>
+
+  <!-- Hands hugging the sides of the cup -->
+  <circle cx="212" cy="364" r="15" fill="url(#skin)" stroke="#4A3F3A" stroke-width="4.5"/>
+  <circle cx="300" cy="364" r="15" fill="url(#skin)" stroke="#4A3F3A" stroke-width="4.5"/>
+</svg>

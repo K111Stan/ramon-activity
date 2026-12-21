@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="bg-glow" cx="50%" cy="48%" r="52%">
+      <stop offset="0%" stop-color="#FFF2DC"/>
+      <stop offset="68%" stop-color="#FCF8EC"/>
+      <stop offset="100%" stop-color="#FFFDF7"/>
+    </radialGradient>
+    <linearGradient id="drum-red" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#D9424B"/>
+      <stop offset="32%" stop-color="#FF787A"/>
+      <stop offset="72%" stop-color="#EE545C"/>
+      <stop offset="100%" stop-color="#BF323A"/>
+    </linearGradient>
+    <linearGradient id="drum-yellow" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#E5A924"/>
+      <stop offset="32%" stop-color="#FFF085"/>
+      <stop offset="72%" stop-color="#FFD044"/>
+      <stop offset="100%" stop-color="#CF9219"/>
+    </linearGradient>
+    <linearGradient id="rim-blue" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#357AB8"/>
+      <stop offset="35%" stop-color="#76C6F7"/>
+      <stop offset="75%" stop-color="#459EE0"/>
+      <stop offset="100%" stop-color="#2D6A9E"/>
+    </linearGradient>
+    <radialGradient id="drum-head" cx="44%" cy="38%" r="65%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="75%" stop-color="#FFF5E0"/>
+      <stop offset="100%" stop-color="#EDE0C4"/>
+    </radialGradient>
+    <linearGradient id="stick-wood" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F2C68D"/>
+      <stop offset="55%" stop-color="#D89E5F"/>
+      <stop offset="100%" stop-color="#B87E40"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Cream-white storybook background -->
+  <rect width="512" height="512" fill="#FFFDF7"/>
+  <circle cx="256" cy="256" r="224" fill="url(#bg-glow)"/>
+
+  <!-- Ground shadow -->
+  <ellipse cx="256" cy="414" rx="164" ry="20" fill="#E8DFCE" opacity="0.72"/>
+
+  <!-- Playful sparkle dots & tiny sound wave arcs -->
+  <g fill="#FFD166">
+    <circle cx="96" cy="144" r="6.5"/>
+    <circle cx="424" cy="158" r="6"/>
+    <circle cx="436" cy="264" r="5"/>
+    <circle cx="80" cy="254" r="5.5"/>
+  </g>
+  <g fill="#FF8484">
+    <circle cx="132" cy="96" r="5"/>
+    <circle cx="386" cy="108" r="5"/>
+  </g>
+  <!-- Cute musical rhythm arcs above drumsticks -->
+  <path d="M196 108 Q256 76 316 108" fill="none" stroke="#F4BD41" stroke-width="5" stroke-linecap="round" opacity="0.7"/>
+  <path d="M218 86 Q256 66 294 86" fill="none" stroke="#76C6F7" stroke-width="4.5" stroke-linecap="round" opacity="0.7"/>
+
+  <!-- Festive colorful toy drum -->
+  <g transform="rotate(-4 256 286)">
+    <!-- Lower rim shadow/base -->
+    <path d="M106 346 C106 394 174 422 256 422 C338 422 406 394 406 346 L406 368 C406 414 338 442 256 442 C174 442 106 414 106 368 Z"
+          fill="url(#rim-blue)" stroke="#4A3F3A" stroke-width="7.5" stroke-linejoin="round"/>
+
+    <!-- Drum main cylinder body (bright yellow base) -->
+    <path d="M110 212 L402 212 L402 356 C402 400 338 426 256 426 C174 426 110 400 110 356 Z"
+          fill="url(#drum-yellow)" stroke="#4A3F3A" stroke-width="7.5" stroke-linejoin="round"/>
+
+    <!-- Festive coral-red zigzag upper half across cylinder -->
+    <path d="M110 212 L402 212 L402 316 L366 348 L328 292 L292 358 L256 296 L220 358 L184 292 L146 348 L110 316 Z"
+          fill="url(#drum-red)" stroke="#4A3F3A" stroke-width="6.5" stroke-linejoin="round"/>
+
+    <!-- Crisp white decorative zigzag highlight dots at peaks -->
+    <g fill="#FFFDF7" stroke="#4A3F3A" stroke-width="3.5">
+      <circle cx="146" cy="348" r="7"/>
+      <circle cx="220" cy="358" r="7"/>
+      <circle cx="292" cy="358" r="7"/>
+      <circle cx="366" cy="348" r="7"/>
+    </g>
+
+    <!-- Diagonal glossy sheen on drum side -->
+    <path d="M150 248 L150 312" stroke="#FFC4C2" stroke-width="10" stroke-linecap="round" opacity="0.5"/>
+    <path d="M150 364 L150 392" stroke="#FFF9B8" stroke-width="9" stroke-linecap="round" opacity="0.5"/>
+
+    <!-- Top blue metal rim band -->
+    <path d="M104 206 L104 232 C104 274 172 300 256 300 C340 300 408 274 408 232 L408 206 Z"
+          fill="url(#rim-blue)" stroke="#4A3F3A" stroke-width="7.5" stroke-linejoin="round"/>
+
+    <!-- Cream-white drumhead top oval -->
+    <ellipse cx="256" cy="206" rx="152" ry="60" fill="url(#drum-head)" stroke="#4A3F3A" stroke-width="7.5"/>
+    <!-- Decorative pastel inner ring on drumhead -->
+    <ellipse cx="256" cy="206" rx="126" ry="46" fill="none" stroke="#FFD452" stroke-width="5" opacity="0.75"/>
+    <!-- Subtle inner sheen curve -->
+    <path d="M154 192 Q210 162 290 168" fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" opacity="0.8"/>
+
+    <!-- Decorative golden brass tension studs along blue rim -->
+    <g fill="#FFD452" stroke="#4A3F3A" stroke-width="4">
+      <circle cx="122" cy="242" r="8"/>
+      <circle cx="176" cy="268" r="8"/>
+      <circle cx="256" cy="280" r="8"/>
+      <circle cx="336" cy="268" r="8"/>
+      <circle cx="390" cy="242" r="8"/>
+    </g>
+    <!-- Bottom rim studs -->
+    <g fill="#FFD452" stroke="#4A3F3A" stroke-width="3.5">
+      <circle cx="176" cy="408" r="7"/>
+      <circle cx="256" cy="422" r="7"/>
+      <circle cx="336" cy="408" r="7"/>
+    </g>
+
+    <!-- Two crossed wooden drumsticks resting playfully above/on the drumhead -->
+    <!-- Left-to-right stick -->
+    <g transform="translate(248, 174) rotate(-26)">
+      <rect x="-152" y="-9" width="234" height="18" rx="9" fill="url(#stick-wood)" stroke="#4A3F3A" stroke-width="6"/>
+      <path d="M-136 -3 L66 -3" stroke="#FFE5BF" stroke-width="4" stroke-linecap="round" opacity="0.65"/>
+      <!-- Plump cream rounded tip -->
+      <ellipse cx="86" cy="0" rx="19" ry="15" fill="#FFF2D6" stroke="#4A3F3A" stroke-width="6"/>
+      <ellipse cx="82" cy="-5" rx="6" ry="3.5" fill="#FFFFFF" opacity="0.9"/>
+    </g>
+
+    <!-- Right-to-left stick -->
+    <g transform="translate(264, 174) rotate(26)">
+      <rect x="-82" y="-9" width="234" height="18" rx="9" fill="url(#stick-wood)" stroke="#4A3F3A" stroke-width="6"/>
+      <path d="M-66 -3 L136 -3" stroke="#FFE5BF" stroke-width="4" stroke-linecap="round" opacity="0.65"/>
+      <!-- Plump cream rounded tip -->
+      <ellipse cx="-86" cy="0" rx="19" ry="15" fill="#FFF2D6" stroke="#4A3F3A" stroke-width="6"/>
+      <ellipse cx="-90" cy="-5" rx="6" ry="3.5" fill="#FFFFFF" opacity="0.9"/>
+    </g>
+  </g>
+</svg>

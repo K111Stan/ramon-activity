@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="bg-glow" cx="50%" cy="48%" r="52%">
+      <stop offset="0%" stop-color="#FFECE6"/>
+      <stop offset="68%" stop-color="#FCF8EE"/>
+      <stop offset="100%" stop-color="#FFFDF7"/>
+    </radialGradient>
+    <linearGradient id="clock-red" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FF8987"/>
+      <stop offset="50%" stop-color="#F05258"/>
+      <stop offset="100%" stop-color="#C8353D"/>
+    </linearGradient>
+    <linearGradient id="bell-gold" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFF291"/>
+      <stop offset="52%" stop-color="#FFD048"/>
+      <stop offset="100%" stop-color="#E29E1C"/>
+    </linearGradient>
+    <radialGradient id="dial-grad" cx="45%" cy="38%" r="65%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="78%" stop-color="#FFF7E6"/>
+      <stop offset="100%" stop-color="#EFE4CD"/>
+    </radialGradient>
+    <radialGradient id="cheek" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FF9EA3" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#FF9EA3" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Cream-white storybook background -->
+  <rect width="512" height="512" fill="#FFFDF7"/>
+  <circle cx="256" cy="256" r="224" fill="url(#bg-glow)"/>
+
+  <!-- Ground shadow -->
+  <ellipse cx="256" cy="428" rx="146" ry="18" fill="#E6DEC8" opacity="0.72"/>
+
+  <!-- Playful golden ringing sound wave arcs around twin bells -->
+  <g fill="none" stroke="#F4BD41" stroke-width="6.5" stroke-linecap="round">
+    <path d="M90 120 Q80 86 112 68"/>
+    <path d="M68 134 Q54 88 98 52"/>
+    <path d="M422 120 Q432 86 400 68"/>
+    <path d="M444 134 Q458 88 414 52"/>
+  </g>
+
+  <!-- Cheerful round red alarm clock -->
+  <g>
+    <!-- Curved silver top carry handle linking twin bells -->
+    <path d="M174 128 C194 74 318 74 338 128" fill="none" stroke="#4A3F3A" stroke-width="18" stroke-linecap="round"/>
+    <path d="M174 128 C194 74 318 74 338 128" fill="none" stroke="#DCE5ED" stroke-width="7" stroke-linecap="round"/>
+
+    <!-- Center golden hammer striker stem & round bobble -->
+    <rect x="247" y="102" width="18" height="46" rx="6" fill="#DCE5ED" stroke="#4A3F3A" stroke-width="5.5"/>
+    <circle cx="256" cy="96" r="14" fill="url(#bell-gold)" stroke="#4A3F3A" stroke-width="5.5"/>
+    <circle cx="251" cy="91" r="4" fill="#FFFFFF" opacity="0.88"/>
+
+    <!-- Stubby little round feet at bottom -->
+    <g transform="rotate(28 168 394)">
+      <rect x="150" y="378" width="36" height="50" rx="18" fill="url(#bell-gold)" stroke="#4A3F3A" stroke-width="7"/>
+    </g>
+    <g transform="rotate(-28 344 394)">
+      <rect x="326" y="378" width="36" height="50" rx="18" fill="url(#bell-gold)" stroke="#4A3F3A" stroke-width="7"/>
+    </g>
+
+    <!-- Twin golden bells (tilted symmetrically) -->
+    <!-- Left bell -->
+    <g transform="translate(152, 132) rotate(-32)">
+      <rect x="-10" y="2" width="20" height="32" rx="6" fill="#DCE5ED" stroke="#4A3F3A" stroke-width="5.5"/>
+      <path d="M-56 4 C-56 -56 56 -56 56 4 Z" fill="url(#bell-gold)" stroke="#4A3F3A" stroke-width="7.5" stroke-linejoin="round"/>
+      <path d="M-34 -16 A32 32 0 0 1 -6 -38" fill="none" stroke="#FFFAC4" stroke-width="8" stroke-linecap="round" opacity="0.82"/>
+    </g>
+    <!-- Right bell -->
+    <g transform="translate(360, 132) rotate(32)">
+      <rect x="-10" y="2" width="20" height="32" rx="6" fill="#DCE5ED" stroke="#4A3F3A" stroke-width="5.5"/>
+      <path d="M-56 4 C-56 -56 56 -56 56 4 Z" fill="url(#bell-gold)" stroke="#4A3F3A" stroke-width="7.5" stroke-linejoin="round"/>
+      <path d="M-34 -16 A32 32 0 0 1 -6 -38" fill="none" stroke="#FFFAC4" stroke-width="8" stroke-linecap="round" opacity="0.82"/>
+    </g>
+
+    <!-- Main plump round red clock casing -->
+    <circle cx="256" cy="272" r="144" fill="url(#clock-red)" stroke="#4A3F3A" stroke-width="8"/>
+    <!-- Outer glossy top curve on red ring -->
+    <path d="M168 176 A130 130 0 0 1 324 162" fill="none" stroke="#FFC2C0" stroke-width="10" stroke-linecap="round" opacity="0.65"/>
+
+    <!-- Inner decorative golden bezel ring -->
+    <circle cx="256" cy="272" r="118" fill="url(#bell-gold)" stroke="#4A3F3A" stroke-width="5.5"/>
+
+    <!-- Clean creamy-white round dial face (NO numbers!) -->
+    <circle cx="256" cy="272" r="106" fill="url(#dial-grad)" stroke="#4A3F3A" stroke-width="6"/>
+
+    <!-- Soft rosy cheek dots for cheerful storybook face -->
+    <ellipse cx="198" cy="300" rx="18" ry="11" fill="url(#cheek)"/>
+    <ellipse cx="314" cy="300" rx="18" ry="11" fill="url(#cheek)"/>
+
+    <!-- 12 clean tick marks (cardinal longer rounded ticks + 8 round dots, NO numbers!) -->
+    <g stroke="#4A3F3A" stroke-width="7" stroke-linecap="round">
+      <line x1="256" y1="180" x2="256" y2="196"/>
+      <line x1="256" y1="348" x2="256" y2="364"/>
+      <line x1="164" y1="272" x2="180" y2="272"/>
+      <line x1="332" y1="272" x2="348" y2="272"/>
+    </g>
+    <g fill="#B3A394">
+      <circle cx="300" cy="196" r="5.5"/>
+      <circle cx="332" cy="228" r="5.5"/>
+      <circle cx="332" cy="316" r="5.5"/>
+      <circle cx="300" cy="348" r="5.5"/>
+      <circle cx="212" cy="348" r="5.5"/>
+      <circle cx="180" cy="316" r="5.5"/>
+      <circle cx="180" cy="228" r="5.5"/>
+      <circle cx="212" cy="196" r="5.5"/>
+    </g>
+
+    <!-- Gentle cheerful smiling curve inside clean dial -->
+    <path d="M222 308 Q256 336 290 308" fill="none" stroke="#4A3F3A" stroke-width="6" stroke-linecap="round"/>
+
+    <!-- Plump chunky clock hands pointing upward happily -->
+    <!-- Hour hand -->
+    <line x1="256" y1="272" x2="210" y2="236" stroke="#4A3F3A" stroke-width="14" stroke-linecap="round"/>
+    <!-- Minute hand -->
+    <line x1="256" y1="272" x2="306" y2="216" stroke="#4A3F3A" stroke-width="11" stroke-linecap="round"/>
+    <!-- Playful red second hand -->
+    <line x1="256" y1="272" x2="256" y2="206" stroke="#EE545C" stroke-width="5" stroke-linecap="round"/>
+
+    <!-- Golden center pin cap -->
+    <circle cx="256" cy="272" r="13" fill="url(#bell-gold)" stroke="#4A3F3A" stroke-width="5"/>
+    <circle cx="252" cy="268" r="3.5" fill="#FFFFFF" opacity="0.9"/>
+
+    <!-- Subtle glass sheen curve across upper-left of dial -->
+    <path d="M188 224 A82 82 0 0 1 242 192" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" opacity="0.72"/>
+  </g>
+</svg>

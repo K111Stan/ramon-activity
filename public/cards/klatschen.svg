@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="bgGlow" cx="50%" cy="48%" r="54%">
+      <stop offset="0%" stop-color="#FFF5D4"/>
+      <stop offset="68%" stop-color="#FFF0F2"/>
+      <stop offset="100%" stop-color="#FFFDF7"/>
+    </radialGradient>
+    <radialGradient id="skin" cx="42%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#FFE6CE"/>
+      <stop offset="70%" stop-color="#F8C8A2"/>
+      <stop offset="100%" stop-color="#EBA87F"/>
+    </radialGradient>
+    <radialGradient id="hair" cx="40%" cy="28%" r="70%">
+      <stop offset="0%" stop-color="#6B4736"/>
+      <stop offset="65%" stop-color="#4F3427"/>
+      <stop offset="100%" stop-color="#382319"/>
+    </radialGradient>
+    <linearGradient id="overalls" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FF9B85"/>
+      <stop offset="100%" stop-color="#E96D59"/>
+    </linearGradient>
+    <radialGradient id="cheek" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FF8388" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#FF8388" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="512" height="512" fill="#FFFDF7"/>
+  <circle cx="256" cy="256" r="218" fill="url(#bgGlow)"/>
+
+  <!-- Ground shadow -->
+  <ellipse cx="256" cy="442" rx="122" ry="16" fill="#ECDAD2" opacity="0.78"/>
+
+  <!-- Playful golden clap burst lines & sparkles radiating from hands -->
+  <path d="M196 312 L152 288" fill="none" stroke="#FFC94D" stroke-width="6.5" stroke-linecap="round"/>
+  <path d="M188 338 L138 336" fill="none" stroke="#FF929B" stroke-width="6" stroke-linecap="round"/>
+  <path d="M198 366 L154 388" fill="none" stroke="#7AD4C4" stroke-width="6" stroke-linecap="round"/>
+  <path d="M316 312 L360 288" fill="none" stroke="#FFC94D" stroke-width="6.5" stroke-linecap="round"/>
+  <path d="M324 338 L374 336" fill="none" stroke="#FF929B" stroke-width="6" stroke-linecap="round"/>
+  <path d="M314 366 L358 388" fill="none" stroke="#7AD4C4" stroke-width="6" stroke-linecap="round"/>
+  <!-- Motion arcs around hands -->
+  <path d="M148 258 C122 284, 114 322, 126 356" fill="none" stroke="#FFD166" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="10 10"/>
+  <path d="M364 258 C390 284, 398 322, 386 356" fill="none" stroke="#FFD166" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="10 10"/>
+
+  <!-- Sparkle stars -->
+  <polygon points="122,190 128,203 142,206 131,214 134,228 122,220 110,228 113,214 102,206 116,203" fill="#FFD966" stroke="#4A3F3A" stroke-width="2.8" stroke-linejoin="round"/>
+  <polygon points="392,196 398,209 412,212 401,220 404,234 392,226 380,234 383,220 372,212 386,209" fill="#FFD966" stroke="#4A3F3A" stroke-width="2.8" stroke-linejoin="round"/>
+  <circle cx="152" cy="118" r="7" fill="#7AD4C4"/>
+  <circle cx="366" cy="126" r="6" fill="#FF929B"/>
+  <circle cx="256" cy="272" r="5" fill="#FFD966"/>
+
+  <!-- Torso & shirt -->
+  <path d="M168 430 L176 306 C178 266, 210 256, 256 256 C302 256, 334 266, 336 306 L344 430 Z" fill="#FFFDF7" stroke="#4A3F3A" stroke-width="5" stroke-linejoin="round"/>
+  <!-- Cute coral overalls -->
+  <path d="M196 292 L316 292 L334 430 L178 430 Z" fill="url(#overalls)" stroke="#4A3F3A" stroke-width="4.5" stroke-linejoin="round"/>
+  <rect x="206" y="258" width="22" height="44" rx="8" fill="url(#overalls)" stroke="#4A3F3A" stroke-width="4.5"/>
+  <rect x="284" y="258" width="22" height="44" rx="8" fill="url(#overalls)" stroke="#4A3F3A" stroke-width="4.5"/>
+  <circle cx="217" cy="296" r="6" fill="#FFD966" stroke="#4A3F3A" stroke-width="3"/>
+  <circle cx="295" cy="296" r="6" fill="#FFD966" stroke="#4A3F3A" stroke-width="3"/>
+
+  <!-- Puffy hair sides behind head -->
+  <circle cx="176" cy="196" r="32" fill="url(#hair)" stroke="#4A3F3A" stroke-width="4.5"/>
+  <circle cx="336" cy="196" r="32" fill="url(#hair)" stroke="#4A3F3A" stroke-width="4.5"/>
+
+  <!-- Neck & Ears -->
+  <rect x="238" y="238" width="36" height="26" rx="11" fill="url(#skin)" stroke="#4A3F3A" stroke-width="4.5"/>
+  <circle cx="178" cy="182" r="15" fill="url(#skin)" stroke="#4A3F3A" stroke-width="4.5"/>
+  <circle cx="334" cy="182" r="15" fill="url(#skin)" stroke="#4A3F3A" stroke-width="4.5"/>
+
+  <!-- Head -->
+  <circle cx="256" cy="176" r="74" fill="url(#skin)" stroke="#4A3F3A" stroke-width="5"/>
+
+  <!-- Hair bangs + cute yellow bow clip -->
+  <path d="M180 176 C178 118, 212 92, 256 92 C300 92, 334 118, 332 176 C318 150, 298 134, 274 138 C256 142, 238 130, 222 144 C204 148, 190 160, 180 176 Z" fill="url(#hair)" stroke="#4A3F3A" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M214 114 Q256 100 296 114" fill="none" stroke="#8C624C" stroke-width="4" stroke-linecap="round" opacity="0.65"/>
+  <g transform="translate(298 122) rotate(18)">
+    <ellipse cx="-11" cy="0" rx="11" ry="8" fill="#FFD966" stroke="#4A3F3A" stroke-width="3.5"/>
+    <ellipse cx="11" cy="0" rx="11" ry="8" fill="#FFD966" stroke="#4A3F3A" stroke-width="3.5"/>
+    <circle cx="0" cy="0" r="5" fill="#FF9B85" stroke="#4A3F3A" stroke-width="3"/>
+  </g>
+
+  <!-- Rosy cheeks -->
+  <ellipse cx="210" cy="198" rx="17" ry="10" fill="url(#cheek)"/>
+  <ellipse cx="302" cy="198" rx="17" ry="10" fill="url(#cheek)"/>
+
+  <!-- Happy joyful eyes -->
+  <path d="M214 178 Q226 164 238 178" fill="none" stroke="#4A3F3A" stroke-width="5" stroke-linecap="round"/>
+  <path d="M274 178 Q286 164 298 178" fill="none" stroke="#4A3F3A" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- Cute nose -->
+  <path d="M250 190 Q256 196 262 190" fill="none" stroke="#CC8866" stroke-width="3.5" stroke-linecap="round"/>
+
+  <!-- Big happy open grin -->
+  <path d="M232 204 C242 230, 270 230, 280 204 Z" fill="#EC6E75" stroke="#4A3F3A" stroke-width="4.2" stroke-linejoin="round"/>
+  <ellipse cx="256" cy="218" rx="11" ry="6" fill="#FFADB2"/>
+
+  <!-- Arms bending inward to clap in front of chest -->
+  <path d="M180 286 C152 332, 168 370, 234 342" fill="none" stroke="#4A3F3A" stroke-width="28" stroke-linecap="round"/>
+  <path d="M180 286 C152 332, 168 370, 234 342" fill="none" stroke="url(#skin)" stroke-width="19" stroke-linecap="round"/>
+
+  <path d="M332 286 C360 332, 344 370, 278 342" fill="none" stroke="#4A3F3A" stroke-width="28" stroke-linecap="round"/>
+  <path d="M332 286 C360 332, 344 370, 278 342" fill="none" stroke="url(#skin)" stroke-width="19" stroke-linecap="round"/>
+
+  <!-- Two adorable clapping hands pressed together -->
+  <g transform="translate(242 334) rotate(-14)">
+    <path d="M-8 24 C-16 14, -18 -4, -12 -18 C-10 -24, -2 -26, 2 -18 L4 -30 C6 -36, 14 -36, 15 -28 L16 -10 C20 -18, 28 -14, 24 -4 L16 22 Z" fill="url(#skin)" stroke="#4A3F3A" stroke-width="4.5" stroke-linejoin="round"/>
+  </g>
+  <g transform="translate(270 334) rotate(14) scale(-1 1)">
+    <path d="M-8 24 C-16 14, -18 -4, -12 -18 C-10 -24, -2 -26, 2 -18 L4 -30 C6 -36, 14 -36, 15 -28 L16 -10 C20 -18, 28 -14, 24 -4 L16 22 Z" fill="url(#skin)" stroke="#4A3F3A" stroke-width="4.5" stroke-linejoin="round"/>
+  </g>
+  <!-- Crisp golden impact starburst lines right above/below clap -->
+  <path d="M256 286 L256 302" fill="none" stroke="#FFB830" stroke-width="6" stroke-linecap="round"/>
+  <path d="M236 292 L244 306" fill="none" stroke="#FF8585" stroke-width="5" stroke-linecap="round"/>
+  <path d="M276 292 L268 306" fill="none" stroke="#FF8585" stroke-width="5" stroke-linecap="round"/>
+</svg>

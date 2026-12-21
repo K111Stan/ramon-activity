@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="bg-glow" cx="50%" cy="48%" r="52%">
+      <stop offset="0%" stop-color="#ECF7E4"/>
+      <stop offset="68%" stop-color="#F7FAF0"/>
+      <stop offset="100%" stop-color="#FFFDF7"/>
+    </radialGradient>
+    <linearGradient id="tractor-green" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#8FD975"/>
+      <stop offset="52%" stop-color="#58B752"/>
+      <stop offset="100%" stop-color="#3C913A"/>
+    </linearGradient>
+    <linearGradient id="roof-yellow" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFF08A"/>
+      <stop offset="100%" stop-color="#F2BD30"/>
+    </linearGradient>
+    <linearGradient id="window-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E4F8FF"/>
+      <stop offset="100%" stop-color="#8FD2F5"/>
+    </linearGradient>
+    <linearGradient id="rim-yellow" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFE97A"/>
+      <stop offset="100%" stop-color="#F2B82E"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Cream-white storybook background -->
+  <rect width="512" height="512" fill="#FFFDF7"/>
+  <circle cx="256" cy="256" r="224" fill="url(#bg-glow)"/>
+
+  <!-- Ground shadow -->
+  <ellipse cx="258" cy="410" rx="194" ry="18" fill="#DCE2CE" opacity="0.72"/>
+
+  <!-- Cute fluffy white puffs floating from exhaust pipe -->
+  <g fill="#FFFFFF" stroke="#4A3F3A" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M322 122 C308 122 302 108 310 96 C308 82 324 72 340 80 C352 68 376 74 378 92 C390 98 386 118 370 122 C356 128 334 126 322 122 Z"/>
+    <circle cx="332" cy="144" r="14"/>
+  </g>
+  <!-- Subtle blue-gray shading inside puff -->
+  <path d="M318 114 Q344 122 368 114" fill="none" stroke="#E0EDF2" stroke-width="4.5" stroke-linecap="round" opacity="0.8"/>
+
+  <!-- Friendly green farm tractor (facing right) -->
+  <g>
+    <!-- Tall dark-gray exhaust pipe -->
+    <rect x="336" y="160" width="22" height="86" rx="8" fill="#6D7A87" stroke="#4A3F3A" stroke-width="6"/>
+    <rect x="331" y="156" width="32" height="12" rx="6" fill="#90A0AF" stroke="#4A3F3A" stroke-width="5"/>
+
+    <!-- Cozy rear cab -->
+    <path d="M108 264 L124 142 C126 126 138 118 156 118 L244 118 C262 118 274 128 276 146 L282 264 Z"
+          fill="url(#tractor-green)" stroke="#4A3F3A" stroke-width="7.5" stroke-linejoin="round"/>
+
+    <!-- Big sunny yellow cab roof overhang -->
+    <path d="M104 126 C104 106 120 98 140 98 L256 98 C276 98 292 106 292 126 L292 134 L104 134 Z"
+          fill="url(#roof-yellow)" stroke="#4A3F3A" stroke-width="7" stroke-linejoin="round"/>
+    <path d="M130 112 L262 112" stroke="#FFF9CC" stroke-width="6" stroke-linecap="round" opacity="0.8"/>
+
+    <!-- Large sky-blue rounded cab window -->
+    <path d="M148 148 L246 148 C254 148 260 156 262 168 L266 238 L138 238 L142 162 C142 154 144 148 148 148 Z"
+          fill="url(#window-grad)" stroke="#4A3F3A" stroke-width="6" stroke-linejoin="round"/>
+    <!-- Cute steering wheel peeking inside window -->
+    <line x1="258" y1="238" x2="238" y2="210" stroke="#4A3F3A" stroke-width="6" stroke-linecap="round"/>
+    <line x1="226" y1="216" x2="248" y2="202" stroke="#4A3F3A" stroke-width="7" stroke-linecap="round"/>
+    <!-- Window diagonal gloss lines -->
+    <path d="M164 226 L192 164" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" opacity="0.78"/>
+    <path d="M188 226 L210 176" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" opacity="0.65"/>
+
+    <!-- Main plump tractor engine hood -->
+    <path d="M236 226 L388 226 C418 226 436 244 436 282 L436 330 C436 346 424 356 406 356 L220 356 L220 242 C220 232 226 226 236 226 Z"
+          fill="url(#tractor-green)" stroke="#4A3F3A" stroke-width="7.5" stroke-linejoin="round"/>
+
+    <!-- Glossy sheen across hood top -->
+    <path d="M268 244 L394 244" stroke="#C5F0B2" stroke-width="7" stroke-linecap="round" opacity="0.72"/>
+
+    <!-- Sunny yellow accent stripe along hood -->
+    <rect x="242" y="274" width="184" height="22" rx="6" fill="url(#roof-yellow)" stroke="#4A3F3A" stroke-width="4.5"/>
+
+    <!-- Front grille slats on nose -->
+    <rect x="410" y="254" width="22" height="72" rx="8" fill="#4B5662" stroke="#4A3F3A" stroke-width="4.5"/>
+    <g stroke="#96A4B2" stroke-width="3" stroke-linecap="round">
+      <line x1="415" y1="268" x2="427" y2="268"/>
+      <line x1="415" y1="282" x2="427" y2="282"/>
+      <line x1="415" y1="296" x2="427" y2="296"/>
+      <line x1="415" y1="310" x2="427" y2="310"/>
+    </g>
+
+    <!-- Cheerful round headlight on front -->
+    <ellipse cx="438" cy="270" rx="11" ry="16" fill="#FFF380" stroke="#4A3F3A" stroke-width="5"/>
+    <ellipse cx="435" cy="265" rx="4" ry="6" fill="#FFFFFF" opacity="0.9"/>
+
+    <!-- Dark chassis step bar between wheels -->
+    <rect x="220" y="346" width="150" height="22" rx="8" fill="#4D5864" stroke="#4A3F3A" stroke-width="5.5"/>
+
+    <!-- Curved green fender hugging giant back wheel -->
+    <path d="M74 300 C88 228 194 214 238 268 L254 252 C196 190 70 206 52 296 Z"
+          fill="#4A9E44" stroke="#4A3F3A" stroke-width="6.5" stroke-linejoin="round"/>
+
+    <!-- Giant chunky back wheel -->
+    <g transform="translate(154, 336)">
+      <!-- Knobby tread bumps around outer tire -->
+      <circle cx="0" cy="0" r="78" fill="none" stroke="#4A3F3A" stroke-width="14" stroke-dasharray="14 14.8" stroke-linecap="round"/>
+      <circle cx="0" cy="0" r="72" fill="#4F5864" stroke="#4A3F3A" stroke-width="7"/>
+      <!-- Tire side highlight arc -->
+      <path d="M-50 -24 A55 55 0 0 1 -16 -52" fill="none" stroke="#7E8B9B" stroke-width="7" stroke-linecap="round"/>
+      <!-- Bright sunny yellow rim -->
+      <circle cx="0" cy="0" r="42" fill="url(#rim-yellow)" stroke="#4A3F3A" stroke-width="6.5"/>
+      <!-- Red center hub -->
+      <circle cx="0" cy="0" r="18" fill="#EE5B61" stroke="#4A3F3A" stroke-width="5"/>
+      <circle cx="0" cy="0" r="6" fill="#FFFDF7"/>
+      <!-- Lug bolts -->
+      <circle cx="0" cy="-29" r="4" fill="#4A3F3A"/>
+      <circle cx="29" cy="0" r="4" fill="#4A3F3A"/>
+      <circle cx="0" cy="29" r="4" fill="#4A3F3A"/>
+      <circle cx="-29" cy="0" r="4" fill="#4A3F3A"/>
+    </g>
+
+    <!-- Smaller cute front wheel -->
+    <g transform="translate(384, 366)">
+      <circle cx="0" cy="0" r="44" fill="none" stroke="#4A3F3A" stroke-width="11" stroke-dasharray="10 11.5" stroke-linecap="round"/>
+      <circle cx="0" cy="0" r="40" fill="#4F5864" stroke="#4A3F3A" stroke-width="6.5"/>
+      <path d="M-26 -12 A29 29 0 0 1 -8 -27" fill="none" stroke="#7E8B9B" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="0" cy="0" r="22" fill="url(#rim-yellow)" stroke="#4A3F3A" stroke-width="5.5"/>
+      <circle cx="0" cy="0" r="9" fill="#EE5B61" stroke="#4A3F3A" stroke-width="4"/>
+      <circle cx="0" cy="0" r="3" fill="#FFFDF7"/>
+    </g>
+  </g>
+</svg>

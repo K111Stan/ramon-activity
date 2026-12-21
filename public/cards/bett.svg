@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="bg-glow" cx="50%" cy="48%" r="52%">
+      <stop offset="0%" stop-color="#EDF5FC"/>
+      <stop offset="68%" stop-color="#F8F7EE"/>
+      <stop offset="100%" stop-color="#FFFDF7"/>
+    </radialGradient>
+    <linearGradient id="wood-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#E8B074"/>
+      <stop offset="55%" stop-color="#CC8E50"/>
+      <stop offset="100%" stop-color="#A66D36"/>
+    </linearGradient>
+    <linearGradient id="blanket-blue" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#8FD8FA"/>
+      <stop offset="55%" stop-color="#5EB8EA"/>
+      <stop offset="100%" stop-color="#3E96CC"/>
+    </linearGradient>
+    <linearGradient id="pillow-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="75%" stop-color="#F5F3EC"/>
+      <stop offset="100%" stop-color="#E2DDD0"/>
+    </linearGradient>
+    <linearGradient id="teddy-brown" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#D99B66"/>
+      <stop offset="100%" stop-color="#B07340"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Cream-white storybook background -->
+  <rect width="512" height="512" fill="#FFFDF7"/>
+  <circle cx="256" cy="256" r="224" fill="url(#bg-glow)"/>
+
+  <!-- Ground shadow -->
+  <ellipse cx="256" cy="410" rx="202" ry="18" fill="#E3DFD1" opacity="0.72"/>
+
+  <!-- Cozy floating pastel golden stars & tiny crescent moon above bed (NO letters!) -->
+  <g fill="#FFE066" stroke="#4A3F3A" stroke-width="3.5" stroke-linejoin="round">
+    <path d="M128 112 Q137 112 137 96 Q137 112 146 112 Q137 112 137 128 Q137 112 128 112 Z"/>
+    <path d="M364 128 Q372 128 372 114 Q372 128 380 128 Q372 128 372 142 Q372 128 364 128 Z"/>
+  </g>
+  <!-- Cute small smiling pastel moon -->
+  <path d="M256 76 A32 32 0 1 0 292 126 A26 26 0 1 1 256 76 Z" fill="#FFE680" stroke="#4A3F3A" stroke-width="4.5" stroke-linejoin="round"/>
+  <circle cx="192" cy="128" r="5.5" fill="#B8DDF7"/>
+  <circle cx="316" cy="108" r="5" fill="#FFCEB8"/>
+
+  <!-- Cozy wooden kids bed -->
+  <g>
+    <!-- Headboard panel (left tall wooden rounded arch) -->
+    <path d="M68 298 L68 188 C68 158 92 152 106 164 L106 298 Z"
+          fill="url(#wood-grad)" stroke="#4A3F3A" stroke-width="7.5" stroke-linejoin="round"/>
+    <!-- Decorative inner wood slats on headboard -->
+    <path d="M72 204 C72 184 92 180 96 196" fill="none" stroke="#A66D36" stroke-width="4" stroke-linecap="round"/>
+
+    <!-- Headboard sturdy vertical post + finial ball -->
+    <rect x="46" y="164" width="34" height="242" rx="14" fill="url(#wood-grad)" stroke="#4A3F3A" stroke-width="7.5"/>
+    <circle cx="63" cy="156" r="19" fill="#F0BD82" stroke="#4A3F3A" stroke-width="7"/>
+    <circle cx="57" cy="149" r="5" fill="#FFF3DF" opacity="0.85"/>
+
+    <!-- Back cream mattress -->
+    <rect x="78" y="268" width="366" height="58" rx="16" fill="#FFF8EA" stroke="#4A3F3A" stroke-width="6.5"/>
+
+    <!-- Plump white pillow resting snugly on left -->
+    <g transform="rotate(-14 148 258)">
+      <path d="M84 260 C84 224 114 210 156 210 C196 210 218 226 218 258 C218 282 192 292 152 292 C110 292 84 282 84 260 Z"
+            fill="url(#pillow-grad)" stroke="#4A3F3A" stroke-width="6.5" stroke-linejoin="round"/>
+      <!-- Soft pillow fluff sheen -->
+      <path d="M114 228 Q152 218 188 228" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" opacity="0.9"/>
+    </g>
+
+    <!-- Adorable little teddy bear peeking happily out from under the blanket! -->
+    <g transform="translate(212, 224) rotate(8)">
+      <!-- Round ears -->
+      <circle cx="-26" cy="-24" r="14" fill="url(#teddy-brown)" stroke="#4A3F3A" stroke-width="5"/>
+      <circle cx="-26" cy="-24" r="6.5" fill="#F5CFA4"/>
+      <circle cx="26" cy="-24" r="14" fill="url(#teddy-brown)" stroke="#4A3F3A" stroke-width="5"/>
+      <circle cx="26" cy="-24" r="6.5" fill="#F5CFA4"/>
+      <!-- Head -->
+      <ellipse cx="0" cy="0" rx="34" ry="30" fill="url(#teddy-brown)" stroke="#4A3F3A" stroke-width="5.5"/>
+      <!-- Cream muzzle -->
+      <ellipse cx="0" cy="10" rx="14" ry="11" fill="#F5CFA4" stroke="#4A3F3A" stroke-width="3.5"/>
+      <!-- Tiny dark eyes & cute nose -->
+      <circle cx="-12" cy="-4" r="4" fill="#4A3F3A"/>
+      <circle cx="12" cy="-4" r="4" fill="#4A3F3A"/>
+      <circle cx="-13.5" cy="-5.5" r="1.4" fill="#FFFFFF"/>
+      <circle cx="10.5" cy="-5.5" r="1.4" fill="#FFFFFF"/>
+      <ellipse cx="0" cy="6" rx="5.5" ry="4" fill="#4A3F3A"/>
+      <path d="M-5 14 Q0 18 5 14" fill="none" stroke="#4A3F3A" stroke-width="2.5" stroke-linecap="round"/>
+    </g>
+
+    <!-- Fluffy plump sky-blue striped blanket covering the bed -->
+    <path d="M160 250 C196 226 300 226 392 232 C428 234 446 254 446 296 L446 336 C446 346 436 352 422 352 L172 352 C158 352 150 342 152 322 C154 294 152 264 160 250 Z"
+          fill="url(#blanket-blue)" stroke="#4A3F3A" stroke-width="7.5" stroke-linejoin="round"/>
+
+    <!-- Cheerful soft white vertical stripes across blanket -->
+    <g fill="#E6F6FF" opacity="0.88">
+      <path d="M236 232 L262 232 L252 348 L224 348 Z"/>
+      <path d="M306 230 L332 230 L328 348 L302 348 Z"/>
+      <path d="M376 232 L402 234 L402 348 L376 348 Z"/>
+    </g>
+    <!-- Re-stroke bottom contour cleanly over stripes -->
+    <path d="M160 250 C196 226 300 226 392 232 C428 234 446 254 446 296 L446 336 C446 346 436 352 422 352 L172 352 C158 352 150 342 152 322 C154 294 152 264 160 250 Z"
+          fill="none" stroke="#4A3F3A" stroke-width="7.5" stroke-linejoin="round"/>
+
+    <!-- Folded-back fluffy white blanket cuff along left edge -->
+    <path d="M150 248 C170 226 206 228 214 252 C222 276 214 316 204 344 C196 360 162 362 150 344 C138 326 138 268 150 248 Z"
+          fill="#FFFFFF" stroke="#4A3F3A" stroke-width="7" stroke-linejoin="round"/>
+    <!-- Little teddy bear paws resting on top of folded cuff! -->
+    <g fill="url(#teddy-brown)" stroke="#4A3F3A" stroke-width="4.5">
+      <ellipse cx="182" cy="248" rx="12" ry="9" transform="rotate(-12 182 248)"/>
+      <ellipse cx="222" cy="252" rx="12" ry="9" transform="rotate(14 222 252)"/>
+    </g>
+
+    <!-- Sturdy wooden bed frame side rail -->
+    <rect x="74" y="328" width="368" height="44" rx="10" fill="url(#wood-grad)" stroke="#4A3F3A" stroke-width="7.5"/>
+    <!-- Gloss sheen along side rail -->
+    <line x1="94" y1="342" x2="420" y2="342" stroke="#F6C892" stroke-width="6" stroke-linecap="round" opacity="0.65"/>
+
+    <!-- Footboard sturdy vertical post + finial ball (right) -->
+    <rect x="430" y="252" width="34" height="154" rx="14" fill="url(#wood-grad)" stroke="#4A3F3A" stroke-width="7.5"/>
+    <circle cx="447" cy="244" r="18" fill="#F0BD82" stroke="#4A3F3A" stroke-width="7"/>
+    <circle cx="441" cy="238" r="4.5" fill="#FFF3DF" opacity="0.85"/>
+  </g>
+</svg>

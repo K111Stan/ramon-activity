@@ -10,7 +10,9 @@ import {
   createInitialState,
   gameReducer,
   getActivePlayer,
+  getEffectiveTimerSeconds,
   getOtherPlayers,
+  isAdultPlayer,
 } from './gameReducer';
 
 function makeSeededRng(seed = 42): () => number {
@@ -479,7 +481,7 @@ describe('gameReducer', () => {
 
     state = reducer(state, { type: 'PLAY_AGAIN' });
     expect(state.phase).toBe('BOARD');
-    expect(state.settings).toEqual(customSettings);
+    expect(state.settings).toEqual({ ...customSettings, adultTimerSeconds: 30 });
     expect(state.players.map((p) => p.name)).toEqual(['Eva', 'Leo']);
     expect(state.roundsPlayed).toBe(0);
     expect(state.cardsGuessed).toBe(0);
@@ -487,7 +489,7 @@ describe('gameReducer', () => {
 
     state = reducer(state, { type: 'BACK_TO_SETUP' });
     expect(state.phase).toBe('SETUP');
-    expect(state.settings).toEqual(customSettings);
+    expect(state.settings).toEqual({ ...customSettings, adultTimerSeconds: 30 });
     expect(state.players.map((p) => p.name)).toEqual(['Eva', 'Leo']);
     expect(state.tokens).toEqual([]);
   });
@@ -598,6 +600,129 @@ describe('gameReducer', () => {
       id: 'coop',
       label: 'Unser Elefant',
       figure: 'elephant',
+    });
+  });
+
+  it('defaults player ageGroup to child and persists adult across START_GAME and PLAY_AGAIN', () => {
+    const reducer = createGameReducer(makeSeededRng(140));
+    const initial = createInitialState();
+    expect(initial.settings.adultTimerSeconds).toBe(30);
+    expect(initial.players.every((p) => p.ageGroup === 'child')).toBe(true);
+
+    const mixedPlayers: Player[] = [
+      { id: 'p1', name: 'Lina', teamId: 'team-1', elephantColor: 'blue' }, // omitted -> 'child'
+      { id: 'p2', name: 'Papa', teamId: 'team-2', elephantColor: 'coral', ageGroup: 'adult' },
+      { id: 'p3', name: 'Mia', teamId: 'team-1', elephantColor: 'sun', ageGroup: 'child' },
+      { id: 'p4', name: 'Mama', teamId: 'team-2', elephantColor: 'mint', ageGroup: 'adult' },
+    ];
+
+    let state = reducer(initial, {
+      type: 'START_GAME',
+      settings: { ...DEFAULT_SETTINGS, timerSeconds: 0, adultTimerSeconds: 20 },
+      players: mixedPlayers,
+    });
+
+    expect(state.settings.adultTimerSeconds).toBe(20);
+    expect(state.players.map((p) => ({ id: p.id, ageGroup: p.ageGroup }))).toEqual([
+      { id: 'p1', ageGroup: 'child' },
+      { id: 'p2', ageGroup: 'adult' },
+      { id: 'p3', ageGroup: 'child' },
+      { id: 'p4', ageGroup: 'adult' },
+    ]);
+    expect(isAdultPlayer(state.players[0])).toBe(false);
+    expect(isAdultPlayer(state.players[1])).toBe(true);
+
+    state = reducer(state, { type: 'PLAY_AGAIN' });
+    expect(state.settings.adultTimerSeconds).toBe(20);
+    expect(state.players.map((p) => ({ id: p.id, ageGroup: p.ageGroup }))).toEqual([
+      { id: 'p1', ageGroup: 'child' },
+      { id: 'p2', ageGroup: 'adult' },
+      { id: 'p3', ageGroup: 'child' },
+      { id: 'p4', ageGroup: 'adult' },
+    ]);
+  });
+
+  it('computes effective timer seconds separately for children and adults', () => {
+    const child: Player = {
+      id: 'c1',
+      name: 'Lina',
+      teamId: 'team-1',
+      elephantColor: 'blue',
+      ageGroup: 'child',
+    };
+    const adult: Player = {
+      id: 'a1',
+      name: 'Papa',
+      teamId: 'team-2',
+      elephantColor: 'coral',
+      ageGroup: 'adult',
+    };
+    const omittedRole: Player = {
+      id: 'c2',
+      name: 'Ben',
+      teamId: 'team-1',
+      elephantColor: 'sun',
+    };
+
+    // Child timer off (0), adult timer default (30) when omitted
+    const settingsOmittedAdult: GameSettings = {
+      mode: 'teams',
+      boardLength: 'medium',
+      timerSeconds: 0,
+      soundEnabled: true,
+      voiceEnabled: true,
+    };
+    expect(getEffectiveTimerSeconds(child, settingsOmittedAdult)).toBe(0);
+    expect(getEffectiveTimerSeconds(omittedRole, settingsOmittedAdult)).toBe(0);
+    expect(getEffectiveTimerSeconds(adult, settingsOmittedAdult)).toBe(30);
+
+    // Explicit adult timers 20 / 30 / 45 override child timer 0 or 90
+    for (const adultTimer of [20, 30, 45] as const) {
+      const settingsOff: GameSettings = {
+        ...DEFAULT_SETTINGS,
+        timerSeconds: 0,
+        adultTimerSeconds: adultTimer,
+      };
+      expect(getEffectiveTimerSeconds(child, settingsOff)).toBe(0);
+      expect(getEffectiveTimerSeconds(adult, settingsOff)).toBe(adultTimer);
+
+      const settingsOn: GameSettings = {
+        ...DEFAULT_SETTINGS,
+        timerSeconds: 90,
+        adultTimerSeconds: adultTimer,
+      };
+      expect(getEffectiveTimerSeconds(child, settingsOn)).toBe(90);
+      expect(getEffectiveTimerSeconds(adult, settingsOn)).toBe(adultTimer);
+    }
+  });
+});
+
+describe('CARDS catalog integrity', () => {
+  it('contains 96 cards with unique IDs, 24 per category, 24 per color, and valid ./cards/ paths', () => {
+    expect(CARDS).toHaveLength(96);
+
+    const uniqueIds = new Set(CARDS.map((card) => card.id));
+    expect(uniqueIds.size).toBe(96);
+
+    const categoryCounts: Record<string, number> = {};
+    const colorCounts: Record<string, number> = {};
+    for (const card of CARDS) {
+      categoryCounts[card.category] = (categoryCounts[card.category] ?? 0) + 1;
+      colorCounts[card.color] = (colorCounts[card.color] ?? 0) + 1;
+      expect(card.imagePath.startsWith('./cards/')).toBe(true);
+    }
+
+    expect(categoryCounts).toEqual({
+      animals: 24,
+      actions: 24,
+      objects: 24,
+      'food-nature': 24,
+    });
+    expect(colorCounts).toEqual({
+      red: 24,
+      yellow: 24,
+      green: 24,
+      blue: 24,
     });
   });
 });
