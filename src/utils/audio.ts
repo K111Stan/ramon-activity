@@ -295,6 +295,53 @@ export function playFigureBoop(enabled: boolean, figure: FigureType = 'elephant'
         playTone(ctx, { freq: 620, endFreq: 1480, startOffset: 0.135, duration: 0.09, type: 'sine', volume: 0.08 });
         break;
       }
+      case 'bisasam': {
+        // Warm leafy bubbly double chirp
+        playTone(ctx, { freq: 330, endFreq: 523.25, startOffset: 0, duration: 0.095, type: 'sine', volume: 0.12 });
+        playTone(ctx, { freq: 493.88, endFreq: 659.25, startOffset: 0.03, duration: 0.075, type: 'triangle', volume: 0.06 });
+        playTone(ctx, { freq: 440, endFreq: 698.46, startOffset: 0.105, duration: 0.11, type: 'sine', volume: 0.12 });
+        playTone(ctx, { freq: 659.25, endFreq: 880, startOffset: 0.135, duration: 0.08, type: 'triangle', volume: 0.05 });
+        break;
+      }
+      case 'glumanda': {
+        // Energetic bright rising fire-crackle pop
+        playTone(ctx, { freq: 349.23, endFreq: 698.46, startOffset: 0, duration: 0.085, type: 'triangle', volume: 0.12 });
+        playTone(ctx, { freq: 523.25, endFreq: 987.77, startOffset: 0.06, duration: 0.095, type: 'sawtooth', volume: 0.045 });
+        playTone(ctx, { freq: 1174.66, endFreq: 1567.98, startOffset: 0.075, duration: 0.045, type: 'triangle', volume: 0.07 });
+        playTone(ctx, { freq: 880, endFreq: 1318.51, startOffset: 0.13, duration: 0.1, type: 'sine', volume: 0.085 });
+        break;
+      }
+      case 'schiggy': {
+        // Playful splashy water-bubble bloop
+        playTone(ctx, { freq: 293.66, endFreq: 587.33, startOffset: 0, duration: 0.08, type: 'sine', volume: 0.13 });
+        playTone(ctx, { freq: 440, endFreq: 880, startOffset: 0.075, duration: 0.09, type: 'sine', volume: 0.12 });
+        playTone(ctx, { freq: 659.25, endFreq: 1174.66, startOffset: 0.145, duration: 0.075, type: 'sine', volume: 0.09 });
+        playTone(ctx, { freq: 1046.5, endFreq: 1396.91, startOffset: 0.16, duration: 0.06, type: 'triangle', volume: 0.04 });
+        break;
+      }
+      case 'pikachu': {
+        // Zappy cheerful electric two-tone chirp
+        playTone(ctx, { freq: 783.99, endFreq: 1318.51, startOffset: 0, duration: 0.075, type: 'square', volume: 0.04 });
+        playTone(ctx, { freq: 783.99, endFreq: 1318.51, startOffset: 0, duration: 0.075, type: 'triangle', volume: 0.1 });
+        playTone(ctx, { freq: 1046.5, endFreq: 1760, startOffset: 0.09, duration: 0.11, type: 'sawtooth', volume: 0.04 });
+        playTone(ctx, { freq: 1046.5, endFreq: 1760, startOffset: 0.09, duration: 0.11, type: 'sine', volume: 0.1 });
+        break;
+      }
+      case 'evoli': {
+        // Sweet bright playful fox trill
+        const trill = [659.25, 783.99, 987.77, 1174.66, 1318.51];
+        trill.forEach((freq, idx) => {
+          playTone(ctx, {
+            freq,
+            endFreq: freq * 1.05,
+            startOffset: idx * 0.042,
+            duration: idx === trill.length - 1 ? 0.18 : 0.085,
+            type: idx % 2 === 0 ? 'sine' : 'triangle',
+            volume: idx === trill.length - 1 ? 0.1 : 0.085,
+          });
+        });
+        break;
+      }
     }
   });
 }

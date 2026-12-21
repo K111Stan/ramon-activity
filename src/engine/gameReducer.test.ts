@@ -740,12 +740,20 @@ describe('FIGURES catalog integrity', () => {
     'arielle',
   ];
 
-  it('contains 17 figures (5 animals, 9 disney, 3 fantasy) with unique IDs matching FIGURE_META_MAP', () => {
-    expect(FIGURES).toHaveLength(17);
+  const pokemonFigures: FigureType[] = [
+    'bisasam',
+    'glumanda',
+    'schiggy',
+    'pikachu',
+    'evoli',
+  ];
+
+  it('contains 22 figures (5 animals, 5 pokemon, 9 disney, 3 fantasy) with unique IDs matching FIGURE_META_MAP', () => {
+    expect(FIGURES).toHaveLength(22);
 
     const uniqueIds = new Set(FIGURES.map((fig) => fig.id));
-    expect(uniqueIds.size).toBe(17);
-    expect(Object.keys(FIGURE_META_MAP)).toHaveLength(17);
+    expect(uniqueIds.size).toBe(22);
+    expect(Object.keys(FIGURE_META_MAP)).toHaveLength(22);
 
     const categoryCounts: Record<string, number> = {};
     for (const fig of FIGURES) {
@@ -755,6 +763,7 @@ describe('FIGURES catalog integrity', () => {
 
     expect(categoryCounts).toEqual({
       animals: 5,
+      pokemon: 5,
       disney: 9,
       fantasy: 3,
     });
@@ -800,6 +809,65 @@ describe('FIGURES catalog integrity', () => {
 
     // Cooperative mode: verify each of the 8 figures propagates onto the single coop token
     for (const coopFigure of newDisneyFigures) {
+      const coopState = reducer(createInitialState(), {
+        type: 'START_GAME',
+        settings: {
+          ...DEFAULT_SETTINGS,
+          mode: 'cooperative',
+          boardLength: 'short',
+          coopFigure,
+        },
+        players: DEFAULT_PLAYERS,
+      });
+      expect(coopState.tokens).toHaveLength(1);
+      expect(coopState.tokens[0]).toMatchObject({
+        id: 'coop',
+        label: 'Unsere Figur',
+        figure: coopFigure,
+      });
+    }
+  });
+
+  it('propagates all 5 Pokémon figures onto tokens in individual, teams, and cooperative modes', () => {
+    const reducer = createGameReducer(makeSeededRng(300));
+
+    // Individual mode: verify all 5 Pokémon figures propagate onto player tokens
+    const individualPlayers = makePlayers(
+      pokemonFigures.map((figure, idx) => ({
+        id: `pk-${idx + 1}`,
+        name: `Trainer ${idx + 1}`,
+        figure,
+      })),
+    );
+    const individualState = reducer(createInitialState(), {
+      type: 'START_GAME',
+      settings: { ...DEFAULT_SETTINGS, mode: 'individual', boardLength: 'short' },
+      players: individualPlayers,
+    });
+    expect(individualState.tokens.map((t) => t.figure)).toEqual(pokemonFigures);
+
+    // Teams mode: verify all 5 Pokémon figures propagate onto team-1 and team-2 tokens
+    for (let i = 0; i < pokemonFigures.length; i += 2) {
+      const team1Fig = pokemonFigures[i];
+      const team2Fig = pokemonFigures[(i + 1) % pokemonFigures.length];
+      const teamState = reducer(createInitialState(), {
+        type: 'START_GAME',
+        settings: {
+          ...DEFAULT_SETTINGS,
+          mode: 'teams',
+          boardLength: 'short',
+          teamFigures: { 'team-1': team1Fig, 'team-2': team2Fig },
+        },
+        players: DEFAULT_PLAYERS,
+      });
+      expect(teamState.tokens.map((t) => ({ id: t.id, figure: t.figure }))).toEqual([
+        { id: 'team-1', figure: team1Fig },
+        { id: 'team-2', figure: team2Fig },
+      ]);
+    }
+
+    // Cooperative mode: verify each of the 5 Pokémon figures propagates onto the single coop token
+    for (const coopFigure of pokemonFigures) {
       const coopState = reducer(createInitialState(), {
         type: 'START_GAME',
         settings: {

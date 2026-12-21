@@ -6,6 +6,12 @@ import {
   DisneyFigureAvatar,
   isDisneyFigure,
 } from './DisneyFigures';
+import {
+  POKEMON_CROWN_OFFSETS,
+  PokemonBoardBody,
+  PokemonFigureAvatar,
+  isPokemonFigure,
+} from './PokemonFigures';
 
 const WARM_INK = '#4A3F3A';
 const EYE_INK = '#2C2A3A';
@@ -445,6 +451,9 @@ export function FigureAvatar({
   if (isDisneyFigure(figure)) {
     return <DisneyFigureAvatar figure={figure} size={size} className={className} />;
   }
+  if (isPokemonFigure(figure)) {
+    return <PokemonFigureAvatar figure={figure} size={size} className={className} />;
+  }
   return (
     <svg
       width={size}
@@ -482,11 +491,15 @@ const CROWN_TOP_OFFSET: Record<FigureType, number> = {
   'gingerbread-woman': -60,
   'mother-gothel': -61,
   ...DISNEY_CROWN_OFFSETS,
+  ...POKEMON_CROWN_OFFSETS,
 };
 
 function renderFullBodyFigure(figure: FigureType, color: ElephantColor) {
   if (isDisneyFigure(figure)) {
     return <DisneyBoardBody figure={figure} />;
+  }
+  if (isPokemonFigure(figure)) {
+    return <PokemonBoardBody figure={figure} />;
   }
   switch (figure) {
     case 'elephant': {

@@ -55,11 +55,13 @@ const DEFAULT_TEAM_FIGURES: { 'team-1': FigureType; 'team-2': FigureType } = {
 };
 
 const ANIMAL_FIGURES = FIGURES.filter((fig) => fig.category === 'animals');
+const POKEMON_FIGURES = FIGURES.filter((fig) => fig.category === 'pokemon');
 const DISNEY_FIGURES = FIGURES.filter((fig) => fig.category === 'disney');
 const FANTASY_FIGURES = FIGURES.filter((fig) => fig.category === 'fantasy');
 
 const FIGURE_SECTIONS = [
   { title: 'Tiere', figures: ANIMAL_FIGURES },
+  { title: 'Pokémon', figures: POKEMON_FIGURES },
   { title: 'Disney-Figuren', figures: DISNEY_FIGURES },
   { title: 'Märchen & Fantasie', figures: FANTASY_FIGURES },
 ] as const;

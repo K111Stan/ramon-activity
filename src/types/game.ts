@@ -30,6 +30,11 @@ export type FigureType =
   | 'bunny'
   | 'frog'
   | 'cat'
+  | 'bisasam'
+  | 'glumanda'
+  | 'schiggy'
+  | 'pikachu'
+  | 'evoli'
   | 'mickey'
   | 'minnie'
   | 'elsa'
@@ -43,7 +48,7 @@ export type FigureType =
   | 'gingerbread-man'
   | 'gingerbread-woman';
 
-export type FigureCategory = 'animals' | 'disney' | 'fantasy';
+export type FigureCategory = 'animals' | 'pokemon' | 'disney' | 'fantasy';
 
 export interface Player {
   id: string;

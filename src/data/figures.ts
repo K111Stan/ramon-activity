@@ -52,6 +52,48 @@ export const FIGURES: FigureMeta[] = [
     description: 'Schlaue Mieze mit Glöckchen',
   },
 
+  // Pokémon
+  {
+    id: 'bisasam',
+    name: 'Bisasam',
+    category: 'pokemon',
+    badgeBg: '#E1F5EE',
+    accentHex: '#43A58A',
+    description: 'Pflanzen-Starter mit Rückenknospe',
+  },
+  {
+    id: 'glumanda',
+    name: 'Glumanda',
+    category: 'pokemon',
+    badgeBg: '#FDECE1',
+    accentHex: '#EF7C3A',
+    description: 'Feuer-Starter mit Schwanzflamme',
+  },
+  {
+    id: 'schiggy',
+    name: 'Schiggy',
+    category: 'pokemon',
+    badgeBg: '#E2F2FB',
+    accentHex: '#4BA4D6',
+    description: 'Wasser-Starter mit Schildkrötenpanzer',
+  },
+  {
+    id: 'pikachu',
+    name: 'Pikachu',
+    category: 'pokemon',
+    badgeBg: '#FEF7D1',
+    accentHex: '#F0C024',
+    description: 'Elektro-Starter mit Blitz-Schwanz',
+  },
+  {
+    id: 'evoli',
+    name: 'Evoli',
+    category: 'pokemon',
+    badgeBg: '#F6ECE1',
+    accentHex: '#B6804D',
+    description: 'Flauschiger Fuchs mit Halskrause',
+  },
+
   // Disney-Figuren
   {
     id: 'mickey',
