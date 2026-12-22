@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="kaktus-bg" cx="50%" cy="48%" r="52%">
+      <stop offset="0%" stop-color="#E6F6E4" stop-opacity="0.9"/>
+      <stop offset="70%" stop-color="#E6F6E4" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#FFFDF7" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#kaktus-bg)"/>
+  
+  <!-- Terracotta pot -->
+  <path d="M168 312 L344 312 L322 418 L190 418 Z" fill="#E07A4B" stroke="#A64D26" stroke-width="4.5" stroke-linejoin="round"/>
+  <rect x="154" y="294" width="204" height="30" rx="10" fill="#EA8E62" stroke="#A64D26" stroke-width="4"/>
+  <!-- Cactus arms & body -->
+  <path d="M214 234 L164 234 Q142 234 142 210 L142 166" fill="none" stroke="#58B970" stroke-width="38" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M298 212 L348 212 Q370 212 370 188 L370 150" fill="none" stroke="#58B970" stroke-width="38" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="218" y="106" width="76" height="196" rx="38" fill="#58B970" stroke="#2E7D44" stroke-width="4.5"/>
+  <!-- Cute spines -->
+  <path d="M236 146 L226 140 M276 146 L286 140 M236 206 L226 202 M276 206 L286 202 M256 176 L256 164" stroke="#FFFDF7" stroke-width="4" stroke-linecap="round"/>
+  <!-- Flower on top -->
+  <circle cx="256" cy="96" r="18" fill="#FF759F" stroke="#D14976" stroke-width="3"/>
+  <circle cx="256" cy="96" r="7" fill="#F7C948"/>
+
+</svg>

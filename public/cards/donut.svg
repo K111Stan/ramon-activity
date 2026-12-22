@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="donut-bg" cx="50%" cy="48%" r="52%">
+      <stop offset="0%" stop-color="#FFE6EF" stop-opacity="0.9"/>
+      <stop offset="70%" stop-color="#FFE6EF" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#FFFDF7" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#donut-bg)"/>
+  
+  <ellipse cx="256" cy="396" rx="140" ry="24" fill="#E8C6D4" opacity="0.6"/>
+  <!-- Dough -->
+  <circle cx="256" cy="256" r="148" fill="#E8A45C" stroke="#B56E25" stroke-width="5"/>
+  <!-- Pink frosting -->
+  <path d="M114 256 A142 142 0 1 1 398 256 Q378 294 352 272 Q326 306 294 282 Q256 312 222 282 Q188 306 162 272 Q134 294 114 256 Z" fill="#FF7EA8" stroke="#D14976" stroke-width="4"/>
+  <!-- Hole -->
+  <circle cx="256" cy="256" r="48" fill="#FFFDF7" stroke="#B56E25" stroke-width="5"/>
+  <!-- Sprinkles -->
+  <rect x="176" y="176" width="22" height="9" rx="4.5" transform="rotate(-24 176 176)" fill="#F7C948"/>
+  <rect x="278" y="154" width="22" height="9" rx="4.5" transform="rotate(32 278 154)" fill="#4EA3E3"/>
+  <rect x="330" y="210" width="22" height="9" rx="4.5" transform="rotate(-48 330 210)" fill="#58B970"/>
+  <rect x="160" y="238" width="22" height="9" rx="4.5" transform="rotate(20 160 238)" fill="#FFFDF7"/>
+  <rect x="228" y="148" width="22" height="9" rx="4.5" transform="rotate(-12 228 148)" fill="#EE5D5B"/>
+
+</svg>

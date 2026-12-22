@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="papagei-bg" cx="50%" cy="48%" r="52%">
+      <stop offset="0%" stop-color="#E8F7E4" stop-opacity="0.9"/>
+      <stop offset="70%" stop-color="#E8F7E4" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#FFFDF7" stop-opacity="0"/>
+    </radialGradient>
+    
+  </defs>
+  <rect width="512" height="512" fill="url(#papagei-bg)"/>
+  
+  <!-- Perch -->
+  <rect x="116" y="370" width="280" height="24" rx="12" fill="#A6744C" stroke="#70492B" stroke-width="4"/>
+  <!-- Tail feathers -->
+  <path d="M222 330 L188 452 L226 446 L248 340 Z" fill="#4EA3E3" stroke="#28689E" stroke-width="3.5"/>
+  <path d="M242 336 L224 456 L256 448 L268 336 Z" fill="#F7C948" stroke="#B88712" stroke-width="3.5"/>
+  <!-- Body -->
+  <ellipse cx="258" cy="252" rx="76" ry="104" fill="#EE5D5B" stroke="#B43331" stroke-width="4"/>
+  <!-- Wing -->
+  <path d="M266 206 Q348 214 338 320 Q290 342 256 300 Q242 252 266 206 Z" fill="#4EA3E3" stroke="#28689E" stroke-width="4"/>
+  <path d="M268 216 Q326 226 320 278 Q274 282 262 246 Z" fill="#F7C948"/>
+  <path d="M266 206 Q312 206 318 242 Q278 250 264 226 Z" fill="#58B970"/>
+  <!-- Face patch & Beak -->
+  <ellipse cx="222" cy="178" rx="34" ry="26" fill="#FFFDF7"/>
+  <circle cx="226" cy="174" r="9" fill="#2C2A3A"/>
+  <circle cx="223" cy="171" r="3" fill="#FFF"/>
+  <path d="M196 172 Q144 176 146 218 Q174 214 196 200 Z" fill="#3B3E4C" stroke="#2C2A3A" stroke-width="3"/>
+  <path d="M174 198 Q186 214 198 202 Z" fill="#F7C948"/>
+  <!-- Crest -->
+  <path d="M236 148 Q242 114 268 118 Q258 140 278 134 Q264 152 246 154 Z" fill="#EE5D5B" stroke="#B43331" stroke-width="3"/>
+  <!-- Claws -->
+  <ellipse cx="236" cy="368" rx="16" ry="10" fill="#F7C948" stroke="#A67610" stroke-width="3"/>
+  <ellipse cx="282" cy="368" rx="16" ry="10" fill="#F7C948" stroke="#A67610" stroke-width="3"/>
+
+</svg>

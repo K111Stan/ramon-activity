@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="vulkan-bg" cx="50%" cy="48%" r="52%">
+      <stop offset="0%" stop-color="#FDE8DF" stop-opacity="0.9"/>
+      <stop offset="70%" stop-color="#FDE8DF" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#FFFDF7" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#vulkan-bg)"/>
+  
+  <!-- Smoke puffs -->
+  <circle cx="256" cy="110" r="32" fill="#D5DCE4" stroke="#9AA5B4" stroke-width="3.5"/>
+  <circle cx="218" cy="126" r="24" fill="#E6ECF2" stroke="#9AA5B4" stroke-width="3"/>
+  <circle cx="294" cy="126" r="24" fill="#E6ECF2" stroke="#9AA5B4" stroke-width="3"/>
+  <!-- Lava fountain -->
+  <path d="M236 188 Q210 132 180 158 M256 184 Q256 116 256 116 M276 188 Q302 132 332 158" fill="none" stroke="#F59B42" stroke-width="14" stroke-linecap="round"/>
+  <!-- Mountain -->
+  <path d="M74 408 L196 182 L316 182 L438 408 Z" fill="#8C6B54" stroke="#5B4232" stroke-width="5" stroke-linejoin="round"/>
+  <!-- Lava flowing down -->
+  <path d="M196 182 L316 182 Q302 230 282 268 Q266 232 256 294 Q242 236 224 260 Q208 214 196 182 Z" fill="#EE5D5B" stroke="#F7C948" stroke-width="4" stroke-linejoin="round"/>
+
+</svg>

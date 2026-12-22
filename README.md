@@ -25,7 +25,7 @@ Ein interaktives Familienspiel für bis zu 4 Spieler, angelehnt an **Activity Ki
   - Variable Spielplanlänge: **Kurz (12)**, **Mittel (16)** oder **Lang (24 Felder)**.
 - **Fairer Ablauf für kleine Kinder**
   - Direkt nach dem Kartenziehen erscheint der Vollbild-Hinweis **„STOPP! Augen zuhalten!“** (mit Vorlese-Stimme und Namen der Mitspieler).
-  - **96 illustrierte Begriffskarten** (24 Tiere, 24 Tätigkeiten, 24 Sachen & Fahrzeuge, 24 Essen & Natur) – **jeder Begriff mit Bild UND Großbuchstaben-Text**.
+  - **144 illustrierte Begriffskarten** (36 Tiere, 36 Tätigkeiten, 36 Sachen & Fahrzeuge, 36 Essen & Natur) – **jeder Begriff mit Bild UND Großbuchstaben-Text**.
   - **Freie Wahl der Darstellungsart:** Pantomime, Erklären oder direkt **Zeichnen auf dem integrierten Tablet-Zeichenbrett** (Finger/Stift, 8 Farben, 3 Pinselgrößen, Radierer, Rückgängig).
   - **Gedrückt halten zum Spicken**, falls der Begriff zwischendurch vergessen wird.
   - **Automatische Ergebnis-Ansage (de-DE):** Beim Aufdecken wird das Wort und wer wie viele Felder vorrücken darf automatisch vorgelesen.

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="drachen-bg" cx="50%" cy="48%" r="52%">
+      <stop offset="0%" stop-color="#E3F4FD" stop-opacity="0.9"/>
+      <stop offset="70%" stop-color="#E3F4FD" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#FFFDF7" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#drachen-bg)"/>
+  
+  <!-- Tail string & bows -->
+  <path d="M256 324 Q220 368 256 402 Q292 434 246 462" fill="none" stroke="#5B6778" stroke-width="4.5" stroke-linecap="round"/>
+  <polygon points="236,368 254,358 254,378" fill="#EE5D5B"/>
+  <polygon points="254,368 272,358 272,378" fill="#EE5D5B"/>
+  <polygon points="246,412 264,402 264,422" fill="#58B970"/>
+  <polygon points="264,412 282,402 282,422" fill="#58B970"/>
+  <!-- Kite diamond -->
+  <polygon points="256,82 372,196 256,326 140,196" fill="#F7C948" stroke="#C58E0D" stroke-width="4.5" stroke-linejoin="round"/>
+  <polygon points="256,82 372,196 256,196" fill="#EE5D5B"/>
+  <polygon points="256,196 140,196 256,326" fill="#4EA3E3"/>
+  <line x1="256" y1="82" x2="256" y2="326" stroke="#FFFDF7" stroke-width="4"/>
+  <line x1="140" y1="196" x2="372" y2="196" stroke="#FFFDF7" stroke-width="4"/>
+  <!-- Happy face on kite -->
+  <circle cx="230" cy="176" r="7" fill="#2C2A3A"/>
+  <circle cx="282" cy="176" r="7" fill="#2C2A3A"/>
+  <path d="M238 206 Q256 220 274 206" fill="none" stroke="#2C2A3A" stroke-width="4" stroke-linecap="round"/>
+
+</svg>

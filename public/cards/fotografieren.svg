@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="foto-bg" cx="50%" cy="48%" r="52%">
+      <stop offset="0%" stop-color="#EEF0FC" stop-opacity="0.9"/>
+      <stop offset="70%" stop-color="#EEF0FC" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#FFFDF7" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#foto-bg)"/>
+  
+  <ellipse cx="256" cy="408" rx="140" ry="22" fill="#D5DAF0" opacity="0.6"/>
+  <!-- Hands holding camera -->
+  <circle cx="122" cy="296" r="30" fill="#F8C8A2" stroke="#C98D60" stroke-width="3.5"/>
+  <circle cx="390" cy="296" r="30" fill="#F8C8A2" stroke="#C98D60" stroke-width="3.5"/>
+  <!-- Camera -->
+  <rect x="202" y="168" width="108" height="36" rx="12" fill="#3B3E4C"/>
+  <rect x="128" y="196" width="256" height="168" rx="28" fill="#4EA3E3" stroke="#2869A3" stroke-width="5"/>
+  <rect x="314" y="176" width="42" height="20" rx="8" fill="#EE5D5B"/>
+  <!-- Flash -->
+  <rect x="156" y="218" width="42" height="26" rx="8" fill="#FFFDF7" stroke="#2869A3" stroke-width="3"/>
+  <!-- Lens -->
+  <circle cx="256" cy="282" r="64" fill="#FFFDF7" stroke="#2869A3" stroke-width="5"/>
+  <circle cx="256" cy="282" r="46" fill="#3B3E4C"/>
+  <circle cx="256" cy="282" r="28" fill="#64BCE6"/>
+  <circle cx="242" cy="268" r="10" fill="#FFF" opacity="0.8"/>
+  <!-- Flash sparkle -->
+  <path d="M177 116 L184 142 L210 149 L184 156 L177 182 L170 156 L144 149 L170 142 Z" fill="#F7C948"/>
+
+</svg>

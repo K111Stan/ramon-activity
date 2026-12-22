@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="panda-bg" cx="50%" cy="48%" r="52%">
+      <stop offset="0%" stop-color="#E6F6E8" stop-opacity="0.9"/>
+      <stop offset="70%" stop-color="#E6F6E8" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#FFFDF7" stop-opacity="0"/>
+    </radialGradient>
+    
+  </defs>
+  <rect width="512" height="512" fill="url(#panda-bg)"/>
+  
+  <ellipse cx="256" cy="418" rx="126" ry="24" fill="#CBE4CD" opacity="0.6"/>
+  <!-- Ears -->
+  <circle cx="164" cy="134" r="38" fill="#2C2A3A"/>
+  <circle cx="348" cy="134" r="38" fill="#2C2A3A"/>
+  <!-- Body -->
+  <ellipse cx="256" cy="336" rx="88" ry="80" fill="#FFFDF7" stroke="#2C2A3A" stroke-width="4"/>
+  <!-- Black shoulder band & arms -->
+  <path d="M174 294 Q256 322 338 294 Q346 334 316 346 Q256 328 196 346 Q166 334 174 294 Z" fill="#2C2A3A"/>
+  <ellipse cx="162" cy="334" rx="26" ry="44" transform="rotate(24 162 334)" fill="#2C2A3A"/>
+  <ellipse cx="350" cy="334" rx="26" ry="44" transform="rotate(-24 350 334)" fill="#2C2A3A"/>
+  <!-- Feet -->
+  <ellipse cx="206" cy="404" rx="30" ry="20" fill="#2C2A3A"/>
+  <ellipse cx="306" cy="404" rx="30" ry="20" fill="#2C2A3A"/>
+  <circle cx="206" cy="404" r="10" fill="#F5A9B8"/>
+  <circle cx="306" cy="404" r="10" fill="#F5A9B8"/>
+  <!-- Head -->
+  <ellipse cx="256" cy="204" rx="92" ry="78" fill="#FFFDF7" stroke="#2C2A3A" stroke-width="4"/>
+  <!-- Eye patches -->
+  <ellipse cx="214" cy="202" rx="26" ry="30" transform="rotate(-18 214 202)" fill="#2C2A3A"/>
+  <ellipse cx="298" cy="202" rx="26" ry="30" transform="rotate(18 298 202)" fill="#2C2A3A"/>
+  <circle cx="216" cy="198" r="8" fill="#FFF"/>
+  <circle cx="218" cy="198" r="4" fill="#2C2A3A"/>
+  <circle cx="296" cy="198" r="8" fill="#FFF"/>
+  <circle cx="294" cy="198" r="4" fill="#2C2A3A"/>
+  <!-- Nose & Smile -->
+  <ellipse cx="256" cy="230" rx="14" ry="10" fill="#2C2A3A"/>
+  <path d="M238 248 Q256 262 274 248" fill="none" stroke="#2C2A3A" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="188" cy="236" r="10" fill="#F59BB2" opacity="0.6"/>
+  <circle cx="324" cy="236" r="10" fill="#F59BB2" opacity="0.6"/>
+  <!-- Bamboo stick -->
+  <rect x="366" y="184" width="14" height="190" rx="6" fill="#58B970" stroke="#36884B" stroke-width="3"/>
+  <path d="M366 240 L380 240 M366 300 L380 300" stroke="#36884B" stroke-width="3"/>
+
+</svg>

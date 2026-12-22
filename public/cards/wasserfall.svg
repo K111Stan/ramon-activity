@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="wasser-bg" cx="50%" cy="48%" r="52%">
+      <stop offset="0%" stop-color="#DDF4FC" stop-opacity="0.9"/>
+      <stop offset="70%" stop-color="#DDF4FC" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#FFFDF7" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#wasser-bg)"/>
+  
+  <!-- Cliffs -->
+  <path d="M68 124 L176 124 L190 364 L68 364 Z" fill="#8C735B" stroke="#5E4B39" stroke-width="4.5" stroke-linejoin="round"/>
+  <path d="M336 124 L444 124 L444 364 L322 364 Z" fill="#8C735B" stroke="#5E4B39" stroke-width="4.5" stroke-linejoin="round"/>
+  <path d="M62 110 Q122 92 182 114 L182 140 L62 140 Z" fill="#58B970" stroke="#2E7D44" stroke-width="3.5"/>
+  <path d="M330 114 Q390 92 450 110 L450 140 L330 140 Z" fill="#58B970" stroke="#2E7D44" stroke-width="3.5"/>
+  <!-- Waterfall stream -->
+  <rect x="172" y="132" width="168" height="238" fill="#4EA3E3"/>
+  <path d="M204 148 L204 342 M256 142 L256 350 M308 148 L308 342" stroke="#BCE8FC" stroke-width="10" stroke-linecap="round"/>
+  <!-- Splash pool -->
+  <ellipse cx="256" cy="382" rx="164" ry="34" fill="#64BCE6" stroke="#2869A3" stroke-width="4"/>
+  <circle cx="194" cy="364" r="18" fill="#FFFDF7" opacity="0.85"/>
+  <circle cx="236" cy="360" r="24" fill="#FFFDF7" opacity="0.85"/>
+  <circle cx="282" cy="360" r="22" fill="#FFFDF7" opacity="0.85"/>
+  <circle cx="322" cy="366" r="16" fill="#FFFDF7" opacity="0.85"/>
+
+</svg>

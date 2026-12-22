@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="turnen-bg" cx="50%" cy="48%" r="52%">
+      <stop offset="0%" stop-color="#FFF2DE" stop-opacity="0.9"/>
+      <stop offset="70%" stop-color="#FFF2DE" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#FFFDF7" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#turnen-bg)"/>
+  
+  <!-- Mat -->
+  <rect x="96" y="384" width="320" height="36" rx="14" fill="#4EA3E3" stroke="#2869A3" stroke-width="4"/>
+  <!-- Kid doing a cheerful split jump / balance -->
+  <path d="M162 214 L256 244 L350 214" fill="none" stroke="#F8C8A2" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M188 378 L238 298 L274 298 L324 378" fill="none" stroke="#3B5B8C" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="182" cy="384" rx="18" ry="10" fill="#EE5D5B"/>
+  <ellipse cx="330" cy="384" rx="18" ry="10" fill="#EE5D5B"/>
+  <rect x="224" y="220" width="64" height="86" rx="22" fill="#EE5D5B" stroke="#B43331" stroke-width="4"/>
+  <circle cx="256" cy="172" r="44" fill="#F8C8A2" stroke="#C98D60" stroke-width="3.5"/>
+  <path d="M214 164 Q226 120 264 124 Q298 128 298 164 Q276 146 256 148 Q236 146 214 164 Z" fill="#E0A13E"/>
+  <circle cx="242" cy="170" r="5.5" fill="#2C2A3A"/>
+  <circle cx="270" cy="170" r="5.5" fill="#2C2A3A"/>
+  <path d="M242 188 Q256 200 270 188" fill="none" stroke="#8A4B2E" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- Stars -->
+  <polygon points="132,140 138,154 154,156 142,166 145,182 132,174 119,182 122,166 110,156 126,154" fill="#F7C948"/>
+  <polygon points="380,140 386,154 402,156 390,166 393,182 380,174 367,182 370,166 358,156 374,154" fill="#F7C948"/>
+
+</svg>

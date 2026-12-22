@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="heli-bg" cx="50%" cy="48%" r="52%">
+      <stop offset="0%" stop-color="#E2F6EC" stop-opacity="0.9"/>
+      <stop offset="70%" stop-color="#E2F6EC" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#FFFDF7" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#heli-bg)"/>
+  
+  <!-- Rotor blades -->
+  <rect x="86" y="138" width="340" height="14" rx="7" fill="#5B6778" stroke="#2C2A3A" stroke-width="3.5"/>
+  <rect x="242" y="148" width="28" height="34" fill="#3B3E4C"/>
+  <!-- Tail boom -->
+  <path d="M320 248 L434 232 L434 256 L320 282 Z" fill="#58B970" stroke="#2E7D44" stroke-width="4" stroke-linejoin="round"/>
+  <circle cx="436" cy="242" r="24" fill="none" stroke="#5B6778" stroke-width="7"/>
+  <!-- Skids -->
+  <line x1="186" y1="324" x2="174" y2="366" stroke="#5B6778" stroke-width="10" stroke-linecap="round"/>
+  <line x1="278" y1="324" x2="290" y2="366" stroke="#5B6778" stroke-width="10" stroke-linecap="round"/>
+  <path d="M126 368 L328 368 Q348 368 356 352" fill="none" stroke="#3B3E4C" stroke-width="12" stroke-linecap="round"/>
+  <!-- Cabin -->
+  <ellipse cx="232" cy="258" rx="108" ry="74" fill="#58B970" stroke="#2E7D44" stroke-width="4.5"/>
+  <!-- Cockpit window -->
+  <path d="M130 244 Q142 190 230 192 L230 264 L134 264 Z" fill="#BCE8FC" stroke="#2E7D44" stroke-width="4" stroke-linejoin="round"/>
+  <rect x="254" y="216" width="46" height="44" rx="10" fill="#BCE8FC" stroke="#2E7D44" stroke-width="3.5"/>
+
+</svg>

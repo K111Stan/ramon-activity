@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="flamingo-bg" cx="50%" cy="48%" r="52%">
+      <stop offset="0%" stop-color="#FFE3EE" stop-opacity="0.9"/>
+      <stop offset="70%" stop-color="#FFE3EE" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#FFFDF7" stop-opacity="0"/>
+    </radialGradient>
+    
+  </defs>
+  <rect width="512" height="512" fill="url(#flamingo-bg)"/>
+  
+  <ellipse cx="256" cy="430" rx="110" ry="20" fill="#B8E2F4" opacity="0.75"/>
+  <!-- Long legs -->
+  <path d="M242 290 L242 426" stroke="#F48F64" stroke-width="9" stroke-linecap="round"/>
+  <path d="M266 290 L294 352 L252 362" fill="none" stroke="#F48F64" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Body -->
+  <ellipse cx="254" cy="264" rx="82" ry="52" fill="#FF759F" stroke="#D14976" stroke-width="4"/>
+  <path d="M206 254 Q256 232 316 266 Q264 294 206 254 Z" fill="#FFA1BF"/>
+  <!-- S-shaped Neck -->
+  <path d="M190 264 Q138 250 156 176 Q172 114 218 110" fill="none" stroke="#FF759F" stroke-width="26" stroke-linecap="round"/>
+  <path d="M190 264 Q138 250 156 176 Q172 114 218 110" fill="none" stroke="#D14976" stroke-width="3" stroke-linecap="round" opacity="0.3"/>
+  <!-- Head & Beak -->
+  <circle cx="222" cy="112" r="28" fill="#FF759F" stroke="#D14976" stroke-width="3.5"/>
+  <path d="M246 108 Q284 112 282 142 L256 138 Q248 126 246 108 Z" fill="#FFF2DC" stroke="#2C2A3A" stroke-width="3"/>
+  <path d="M268 119 Q284 124 282 142 L262 138 Z" fill="#2C2A3A"/>
+  <circle cx="226" cy="106" r="6" fill="#2C2A3A"/>
+  <circle cx="224" cy="104" r="2.2" fill="#FFF"/>
+
+</svg>

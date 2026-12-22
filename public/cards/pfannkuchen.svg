@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="pfannk-bg" cx="50%" cy="48%" r="52%">
+      <stop offset="0%" stop-color="#FFF2DA" stop-opacity="0.9"/>
+      <stop offset="70%" stop-color="#FFF2DA" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#FFFDF7" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#pfannk-bg)"/>
+  
+  <ellipse cx="256" cy="396" rx="160" ry="34" fill="#FFFDF7" stroke="#D5C8B2" stroke-width="5"/>
+  <ellipse cx="256" cy="392" rx="126" ry="22" fill="#EFE7D6"/>
+  <!-- Stack of pancakes -->
+  <ellipse cx="256" cy="364" rx="116" ry="26" fill="#E39D4B" stroke="#B56E25" stroke-width="4"/>
+  <ellipse cx="256" cy="332" rx="114" ry="26" fill="#ECA856" stroke="#B56E25" stroke-width="4"/>
+  <ellipse cx="256" cy="300" rx="112" ry="26" fill="#F2B463" stroke="#B56E25" stroke-width="4"/>
+  <ellipse cx="256" cy="268" rx="110" ry="26" fill="#F7C273" stroke="#B56E25" stroke-width="4"/>
+  <!-- Syrup -->
+  <path d="M168 258 Q256 238 344 258 Q352 296 330 296 Q314 296 308 276 Q292 314 274 314 Q256 314 248 282 Q226 320 208 320 Q192 320 184 282 Q164 292 168 258 Z" fill="#A6531E" opacity="0.9"/>
+  <!-- Butter & berries -->
+  <rect x="234" y="232" width="44" height="22" rx="6" fill="#FFE675" stroke="#D9AE1B" stroke-width="3"/>
+  <circle cx="204" cy="242" r="14" fill="#EE5D5B" stroke="#B43331" stroke-width="3"/>
+  <circle cx="308" cy="244" r="12" fill="#4EA3E3" stroke="#2869A3" stroke-width="3"/>
+
+</svg>

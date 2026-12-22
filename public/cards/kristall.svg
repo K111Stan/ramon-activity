@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="kristall-bg" cx="50%" cy="48%" r="52%">
+      <stop offset="0%" stop-color="#E4F3FD" stop-opacity="0.9"/>
+      <stop offset="70%" stop-color="#E4F3FD" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#FFFDF7" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#kristall-bg)"/>
+  
+  <ellipse cx="256" cy="414" rx="126" ry="20" fill="#C4DCF0" opacity="0.6"/>
+  <!-- Side crystals -->
+  <polygon points="154,230 192,190 216,386 146,386" fill="#64BCE6" stroke="#2869A3" stroke-width="4" stroke-linejoin="round"/>
+  <polygon points="358,214 320,174 296,386 366,386" fill="#64BCE6" stroke="#2869A3" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Center big crystal -->
+  <polygon points="256,88 318,164 298,392 214,392 194,164" fill="#84D2F6" stroke="#2869A3" stroke-width="5" stroke-linejoin="round"/>
+  <polygon points="256,88 318,164 256,204 194,164" fill="#BCE8FC"/>
+  <line x1="256" y1="204" x2="256" y2="392" stroke="#2869A3" stroke-width="3.5" opacity="0.6"/>
+  <!-- Sparkles -->
+  <path d="M134 128 L142 152 L166 160 L142 168 L134 192 L126 168 L102 160 L126 152 Z" fill="#F7C948"/>
+  <path d="M382 114 L388 132 L406 138 L388 144 L382 162 L376 144 L358 138 L376 132 Z" fill="#F7C948"/>
+
+</svg>

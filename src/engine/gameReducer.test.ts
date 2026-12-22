@@ -719,11 +719,11 @@ describe('gameReducer', () => {
 });
 
 describe('CARDS catalog integrity', () => {
-  it('contains 96 cards with unique IDs, 24 per category, 24 per color, and valid ./cards/ paths', () => {
-    expect(CARDS).toHaveLength(96);
+  it('contains 144 cards with unique IDs, 36 per category, 36 per color, and valid ./cards/ paths', () => {
+    expect(CARDS).toHaveLength(144);
 
     const uniqueIds = new Set(CARDS.map((card) => card.id));
-    expect(uniqueIds.size).toBe(96);
+    expect(uniqueIds.size).toBe(144);
 
     const categoryCounts: Record<string, number> = {};
     const colorCounts: Record<string, number> = {};
@@ -734,16 +734,16 @@ describe('CARDS catalog integrity', () => {
     }
 
     expect(categoryCounts).toEqual({
-      animals: 24,
-      actions: 24,
-      objects: 24,
-      'food-nature': 24,
+      animals: 36,
+      actions: 36,
+      objects: 36,
+      'food-nature': 36,
     });
     expect(colorCounts).toEqual({
-      red: 24,
-      yellow: 24,
-      green: 24,
-      blue: 24,
+      red: 36,
+      yellow: 36,
+      green: 36,
+      blue: 36,
     });
   });
 });

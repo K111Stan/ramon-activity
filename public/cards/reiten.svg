@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="reiten-bg" cx="50%" cy="48%" r="52%">
+      <stop offset="0%" stop-color="#F2F8E4" stop-opacity="0.9"/>
+      <stop offset="70%" stop-color="#F2F8E4" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#FFFDF7" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#reiten-bg)"/>
+  
+  <ellipse cx="256" cy="422" rx="145" ry="22" fill="#CEE0BA" opacity="0.6"/>
+  <!-- Horse legs -->
+  <rect x="166" y="324" width="22" height="90" rx="9" fill="#B57A4C" stroke="#7A4C28" stroke-width="3.5"/>
+  <rect x="210" y="328" width="22" height="86" rx="9" fill="#B57A4C" stroke="#7A4C28" stroke-width="3.5"/>
+  <rect x="284" y="328" width="22" height="86" rx="9" fill="#B57A4C" stroke="#7A4C28" stroke-width="3.5"/>
+  <rect x="328" y="324" width="22" height="90" rx="9" fill="#B57A4C" stroke="#7A4C28" stroke-width="3.5"/>
+  <!-- Tail -->
+  <path d="M356 266 Q418 268 410 342 Q382 326 368 294 Z" fill="#533723"/>
+  <!-- Horse body -->
+  <ellipse cx="262" cy="288" rx="96" ry="54" fill="#C98A55" stroke="#7A4C28" stroke-width="4"/>
+  <!-- Saddle -->
+  <path d="M226 236 Q262 252 298 236 L292 268 Q262 276 232 268 Z" fill="#EE5D5B" stroke="#B43331" stroke-width="3"/>
+  <!-- Horse neck & head -->
+  <path d="M150 186 L192 174 L216 264 L164 274 Z" fill="#C98A55" stroke="#7A4C28" stroke-width="4"/>
+  <ellipse cx="144" cy="176" rx="44" ry="28" transform="rotate(-24 144 176)" fill="#C98A55" stroke="#7A4C28" stroke-width="4"/>
+  <circle cx="150" cy="166" r="6" fill="#2C2A3A"/>
+  <path d="M180 156 Q204 166 196 206" fill="none" stroke="#533723" stroke-width="14" stroke-linecap="round"/>
+  <!-- Little rider -->
+  <rect x="242" y="166" width="40" height="72" rx="16" fill="#58B970" stroke="#36884B" stroke-width="3.5"/>
+  <circle cx="262" cy="130" r="32" fill="#F8C8A2" stroke="#C98D60" stroke-width="3.5"/>
+  <path d="M228 126 Q234 92 262 92 Q290 92 296 126 Z" fill="#4EA3E3" stroke="#2869A3" stroke-width="3.5"/>
+  <path d="M262 200 L196 190" stroke="#F8C8A2" stroke-width="12" stroke-linecap="round"/>
+
+</svg>

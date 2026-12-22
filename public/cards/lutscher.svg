@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="lutscher-bg" cx="50%" cy="48%" r="52%">
+      <stop offset="0%" stop-color="#FFE8F0" stop-opacity="0.9"/>
+      <stop offset="70%" stop-color="#FFE8F0" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#FFFDF7" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#lutscher-bg)"/>
+  
+  <!-- Stick -->
+  <rect x="246" y="274" width="20" height="168" rx="10" fill="#FFFDF7" stroke="#D5C8B2" stroke-width="4"/>
+  <!-- Big Swirl Candy -->
+  <circle cx="256" cy="198" r="118" fill="#EE5D5B" stroke="#B43331" stroke-width="5"/>
+  <path d="M256 198 m-86 0 a86 86 0 1 1 172 0 a64 64 0 1 1 -128 0 a42 42 0 1 1 84 0 a20 20 0 1 1 -40 0" fill="none" stroke="#FFFDF7" stroke-width="18" stroke-linecap="round"/>
+  <ellipse cx="204" cy="134" rx="22" ry="12" transform="rotate(-35 204 134)" fill="#FFF" opacity="0.5"/>
+
+</svg>

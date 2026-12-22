@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="polizei-bg" cx="50%" cy="48%" r="52%">
+      <stop offset="0%" stop-color="#DFF0FC" stop-opacity="0.9"/>
+      <stop offset="70%" stop-color="#DFF0FC" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#FFFDF7" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#polizei-bg)"/>
+  
+  <ellipse cx="256" cy="396" rx="170" ry="22" fill="#C6D6E8" opacity="0.6"/>
+  <!-- Blue Siren -->
+  <rect x="234" y="148" width="44" height="28" rx="10" fill="#4EA3E3" stroke="#2869A3" stroke-width="4"/>
+  <path d="M214 148 L196 132 M256 134 L256 114 M298 148 L316 132" stroke="#4EA3E3" stroke-width="5" stroke-linecap="round"/>
+  <!-- Car body -->
+  <path d="M90 256 L136 176 L346 176 L392 256 L426 272 Q438 278 438 302 L438 352 Q438 366 420 366 L92 366 Q74 366 74 352 L74 282 Q74 260 90 256 Z" fill="#FFFDF7" stroke="#2869A3" stroke-width="4.5" stroke-linejoin="round"/>
+  <!-- Blue stripe & doors -->
+  <rect x="76" y="274" width="360" height="46" fill="#2E7CB8"/>
+  <rect x="190" y="258" width="128" height="106" fill="#2E7CB8"/>
+  <!-- Windows -->
+  <path d="M148 192 L240 192 L240 252 L114 252 Z" fill="#BCE8FC" stroke="#2869A3" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M258 192 L334 192 L370 252 L258 252 Z" fill="#BCE8FC" stroke="#2869A3" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- Star badge -->
+  <polygon points="256,282 262,296 278,298 266,308 269,324 256,316 243,324 246,308 234,298 250,296" fill="#F7C948"/>
+  <!-- Wheels -->
+  <circle cx="152" cy="366" r="38" fill="#3B3E4C" stroke="#2C2A3A" stroke-width="4"/>
+  <circle cx="152" cy="366" r="18" fill="#D5DCE4"/>
+  <circle cx="362" cy="366" r="38" fill="#3B3E4C" stroke="#2C2A3A" stroke-width="4"/>
+  <circle cx="362" cy="366" r="18" fill="#D5DCE4"/>
+
+</svg>

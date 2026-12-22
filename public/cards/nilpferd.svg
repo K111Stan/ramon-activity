@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="nilpferd-bg" cx="50%" cy="48%" r="52%">
+      <stop offset="0%" stop-color="#E8E3FA" stop-opacity="0.9"/>
+      <stop offset="70%" stop-color="#E8E3FA" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#FFFDF7" stop-opacity="0"/>
+    </radialGradient>
+    
+  </defs>
+  <rect width="512" height="512" fill="url(#nilpferd-bg)"/>
+  
+  <ellipse cx="256" cy="418" rx="140" ry="24" fill="#CEC7E8" opacity="0.6"/>
+  <!-- Body -->
+  <ellipse cx="256" cy="316" rx="108" ry="84" fill="#9E8DC9" stroke="#6E5D9E" stroke-width="4"/>
+  <!-- Legs -->
+  <rect x="172" y="352" width="44" height="58" rx="18" fill="#8D7BBA" stroke="#6E5D9E" stroke-width="4"/>
+  <rect x="296" y="352" width="44" height="58" rx="18" fill="#8D7BBA" stroke="#6E5D9E" stroke-width="4"/>
+  <!-- Ears -->
+  <circle cx="176" cy="134" r="22" fill="#9E8DC9" stroke="#6E5D9E" stroke-width="4"/>
+  <circle cx="176" cy="134" r="11" fill="#F4A2B8"/>
+  <circle cx="336" cy="134" r="22" fill="#9E8DC9" stroke="#6E5D9E" stroke-width="4"/>
+  <circle cx="336" cy="134" r="11" fill="#F4A2B8"/>
+  <!-- Head -->
+  <circle cx="256" cy="198" r="82" fill="#9E8DC9" stroke="#6E5D9E" stroke-width="4"/>
+  <circle cx="218" cy="172" r="10" fill="#2C2A3A"/>
+  <circle cx="215" cy="169" r="3.5" fill="#FFF"/>
+  <circle cx="294" cy="172" r="10" fill="#2C2A3A"/>
+  <circle cx="291" cy="169" r="3.5" fill="#FFF"/>
+  <!-- Big Snout -->
+  <ellipse cx="256" cy="236" rx="88" ry="52" fill="#B5A4DE" stroke="#6E5D9E" stroke-width="4"/>
+  <ellipse cx="218" cy="218" rx="10" ry="7" fill="#5A4A85"/>
+  <ellipse cx="294" cy="218" rx="10" ry="7" fill="#5A4A85"/>
+  <path d="M214 256 Q256 276 298 256" fill="none" stroke="#5A4A85" stroke-width="4.5" stroke-linecap="round"/>
+  <rect x="218" y="254" width="16" height="14" rx="4" fill="#FFFDF7" stroke="#6E5D9E" stroke-width="2"/>
+  <rect x="278" y="254" width="16" height="14" rx="4" fill="#FFFDF7" stroke="#6E5D9E" stroke-width="2"/>
+
+</svg>

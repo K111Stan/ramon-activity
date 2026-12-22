@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="koala-bg" cx="50%" cy="48%" r="52%">
+      <stop offset="0%" stop-color="#E2F4EA" stop-opacity="0.9"/>
+      <stop offset="70%" stop-color="#E2F4EA" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#FFFDF7" stop-opacity="0"/>
+    </radialGradient>
+    
+  </defs>
+  <rect width="512" height="512" fill="url(#koala-bg)"/>
+  
+  <!-- Tree branch -->
+  <rect x="64" y="346" width="384" height="36" rx="18" fill="#A6744C" stroke="#7A5230" stroke-width="4"/>
+  <path d="M126 346 Q108 310 138 292 Q156 320 144 346 Z" fill="#58B970"/>
+  <path d="M388 346 Q414 312 384 294 Q366 320 374 346 Z" fill="#58B970"/>
+  <!-- Body -->
+  <ellipse cx="256" cy="316" rx="74" ry="64" fill="#9BA6B5" stroke="#687382" stroke-width="4"/>
+  <ellipse cx="256" cy="324" rx="44" ry="44" fill="#EDF1F5"/>
+  <!-- Ears -->
+  <circle cx="144" cy="186" r="52" fill="#9BA6B5" stroke="#687382" stroke-width="4"/>
+  <circle cx="144" cy="186" r="32" fill="#EDF1F5"/>
+  <circle cx="368" cy="186" r="52" fill="#9BA6B5" stroke="#687382" stroke-width="4"/>
+  <circle cx="368" cy="186" r="32" fill="#EDF1F5"/>
+  <!-- Head -->
+  <circle cx="256" cy="202" r="80" fill="#A6B1C0" stroke="#687382" stroke-width="4"/>
+  <!-- Eyes & Big Nose -->
+  <circle cx="216" cy="192" r="10" fill="#2C2A3A"/>
+  <circle cx="213" cy="188" r="3.5" fill="#FFF"/>
+  <circle cx="296" cy="192" r="10" fill="#2C2A3A"/>
+  <circle cx="293" cy="188" r="3.5" fill="#FFF"/>
+  <ellipse cx="256" cy="216" rx="22" ry="30" fill="#3B3E4C"/>
+  <ellipse cx="250" cy="206" rx="6" ry="9" fill="#686D80" opacity="0.7"/>
+  <path d="M238 256 Q256 268 274 256" fill="none" stroke="#3B3E4C" stroke-width="4" stroke-linecap="round"/>
+  <!-- Paws gripping branch -->
+  <ellipse cx="204" cy="348" rx="20" ry="15" fill="#8A95A5" stroke="#687382" stroke-width="3.5"/>
+  <ellipse cx="308" cy="348" rx="20" ry="15" fill="#8A95A5" stroke="#687382" stroke-width="3.5"/>
+
+</svg>

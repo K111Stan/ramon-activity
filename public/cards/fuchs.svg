@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="fuchs-bg" cx="50%" cy="48%" r="52%">
+      <stop offset="0%" stop-color="#FFE8D6" stop-opacity="0.9"/>
+      <stop offset="70%" stop-color="#FFE8D6" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#FFFDF7" stop-opacity="0"/>
+    </radialGradient>
+    
+  </defs>
+  <rect width="512" height="512" fill="url(#fuchs-bg)"/>
+  
+  <ellipse cx="256" cy="420" rx="130" ry="26" fill="#E9D6C5" opacity="0.55"/>
+  <!-- Buschy tail -->
+  <path d="M310 350 Q435 340 420 245 Q395 220 355 265 Q335 310 295 325 Z" fill="#E86E2C" stroke="#B84B14" stroke-width="4"/>
+  <path d="M415 246 Q430 270 405 295 Q388 268 415 246 Z" fill="#FFFDF7"/>
+  <!-- Body -->
+  <ellipse cx="240" cy="340" rx="82" ry="74" fill="#F07B37" stroke="#B84B14" stroke-width="4"/>
+  <ellipse cx="236" cy="352" rx="46" ry="54" fill="#FFF5E8"/>
+  <!-- Paws -->
+  <ellipse cx="195" cy="404" rx="22" ry="14" fill="#3B2A22"/>
+  <ellipse cx="275" cy="404" rx="22" ry="14" fill="#3B2A22"/>
+  <!-- Head -->
+  <path d="M165 160 L150 92 L212 135 Z" fill="#E86E2C" stroke="#B84B14" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M162 148 L158 106 L195 134 Z" fill="#3B2A22"/>
+  <path d="M315 160 L330 92 L268 135 Z" fill="#E86E2C" stroke="#B84B14" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M318 148 L322 106 L285 134 Z" fill="#3B2A22"/>
+  <path d="M148 195 Q148 128 240 128 Q332 128 332 195 Q332 252 240 274 Q148 252 148 195 Z" fill="#F07B37" stroke="#B84B14" stroke-width="4"/>
+  <!-- Cheeks -->
+  <path d="M149 200 Q190 205 240 268 Q170 250 149 200 Z" fill="#FFFDF7"/>
+  <path d="M331 200 Q290 205 240 268 Q310 250 331 200 Z" fill="#FFFDF7"/>
+  <!-- Eyes & Nose -->
+  <circle cx="204" cy="188" r="11" fill="#2C2A3A"/>
+  <circle cx="201" cy="184" r="4" fill="#FFF"/>
+  <circle cx="276" cy="188" r="11" fill="#2C2A3A"/>
+  <circle cx="273" cy="184" r="4" fill="#FFF"/>
+  <ellipse cx="240" cy="236" rx="14" ry="10" fill="#2C2A3A"/>
+  <ellipse cx="236" cy="233" rx="4" ry="2.5" fill="#FFF" opacity="0.6"/>
+  <path d="M226 250 Q240 260 254 250" fill="none" stroke="#3B2A22" stroke-width="4" stroke-linecap="round"/>
+
+</svg>

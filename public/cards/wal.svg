@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="wal-bg" cx="50%" cy="48%" r="52%">
+      <stop offset="0%" stop-color="#DDF3FD" stop-opacity="0.9"/>
+      <stop offset="70%" stop-color="#DDF3FD" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#FFFDF7" stop-opacity="0"/>
+    </radialGradient>
+    
+  </defs>
+  <rect width="512" height="512" fill="url(#wal-bg)"/>
+  
+  <!-- Water waves -->
+  <path d="M56 364 Q106 340 156 364 T256 364 T356 364 T456 364" fill="none" stroke="#4EA3E3" stroke-width="10" stroke-linecap="round"/>
+  <!-- Water spout -->
+  <path d="M256 172 Q256 102 204 92 M256 172 Q256 102 308 92" fill="none" stroke="#85D2F8" stroke-width="12" stroke-linecap="round"/>
+  <circle cx="192" cy="96" r="8" fill="#85D2F8"/>
+  <circle cx="320" cy="96" r="8" fill="#85D2F8"/>
+  <!-- Tail -->
+  <path d="M352 292 Q418 258 432 216 Q442 252 414 282 Q448 294 446 322 Q408 318 352 316 Z" fill="#4B97D8" stroke="#2869A3" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Body -->
+  <path d="M98 292 Q98 168 240 168 Q366 168 366 286 Q366 356 238 356 Q98 356 98 292 Z" fill="#57A6E8" stroke="#2869A3" stroke-width="4"/>
+  <!-- Belly -->
+  <path d="M108 302 Q170 326 284 316 Q256 354 190 352 Q122 346 108 302 Z" fill="#E3F4FD"/>
+  <path d="M150 320 L156 344 M186 324 L190 348 M222 322 L224 346" stroke="#A6D8F5" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- Eye & Smile -->
+  <circle cx="164" cy="252" r="12" fill="#2C2A3A"/>
+  <circle cx="160" cy="248" r="4" fill="#FFF"/>
+  <path d="M114 286 Q142 308 176 292" fill="none" stroke="#2869A3" stroke-width="4.5" stroke-linecap="round"/>
+
+</svg>

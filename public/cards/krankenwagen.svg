@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="kranken-bg" cx="50%" cy="48%" r="52%">
+      <stop offset="0%" stop-color="#FDE8E8" stop-opacity="0.9"/>
+      <stop offset="70%" stop-color="#FDE8E8" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#FFFDF7" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#kranken-bg)"/>
+  
+  <ellipse cx="256" cy="396" rx="170" ry="22" fill="#E3CECE" opacity="0.6"/>
+  <!-- Siren -->
+  <rect x="284" y="144" width="38" height="24" rx="9" fill="#4EA3E3" stroke="#2869A3" stroke-width="3.5"/>
+  <!-- Van body -->
+  <path d="M76 172 L308 172 Q324 172 332 194 L356 244 L416 258 Q434 264 434 288 L434 352 Q434 366 418 366 L92 366 Q76 366 76 352 Z" fill="#FFFDF7" stroke="#C93F3D" stroke-width="4.5" stroke-linejoin="round"/>
+  <!-- Red stripe -->
+  <rect x="78" y="308" width="354" height="22" fill="#EE5D5B"/>
+  <!-- Front window -->
+  <path d="M316 190 L372 190 L404 248 L316 248 Z" fill="#BCE8FC" stroke="#2869A3" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- Red cross -->
+  <rect x="172" y="200" width="36" height="92" rx="6" fill="#EE5D5B"/>
+  <rect x="144" y="228" width="92" height="36" rx="6" fill="#EE5D5B"/>
+  <!-- Wheels -->
+  <circle cx="156" cy="366" r="38" fill="#3B3E4C" stroke="#2C2A3A" stroke-width="4"/>
+  <circle cx="156" cy="366" r="18" fill="#D5DCE4"/>
+  <circle cx="362" cy="366" r="38" fill="#3B3E4C" stroke="#2C2A3A" stroke-width="4"/>
+  <circle cx="362" cy="366" r="18" fill="#D5DCE4"/>
+
+</svg>

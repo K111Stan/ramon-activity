@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="lampe-bg" cx="50%" cy="48%" r="52%">
+      <stop offset="0%" stop-color="#FFF8D8" stop-opacity="0.9"/>
+      <stop offset="70%" stop-color="#FFF8D8" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#FFFDF7" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#lampe-bg)"/>
+  
+  <!-- Light beam -->
+  <polygon points="274,174 446,96 446,356 274,254" fill="#FFF099" opacity="0.72"/>
+  <g transform="translate(200 246) rotate(-18)">
+    <!-- Handle & Head -->
+    <rect x="-112" y="-28" width="166" height="56" rx="14" fill="#EE5D5B" stroke="#B43331" stroke-width="4.5"/>
+    <path d="M54 -28 L102 -46 L102 46 L54 28 Z" fill="#F7C948" stroke="#B88712" stroke-width="4.5" stroke-linejoin="round"/>
+    <ellipse cx="102" cy="0" rx="10" ry="46" fill="#FFF9D6" stroke="#B88712" stroke-width="3.5"/>
+    <!-- Switch -->
+    <rect x="-26" y="-38" width="32" height="14" rx="5" fill="#3B3E4C"/>
+  </g>
+
+</svg>

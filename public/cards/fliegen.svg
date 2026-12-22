@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="fliegen-bg" cx="50%" cy="48%" r="52%">
+      <stop offset="0%" stop-color="#DFF4FE" stop-opacity="0.9"/>
+      <stop offset="70%" stop-color="#DFF4FE" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#FFFDF7" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#fliegen-bg)"/>
+  
+  <!-- Clouds -->
+  <path d="M72 152 Q92 126 126 132 Q144 108 176 124 Q202 126 204 152 Z" fill="#FFFDF7" stroke="#BCE0F5" stroke-width="3"/>
+  <path d="M318 134 Q338 110 370 118 Q390 96 418 112 Q442 116 442 138 Z" fill="#FFFDF7" stroke="#BCE0F5" stroke-width="3"/>
+  <!-- Kid flying with cape -->
+  <path d="M238 232 Q160 198 112 246 Q178 272 224 274 Z" fill="#EE5D5B" stroke="#B43331" stroke-width="4"/>
+  <!-- Arms out like airplane -->
+  <path d="M138 214 L374 214" stroke="#F8C8A2" stroke-width="26" stroke-linecap="round"/>
+  <!-- Body -->
+  <ellipse cx="256" cy="264" rx="46" ry="54" fill="#4EA3E3" stroke="#2869A3" stroke-width="4"/>
+  <!-- Legs -->
+  <path d="M236 308 L206 392 M276 308 L306 392" stroke="#3B5B8C" stroke-width="22" stroke-linecap="round"/>
+  <ellipse cx="200" cy="398" rx="18" ry="11" fill="#EE5D5B"/>
+  <ellipse cx="312" cy="398" rx="18" ry="11" fill="#EE5D5B"/>
+  <!-- Head -->
+  <circle cx="256" cy="176" r="46" fill="#F8C8A2" stroke="#C98D60" stroke-width="3.5"/>
+  <path d="M210 170 Q218 124 260 128 Q300 130 302 170 Q278 152 256 154 Q234 152 210 170 Z" fill="#6A4837"/>
+  <circle cx="240" cy="176" r="6" fill="#2C2A3A"/>
+  <circle cx="272" cy="176" r="6" fill="#2C2A3A"/>
+  <path d="M242 196 Q256 208 270 196" fill="none" stroke="#8A4B2E" stroke-width="4" stroke-linecap="round"/>
+  <!-- Wind lines -->
+  <path d="M96 312 L158 312 M352 292 L416 292 M116 346 L168 346" stroke="#7CC4EC" stroke-width="5" stroke-linecap="round"/>
+
+</svg>

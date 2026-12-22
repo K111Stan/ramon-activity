@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="backen-bg" cx="50%" cy="48%" r="52%">
+      <stop offset="0%" stop-color="#FFF0DC" stop-opacity="0.9"/>
+      <stop offset="70%" stop-color="#FFF0DC" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#FFFDF7" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#backen-bg)"/>
+  
+  <ellipse cx="256" cy="410" rx="145" ry="24" fill="#E6D2BC" opacity="0.6"/>
+  <!-- Mixing bowl -->
+  <path d="M126 270 L386 270 Q374 398 256 398 Q138 398 126 270 Z" fill="#F06A68" stroke="#B93B39" stroke-width="4.5" stroke-linejoin="round"/>
+  <rect x="116" y="256" width="280" height="22" rx="11" fill="#F5908E" stroke="#B93B39" stroke-width="4"/>
+  <!-- Dough -->
+  <path d="M148 256 Q190 212 256 220 Q320 212 364 256 Z" fill="#FFF3C8" stroke="#E0B660" stroke-width="3.5"/>
+  <!-- Whisk -->
+  <g transform="translate(274 180) rotate(22)">
+    <rect x="-8" y="-96" width="16" height="80" rx="8" fill="#4EA3E3" stroke="#2869A3" stroke-width="3.5"/>
+    <ellipse cx="0" cy="24" rx="28" ry="44" fill="none" stroke="#8592A3" stroke-width="4"/>
+    <ellipse cx="0" cy="24" rx="14" ry="44" fill="none" stroke="#8592A3" stroke-width="4"/>
+    <line x1="0" y1="-20" x2="0" y2="68" stroke="#8592A3" stroke-width="4"/>
+  </g>
+  <!-- Little baked muffin beside -->
+  <path d="M372 346 L432 346 L422 400 L382 400 Z" fill="#F7C948" stroke="#B88712" stroke-width="3.5"/>
+  <path d="M366 346 Q366 310 402 310 Q438 310 438 346 Z" fill="#D58E4C" stroke="#8C5423" stroke-width="3.5"/>
+  <circle cx="402" cy="306" r="10" fill="#EE5D5B"/>
+
+</svg>

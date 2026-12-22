@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="zebra-bg" cx="50%" cy="48%" r="52%">
+      <stop offset="0%" stop-color="#FFF4D8" stop-opacity="0.9"/>
+      <stop offset="70%" stop-color="#FFF4D8" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#FFFDF7" stop-opacity="0"/>
+    </radialGradient>
+    
+  </defs>
+  <rect width="512" height="512" fill="url(#zebra-bg)"/>
+  
+  <ellipse cx="256" cy="420" rx="135" ry="22" fill="#E6D9BE" opacity="0.6"/>
+  <!-- Legs -->
+  <rect x="170" y="318" width="24" height="94" rx="10" fill="#FFFDF7" stroke="#2C2A3A" stroke-width="4"/>
+  <rect x="218" y="324" width="24" height="88" rx="10" fill="#FFFDF7" stroke="#2C2A3A" stroke-width="4"/>
+  <rect x="278" y="324" width="24" height="88" rx="10" fill="#FFFDF7" stroke="#2C2A3A" stroke-width="4"/>
+  <rect x="322" y="318" width="24" height="94" rx="10" fill="#FFFDF7" stroke="#2C2A3A" stroke-width="4"/>
+  <rect x="170" y="396" width="24" height="16" rx="6" fill="#2C2A3A"/>
+  <rect x="218" y="396" width="24" height="16" rx="6" fill="#2C2A3A"/>
+  <rect x="278" y="396" width="24" height="16" rx="6" fill="#2C2A3A"/>
+  <rect x="322" y="396" width="24" height="16" rx="6" fill="#2C2A3A"/>
+  <!-- Body -->
+  <ellipse cx="264" cy="292" rx="100" ry="62" fill="#FFFDF7" stroke="#2C2A3A" stroke-width="4"/>
+  <!-- Stripes on body -->
+  <path d="M214 236 Q226 276 210 318 M250 232 Q264 276 248 328 M288 234 Q302 278 286 326 M324 244 Q336 280 322 318" fill="none" stroke="#2C2A3A" stroke-width="14" stroke-linecap="round"/>
+  <!-- Neck & Mane -->
+  <path d="M150 182 L198 168 L224 272 L166 282 Z" fill="#FFFDF7" stroke="#2C2A3A" stroke-width="4"/>
+  <path d="M196 154 L222 146 L216 172 L238 176 L224 202 L244 212 L226 238" fill="none" stroke="#2C2A3A" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Head -->
+  <path d="M148 112 L140 76 L166 102 Z" fill="#FFFDF7" stroke="#2C2A3A" stroke-width="3.5"/>
+  <path d="M188 106 L196 72 L208 106 Z" fill="#FFFDF7" stroke="#2C2A3A" stroke-width="3.5"/>
+  <ellipse cx="152" cy="148" rx="56" ry="38" transform="rotate(-24 152 148)" fill="#FFFDF7" stroke="#2C2A3A" stroke-width="4"/>
+  <ellipse cx="110" cy="166" rx="22" ry="18" fill="#504E62"/>
+  <circle cx="158" cy="134" r="8" fill="#2C2A3A"/>
+  <circle cx="156" cy="131" r="3" fill="#FFF"/>
+  <path d="M168 116 L176 140 M184 126 L192 150" stroke="#2C2A3A" stroke-width="8" stroke-linecap="round"/>
+
+</svg>

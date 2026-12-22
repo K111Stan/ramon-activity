@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="staub-bg" cx="50%" cy="48%" r="52%">
+      <stop offset="0%" stop-color="#E8F1FC" stop-opacity="0.9"/>
+      <stop offset="70%" stop-color="#E8F1FC" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#FFFDF7" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#staub-bg)"/>
+  
+  <ellipse cx="256" cy="414" rx="150" ry="22" fill="#CCD8EA" opacity="0.6"/>
+  <!-- Hose -->
+  <path d="M196 290 Q176 166 260 154 Q324 146 336 226" fill="none" stroke="#5B6778" stroke-width="18" stroke-linecap="round"/>
+  <!-- Wand & Nozzle -->
+  <line x1="336" y1="226" x2="366" y2="386" stroke="#8592A3" stroke-width="14" stroke-linecap="round"/>
+  <path d="M316 384 L416 384 L424 408 L308 408 Z" fill="#3B3E4C" stroke="#2C2A3A" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- Vacuum body -->
+  <ellipse cx="184" cy="342" rx="76" ry="52" fill="#EE5D5B" stroke="#B43331" stroke-width="4.5"/>
+  <circle cx="136" cy="382" r="24" fill="#3B3E4C" stroke="#FFFDF7" stroke-width="4"/>
+  <circle cx="232" cy="386" r="18" fill="#3B3E4C" stroke="#FFFDF7" stroke-width="3"/>
+  <circle cx="184" cy="336" r="16" fill="#F7C948"/>
+  <!-- Dust puffs being sucked in -->
+  <circle cx="436" cy="378" r="7" fill="#A0AEC0"/>
+  <circle cx="452" cy="396" r="5" fill="#A0AEC0"/>
+
+</svg>

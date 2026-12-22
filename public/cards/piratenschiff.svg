@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="pirat-bg" cx="50%" cy="48%" r="52%">
+      <stop offset="0%" stop-color="#DDF3FC" stop-opacity="0.9"/>
+      <stop offset="70%" stop-color="#DDF3FC" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#FFFDF7" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#pirat-bg)"/>
+  
+  <!-- Water -->
+  <path d="M56 376 Q126 354 196 376 T336 376 T456 376 L456 436 L56 436 Z" fill="#4EA3E3" opacity="0.55"/>
+  <!-- Mast -->
+  <rect x="248" y="96" width="16" height="218" rx="6" fill="#8C5423"/>
+  <!-- Pirate flag -->
+  <path d="M264 100 L334 114 L318 134 L334 152 L264 152 Z" fill="#2C2A3A"/>
+  <circle cx="292" cy="126" r="10" fill="#FFFDF7"/>
+  <!-- Big Sail -->
+  <path d="M168 156 Q256 176 344 156 Q334 252 344 292 Q256 274 168 292 Q184 230 168 156 Z" fill="#FFFDF7" stroke="#D5C8B2" stroke-width="4"/>
+  <path d="M180 218 L332 218 M180 246 L332 246" stroke="#EE5D5B" stroke-width="10"/>
+  <!-- Wooden Hull -->
+  <path d="M98 294 L414 294 L372 374 Q256 392 140 374 Z" fill="#B57A4C" stroke="#7A4C28" stroke-width="4.5" stroke-linejoin="round"/>
+  <circle cx="196" cy="332" r="12" fill="#F7C948" stroke="#7A4C28" stroke-width="3"/>
+  <circle cx="256" cy="332" r="12" fill="#F7C948" stroke="#7A4C28" stroke-width="3"/>
+  <circle cx="316" cy="332" r="12" fill="#F7C948" stroke="#7A4C28" stroke-width="3"/>
+
+</svg>
