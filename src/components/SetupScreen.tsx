@@ -1,4 +1,5 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState, type CSSProperties } from 'react';
+import { BOARD_THEMES, DEFAULT_BOARD_THEME } from '../data/boards';
 import { ELEPHANT_COLOR_META } from '../data/cards';
 import {
   DEFAULT_INDIVIDUAL_FIGURES,
@@ -8,6 +9,7 @@ import {
 import type {
   AdultTimerOption,
   BoardLength,
+  BoardTheme,
   ElephantColor,
   FigureType,
   GameMode,
@@ -16,6 +18,7 @@ import type {
   PlayerAgeGroup,
   TimerOption,
 } from '../types/game';
+import { BoardPreview } from './boards/BoardScenery';
 import { FigureAvatar } from './GameFigures';
 
 export interface SetupScreenProps {
@@ -137,6 +140,7 @@ export function SetupScreen({
     adultTimerSeconds: initialSettings.adultTimerSeconds ?? 30,
     teamFigures: initialSettings.teamFigures ?? { ...DEFAULT_TEAM_FIGURES },
     coopFigure: initialSettings.coopFigure ?? 'elephant',
+    boardTheme: initialSettings.boardTheme ?? DEFAULT_BOARD_THEME,
   }));
   const [players, setPlayers] = useState<Player[]>(() => {
     const used = new Set<FigureType>();
@@ -301,6 +305,7 @@ export function SetupScreen({
       {
         ...settings,
         adultTimerSeconds: settings.adultTimerSeconds ?? 30,
+        boardTheme: settings.boardTheme ?? DEFAULT_BOARD_THEME,
         teamFigures,
         coopFigure,
       },
@@ -313,12 +318,12 @@ export function SetupScreen({
       <div className="ea-setup-card">
         <div className="ea-setup-hero">
           <div className="ea-setup-hero-art">
-            <FigureAvatar figure="elephant" color="sun" size={82} />
+            <FigureAvatar figure="unicorn" color="coral" size={82} />
           </div>
           <div>
-            <h1 className="ea-setup-hero-title">Auf zum Badesee!</h1>
+            <h1 className="ea-setup-hero-title">Fantasie-Activity</h1>
             <p className="ea-setup-hero-sub">
-              Wählt euren Modus, eure Spielfiguren und schon geht die Reise zum Badesee los!
+              Wählt euer Spielbrett, eure Lieblingsfiguren und schon beginnt die Reise!
             </p>
           </div>
         </div>
@@ -602,10 +607,53 @@ export function SetupScreen({
           )}
         </section>
 
+        {/* Board theme selection */}
+        <section className="ea-setup-section" aria-label="Spielbrett wählen">
+          <h2 className="ea-setup-label">3. Spielbrett wählen</h2>
+          <div className="ea-board-theme-grid" role="radiogroup" aria-label="Spielbrett">
+            {BOARD_THEMES.map((theme) => {
+              const selected = (settings.boardTheme ?? DEFAULT_BOARD_THEME) === theme.id;
+              const tagClass =
+                theme.tag === 'Klassik'
+                  ? 'classic'
+                  : theme.tag === 'Pokémon'
+                    ? 'pokemon'
+                    : theme.tag === 'Fantasie'
+                      ? 'fantasy'
+                      : 'disney';
+              return (
+                <button
+                  key={theme.id}
+                  type="button"
+                  role="radio"
+                  aria-checked={selected}
+                  className={`ea-board-theme-card${selected ? ' is-selected' : ''}`}
+                  style={{ '--theme-accent': theme.startBorder } as CSSProperties}
+                  onClick={() =>
+                    setSettings((prev) => ({ ...prev, boardTheme: theme.id as BoardTheme }))
+                  }
+                >
+                  <span className="ea-board-theme-preview">
+                    <BoardPreview theme={theme.id} />
+                    {selected && (
+                      <span className="ea-board-theme-check" aria-hidden="true">
+                        ✓
+                      </span>
+                    )}
+                  </span>
+                  <span className={`ea-board-theme-tag ea-board-theme-tag--${tagClass}`}>{theme.tag}</span>
+                  <span className="ea-board-theme-name">{theme.name}</span>
+                  <span className="ea-board-theme-desc">{theme.description}</span>
+                </button>
+              );
+            })}
+          </div>
+        </section>
+
         {/* Board Length & Timer */}
         <div className="ea-setup-options-grid">
           <section className="ea-setup-section" aria-label="Spielfeld-Länge">
-            <h2 className="ea-setup-label">3. Weg bis zum Badesee</h2>
+            <h2 className="ea-setup-label">4. Weg-Länge</h2>
             <div className="ea-pill-group">
               {LENGTH_OPTIONS.map((opt) => {
                 const selected = settings.boardLength === opt.value;
@@ -625,7 +673,7 @@ export function SetupScreen({
           </section>
 
           <section className="ea-setup-section" aria-label="Zeitvorgaben">
-            <h2 className="ea-setup-label">4. Zeitvorgaben</h2>
+            <h2 className="ea-setup-label">5. Zeitvorgaben</h2>
             <div className="ea-timer-group">
               <span className="ea-timer-sublabel">Kinder</span>
               <div className="ea-pill-group" role="group" aria-label="Zeitvorgabe für Kinder">
@@ -677,7 +725,7 @@ export function SetupScreen({
 
         {/* Audio & Voice */}
         <section className="ea-setup-section" aria-label="Ton und Vorlesen">
-          <h2 className="ea-setup-label">5. Ton &amp; Vorlesen</h2>
+          <h2 className="ea-setup-label">6. Ton &amp; Vorlesen</h2>
           <div className="ea-audio-toggles">
             <button
               type="button"

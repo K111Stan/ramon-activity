@@ -1,4 +1,5 @@
-import type { ElephantToken, RoundResultInfo } from '../types/game';
+import { BOARD_THEME_MAP } from '../data/boards';
+import type { BoardTheme, ElephantToken, RoundResultInfo } from '../types/game';
 
 /**
  * Lowercase uppercase card words using German locale rules so TTS voices
@@ -16,6 +17,7 @@ export function buildRoundResultSpeech(
   roundResult: RoundResultInfo,
   tokens: ElephantToken[],
   boardLength: number,
+  boardTheme: BoardTheme = 'meadow',
 ): string {
   const word = formatWordForSpeech(roundResult.card.word);
 
@@ -23,6 +25,7 @@ export function buildRoundResultSpeech(
     return `Schade, diesmal nicht erraten. Es war ${word}. Niemand rückt vor – beim nächsten Mal klappt es!`;
   }
 
+  const theme = BOARD_THEME_MAP[boardTheme];
   const lakeIndex = boardLength - 1;
   const moveSentences: string[] = [];
 
@@ -39,12 +42,12 @@ export function buildRoundResultSpeech(
 
     if (steps > 0 && reachedLake) {
       moveSentences.push(
-        `${prefix}${token.label} darf ${stepsLabel} vorrücken und erreicht den Badesee!`,
+        `${prefix}${token.label} darf ${stepsLabel} vorrücken und erreicht ${theme.goalAccusative}!`,
       );
     } else if (steps > 0) {
       moveSentences.push(`${prefix}${token.label} darf ${stepsLabel} vorrücken.`);
     } else if (reachedLake) {
-      moveSentences.push(`${prefix}${token.label} ist schon am Badesee!`);
+      moveSentences.push(`${prefix}${token.label} ist schon ${theme.goalAt}!`);
     }
   }
 

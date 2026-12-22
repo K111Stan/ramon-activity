@@ -1,7 +1,8 @@
 import type { CSSProperties } from 'react';
+import { BOARD_THEME_MAP } from '../data/boards';
 import { ELEPHANT_COLOR_META, TILE_COLOR_META } from '../data/cards';
 import { FIGURE_META_MAP } from '../data/figures';
-import type { ElephantToken, GameCard, GameMode, Player, RoundResultInfo } from '../types/game';
+import type { BoardTheme, ElephantToken, GameCard, GameMode, Player, RoundResultInfo } from '../types/game';
 import { FigureAvatar } from './GameFigures';
 
 export interface RoundResultOverlayProps {
@@ -12,6 +13,7 @@ export interface RoundResultOverlayProps {
   roundResult: RoundResultInfo | null;
   tokens: ElephantToken[];
   mode: GameMode;
+  boardTheme?: BoardTheme;
   onConfirmGuesser: (guesserPlayerId?: string) => void;
   onContinue: () => void;
   onSpeakWord: () => void;
@@ -67,6 +69,7 @@ export function RoundResultOverlay({
   roundResult,
   tokens,
   mode,
+  boardTheme = 'meadow',
   onConfirmGuesser,
   onContinue,
   onSpeakWord,
@@ -249,11 +252,11 @@ export function RoundResultOverlay({
                     ? `${actorName} & ${guesserName} ziehen gemeinsam!`
                     : `${actorName} zieht vor!`;
                 } else if (delta === 0) {
-                  roleHint = 'Ist schon beim Badesee!';
+                  roleHint = `Ist schon ${BOARD_THEME_MAP[boardTheme].goalAt}!`;
                 } else if (token.id === roundResult.guesserPlayerId) {
                   roleHint = 'Bonus-Schritt fürs Erraten!';
                 } else {
-                  roleHint = `Springt zum nächsten ${colorMeta.name}-Feld (oder zum See!)`;
+                  roleHint = `Springt zum nächsten ${colorMeta.name}-Feld (oder ins Ziel!)`;
                 }
 
                 return (
@@ -268,7 +271,7 @@ export function RoundResultOverlay({
                       <span className="tf-move-detail">{roleHint}</span>
                     </div>
                     <span className="tf-move-badge">
-                      {delta > 0 ? `+${delta} ${delta === 1 ? 'Feld' : 'Felder'}` : 'Am See!'}
+                      {delta > 0 ? `+${delta} ${delta === 1 ? 'Feld' : 'Felder'}` : 'Im Ziel!'}
                     </span>
                   </div>
                 );

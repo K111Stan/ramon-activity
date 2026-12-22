@@ -135,4 +135,49 @@ describe('buildRoundResultSpeech', () => {
       'Juhu! Erraten! Es war zähne putzen.',
     );
   });
+
+  it('announces reaching das Märchenschloss for disney-castle theme', () => {
+    const tokens: ElephantToken[] = [
+      { id: 'p1', label: 'Elsa', color: 'blue', figure: 'elsa', position: 13, memberIds: ['p1'] },
+    ];
+    const result = makeResult({
+      movedTokenIds: ['p1'],
+      previousPositions: { p1: 11 },
+      newPositions: { p1: 13 },
+    });
+
+    expect(buildRoundResultSpeech(result, tokens, 14, 'disney-castle')).toBe(
+      'Juhu! Erraten! Es war zähne putzen. Elsa darf 2 Felder vorrücken und erreicht das Märchenschloss!',
+    );
+  });
+
+  it('announces reaching die Poké-Arena for pokemon-valley theme', () => {
+    const tokens: ElephantToken[] = [
+      { id: 'p1', label: 'Ash', color: 'sun', figure: 'pikachu', position: 13, memberIds: ['p1'] },
+    ];
+    const result = makeResult({
+      movedTokenIds: ['p1'],
+      previousPositions: { p1: 12 },
+      newPositions: { p1: 13 },
+    });
+
+    expect(buildRoundResultSpeech(result, tokens, 14, 'pokemon-valley')).toBe(
+      'Juhu! Erraten! Es war zähne putzen. Ash darf 1 Feld vorrücken und erreicht die Poké-Arena!',
+    );
+  });
+
+  it('announces already being am Eispalast with zero steps for frozen-palace theme', () => {
+    const tokens: ElephantToken[] = [
+      { id: 'p1', label: 'Olaf', color: 'blue', figure: 'olaf', position: 13, memberIds: ['p1'] },
+    ];
+    const result = makeResult({
+      movedTokenIds: ['p1'],
+      previousPositions: { p1: 13 },
+      newPositions: { p1: 13 },
+    });
+
+    expect(buildRoundResultSpeech(result, tokens, 14, 'frozen-palace')).toBe(
+      'Juhu! Erraten! Es war zähne putzen. Olaf ist schon am Eispalast!',
+    );
+  });
 });

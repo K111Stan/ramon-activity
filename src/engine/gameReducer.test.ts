@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
+import { BOARD_THEMES, BOARD_THEME_MAP } from '../data/boards';
 import { CARDS } from '../data/cards';
 import { FIGURES, FIGURE_META_MAP } from '../data/figures';
-import type { FigureType, GameCard, GameSettings, GameState, Player } from '../types/game';
+import type { BoardTheme, FigureType, GameCard, GameSettings, GameState, Player } from '../types/game';
 import { advanceBySteps, createBoard, findNextColorPosition } from './board';
 import { drawNextCard, shuffleCards } from './deck';
 import {
@@ -482,7 +483,7 @@ describe('gameReducer', () => {
 
     state = reducer(state, { type: 'PLAY_AGAIN' });
     expect(state.phase).toBe('BOARD');
-    expect(state.settings).toEqual({ ...customSettings, adultTimerSeconds: 30 });
+    expect(state.settings).toEqual({ ...customSettings, adultTimerSeconds: 30, boardTheme: 'meadow' });
     expect(state.players.map((p) => p.name)).toEqual(['Eva', 'Leo']);
     expect(state.roundsPlayed).toBe(0);
     expect(state.cardsGuessed).toBe(0);
@@ -490,9 +491,28 @@ describe('gameReducer', () => {
 
     state = reducer(state, { type: 'BACK_TO_SETUP' });
     expect(state.phase).toBe('SETUP');
-    expect(state.settings).toEqual({ ...customSettings, adultTimerSeconds: 30 });
+    expect(state.settings).toEqual({ ...customSettings, adultTimerSeconds: 30, boardTheme: 'meadow' });
     expect(state.players.map((p) => p.name)).toEqual(['Eva', 'Leo']);
     expect(state.tokens).toEqual([]);
+  });
+
+  it('keeps the chosen board theme across START_GAME, PLAY_AGAIN and BACK_TO_SETUP', () => {
+    const reducer = createGameReducer(makeSeededRng(7));
+    let state = createInitialState();
+    expect(state.settings.boardTheme).toBe('meadow');
+
+    const theme: BoardTheme = 'disney-castle';
+    const settings: GameSettings = { ...state.settings, mode: 'teams', boardTheme: theme };
+    const players = makePlayers([
+      { id: 'a', name: 'Anna' },
+      { id: 'b', name: 'Ben' },
+    ]);
+    state = reducer(state, { type: 'START_GAME', settings, players });
+    expect(state.settings.boardTheme).toBe(theme);
+    state = reducer(state, { type: 'PLAY_AGAIN' });
+    expect(state.settings.boardTheme).toBe(theme);
+    state = reducer(state, { type: 'BACK_TO_SETUP' });
+    expect(state.settings.boardTheme).toBe(theme);
   });
 
   it('exports default gameReducer usable directly', () => {
@@ -725,6 +745,20 @@ describe('CARDS catalog integrity', () => {
       green: 24,
       blue: 24,
     });
+  });
+});
+
+describe('BOARD_THEMES catalog integrity', () => {
+  it('offers 6 unique boards with complete goal texts', () => {
+    expect(BOARD_THEMES).toHaveLength(6);
+    const ids = BOARD_THEMES.map((t) => t.id);
+    expect(new Set(ids).size).toBe(6);
+    for (const theme of BOARD_THEMES) {
+      expect(BOARD_THEME_MAP[theme.id]).toBe(theme);
+      expect(theme.name.length).toBeGreaterThan(0);
+      expect(theme.goalSign.length).toBeGreaterThan(0);
+      expect(theme.goalTo.startsWith('bis ')).toBe(true);
+    }
   });
 });
 

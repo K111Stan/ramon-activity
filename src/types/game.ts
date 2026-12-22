@@ -94,9 +94,18 @@ export interface RoundResultInfo {
   newPositions: Record<string, number>;
 }
 
+export type BoardTheme =
+  | 'meadow'
+  | 'disney-castle'
+  | 'frozen-palace'
+  | 'coral-reef'
+  | 'candy-land'
+  | 'pokemon-valley';
+
 export interface GameSettings {
   mode: GameMode;
   boardLength: BoardLength;
+  boardTheme?: BoardTheme;
   timerSeconds: TimerOption;
   adultTimerSeconds?: AdultTimerOption;
   soundEnabled: boolean;

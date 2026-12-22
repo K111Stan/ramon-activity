@@ -1,11 +1,13 @@
 import type { CSSProperties } from 'react';
+import { BOARD_THEME_MAP } from '../data/boards';
 import { ELEPHANT_COLOR_META } from '../data/cards';
 import { FIGURE_META_MAP } from '../data/figures';
-import type { ElephantToken, GameMode, Player } from '../types/game';
+import type { BoardTheme, ElephantToken, GameMode, Player } from '../types/game';
 import { FigureAvatar } from './GameFigures';
 
 export interface VictoryScreenProps {
   mode: GameMode;
+  boardTheme?: BoardTheme;
   winnerTokens: ElephantToken[];
   players: Player[];
   roundsPlayed: number;
@@ -35,6 +37,7 @@ function getMemberNames(token: ElephantToken, players: Player[]): string {
 
 export function VictoryScreen({
   mode,
+  boardTheme = 'meadow',
   winnerTokens,
   players,
   roundsPlayed,
@@ -42,10 +45,11 @@ export function VictoryScreen({
   onPlayAgain,
   onBackToSetup,
 }: VictoryScreenProps) {
+  const theme = BOARD_THEME_MAP[boardTheme];
   const isTie = winnerTokens.length > 1 && mode !== 'cooperative';
 
   let headline = 'Hurra! Ziel erreicht!';
-  let subtitle = 'Alle Spielfiguren planschen fröhlich im Badesee!';
+  let subtitle = `Alle Spielfiguren feiern fröhlich ${theme.goalAt}!`;
 
   if (mode === 'cooperative') {
     headline = 'Gemeinsam gewonnen!';
@@ -54,21 +58,21 @@ export function VictoryScreen({
       : 'Figur';
     const allNames = players.map((p) => p.name).join(', ');
     subtitle = allNames
-      ? `${allNames} haben eure Figur (${winnerFigureName}) gemeinsam zum Badesee gebracht!`
-      : `Eure Figur (${winnerFigureName}) hat den Badesee erreicht!`;
+      ? `${allNames} haben eure Figur (${winnerFigureName}) gemeinsam bis ${theme.goalTo.replace(/^bis /, '')} gebracht!`
+      : `Eure Figur (${winnerFigureName}) hat ${theme.goalAccusative} erreicht!`;
   } else if (isTie) {
     const names = winnerTokens.map((t) => t.label).join(' & ');
     headline = `Unentschieden: ${names}!`;
-    subtitle = 'Gleichzeitig in den Badesee geplatscht — wie toll!';
+    subtitle = `Gleichzeitig ${theme.goalAt} angekommen — wie toll!`;
   } else if (winnerTokens.length === 1) {
     const winner = winnerTokens[0];
     const winnerFigureName = FIGURE_META_MAP[winner.figure].name;
     const members = getMemberNames(winner, players);
     headline = `${winner.label} gewinnt!`;
     if (mode === 'teams' && members) {
-      subtitle = `${members} haben mit ${winnerFigureName} den Badesee zuerst erreicht!`;
+      subtitle = `${members} haben mit ${winnerFigureName} ${theme.goalAccusative} zuerst erreicht!`;
     } else {
-      subtitle = `${winnerFigureName} hat den Badesee erreicht!`;
+      subtitle = `${winnerFigureName} hat ${theme.goalAccusative} erreicht!`;
     }
   }
 
@@ -97,13 +101,13 @@ export function VictoryScreen({
         <div className="ea-victory-image-frame">
           <img
             src="./ui/lake-celebration.svg"
-            alt="Die Spielfiguren feiern gemeinsam am Badesee"
+            alt={`Die Spielfiguren feiern gemeinsam ${theme.goalAt}`}
             className="ea-victory-image"
           />
         </div>
 
         <div className="ea-victory-winners">
-          <span className="ea-victory-badge">Angekommen am Badesee!</span>
+          <span className="ea-victory-badge">{`Angekommen ${theme.goalAt}!`}</span>
           <h1 className="ea-victory-title">{headline}</h1>
           <p className="ea-victory-subtitle">{subtitle}</p>
         </div>

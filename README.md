@@ -1,13 +1,15 @@
-# Elefanten-Activity (Kindergarten Edition ab 4 Jahren)
+# Fantasie-Activity (Kindergarten Edition ab 4 Jahren)
 
 Ein interaktives Familienspiel für bis zu 4 Spieler, angelehnt an **Activity Kindergarten** ab 4 Jahren – liebevoll gestaltet im warmen Kinderbuch-Stil und optimiert fürs Tablet im Browser (auch offline als PWA installierbar).
 
 ## Funktionen
 
 - **3 Spielmodi (2–4 Spieler)**
-  - **2 Teams (Original):** Zwei Spielfiguren ziehen um die Wette zum Badesee.
+  - **2 Teams (Original):** Zwei Spielfiguren ziehen um die Wette zum Ziel.
   - **Jeder-gegen-Jeden:** Bis zu 4 eigene Figuren – der erratende Mitspieler bekommt einen Bonusschritt (+1)!
-  - **Kooperativ:** Alle helfen gemeinsam einer Figur bis zum See.
+  - **Kooperativ:** Alle helfen gemeinsam einer Figur bis ins Ziel.
+- **6 wählbare Spielbretter**
+  - **Wiesen-Badesee**, **Märchenschloss**, **Eispalast**, **Korallenriff**, **Lebkuchenland** und **Pokémon-Tal** – jeweils mit eigenem Design, passenden Feld-Symbolen und individuellem Ziel.
 - **22 wählbare Spielfiguren & Animationen**
   - **Tiere:** Elefant (in 4 Farben), Löwe, Hase, Frosch, Katze.
   - **Pokémon (5):** Bisasam, Glumanda, Schiggy, Pikachu und Evoli.
@@ -19,7 +21,7 @@ Ein interaktives Familienspiel für bis zu 4 Spieler, angelehnt an **Activity Ki
   - Erwachsene erhalten **vor jeder Aufgabe eine klare Zeitvorgabe** (20 / 30 / 45 s) – läuft die Zeit ab, zählt die Karte automatisch als *nicht erraten*.
 - **Original-Spielregeln (ohne Würfel)**
   - Jede Karte hat eine Rückenfarbe (**Rot**, **Gelb**, **Grün**, **Blau**).
-  - Wird der Begriff erraten, hüpft die Figur zum **nächsten Fußabdruck dieser Farbe** – oder direkt in den See!
+  - Wird der Begriff erraten, hüpft die Figur zum **nächsten Feld dieser Farbe** – oder direkt ins Ziel!
   - Variable Spielplanlänge: **Kurz (12)**, **Mittel (16)** oder **Lang (24 Felder)**.
 - **Fairer Ablauf für kleine Kinder**
   - Direkt nach dem Kartenziehen erscheint der Vollbild-Hinweis **„STOPP! Augen zuhalten!“** (mit Vorlese-Stimme und Namen der Mitspieler).

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'elefanten-activity-v1';
+const CACHE_NAME = 'fantasie-activity-v2';
 
 const APP_SHELL = ['./', './index.html', './manifest.webmanifest'];
 

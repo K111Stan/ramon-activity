@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
 import type { GameMode, GamePhase } from '../types/game';
-import { MiniElephant } from './GameFigures';
 
 export interface HeaderBarProps {
   phase: GamePhase;
@@ -69,10 +68,21 @@ export function HeaderBar({
       <header className="ea-header">
         <div className="ea-header-brand">
           <div className="ea-header-emblem">
-            <MiniElephant color="blue" size={38} />
+            <svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true">
+              <circle cx="20" cy="20" r="18" fill="#9C62C9" />
+              <path
+                d="M20 7.5l3.6 7.4 8.1 1.2-5.9 5.7 1.4 8.1-7.2-3.8-7.2 3.8 1.4-8.1-5.9-5.7 8.1-1.2z"
+                fill="#F5BD33"
+                stroke="#FFFDF7"
+                strokeWidth="1.8"
+                strokeLinejoin="round"
+              />
+              <circle cx="31" cy="9" r="2.2" fill="#FFFDF7" />
+              <circle cx="8" cy="30" r="1.6" fill="#FFFDF7" />
+            </svg>
           </div>
           <div className="ea-header-title-wrap">
-            <span className="ea-header-title">Elefanten-Activity</span>
+            <span className="ea-header-title">Fantasie-Activity</span>
             {isPlaying && (
               <span className="ea-header-mode-badge" aria-label={`Spielmodus: ${MODE_BADGE_LABELS[mode]}`}>
                 {MODE_BADGE_LABELS[mode]}
@@ -281,9 +291,9 @@ export function HeaderBar({
               <li className="ea-rules-step">
                 <span className="ea-rules-num">4</span>
                 <div>
-                  <strong>Ziel: der Badesee!</strong>
+                  <strong>Ziel: ans Ende vom Spielbrett!</strong>
                   <span>
-                    Wer zuerst den kühlen blauen Badesee erreicht, hat gewonnen und darf kräftig planschen!
+                    Wer zuerst das Ziel erreicht (Badesee, Märchenschloss, Eispalast, Korallenriff, Zuckerhaus oder Poké-Arena), hat gewonnen!
                   </span>
                 </div>
               </li>
@@ -292,16 +302,16 @@ export function HeaderBar({
             <div className="ea-rules-modes">
               <h3>Die 3 Spielmodi</h3>
               <p>
-                <strong>2 Teams:</strong> Das klassische Activity-Spiel mit zwei Elefanten. Immer abwechselnd
+                <strong>2 Teams:</strong> Das klassische Activity-Spiel mit zwei Spielfiguren. Immer abwechselnd
                 spielt ein Kind aus Team 1 und eins aus Team 2.
               </p>
               <p>
-                <strong>Jeder-gegen-Jeden:</strong> Bis zu 4 Kinder haben ihren eigenen Elefanten. Wird erraten,
+                <strong>Jeder-gegen-Jeden:</strong> Bis zu 4 Kinder haben ihre eigene Spielfigur. Wird erraten,
                 ziehen Erklärer und Rater ein Stück vor!
               </p>
               <p>
-                <strong>Kooperativ:</strong> Alle helfen zusammen und bringen einen gemeinsamen Elefanten
-                bis zum Badesee.
+                <strong>Kooperativ:</strong> Alle helfen zusammen und bringen eine gemeinsame Spielfigur
+                bis ins Ziel.
               </p>
             </div>
 

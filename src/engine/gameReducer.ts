@@ -13,6 +13,7 @@ import { drawNextCard, shuffleCards } from './deck';
 export const DEFAULT_SETTINGS: GameSettings = {
   mode: 'teams',
   boardLength: 'medium',
+  boardTheme: 'meadow',
   timerSeconds: 0,
   adultTimerSeconds: 30,
   soundEnabled: true,
@@ -192,6 +193,7 @@ function startGame(
     phase: 'BOARD',
     settings: {
       ...settings,
+      boardTheme: settings.boardTheme ?? 'meadow',
       adultTimerSeconds: settings.adultTimerSeconds ?? 30,
       ...(settings.teamFigures ? { teamFigures: { ...settings.teamFigures } } : {}),
     },

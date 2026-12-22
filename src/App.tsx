@@ -31,6 +31,7 @@ import {
   stopSpeech,
 } from './utils/audio';
 import { buildRoundResultSpeech } from './utils/resultSpeech';
+import { BOARD_THEME_MAP } from './data/boards';
 
 export function App() {
   const [state, dispatch] = useReducer(gameReducer, undefined, createInitialState);
@@ -42,6 +43,7 @@ export function App() {
   const otherPlayers = getOtherPlayers(state);
   const activeIsAdult = isAdultPlayer(activePlayer);
   const effectiveTimerSeconds = getEffectiveTimerSeconds(activePlayer, state.settings);
+  const boardTheme = state.settings.boardTheme ?? 'meadow';
 
   const speakEyesClosed = useCallback(() => {
     const names = otherPlayers.map((player) => player.name).join(', ');
@@ -65,9 +67,9 @@ export function App() {
 
   const speakRoundResult = useCallback(() => {
     if (!state.roundResult) return;
-    const message = buildRoundResultSpeech(state.roundResult, state.tokens, state.board.length);
+    const message = buildRoundResultSpeech(state.roundResult, state.tokens, state.board.length, boardTheme);
     speakGerman(message, state.settings.voiceEnabled);
-  }, [state.board.length, state.roundResult, state.settings.voiceEnabled, state.tokens]);
+  }, [boardTheme, state.board.length, state.roundResult, state.settings.voiceEnabled, state.tokens]);
 
   // Trigger audio cues and German voice announcements cleanly on phase changes
   useEffect(() => {
@@ -105,13 +107,14 @@ export function App() {
       if (!prevVictoryRef.current) {
         prevVictoryRef.current = true;
         playVictoryFanfare(state.settings.soundEnabled);
-        speakGerman('Juhu! Geschafft! Der See ist erreicht!', state.settings.voiceEnabled);
+        speakGerman(`Juhu! Geschafft! Ihr seid ${BOARD_THEME_MAP[boardTheme].goalAt}!`, state.settings.voiceEnabled);
       }
     } else if (state.phase === 'BOARD' || state.phase === 'SETUP') {
       prevVictoryRef.current = false;
     }
   }, [
     activeIsAdult,
+    boardTheme,
     activePlayer.name,
     effectiveTimerSeconds,
     speakEyesClosed,
@@ -144,10 +147,11 @@ export function App() {
       if (lastSpokenResultKeyRef.current === key) return;
       lastSpokenResultKeyRef.current = key;
       stopSpeech();
-      const message = buildRoundResultSpeech(state.roundResult, state.tokens, state.board.length);
+      const message = buildRoundResultSpeech(state.roundResult, state.tokens, state.board.length, boardTheme);
       speakGerman(message, state.settings.voiceEnabled);
     }
   }, [
+    boardTheme,
     state.board.length,
     state.currentCard?.id,
     state.pendingGuesserSelection,
@@ -273,6 +277,7 @@ export function App() {
 
         {state.phase !== 'SETUP' && state.phase !== 'VICTORY' && (
           <GameBoard
+            boardTheme={boardTheme}
             board={state.board}
             tokens={state.tokens}
             players={state.players}
@@ -326,6 +331,7 @@ export function App() {
 
         {state.phase === 'ROUND_RESULT' && (
           <RoundResultOverlay
+            boardTheme={boardTheme}
             pendingGuesserSelection={state.pendingGuesserSelection}
             card={state.currentCard}
             activePlayer={activePlayer}
@@ -341,6 +347,7 @@ export function App() {
 
         {state.phase === 'VICTORY' && (
           <VictoryScreen
+            boardTheme={boardTheme}
             mode={state.settings.mode}
             winnerTokens={winnerTokens}
             players={state.players}

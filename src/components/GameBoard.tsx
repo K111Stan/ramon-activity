@@ -1,7 +1,9 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ELEPHANT_COLOR_META, TILE_COLOR_META } from '../data/cards';
 import { FIGURE_META_MAP } from '../data/figures';
-import type { BoardTile, ElephantToken, GameMode, Player } from '../types/game';
+import { BOARD_THEME_MAP } from '../data/boards';
+import type { BoardTheme, BoardTile, ElephantToken, GameMode, Player } from '../types/game';
+import { BoardScenery, ThemedTile } from './boards/BoardScenery';
 import { BoardFigurePiece, FigureAvatar } from './GameFigures';
 
 export { MiniElephant } from './GameFigures';
@@ -18,6 +20,7 @@ export interface GameBoardProps {
   onSpeakTurn?: () => void;
   onHopStep?: (stepIndex: number) => void;
   onTapFigure?: (token: ElephantToken) => void;
+  boardTheme?: BoardTheme;
 }
 
 interface Point2D {
@@ -180,32 +183,6 @@ function getLakeSpotOffsets(count: number): Point2D[] {
   ];
 }
 
-function Tree({ x, y, scale = 1, tint = '#65C47B' }: { x: number; y: number; scale?: number; tint?: string }) {
-  return (
-    <g transform={`translate(${x} ${y}) scale(${scale})`}>
-      <ellipse cx="0" cy="18" rx="22" ry="7" fill="rgba(44,42,58,0.09)" />
-      <rect x="-5" y="0" width="10" height="19" rx="4" fill="#A6744C" />
-      <circle cx="-12" cy="-6" r="16" fill={tint} />
-      <circle cx="12" cy="-4" r="15" fill={tint} />
-      <circle cx="0" cy="-18" r="19" fill={tint} />
-      <circle cx="-5" cy="-23" r="8" fill="#A2E2AE" opacity="0.5" />
-    </g>
-  );
-}
-
-function Flower({ x, y, color = '#FFFFFF' }: { x: number; y: number; color?: string }) {
-  return (
-    <g transform={`translate(${x} ${y})`}>
-      <circle cx="0" cy="-5" r="3.4" fill={color} />
-      <circle cx="4.8" cy="-1.5" r="3.4" fill={color} />
-      <circle cx="3" cy="4" r="3.4" fill={color} />
-      <circle cx="-3" cy="4" r="3.4" fill={color} />
-      <circle cx="-4.8" cy="-1.5" r="3.4" fill={color} />
-      <circle cx="0" cy="0" r="2.8" fill="#F7C948" />
-    </g>
-  );
-}
-
 export function GameBoard({
   board,
   tokens,
@@ -218,7 +195,9 @@ export function GameBoard({
   onSpeakTurn,
   onHopStep,
   onTapFigure,
+  boardTheme = 'meadow',
 }: GameBoardProps) {
+  const themeMeta = BOARD_THEME_MAP[boardTheme] ?? BOARD_THEME_MAP.meadow;
   const isShort = board.length <= 14;
   const curveSegments = isShort ? SHORT_LANE_CURVE : THREE_LANE_CURVE;
 
@@ -359,7 +338,7 @@ export function GameBoard({
     const coords: PathSample[] = [];
 
     // Footprint tiles run along the sandy path from start (0) to lake entry (total - 2),
-    // and the final lake tile anchors cleanly inside the scenic Badesee.
+    // and the final lake tile anchors cleanly inside the themed goal landmark.
     const footprintEndIdx = Math.max(1, total - 1);
     for (let i = 0; i < total; i++) {
       const tile = board[i];
@@ -435,189 +414,27 @@ export function GameBoard({
 
   return (
     <div className="ea-board-screen">
-      <div className="ea-board-frame">
+      <div
+        className="ea-board-frame"
+        style={{
+          backgroundColor: themeMeta.frameBg,
+          boxShadow: `var(--shadow-lift), inset 0 0 0 2px ${themeMeta.frameRing}`,
+        }}
+      >
         <svg
           viewBox="0 0 1000 540"
           className="ea-board-svg"
           role="img"
-          aria-label="Spielbrett: Der Weg zum Badesee"
+          aria-label={`Spielbrett ${themeMeta.name}: Der Weg ${themeMeta.goalTo.replace(/^bis /, '')}`}
           preserveAspectRatio="xMidYMid meet"
         >
           <defs>
-            <linearGradient id="eaMeadowBg" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#DFF4DC" />
-              <stop offset="55%" stopColor="#E9F6E5" />
-              <stop offset="100%" stopColor="#D4ECCC" />
-            </linearGradient>
-            <linearGradient id="eaLakeGrad" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stopColor="#89D8FA" />
-              <stop offset="55%" stopColor="#46A9E3" />
-              <stop offset="100%" stopColor="#2B8BC7" />
-            </linearGradient>
-            <radialGradient id="eaSunGlow" cx="0.1" cy="0.06" r="0.38">
-              <stop offset="0%" stopColor="#FFF3B0" stopOpacity="0.65" />
-              <stop offset="100%" stopColor="#FFF3B0" stopOpacity="0" />
-            </radialGradient>
             <filter id="eaTileShadow" x="-25%" y="-25%" width="150%" height="150%">
               <feDropShadow dx="0" dy="4" stdDeviation="2.2" floodColor="#2C2A3A" floodOpacity="0.2" />
             </filter>
           </defs>
 
-          {/* Sunlit meadow background */}
-          <rect x="0" y="0" width="1000" height="540" rx="26" fill="url(#eaMeadowBg)" />
-          <rect x="0" y="0" width="1000" height="540" rx="26" fill="url(#eaSunGlow)" />
-
-          {/* Gentle rolling hills */}
-          <ellipse cx="220" cy="40" rx="340" ry="95" fill="#F2FAEE" opacity="0.7" />
-          <ellipse cx="820" cy="24" rx="280" ry="84" fill="#CBE8C5" opacity="0.55" />
-          <ellipse cx="140" cy="510" rx="270" ry="75" fill="#C4E5BD" opacity="0.6" />
-          <ellipse cx="640" cy="530" rx="310" ry="70" fill="#CEEBC8" opacity="0.55" />
-
-          {/* Winding soft grass border under path */}
-          <path
-            d={pathD}
-            fill="none"
-            stroke="#C7E4BE"
-            strokeWidth="86"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-          {/* Outer sandy dirt edge */}
-          <path
-            d={pathD}
-            fill="none"
-            stroke="#E7C998"
-            strokeWidth="66"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-          {/* Warm sandy trail */}
-          <path
-            d={pathD}
-            fill="none"
-            stroke="#F7E4BE"
-            strokeWidth="54"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-          {/* Subtle stepping dashed centerline */}
-          <path
-            d={pathD}
-            fill="none"
-            stroke="#E5C896"
-            strokeWidth="3.5"
-            strokeDasharray="10 16"
-            strokeLinecap="round"
-            opacity="0.7"
-          />
-
-          {/* Connector from trail end into the sparkling lake */}
-          <path
-            d={`M 730 422 Q 770 420 ${LAKE_CENTER.x - 50} ${LAKE_CENTER.y}`}
-            fill="none"
-            stroke="#E7C998"
-            strokeWidth="62"
-            strokeLinecap="round"
-          />
-          <path
-            d={`M 730 422 Q 770 420 ${LAKE_CENTER.x - 50} ${LAKE_CENTER.y}`}
-            fill="none"
-            stroke="#F7E4BE"
-            strokeWidth="50"
-            strokeLinecap="round"
-          />
-
-          {/* Scenic decorative bushes & trees (away from path) */}
-          <Tree x={42} y={76} scale={0.95} tint="#63C279" />
-          <Tree x={954} y={84} scale={0.85} tint="#58B970" />
-          <Tree x={460} y={200} scale={0.78} tint="#72CC84" />
-          <Tree x={606} y={212} scale={0.58} tint="#58B970" />
-          <Tree x={320} y={356} scale={0.72} tint="#63C279" />
-          <Tree x={515} y={352} scale={0.68} tint="#77D088" />
-          <Tree x={54} y={482} scale={0.92} tint="#56B66E" />
-          <Tree x={946} y={302} scale={0.78} tint="#6BC97F" />
-
-          {/* Pebbles & wildflowers */}
-          <ellipse cx="268" cy="184" rx="8" ry="5" fill="#D5DEC8" />
-          <ellipse cx="282" cy="190" rx="5" ry="3.5" fill="#E3EBD7" />
-          <ellipse cx="670" cy="340" rx="9" ry="5.5" fill="#D5DEC8" />
-          <ellipse cx="426" cy="494" rx="7" ry="4.5" fill="#D5DEC8" />
-
-          <Flower x={226} y={182} color="#FFFFFF" />
-          <Flower x={365} y={188} color="#F7C948" />
-          <Flower x={658} y={188} color="#F497A9" />
-          <Flower x={218} y={348} color="#FFFFFF" />
-          <Flower x={412} y={362} color="#F497A9" />
-          <Flower x={614} y={346} color="#F7C948" />
-          <Flower x={260} y={498} color="#FFFFFF" />
-          <Flower x={556} y={494} color="#F7C948" />
-          <Flower x={886} y={192} color="#FFFFFF" />
-
-          {/* Sparkling Badesee (Lake) */}
-          <g transform={`translate(${LAKE_CENTER.x} ${LAKE_CENTER.y})`}>
-            {/* Sandy shore */}
-            <ellipse cx="0" cy="4" rx="112" ry="74" fill="#F4DCA9" />
-            <ellipse cx="0" cy="2" rx="102" ry="65" fill="#C4EBF9" />
-            {/* Deep turquoise water */}
-            <ellipse cx="2" cy="2" rx="94" ry="58" fill="url(#eaLakeGrad)" />
-            {/* Gentle water ripples */}
-            <ellipse cx="-24" cy="-14" rx="28" ry="8" fill="#FFFFFF" opacity="0.24" />
-            <ellipse cx="28" cy="16" rx="22" ry="6.5" fill="#FFFFFF" opacity="0.22" />
-            <path
-              className="ea-lake-ripple"
-              d="M-54 14 Q-40 9 -26 14 M10 -24 Q24 -29 38 -24 M-8 34 Q6 29 20 34"
-              stroke="#E6F8FF"
-              strokeWidth="2.8"
-              strokeLinecap="round"
-              fill="none"
-              opacity="0.7"
-            />
-            {/* Lily pads */}
-            <g transform="translate(-52 -24)">
-              <circle cx="0" cy="0" r="11" fill="#58B970" />
-              <path d="M0 0 L11 -4 L11 4 Z" fill="#46A9E3" />
-              <circle cx="-2" cy="-2" r="4" fill="#F99BB3" />
-              <circle cx="-2" cy="-2" r="1.8" fill="#F7C948" />
-            </g>
-            <g transform="translate(56 -22)">
-              <circle cx="0" cy="0" r="9.5" fill="#4DAE65" />
-              <path d="M0 0 L-9 -4 L-9 4 Z" fill="#3B9CD4" />
-            </g>
-            {/* Reeds on shore */}
-            <path
-              d="M84 -36 Q90 -56 88 -66 M92 -30 Q100 -48 102 -58 M-86 30 Q-94 12 -98 2"
-              stroke="#469959"
-              strokeWidth="4"
-              strokeLinecap="round"
-              fill="none"
-            />
-            <ellipse cx="88" cy="-62" rx="3.5" ry="7" fill="#8E5D38" />
-            {/* Wooden Badesee sign */}
-            <g transform="translate(0 -76)">
-              <rect x="-4" y="8" width="8" height="22" rx="3" fill="#9E6E47" />
-              <rect
-                x="-56"
-                y="-16"
-                width="112"
-                height="28"
-                rx="10"
-                fill="#FFFDF7"
-                stroke="#2B8BC7"
-                strokeWidth="3"
-              />
-              <text
-                x="0"
-                y="3"
-                textAnchor="middle"
-                fontFamily="'Fredoka', sans-serif"
-                fontSize="16"
-                fontWeight="700"
-                fill="#1D699B"
-              >
-                BADESEE
-              </text>
-            </g>
-          </g>
+          <BoardScenery theme={boardTheme} pathD={pathD} finishCenter={LAKE_CENTER} />
 
           {/* Board tiles */}
           {board.map((tile, idx) => {
@@ -634,7 +451,7 @@ export function GameBoard({
                     rx="36"
                     ry="24"
                     fill="#FFFDF7"
-                    stroke="#58B970"
+                    stroke={themeMeta.startBorder}
                     strokeWidth="4.5"
                   />
                   {/* Start badge below pad so stacked elephants never cover it */}
@@ -646,7 +463,7 @@ export function GameBoard({
                       height="24"
                       rx="12"
                       fill="#FFFDF7"
-                      stroke="#58B970"
+                      stroke={themeMeta.startBorder}
                       strokeWidth="2.5"
                     />
                     <text
@@ -656,7 +473,7 @@ export function GameBoard({
                       fontFamily="'Fredoka', sans-serif"
                       fontSize="13.5"
                       fontWeight="700"
-                      fill="#266A39"
+                      fill={themeMeta.startText}
                     >
                       START
                     </text>
@@ -673,7 +490,9 @@ export function GameBoard({
             const tileColor = tile.color ?? 'blue';
             const meta = TILE_COLOR_META[tileColor];
             const gaitTilt = idx % 2 === 0 ? -7 : 7;
-            const rot = coord.angleDeg + gaitTilt;
+            // Footprints follow the trail direction; symbol tiles stay mostly upright.
+            const rot =
+              themeMeta.tileStyle === 'footprint' ? coord.angleDeg + gaitTilt : gaitTilt * 0.8;
 
             const isHighlighted = highlightedTile === tile.index;
 
@@ -695,24 +514,7 @@ export function GameBoard({
                     className="ea-tile-pulse"
                   />
                 )}
-                {/* Big elephant footprint sole */}
-                <ellipse
-                  cx="-4"
-                  cy="0"
-                  rx="19"
-                  ry="20"
-                  fill={meta.hex}
-                  stroke="#FFFDF7"
-                  strokeWidth="3.2"
-                />
-                {/* 3 cute rounded toes pointing forward (+x) */}
-                <circle cx="17" cy="-12" r="6.8" fill={meta.hex} stroke="#FFFDF7" strokeWidth="2.8" />
-                <circle cx="21" cy="0" r="7.2" fill={meta.hex} stroke="#FFFDF7" strokeWidth="2.8" />
-                <circle cx="17" cy="12" r="6.8" fill={meta.hex} stroke="#FFFDF7" strokeWidth="2.8" />
-                {/* Inner soft highlight on sole */}
-                <ellipse cx="-7" cy="-6" rx="7" ry="4.5" fill="#FFFFFF" opacity="0.28" transform="rotate(-20 -7 -6)" />
-                {/* Subtle rim dot / number for parents */}
-                <circle cx="-4" cy="1" r="9.5" fill={meta.darkHex} opacity="0.18" />
+                <ThemedTile style={themeMeta.tileStyle} hex={meta.hex} darkHex={meta.darkHex} />
               </g>
             );
           })}
@@ -797,8 +599,8 @@ export function GameBoard({
             </div>
             <span className="ea-dock-progress">
               {stepsRemaining === 0
-                ? 'Fast am Badesee!'
-                : `Noch ${stepsRemaining} ${stepsRemaining === 1 ? 'Feld' : 'Felder'} bis zum Badesee`}
+                ? 'Fast im Ziel!'
+                : `Noch ${stepsRemaining} ${stepsRemaining === 1 ? 'Feld' : 'Felder'} ${themeMeta.goalTo}`}
             </span>
           </div>
         </div>
