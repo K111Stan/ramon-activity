@@ -64,19 +64,38 @@ export function connectToRoom(
     onStatus('connecting');
     const url = BROKERS[brokerIdx % BROKERS.length];
 
+    let settled = false;
     const c = mqtt.connect(url, {
       clientId: `${senderId}-${Date.now()}`,
       clean: true,
-      connectTimeout: 6000,
+      connectTimeout: 5500,
       reconnectPeriod: 3500,
     });
     client = c;
 
+    const failOver = () => {
+      if (closed || settled) return;
+      settled = true;
+      window.clearTimeout(watchdogId);
+      c.end(true);
+      brokerIdx += 1;
+      if (brokerIdx < BROKERS.length) {
+        startClient();
+      } else {
+        onStatus('error');
+      }
+    };
+
+    const watchdogId = window.setTimeout(failOver, 6000);
+
     c.on('connect', () => {
       if (closed) {
+        window.clearTimeout(watchdogId);
         c.end(true);
         return;
       }
+      settled = true;
+      window.clearTimeout(watchdogId);
       c.subscribe(topic, { qos: 0 }, (err) => {
         if (err) {
           onStatus('error');
@@ -114,14 +133,7 @@ export function connectToRoom(
     });
 
     c.on('error', () => {
-      if (closed) return;
-      brokerIdx += 1;
-      if (brokerIdx < BROKERS.length) {
-        c.end(true);
-        startClient();
-      } else {
-        onStatus('error');
-      }
+      failOver();
     });
   };
 

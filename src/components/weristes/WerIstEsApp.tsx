@@ -120,6 +120,9 @@ export function WerIstEsApp({ onBackToLauncher, darkMode = false, onToggleDarkMo
     [pickRandomSecret, playerName],
   );
 
+  const beginPlayingRef = useRef(beginPlayingLocally);
+  beginPlayingRef.current = beginPlayingLocally;
+
   // Live lobby + game room connection whenever remote mode is active and code >= 3 chars
   useEffect(() => {
     if (linkMode !== 'remote') {
@@ -155,7 +158,7 @@ export function WerIstEsApp({ onBackToLauncher, darkMode = false, onToggleDarkMo
             setPartnerOpenCount(msg.openCount);
           } else if (msg.type === 'START_ROUND') {
             if (phaseRef.current !== 'PLAYING') {
-              beginPlayingLocally(msg.roomCode, 'remote');
+              beginPlayingRef.current(msg.roomCode, 'remote');
             }
           } else if (msg.type === 'OPEN_COUNT') {
             setPartnerOpenCount(msg.openCount);
@@ -233,7 +236,7 @@ export function WerIstEsApp({ onBackToLauncher, darkMode = false, onToggleDarkMo
       window.clearTimeout(timer);
       closeConnection();
     };
-  }, [linkMode, roomCode, reconnectNonce, closeConnection, beginPlayingLocally]);
+  }, [linkMode, roomCode, reconnectNonce, closeConnection]);
 
   useEffect(() => {
     if (linkMode === 'remote' && connRef.current) {
