@@ -1,0 +1,86 @@
+import { FigureAvatar } from './GameFigures';
+
+export type SelectedGame = 'launcher' | 'activity' | 'trivia';
+
+export interface GameLauncherProps {
+  onSelectGame: (game: 'activity' | 'trivia') => void;
+}
+
+export function GameLauncher({ onSelectGame }: GameLauncherProps) {
+  return (
+    <div className="ea-launcher">
+      <div className="ea-launcher-card">
+        <header className="ea-launcher-hero">
+          <div className="ea-launcher-avatars" aria-hidden="true">
+            <FigureAvatar figure="unicorn" color="pink" size={62} />
+            <FigureAvatar figure="dino-trex" color="mint" size={62} />
+            <FigureAvatar figure="karls-karlchen" color="coral" size={62} />
+            <FigureAvatar figure="kpop-rumi" color="purple" size={62} />
+          </div>
+          <h1 className="ea-launcher-title">Fantasie-Spielewelt</h1>
+          <p className="ea-launcher-sub">
+            Wählt euer Lieblingsspiel für bis zu 10 Spieler – direkt hier auf dem Tablet!
+          </p>
+        </header>
+
+        <div className="ea-launcher-grid">
+          <button
+            type="button"
+            className="ea-game-tile ea-game-tile--activity"
+            onClick={() => onSelectGame('activity')}
+          >
+            <div className="ea-game-tile-top">
+              <span className="ea-game-tile-badge">Klassiker</span>
+              <span className="ea-game-tile-figs" aria-hidden="true">
+                <FigureAvatar figure="elephant" color="blue" size={44} />
+                <FigureAvatar figure="pikachu" color="sun" size={44} />
+              </span>
+            </div>
+            <h2 className="ea-game-tile-name">Fantasie-Activity</h2>
+            <p className="ea-game-tile-desc">
+              Darstellen, Erklären &amp; Zeichnen mit 144 Bildkarten, 6 Spielbrettern und 48 Figuren.
+            </p>
+            <div className="ea-game-tile-tags">
+              <span>2–10 Spieler</span>
+              <span>4 Spielmodi</span>
+              <span>Ab 4 Jahren</span>
+            </div>
+            <span className="ea-game-tile-cta">Jetzt spielen →</span>
+          </button>
+
+          <button
+            type="button"
+            className="ea-game-tile ea-game-tile--trivia"
+            onClick={() => onSelectGame('trivia')}
+          >
+            <div className="ea-game-tile-top">
+              <span className="ea-game-tile-badge ea-game-tile-badge--new">Neu!</span>
+              <span className="ea-game-tile-figs" aria-hidden="true">
+                <svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true">
+                  <circle cx="24" cy="24" r="22" fill="#FFFDF7" stroke="#2C2A3A" strokeWidth="2.5" />
+                  <path d="M24 24 L24 4 A20 20 0 0 1 41.3 14 Z" fill="#58B970" />
+                  <path d="M24 24 L41.3 14 A20 20 0 0 1 41.3 34 Z" fill="#4EA3E3" />
+                  <path d="M24 24 L41.3 34 A20 20 0 0 1 24 44 Z" fill="#F5BD33" />
+                  <path d="M24 24 L24 44 A20 20 0 0 1 6.7 34 Z" fill="#9C62C9" />
+                  <path d="M24 24 L6.7 34 A20 20 0 0 1 6.7 14 Z" fill="#EB68A0" />
+                  <path d="M24 24 L6.7 14 A20 20 0 0 1 24 4 Z" fill="#EE5D5B" />
+                  <circle cx="24" cy="24" r="5" fill="#FFFDF7" stroke="#2C2A3A" strokeWidth="2" />
+                </svg>
+              </span>
+            </div>
+            <h2 className="ea-game-tile-name">Fantasie-Trivial Pursuit</h2>
+            <p className="ea-game-tile-desc">
+              Drehe am Wissensrad und sammle alle 6 bunten Tortenstücke – mit Fragen genau für dein Alter!
+            </p>
+            <div className="ea-game-tile-tags">
+              <span>Bis 4, 6, 10, 14 J. &amp; Erw.</span>
+              <span>150 Fragen</span>
+              <span>Vorlese-Hilfe</span>
+            </div>
+            <span className="ea-game-tile-cta">Quiz starten →</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}

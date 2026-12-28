@@ -9,6 +9,7 @@ export interface HeaderBarProps {
   onToggleSound: () => void;
   onToggleVoice: () => void;
   onOpenMenu: () => void;
+  onBackToLauncher?: () => void;
 }
 
 const MODE_BADGE_LABELS: Record<GameMode, string> = {
@@ -26,6 +27,7 @@ export function HeaderBar({
   onToggleSound,
   onToggleVoice,
   onOpenMenu,
+  onBackToLauncher,
 }: HeaderBarProps) {
   const [rulesOpen, setRulesOpen] = useState(false);
   const [confirmMenu, setConfirmMenu] = useState(false);
@@ -68,6 +70,16 @@ export function HeaderBar({
     <>
       <header className="ea-header">
         <div className="ea-header-brand">
+          {onBackToLauncher && !isPlaying && (
+            <button
+              type="button"
+              className="ea-header-btn"
+              onClick={onBackToLauncher}
+              aria-label="Zur Spiele-Auswahl"
+            >
+              ← Spiele
+            </button>
+          )}
           <div className="ea-header-emblem">
             <svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true">
               <circle cx="20" cy="20" r="18" fill="#9C62C9" />

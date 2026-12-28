@@ -1,11 +1,13 @@
-import { useCallback, useEffect, useReducer, useRef } from 'react';
+import { useCallback, useEffect, useReducer, useRef, useState } from 'react';
 import { ActionPhase } from './components/ActionPhase';
 import { CardRevealModal } from './components/CardRevealModal';
 import { EyesClosedOverlay } from './components/EyesClosedOverlay';
 import { GameBoard } from './components/GameBoard';
+import { GameLauncher, type SelectedGame } from './components/GameLauncher';
 import { HeaderBar } from './components/HeaderBar';
 import { RoundResultOverlay } from './components/RoundResultOverlay';
 import { SetupScreen } from './components/SetupScreen';
+import { TriviaGameApp } from './components/trivia/TriviaGameApp';
 import { VictoryScreen } from './components/VictoryScreen';
 import { TILE_COLOR_META } from './data/cards';
 import {
@@ -34,6 +36,7 @@ import { buildRoundResultSpeech } from './utils/resultSpeech';
 import { BOARD_THEME_MAP } from './data/boards';
 
 export function App() {
+  const [selectedGame, setSelectedGame] = useState<SelectedGame>('launcher');
   const [state, dispatch] = useReducer(gameReducer, undefined, createInitialState);
   const prevPhaseRef = useRef(state.phase);
   const prevVictoryRef = useRef(false);
@@ -254,6 +257,14 @@ export function App() {
     state.winnerTokenIds.includes(token.id),
   );
 
+  if (selectedGame === 'launcher') {
+    return <GameLauncher onSelectGame={(g) => setSelectedGame(g)} />;
+  }
+
+  if (selectedGame === 'trivia') {
+    return <TriviaGameApp onBackToLauncher={() => setSelectedGame('launcher')} />;
+  }
+
   return (
     <div className="ea-app">
       <HeaderBar
@@ -264,6 +275,10 @@ export function App() {
         onToggleSound={handleToggleSound}
         onToggleVoice={handleToggleVoice}
         onOpenMenu={handleOpenMenu}
+        onBackToLauncher={() => {
+          stopSpeech();
+          setSelectedGame('launcher');
+        }}
       />
 
       <main className="ea-main">
