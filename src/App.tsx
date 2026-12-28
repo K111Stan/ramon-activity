@@ -33,7 +33,7 @@ import {
   speakGerman,
   stopSpeech,
 } from './utils/audio';
-import { buildRoundResultSpeech } from './utils/resultSpeech';
+import { buildEyesClosedSpeech, buildRoundResultSpeech } from './utils/resultSpeech';
 import { BOARD_THEME_MAP } from './data/boards';
 
 export function App() {
@@ -50,10 +50,10 @@ export function App() {
   const boardTheme = state.settings.boardTheme ?? 'meadow';
 
   const speakEyesClosed = useCallback(() => {
-    const names = otherPlayers.map((player) => player.name).join(', ');
-    const message = names
-      ? `Stopp! Alle außer ${activePlayer.name} bitte jetzt die Augen zuhalten! Also: ${names}.`
-      : `Stopp! Alle außer ${activePlayer.name} bitte jetzt die Augen zuhalten!`;
+    const message = buildEyesClosedSpeech(
+      activePlayer.name,
+      otherPlayers.map((player) => player.name),
+    );
     speakGerman(message, state.settings.voiceEnabled);
   }, [activePlayer.name, otherPlayers, state.settings.voiceEnabled]);
 

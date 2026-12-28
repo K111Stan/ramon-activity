@@ -57,3 +57,31 @@ export function buildRoundResultSpeech(
 
   return `Juhu! Erraten! Es war ${word}. ${moveSentences.join(' ')}`;
 }
+
+/**
+ * Format a German list like "Ramon, Mia und Ben".
+ */
+function formatGermanNameList(names: string[]): string {
+  if (names.length === 0) return '';
+  if (names.length === 1) return names[0];
+  if (names.length === 2) return `${names[0]} und ${names[1]}`;
+  return `${names.slice(0, -1).join(', ')} und ${names[names.length - 1]}`;
+}
+
+/**
+ * Build the German announcement for the eyes-closed screen:
+ * state who is up and allowed to look, and read out everyone who must not look.
+ */
+export function buildEyesClosedSpeech(
+  activePlayerName: string,
+  otherPlayerNames: string[],
+): string {
+  const lead = `${activePlayerName} ist an der Reihe und darf schauen!`;
+  if (otherPlayerNames.length === 0) {
+    return lead;
+  }
+  if (otherPlayerNames.length === 1) {
+    return `${lead} ${otherPlayerNames[0]}, bitte nicht hinschauen und die Augen zuhalten!`;
+  }
+  return `${lead} Bitte nicht hinschauen: ${formatGermanNameList(otherPlayerNames)} – haltet euch die Augen zu!`;
+}

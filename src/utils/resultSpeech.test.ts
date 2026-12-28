@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { ElephantToken, GameCard, RoundResultInfo } from '../types/game';
-import { buildRoundResultSpeech, formatWordForSpeech } from './resultSpeech';
+import { buildEyesClosedSpeech, buildRoundResultSpeech, formatWordForSpeech } from './resultSpeech';
 
 const sampleCard: GameCard = {
   id: 'zaehne-putzen',
@@ -178,6 +178,17 @@ describe('buildRoundResultSpeech', () => {
 
     expect(buildRoundResultSpeech(result, tokens, 14, 'frozen-palace')).toBe(
       'Juhu! Erraten! Es war zähne putzen. Olaf ist schon am Eispalast!',
+    );
+  });
+});
+
+describe('buildEyesClosedSpeech', () => {
+  it('states who is up and reads out all other players who must not look', () => {
+    expect(buildEyesClosedSpeech('Lina', ['Ramon', 'Mia', 'Ben'])).toBe(
+      'Lina ist an der Reihe und darf schauen! Bitte nicht hinschauen: Ramon, Mia und Ben – haltet euch die Augen zu!',
+    );
+    expect(buildEyesClosedSpeech('Lina', ['Ramon'])).toBe(
+      'Lina ist an der Reihe und darf schauen! Ramon, bitte nicht hinschauen und die Augen zuhalten!',
     );
   });
 });

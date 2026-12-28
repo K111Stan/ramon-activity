@@ -135,8 +135,8 @@ export function EyesClosedOverlay({
             </h1>
 
             <p className="tf-subtitle">
-              Alle außer <span className="tf-eyes-highlight">{activePlayer.name}</span> bitte
-              jetzt die Augen zuhalten!
+              <span className="tf-eyes-highlight">{activePlayer.name}</span> ist an der Reihe und
+              darf schauen. Bitte nicht hinschauen:
             </p>
 
             {otherPlayers.length > 0 && (
