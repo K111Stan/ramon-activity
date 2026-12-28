@@ -498,6 +498,34 @@ export function playFigureBoop(enabled: boolean, figure: FigureType = 'elephant'
         playTone(ctx, { freq: 310, endFreq: 210, startOffset: 0.11, duration: 0.11, type: 'triangle', volume: 0.1 });
         break;
       }
+      // Extra Disney & Princes (10)
+      case 'flynn':
+      case 'eric':
+      case 'aladdin':
+      case 'kristoff':
+      case 'charming': {
+        const base = figure === 'eric' ? 1.08 : figure === 'aladdin' ? 1.15 : figure === 'charming' ? 1.22 : 1;
+        playTone(ctx, { freq: 392 * base, startOffset: 0, duration: 0.09, type: 'triangle', volume: 0.11 });
+        playTone(ctx, { freq: 523.25 * base, startOffset: 0.08, duration: 0.14, type: 'triangle', volume: 0.12 });
+        break;
+      }
+      case 'belle':
+      case 'jasmin':
+      case 'moana': {
+        const notes = figure === 'belle' ? [587.33, 739.99, 880] : figure === 'jasmin' ? [523.25, 659.25, 987.77] : [493.88, 659.25, 783.99];
+        notes.forEach((f, i) => playTone(ctx, { freq: f, startOffset: i * 0.05, duration: 0.14, type: 'sine', volume: 0.09 }));
+        break;
+      }
+      case 'donald': {
+        playTone(ctx, { freq: 440, endFreq: 580, startOffset: 0, duration: 0.07, type: 'sawtooth', volume: 0.06 });
+        playTone(ctx, { freq: 460, endFreq: 620, startOffset: 0.08, duration: 0.08, type: 'sawtooth', volume: 0.06 });
+        break;
+      }
+      case 'baymax': {
+        playTone(ctx, { freq: 330, startOffset: 0, duration: 0.12, type: 'sine', volume: 0.12 });
+        playTone(ctx, { freq: 440, startOffset: 0.12, duration: 0.16, type: 'sine', volume: 0.11 });
+        break;
+      }
     }
   });
 }

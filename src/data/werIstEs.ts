@@ -7,6 +7,7 @@ export type FigureTrait =
   | 'dino'
   | 'pixel'
   | 'disney'
+  | 'prince'
   | 'pokemon'
   | 'karls'
   | 'red'
@@ -43,6 +44,16 @@ export const FIGURE_TRAITS: Record<FigureType, FigureTrait[]> = {
   simba: ['animal', 'disney', 'yellow', 'ears'],
   stitch: ['animal', 'disney', 'blue', 'ears'],
   arielle: ['human', 'disney', 'red', 'green', 'longHair'],
+  flynn: ['human', 'disney', 'prince', 'yellow'],
+  eric: ['human', 'disney', 'prince', 'blue'],
+  aladdin: ['human', 'disney', 'prince', 'purple', 'hatOrCrown'],
+  kristoff: ['human', 'disney', 'prince', 'yellow'],
+  charming: ['human', 'disney', 'prince', 'red', 'hatOrCrown'],
+  belle: ['human', 'disney', 'yellow', 'longHair'],
+  jasmin: ['human', 'disney', 'blue', 'longHair', 'hatOrCrown'],
+  moana: ['human', 'disney', 'red', 'longHair'],
+  donald: ['animal', 'disney', 'blue', 'hatOrCrown'],
+  baymax: ['disney'],
 
   // Fantasie (3)
   unicorn: ['animal', 'purple', 'ears'],
@@ -97,6 +108,7 @@ export const WER_IST_ES_QUESTIONS: YesNoQuestion[] = [
   { id: 'q-animal', label: 'Ist es ein Tier?', trait: 'animal', emoji: '🐾' },
   { id: 'q-human', label: 'Ist es ein Mensch / Held?', trait: 'human', emoji: '🧑' },
   { id: 'q-disney', label: 'Ist es von Disney?', trait: 'disney', emoji: '🏰' },
+  { id: 'q-prince', label: 'Ist es ein Prinz / Held?', trait: 'prince', emoji: '🤴' },
   { id: 'q-pokemon', label: 'Ist es ein Pokémon?', trait: 'pokemon', emoji: '⚡' },
   { id: 'q-karls', label: 'Ist es von Karls Bande?', trait: 'karls', emoji: '🍓' },
   { id: 'q-dino', label: 'Ist es ein Dinosaurier?', trait: 'dino', emoji: '🦖' },
@@ -220,7 +232,8 @@ export function buildBoardFromRoomCode(roomCode: string): FigureMeta[] {
   // First pass: take up to 3 from every character category for rich diversity
   for (const list of byCat.values()) {
     const shuffled = shuffleWith(list, rng);
-    for (const item of shuffled.slice(0, 3)) {
+    const limit = list[0]?.category === 'disney' ? 6 : 3;
+    for (const item of shuffled.slice(0, limit)) {
       if (picked.length < 24 && !used.has(item.id)) {
         picked.push(item);
         used.add(item.id);

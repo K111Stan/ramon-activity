@@ -865,12 +865,12 @@ describe('FIGURES catalog integrity', () => {
     'evoli',
   ];
 
-  it('contains 48 figures across all 9 categories with unique IDs matching FIGURE_META_MAP', () => {
-    expect(FIGURES).toHaveLength(48);
+  it('contains 58 figures across all 9 categories with unique IDs matching FIGURE_META_MAP', () => {
+    expect(FIGURES).toHaveLength(58);
 
     const uniqueIds = new Set(FIGURES.map((fig) => fig.id));
-    expect(uniqueIds.size).toBe(48);
-    expect(Object.keys(FIGURE_META_MAP)).toHaveLength(48);
+    expect(uniqueIds.size).toBe(58);
+    expect(Object.keys(FIGURE_META_MAP)).toHaveLength(58);
 
     const categoryCounts: Record<string, number> = {};
     for (const fig of FIGURES) {
@@ -881,7 +881,7 @@ describe('FIGURES catalog integrity', () => {
     expect(categoryCounts).toEqual({
       animals: 5,
       pokemon: 5,
-      disney: 9,
+      disney: 19,
       minecraft: 5,
       dinos: 5,
       kpop: 5,

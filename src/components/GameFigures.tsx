@@ -7,6 +7,12 @@ import {
   isDisneyFigure,
 } from './DisneyFigures';
 import {
+  DISNEY_EXTRA_CROWN_OFFSETS,
+  DisneyExtraAvatar,
+  DisneyExtraBody,
+  isDisneyExtraFigure,
+} from './DisneyFiguresExtra';
+import {
   POKEMON_CROWN_OFFSETS,
   PokemonBoardBody,
   PokemonFigureAvatar,
@@ -463,6 +469,13 @@ export function FigureAvatar({
   if (isDisneyFigure(figure)) {
     return <DisneyFigureAvatar figure={figure} size={size} className={className} />;
   }
+  if (isDisneyExtraFigure(figure)) {
+    return (
+      <svg width={size} height={size} viewBox="0 0 64 64" fill="none" className={className} aria-hidden="true">
+        <DisneyExtraAvatar figure={figure} />
+      </svg>
+    );
+  }
   if (isPokemonFigure(figure)) {
     return <PokemonFigureAvatar figure={figure} size={size} className={className} />;
   }
@@ -517,6 +530,7 @@ const CROWN_TOP_OFFSET: Record<FigureType, number> = {
   'gingerbread-woman': -60,
   'mother-gothel': -61,
   ...DISNEY_CROWN_OFFSETS,
+  ...DISNEY_EXTRA_CROWN_OFFSETS,
   ...POKEMON_CROWN_OFFSETS,
   ...WORLD_A_CROWN_OFFSETS,
   ...WORLD_B_CROWN_OFFSETS,
@@ -525,6 +539,9 @@ const CROWN_TOP_OFFSET: Record<FigureType, number> = {
 function renderFullBodyFigure(figure: FigureType, color: ElephantColor) {
   if (isDisneyFigure(figure)) {
     return <DisneyBoardBody figure={figure} />;
+  }
+  if (isDisneyExtraFigure(figure)) {
+    return <DisneyExtraBody figure={figure} />;
   }
   if (isPokemonFigure(figure)) {
     return <PokemonBoardBody figure={figure} />;
