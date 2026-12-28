@@ -51,6 +51,7 @@ export function WerIstEsApp({ onBackToLauncher }: WerIstEsAppProps) {
   const [secretHidden, setSecretHidden] = useState(false);
   const [flippedIds, setFlippedIds] = useState<Set<FigureType>>(() => new Set());
   const [guessMode, setGuessMode] = useState(false);
+  const [pendingLocalGuess, setPendingLocalGuess] = useState<FigureType | null>(null);
 
   const connRef = useRef<RoomConnection | null>(null);
   const secretRef = useRef<FigureType>(secretFigure);
@@ -197,21 +198,27 @@ export function WerIstEsApp({ onBackToLauncher }: WerIstEsAppProps) {
             }
           } else if (msg.type === 'GUESS_RESULT') {
             const actualName = FIGURE_META_MAP[msg.actualFigureId]?.name ?? msg.actualFigureId;
+            const guessedName = FIGURE_META_MAP[msg.guessedFigureId]?.name ?? msg.guessedFigureId;
             if (msg.correct) {
               playVictoryFanfare(soundRef.current);
               speakGerman(`Juhu! Gewonnen! Es war ${actualName}!`, voiceRef.current);
               setOutcome({
                 won: true,
-                message: `Volltreffer! Die geheime Figur war ${actualName}!`,
+                message: `✅ Richtig erraten! Die geheime Figur war ${actualName}!`,
                 partnerFigure: msg.actualFigureId,
               });
               setPhase('RESULT');
             } else {
               playGentleMiss(soundRef.current);
-              speakGerman(`Leider falsch geraten!`, voiceRef.current);
+              speakGerman(`Leider falsch! Es ist nicht ${guessedName}.`, voiceRef.current);
               setGuessMode(false);
+              setFlippedIds((prev) => {
+                const next = new Set(prev);
+                next.add(msg.guessedFigureId);
+                return next;
+              });
               setLastExchange(
-                `Dein Tipp war leider falsch – klappe die Figur einfach zu und frag weiter!`,
+                `❌ Falsch geraten! Es ist nicht ${guessedName} – Karte wurde zugeklappt.`,
               );
             }
           }
@@ -276,14 +283,7 @@ export function WerIstEsApp({ onBackToLauncher }: WerIstEsAppProps) {
         });
         setLastExchange(`Tipp gesendet: ${FIGURE_META_MAP[figId]?.name}…`);
       } else {
-        const figName = FIGURE_META_MAP[figId]?.name ?? figId;
-        playVictoryFanfare(soundEnabled);
-        setOutcome({
-          won: true,
-          message: `Du tippst auf ${figName}! Vergleicht jetzt eure beiden Bildschirme.`,
-          partnerFigure: figId,
-        });
-        setPhase('RESULT');
+        setPendingLocalGuess(figId);
       }
       return;
     }
@@ -633,17 +633,83 @@ export function WerIstEsApp({ onBackToLauncher }: WerIstEsAppProps) {
           </div>
         )}
 
+        {pendingLocalGuess && phase === 'PLAYING' && (
+          <div className="tf-overlay tf-overlay--dim" role="dialog" aria-modal="true">
+            <div className="tf-panel ea-trivia-modal" style={{ textAlign: 'center' }}>
+              <h2 className="tf-heading">🎯 Lösung prüfen!</h2>
+              <div style={{ display: 'flex', justifyContent: 'center', margin: '4px 0' }}>
+                <FigureAvatar figure={pendingLocalGuess} color="coral" size={92} />
+              </div>
+              <p className="ea-trivia-modal-sub">
+                Du tippst auf <strong>{FIGURE_META_MAP[pendingLocalGuess]?.name}</strong>.
+                <br />
+                Ist das die geheime Figur deines Mitspielers?
+              </p>
+              <div className="ea-victory-actions" style={{ justifyContent: 'center' }}>
+                <button
+                  type="button"
+                  className="ea-btn ea-btn-primary"
+                  onClick={() => {
+                    const name = FIGURE_META_MAP[pendingLocalGuess]?.name ?? pendingLocalGuess;
+                    playVictoryFanfare(soundEnabled);
+                    speakGerman(`Juhu! Richtig erraten! Es war ${name}!`, voiceEnabled);
+                    setOutcome({
+                      won: true,
+                      message: `✅ Richtig erraten! Die geheime Figur war ${name}!`,
+                      partnerFigure: pendingLocalGuess,
+                    });
+                    setPendingLocalGuess(null);
+                    setGuessMode(false);
+                    setPhase('RESULT');
+                  }}
+                >
+                  ✅ Ja, richtig erraten!
+                </button>
+                <button
+                  type="button"
+                  className="ea-btn ea-btn-mint"
+                  onClick={() => {
+                    const name = FIGURE_META_MAP[pendingLocalGuess]?.name ?? pendingLocalGuess;
+                    playGentleMiss(soundEnabled);
+                    speakGerman(`Leider falsch! Es war nicht ${name}.`, voiceEnabled);
+                    setFlippedIds((prev) => {
+                      const next = new Set(prev);
+                      next.add(pendingLocalGuess);
+                      return next;
+                    });
+                    setLastExchange(`❌ Nicht ${name} – Karte wurde zugeklappt, frag weiter!`);
+                    setPendingLocalGuess(null);
+                    setGuessMode(false);
+                  }}
+                >
+                  ❌ Nein, falsch – weiterspielen
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
+
         {phase === 'RESULT' && outcome && (
           <div className="ea-victory-screen">
             <div className="ea-victory-card">
-              <div style={{ display: 'flex', justifyContent: 'center', gap: 16 }}>
-                <FigureAvatar figure={secretFigure} color="blue" size={84} />
+              <div style={{ display: 'flex', justifyContent: 'center', gap: 22, flexWrap: 'wrap' }}>
+                <div style={{ textAlign: 'center' }}>
+                  <FigureAvatar figure={secretFigure} color="blue" size={84} />
+                  <div style={{ fontSize: '0.82rem', fontWeight: 700, marginTop: 4 }}>
+                    Deine: {secretMeta?.name}
+                  </div>
+                </div>
                 {outcome.partnerFigure && (
-                  <FigureAvatar figure={outcome.partnerFigure} color="coral" size={84} />
+                  <div style={{ textAlign: 'center' }}>
+                    <FigureAvatar figure={outcome.partnerFigure} color="coral" size={84} />
+                    <div style={{ fontSize: '0.82rem', fontWeight: 700, marginTop: 4 }}>
+                      Erraten: {FIGURE_META_MAP[outcome.partnerFigure]?.name}
+                    </div>
+                  </div>
                 )}
               </div>
               <h1 className="ea-victory-title">
-                {outcome.won ? 'Super geraten!' : 'Runde beendet!'}
+                {outcome.won ? '✅ Richtig erraten!' : '🎯 Figur wurde erraten!'}
               </h1>
               <p className="ea-victory-subtitle">{outcome.message}</p>
               <div className="ea-victory-actions">
