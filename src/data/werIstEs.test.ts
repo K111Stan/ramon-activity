@@ -8,6 +8,12 @@ import {
   normalizeRoomCode,
 } from './werIstEs';
 
+function boardContainsNoRacers() {
+  return ['BAER42', 'DINO99', 'ELSA11'].every((c) =>
+    buildBoardFromRoomCode(c).every((f) => f.category !== 'racers'),
+  );
+}
+
 describe('werIstEs data & deterministic room boards', () => {
   it('builds identical 24-figure boards for the same room code across devices', () => {
     const boardA = buildBoardFromRoomCode('baer42');
@@ -28,7 +34,8 @@ describe('werIstEs data & deterministic room boards', () => {
       expect(FIGURE_TRAITS[fig.id].length).toBeGreaterThan(0);
     }
 
-    expect(doesFigureHaveTrait('racer-flame', 'wheels')).toBe(true);
+    expect(doesFigureHaveTrait('pikachu', 'pokemon')).toBe(true);
+    expect(boardContainsNoRacers()).toBe(true);
     expect(doesFigureHaveTrait('racer-flame', 'animal')).toBe(false);
     expect(doesFigureHaveTrait('dino-trex', 'dino')).toBe(true);
   });

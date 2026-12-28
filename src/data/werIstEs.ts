@@ -4,15 +4,16 @@ import type { FigureType } from '../types/game';
 export type FigureTrait =
   | 'animal'
   | 'human'
-  | 'vehicle'
   | 'dino'
   | 'pixel'
+  | 'disney'
+  | 'pokemon'
+  | 'karls'
   | 'red'
   | 'blue'
   | 'green'
   | 'yellow'
   | 'purple'
-  | 'wheels'
   | 'ears'
   | 'longHair'
   | 'hatOrCrown';
@@ -26,22 +27,22 @@ export const FIGURE_TRAITS: Record<FigureType, FigureTrait[]> = {
   cat: ['animal', 'yellow', 'ears'],
 
   // Pokémon (5)
-  bisasam: ['animal', 'green', 'ears'],
-  glumanda: ['animal', 'red'],
-  schiggy: ['animal', 'blue'],
-  pikachu: ['animal', 'yellow', 'ears'],
-  evoli: ['animal', 'yellow', 'ears'],
+  bisasam: ['animal', 'pokemon', 'green', 'ears'],
+  glumanda: ['animal', 'pokemon', 'red'],
+  schiggy: ['animal', 'pokemon', 'blue'],
+  pikachu: ['animal', 'pokemon', 'yellow', 'ears'],
+  evoli: ['animal', 'pokemon', 'yellow', 'ears'],
 
   // Disney (9)
-  mickey: ['animal', 'red', 'ears'],
-  minnie: ['animal', 'red', 'ears', 'hatOrCrown'],
-  elsa: ['human', 'blue', 'longHair', 'hatOrCrown'],
-  olaf: ['yellow'],
-  rapunzel: ['human', 'purple', 'yellow', 'longHair', 'hatOrCrown'],
-  'mother-gothel': ['human', 'red', 'longHair'],
-  simba: ['animal', 'yellow', 'ears'],
-  stitch: ['animal', 'blue', 'ears'],
-  arielle: ['human', 'red', 'green', 'longHair'],
+  mickey: ['animal', 'disney', 'red', 'ears'],
+  minnie: ['animal', 'disney', 'red', 'ears', 'hatOrCrown'],
+  elsa: ['human', 'disney', 'blue', 'longHair', 'hatOrCrown'],
+  olaf: ['disney', 'yellow'],
+  rapunzel: ['human', 'disney', 'purple', 'yellow', 'longHair', 'hatOrCrown'],
+  'mother-gothel': ['human', 'disney', 'red', 'longHair'],
+  simba: ['animal', 'disney', 'yellow', 'ears'],
+  stitch: ['animal', 'disney', 'blue', 'ears'],
+  arielle: ['human', 'disney', 'red', 'green', 'longHair'],
 
   // Fantasie (3)
   unicorn: ['animal', 'purple', 'ears'],
@@ -69,20 +70,20 @@ export const FIGURE_TRAITS: Record<FigureType, FigureTrait[]> = {
   'kpop-jinu': ['human', 'blue'],
   'kpop-derpy': ['animal', 'blue', 'ears'],
 
-  // Hot Wheels Rennflitzer & Motorräder (5)
-  'racer-flame': ['vehicle', 'red', 'wheels'],
-  'racer-shark': ['vehicle', 'blue', 'wheels'],
-  'racer-monster': ['vehicle', 'green', 'wheels'],
-  'moto-cross': ['vehicle', 'yellow', 'wheels'],
-  'moto-neon': ['vehicle', 'purple', 'wheels'],
+  // Hot Wheels (excluded from Wer ist es board, kept for type completeness)
+  'racer-flame': ['red'],
+  'racer-shark': ['blue'],
+  'racer-monster': ['green'],
+  'moto-cross': ['yellow'],
+  'moto-neon': ['purple'],
 
   // Karls Erdbeerhof & Karls Bande (6)
-  'karls-karlchen': ['animal', 'red', 'ears'],
-  'karls-karla': ['red'],
-  'karls-poggy': ['animal', 'green'],
-  'karls-hummi': ['animal', 'yellow'],
-  'karls-raupi': ['animal', 'red'],
-  'karls-knolli': ['yellow'],
+  'karls-karlchen': ['animal', 'karls', 'red', 'ears'],
+  'karls-karla': ['karls', 'red'],
+  'karls-poggy': ['animal', 'karls', 'green'],
+  'karls-hummi': ['animal', 'karls', 'yellow'],
+  'karls-raupi': ['animal', 'karls', 'red'],
+  'karls-knolli': ['karls', 'yellow'],
 };
 
 export interface YesNoQuestion {
@@ -95,10 +96,11 @@ export interface YesNoQuestion {
 export const WER_IST_ES_QUESTIONS: YesNoQuestion[] = [
   { id: 'q-animal', label: 'Ist es ein Tier?', trait: 'animal', emoji: '🐾' },
   { id: 'q-human', label: 'Ist es ein Mensch / Held?', trait: 'human', emoji: '🧑' },
-  { id: 'q-vehicle', label: 'Ist es ein Fahrzeug?', trait: 'vehicle', emoji: '🏎️' },
+  { id: 'q-disney', label: 'Ist es von Disney?', trait: 'disney', emoji: '🏰' },
+  { id: 'q-pokemon', label: 'Ist es ein Pokémon?', trait: 'pokemon', emoji: '⚡' },
+  { id: 'q-karls', label: 'Ist es von Karls Bande?', trait: 'karls', emoji: '🍓' },
   { id: 'q-dino', label: 'Ist es ein Dinosaurier?', trait: 'dino', emoji: '🦖' },
   { id: 'q-pixel', label: 'Ist es aus Minecraft (eckig)?', trait: 'pixel', emoji: '🟩' },
-  { id: 'q-wheels', label: 'Hat es Räder?', trait: 'wheels', emoji: '🛞' },
   { id: 'q-ears', label: 'Hat es sichtbare Tierohren?', trait: 'ears', emoji: '👂' },
   { id: 'q-longhair', label: 'Hat es lange Haare?', trait: 'longHair', emoji: '💇‍♀️' },
   { id: 'q-hat', label: 'Trägt es Krone / Schleife / Fliege?', trait: 'hatOrCrown', emoji: '👑' },
@@ -165,9 +167,10 @@ function shuffleWith<T>(arr: T[], rng: () => number): T[] {
 export function buildBoardFromRoomCode(roomCode: string): FigureMeta[] {
   const code = normalizeRoomCode(roomCode) || 'BAER42';
   const rng = mulberry32(hashSeed(code));
+  const allowedFigures = FIGURES.filter((fig) => fig.category !== 'racers');
 
   const byCat = new Map<string, FigureMeta[]>();
-  for (const fig of FIGURES) {
+  for (const fig of allowedFigures) {
     const list = byCat.get(fig.category) ?? [];
     list.push(fig);
     byCat.set(fig.category, list);
@@ -176,7 +179,7 @@ export function buildBoardFromRoomCode(roomCode: string): FigureMeta[] {
   const picked: FigureMeta[] = [];
   const used = new Set<FigureType>();
 
-  // First pass: take up to 2–3 from every category for rich diversity
+  // First pass: take up to 3 from every character category for rich diversity
   for (const list of byCat.values()) {
     const shuffled = shuffleWith(list, rng);
     for (const item of shuffled.slice(0, 3)) {
@@ -190,7 +193,7 @@ export function buildBoardFromRoomCode(roomCode: string): FigureMeta[] {
   // Fill remaining slots if needed
   if (picked.length < 24) {
     const rest = shuffleWith(
-      FIGURES.filter((f) => !used.has(f.id)),
+      allowedFigures.filter((f) => !used.has(f.id)),
       rng,
     );
     for (const item of rest) {

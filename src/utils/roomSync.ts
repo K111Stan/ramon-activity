@@ -5,28 +5,29 @@ import type { FigureType } from '../types/game';
 export type RoomSyncStatus = 'disconnected' | 'connecting' | 'waiting' | 'connected' | 'error';
 
 export type RoomMessage =
-  | { type: 'HELLO'; senderId: string; name: string; openCount: number }
+  | { type: 'HELLO'; senderId: string; name: string; roomCode: string; inGame: boolean; openCount: number }
+  | { type: 'START_ROUND'; senderId: string; roomCode: string }
   | { type: 'OPEN_COUNT'; senderId: string; openCount: number }
   | { type: 'ASK'; senderId: string; questionLabel: string; trait: FigureTrait }
   | { type: 'ANSWER'; senderId: string; questionLabel: string; answer: boolean }
   | { type: 'GUESS'; senderId: string; figureId: FigureType }
-  | { type: 'GUESS_RESULT'; senderId: string; guessedFigureId: FigureType; correct: boolean; actualFigureId: FigureType }
-  | { type: 'REMATCH'; senderId: string; newSeedSuffix: string };
+  | { type: 'GUESS_RESULT'; senderId: string; guessedFigureId: FigureType; correct: boolean; actualFigureId: FigureType };
 
 const BROKERS = [
-  'wss://broker.emqx.io:8084/mqtt',
   'wss://broker.hivemq.com:8884/mqtt',
+  'wss://broker.emqx.io:8084/mqtt',
 ];
 
 export interface RoomConnection {
   senderId: string;
   send: (msg: RoomMessage) => void;
+  updatePresence: (name: string, inGame: boolean, openCount: number) => void;
   close: () => void;
 }
 
 export function connectToRoom(
   roomCode: string,
-  playerName: string,
+  initialName: string,
   onStatus: (status: RoomSyncStatus) => void,
   onMessage: (msg: RoomMessage) => void,
 ): RoomConnection {
@@ -36,6 +37,27 @@ export function connectToRoom(
   let closed = false;
   let client: MqttClient | null = null;
   let partnerSeen = false;
+  let lastPartnerAt = 0;
+  let heartbeatId: number | null = null;
+
+  let curName = initialName;
+  let curInGame = false;
+  let curOpenCount = 24;
+
+  const publishHello = () => {
+    if (closed || !client || !client.connected) return;
+    client.publish(
+      topic,
+      JSON.stringify({
+        type: 'HELLO',
+        senderId,
+        name: curName,
+        roomCode,
+        inGame: curInGame,
+        openCount: curOpenCount,
+      } satisfies RoomMessage),
+    );
+  };
 
   const startClient = () => {
     if (closed) return;
@@ -45,8 +67,8 @@ export function connectToRoom(
     const c = mqtt.connect(url, {
       clientId: `${senderId}-${Date.now()}`,
       clean: true,
-      connectTimeout: 7000,
-      reconnectPeriod: 4000,
+      connectTimeout: 6000,
+      reconnectPeriod: 3500,
     });
     client = c;
 
@@ -61,15 +83,15 @@ export function connectToRoom(
           return;
         }
         onStatus(partnerSeen ? 'connected' : 'waiting');
-        c.publish(
-          topic,
-          JSON.stringify({
-            type: 'HELLO',
-            senderId,
-            name: playerName,
-            openCount: 24,
-          } satisfies RoomMessage),
-        );
+        publishHello();
+        if (heartbeatId !== null) window.clearInterval(heartbeatId);
+        heartbeatId = window.setInterval(() => {
+          publishHello();
+          if (partnerSeen && Date.now() - lastPartnerAt > 9000) {
+            partnerSeen = false;
+            onStatus('waiting');
+          }
+        }, 2000);
       });
     });
 
@@ -78,9 +100,12 @@ export function connectToRoom(
       try {
         const parsed = JSON.parse(payload.toString()) as RoomMessage;
         if (!parsed || parsed.senderId === senderId) return;
-        if (!partnerSeen) {
-          partnerSeen = true;
+        const wasSeen = partnerSeen;
+        partnerSeen = true;
+        lastPartnerAt = Date.now();
+        if (!wasSeen) {
           onStatus('connected');
+          publishHello();
         }
         onMessage(parsed);
       } catch {
@@ -108,8 +133,18 @@ export function connectToRoom(
       if (closed || !client || !client.connected) return;
       client.publish(topic, JSON.stringify(msg));
     },
+    updatePresence: (name: string, inGame: boolean, openCount: number) => {
+      curName = name;
+      curInGame = inGame;
+      curOpenCount = openCount;
+      publishHello();
+    },
     close: () => {
       closed = true;
+      if (heartbeatId !== null) {
+        window.clearInterval(heartbeatId);
+        heartbeatId = null;
+      }
       if (client) {
         client.end(true);
         client = null;

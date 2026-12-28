@@ -51,16 +51,24 @@ export function WerIstEsApp({ onBackToLauncher }: WerIstEsAppProps) {
   const [flippedIds, setFlippedIds] = useState<Set<FigureType>>(() => new Set());
   const [guessMode, setGuessMode] = useState(false);
 
-  // Remote sync state
   const connRef = useRef<RoomConnection | null>(null);
   const secretRef = useRef<FigureType>(secretFigure);
   secretRef.current = secretFigure;
+  const phaseRef = useRef<WerIstEsPhase>(phase);
+  phaseRef.current = phase;
+  const soundRef = useRef(soundEnabled);
+  soundRef.current = soundEnabled;
+  const voiceRef = useRef(voiceEnabled);
+  voiceRef.current = voiceEnabled;
+  const partnerNameRef = useRef('Mitspieler');
 
   const [syncStatus, setSyncStatus] = useState<RoomSyncStatus>('disconnected');
   const [partnerName, setPartnerName] = useState<string>('Mitspieler');
+  const [partnerRoomCode, setPartnerRoomCode] = useState<string | null>(null);
   const [partnerOpenCount, setPartnerOpenCount] = useState<number>(24);
   const [lastExchange, setLastExchange] = useState<string | null>(null);
   const [waitingReply, setWaitingReply] = useState(false);
+  const [reconnectNonce, setReconnectNonce] = useState(0);
   const [outcome, setOutcome] = useState<{
     won: boolean;
     message: string;
@@ -75,52 +83,72 @@ export function WerIstEsApp({ onBackToLauncher }: WerIstEsAppProps) {
       connRef.current = null;
     }
     setSyncStatus('disconnected');
+    setPartnerRoomCode(null);
   }, []);
-
-  useEffect(() => {
-    return () => {
-      closeConnection();
-      stopSpeech();
-    };
-  }, [closeConnection]);
 
   const pickRandomSecret = useCallback((figures: FigureMeta[]): FigureType => {
     const chosen = figures[Math.floor(Math.random() * figures.length)];
     return chosen?.id ?? 'elephant';
   }, []);
 
-  const startRound = (seedCode: string, mode: PlayLinkMode) => {
-    const norm = normalizeRoomCode(seedCode) || 'BAER42';
-    const nextBoard = buildBoardFromRoomCode(norm);
-    const nextSecret = pickRandomSecret(nextBoard);
-    setRoomCode(norm);
-    setBoardSeed(norm);
-    setSecretFigure(nextSecret);
-    setSecretHidden(mode === 'local');
-    setFlippedIds(new Set());
-    setGuessMode(false);
-    setOutcome(null);
-    setLastExchange(null);
-    setWaitingReply(false);
-    setPartnerOpenCount(24);
-    setPhase('PLAYING');
-    playCardFlip(soundEnabled);
+  const beginPlayingLocally = useCallback(
+    (seedCode: string, mode: PlayLinkMode) => {
+      const norm = normalizeRoomCode(seedCode) || 'BAER42';
+      const nextBoard = buildBoardFromRoomCode(norm);
+      const nextSecret = pickRandomSecret(nextBoard);
+      setRoomCode(norm);
+      setBoardSeed(norm);
+      setSecretFigure(nextSecret);
+      setSecretHidden(mode === 'local');
+      setFlippedIds(new Set());
+      setGuessMode(false);
+      setOutcome(null);
+      setLastExchange(null);
+      setWaitingReply(false);
+      setPartnerOpenCount(24);
+      setPhase('PLAYING');
+      playCardFlip(soundRef.current);
+      if (mode === 'remote') {
+        connRef.current?.updatePresence(playerName.trim() || 'Spieler', true, 24);
+      }
+    },
+    [pickRandomSecret, playerName],
+  );
 
-    closeConnection();
-    if (mode === 'remote') {
+  // Live lobby + game room connection whenever remote mode is active and code >= 3 chars
+  useEffect(() => {
+    if (linkMode !== 'remote') {
+      closeConnection();
+      return;
+    }
+    const norm = normalizeRoomCode(roomCode);
+    if (norm.length < 3) {
+      closeConnection();
+      return;
+    }
+
+    const timer = window.setTimeout(() => {
+      closeConnection();
       const conn = connectToRoom(
         norm,
         playerName.trim() || 'Spieler',
-        (st) => setSyncStatus(st),
+        (st) => {
+          setSyncStatus(st);
+          if (st !== 'connected') {
+            setPartnerRoomCode(null);
+          }
+        },
         (msg: RoomMessage) => {
           if (msg.type === 'HELLO') {
-            setPartnerName(msg.name || 'Mitspieler');
+            const pName = msg.name || 'Mitspieler';
+            partnerNameRef.current = pName;
+            setPartnerName(pName);
+            setPartnerRoomCode(msg.roomCode);
             setPartnerOpenCount(msg.openCount);
-            conn.send({
-              type: 'OPEN_COUNT',
-              senderId: conn.senderId,
-              openCount: 24,
-            });
+          } else if (msg.type === 'START_ROUND') {
+            if (phaseRef.current !== 'PLAYING') {
+              beginPlayingLocally(msg.roomCode, 'remote');
+            }
           } else if (msg.type === 'OPEN_COUNT') {
             setPartnerOpenCount(msg.openCount);
           } else if (msg.type === 'ASK') {
@@ -132,15 +160,15 @@ export function WerIstEsApp({ onBackToLauncher }: WerIstEsAppProps) {
               answer: ans,
             });
             setLastExchange(
-              `Mitspieler fragte: „${msg.questionLabel}“ → Antwort: ${ans ? 'JA ✓' : 'NEIN ✕'}`,
+              `${partnerNameRef.current} fragte: „${msg.questionLabel}“ → ${ans ? 'JA ✓' : 'NEIN ✕'}`,
             );
           } else if (msg.type === 'ANSWER') {
             setWaitingReply(false);
             const ansText = msg.answer ? 'JA ✓' : 'NEIN ✕';
             setLastExchange(`Antwort auf „${msg.questionLabel}“: ${ansText}`);
-            if (msg.answer) playSuccessFanfare(soundEnabled);
-            else playGentleMiss(soundEnabled);
-            speakGerman(`${msg.questionLabel} ${msg.answer ? 'Ja!' : 'Nein!'}`, voiceEnabled);
+            if (msg.answer) playSuccessFanfare(soundRef.current);
+            else playGentleMiss(soundRef.current);
+            speakGerman(`${msg.questionLabel} ${msg.answer ? 'Ja!' : 'Nein!'}`, voiceRef.current);
           } else if (msg.type === 'GUESS') {
             const correct = msg.figureId === secretRef.current;
             conn.send({
@@ -152,21 +180,21 @@ export function WerIstEsApp({ onBackToLauncher }: WerIstEsAppProps) {
             });
             const guessedName = FIGURE_META_MAP[msg.figureId]?.name ?? msg.figureId;
             if (correct) {
-              playGentleMiss(soundEnabled);
+              playGentleMiss(soundRef.current);
               setOutcome({
                 won: false,
-                message: `${partnerName} hat deine Figur (${guessedName}) erraten!`,
+                message: `${partnerNameRef.current} hat deine Figur (${guessedName}) erraten!`,
                 partnerFigure: msg.figureId,
               });
               setPhase('RESULT');
             } else {
-              setLastExchange(`${partnerName} hat auf ${guessedName} getippt – daneben!`);
+              setLastExchange(`${partnerNameRef.current} hat auf ${guessedName} getippt – daneben!`);
             }
           } else if (msg.type === 'GUESS_RESULT') {
             const actualName = FIGURE_META_MAP[msg.actualFigureId]?.name ?? msg.actualFigureId;
             if (msg.correct) {
-              playVictoryFanfare(soundEnabled);
-              speakGerman(`Juhu! Gewonnen! Es war ${actualName}!`, voiceEnabled);
+              playVictoryFanfare(soundRef.current);
+              speakGerman(`Juhu! Gewonnen! Es war ${actualName}!`, voiceRef.current);
               setOutcome({
                 won: true,
                 message: `Volltreffer! Die geheime Figur war ${actualName}!`,
@@ -174,8 +202,8 @@ export function WerIstEsApp({ onBackToLauncher }: WerIstEsAppProps) {
               });
               setPhase('RESULT');
             } else {
-              playGentleMiss(soundEnabled);
-              speakGerman(`Leider falsch geraten!`, voiceEnabled);
+              playGentleMiss(soundRef.current);
+              speakGerman(`Leider falsch geraten!`, voiceRef.current);
               setGuessMode(false);
               setLastExchange(
                 `Dein Tipp war leider falsch – klappe die Figur einfach zu und frag weiter!`,
@@ -185,6 +213,40 @@ export function WerIstEsApp({ onBackToLauncher }: WerIstEsAppProps) {
         },
       );
       connRef.current = conn;
+    }, 350);
+
+    return () => {
+      window.clearTimeout(timer);
+      closeConnection();
+    };
+  }, [linkMode, roomCode, reconnectNonce, closeConnection, beginPlayingLocally]);
+
+  useEffect(() => {
+    if (linkMode === 'remote' && connRef.current) {
+      connRef.current.updatePresence(
+        playerName.trim() || 'Spieler',
+        phase === 'PLAYING',
+        openCount,
+      );
+    }
+  }, [playerName, phase, openCount, linkMode]);
+
+  useEffect(() => {
+    return () => {
+      closeConnection();
+      stopSpeech();
+    };
+  }, [closeConnection]);
+
+  const handleStartRound = () => {
+    const norm = normalizeRoomCode(roomCode) || 'BAER42';
+    beginPlayingLocally(norm, linkMode);
+    if (linkMode === 'remote') {
+      connRef.current?.send({
+        type: 'START_ROUND',
+        senderId: connRef.current.senderId,
+        roomCode: norm,
+      });
     }
   };
 
@@ -240,6 +302,8 @@ export function WerIstEsApp({ onBackToLauncher }: WerIstEsAppProps) {
   };
 
   const secretMeta = FIGURE_META_MAP[secretFigure];
+  const normCode = normalizeRoomCode(roomCode);
+  const isCodeMatch = syncStatus === 'connected' && partnerRoomCode === normCode;
 
   return (
     <div className="ea-app">
@@ -282,7 +346,6 @@ export function WerIstEsApp({ onBackToLauncher }: WerIstEsAppProps) {
               type="button"
               className="ea-header-btn"
               onClick={() => {
-                closeConnection();
                 stopSpeech();
                 setPhase('SETUP');
               }}
@@ -302,7 +365,8 @@ export function WerIstEsApp({ onBackToLauncher }: WerIstEsAppProps) {
                 <div>
                   <h1 className="ea-setup-hero-title">Wer ist es? (2 Geräte)</h1>
                   <p className="ea-setup-hero-sub">
-                    Verbindet 2 Tablets oder Handys mit demselben Raumcode – lokal oder entfernt!
+                    24 bekannte Figuren (Disney, Pokémon, Minecraft, Dinos, KPop &amp; Karls Bande) –
+                    lokal oder entfernt mit Raumcode!
                   </p>
                 </div>
               </div>
@@ -322,7 +386,7 @@ export function WerIstEsApp({ onBackToLauncher }: WerIstEsAppProps) {
                         Entfernt (Online)
                       </strong>
                       <span className="ea-mode-card-desc">
-                        2 Geräte über Raumcode verbinden · Live-Fragen &amp; automatische Prüfung
+                        2 Geräte über Raumcode verbinden · Live-Status vor dem Start
                       </span>
                     </span>
                   </button>
@@ -339,7 +403,7 @@ export function WerIstEsApp({ onBackToLauncher }: WerIstEsAppProps) {
                         Lokal (Selbes Zimmer)
                       </strong>
                       <span className="ea-mode-card-desc">
-                        Gleicher Raumcode, ohne Internet · Mündlich fragen &amp; Karten umklappen
+                        Gleicher Raumcode, ohne Internet · Mündlich fragen &amp; umklappen
                       </span>
                     </span>
                   </button>
@@ -384,16 +448,51 @@ export function WerIstEsApp({ onBackToLauncher }: WerIstEsAppProps) {
                     />
                   </div>
                 </div>
+
+                {linkMode === 'remote' && (
+                  <div className={`ea-wie-lobby-status is-${isCodeMatch ? 'connected' : syncStatus}`} role="status">
+                    {normCode.length < 3 ? (
+                      <span>ℹ️ Bitte einen Raumcode mit mindestens 3 Zeichen eingeben.</span>
+                    ) : isCodeMatch ? (
+                      <span>
+                        🟢 <strong>Verbunden!</strong> Raumcode <strong>{normCode}</strong> passt –{' '}
+                        <strong>{partnerName}</strong> ist im Raum und bereit!
+                      </span>
+                    ) : syncStatus === 'waiting' ? (
+                      <span>
+                        🟡 Raum <strong>{normCode}</strong> ist offen – warte auf das 2. Gerät mit
+                        demselben Code…
+                      </span>
+                    ) : syncStatus === 'error' ? (
+                      <span>
+                        🔴 Verbindung fehlgeschlagen.{' '}
+                        <button
+                          type="button"
+                          className="ea-pill-btn"
+                          onClick={() => setReconnectNonce((n) => n + 1)}
+                        >
+                          Neu verbinden
+                        </button>
+                      </span>
+                    ) : (
+                      <span>🟡 Verbinde mit Raum <strong>{normCode}</strong>…</span>
+                    )}
+                  </div>
+                )}
               </section>
 
               <div className="ea-setup-submit">
                 <button
                   type="button"
                   className="ea-btn ea-btn-primary"
-                  disabled={normalizeRoomCode(roomCode).length < 2}
-                  onClick={() => startRound(roomCode, linkMode)}
+                  disabled={normCode.length < 3}
+                  onClick={handleStartRound}
                 >
-                  {linkMode === 'remote' ? 'Mit Raumcode verbinden & starten!' : 'Lokal starten!'}
+                  {linkMode === 'remote'
+                    ? isCodeMatch
+                      ? `Runde mit ${partnerName} starten!`
+                      : 'Trotzdem starten (ohne 2. Gerät)'
+                    : 'Lokal starten!'}
                 </button>
               </div>
             </div>
@@ -402,7 +501,6 @@ export function WerIstEsApp({ onBackToLauncher }: WerIstEsAppProps) {
 
         {phase === 'PLAYING' && (
           <div className="ea-wie-board-wrap">
-            {/* Top Status & Secret Card Bar */}
             <div className="ea-wie-topbar">
               <button
                 type="button"
@@ -437,9 +535,7 @@ export function WerIstEsApp({ onBackToLauncher }: WerIstEsAppProps) {
                   Offen: <strong>{openCount} / 24</strong>
                 </span>
                 {linkMode === 'remote' && (
-                  <span
-                    className={`ea-wie-pill ea-wie-pill--${syncStatus}`}
-                  >
+                  <span className={`ea-wie-pill ea-wie-pill--${syncStatus}`}>
                     {syncStatus === 'connected'
                       ? `🟢 ${partnerName}: ${partnerOpenCount}/24 offen`
                       : syncStatus === 'waiting'
@@ -466,11 +562,8 @@ export function WerIstEsApp({ onBackToLauncher }: WerIstEsAppProps) {
               </div>
             )}
 
-            {lastExchange && !guessMode && (
-              <div className="ea-wie-banner">{lastExchange}</div>
-            )}
+            {lastExchange && !guessMode && <div className="ea-wie-banner">{lastExchange}</div>}
 
-            {/* Quick Yes/No questions in Remote mode */}
             {linkMode === 'remote' && !guessMode && (
               <div className="ea-wie-questions" aria-label="Schnell-Fragen senden">
                 {WER_IST_ES_QUESTIONS.map((q) => (
@@ -488,7 +581,6 @@ export function WerIstEsApp({ onBackToLauncher }: WerIstEsAppProps) {
               </div>
             )}
 
-            {/* 24-Figure Grid */}
             <div className="ea-wie-grid">
               {boardFigures.map((fig) => {
                 const isFlipped = flippedIds.has(fig.id);
@@ -531,8 +623,15 @@ export function WerIstEsApp({ onBackToLauncher }: WerIstEsAppProps) {
                   type="button"
                   className="ea-btn ea-btn-primary"
                   onClick={() => {
-                    const nextCode = generateRoomCode();
-                    startRound(nextCode, linkMode);
+                    const nextCode = linkMode === 'remote' ? roomCode : generateRoomCode();
+                    beginPlayingLocally(nextCode, linkMode);
+                    if (linkMode === 'remote') {
+                      connRef.current?.send({
+                        type: 'START_ROUND',
+                        senderId: connRef.current.senderId,
+                        roomCode: nextCode,
+                      });
+                    }
                   }}
                 >
                   Neue Runde
@@ -540,12 +639,9 @@ export function WerIstEsApp({ onBackToLauncher }: WerIstEsAppProps) {
                 <button
                   type="button"
                   className="ea-btn ea-btn-mint"
-                  onClick={() => {
-                    closeConnection();
-                    setPhase('SETUP');
-                  }}
+                  onClick={() => setPhase('SETUP')}
                 >
-                  Raumcode ändern
+                  Zurück zur Lobby
                 </button>
                 <button
                   type="button"
