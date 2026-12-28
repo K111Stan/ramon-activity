@@ -100,6 +100,16 @@ const MODE_OPTIONS: Array<{
     desc: '1 gemeinsame Figur',
     previews: [{ figure: 'frog', color: 'mint' }],
   },
+  {
+    value: 'one-vs-all',
+    title: 'Einer gegen alle',
+    desc: '1 macht vor · alle raten',
+    previews: [
+      { figure: 'lion', color: 'sun' },
+      { figure: 'pikachu', color: 'coral' },
+      { figure: 'elsa', color: 'blue' },
+    ],
+  },
 ];
 
 const LENGTH_OPTIONS: Array<{ value: BoardLength; label: string }> = [
@@ -301,6 +311,10 @@ export function SetupScreen({
       }
     }
 
+    const presenterId = cleaned.some((p) => p.id === settings.presenterPlayerId)
+      ? settings.presenterPlayerId
+      : cleaned[0]?.id;
+
     onStartGame(
       {
         ...settings,
@@ -308,6 +322,7 @@ export function SetupScreen({
         boardTheme: settings.boardTheme ?? DEFAULT_BOARD_THEME,
         teamFigures,
         coopFigure,
+        ...(settings.mode === 'one-vs-all' ? { presenterPlayerId: presenterId } : {}),
       },
       cleaned,
     );
@@ -413,9 +428,15 @@ export function SetupScreen({
                     : playerFigure;
               const playerLabel = player.name.trim() || `Spieler ${idx + 1}`;
 
+              const activePresenterId =
+                players.some((p) => p.id === settings.presenterPlayerId)
+                  ? settings.presenterPlayerId
+                  : players[0]?.id;
+              const isPresenter = player.id === activePresenterId;
+
               return (
                 <div key={player.id} className="ea-player-row">
-                  {settings.mode === 'individual' ? (
+                  {settings.mode === 'individual' || settings.mode === 'one-vs-all' ? (
                     <button
                       type="button"
                       className="ea-figure-trigger"
@@ -501,7 +522,7 @@ export function SetupScreen({
                     </div>
                   )}
 
-                  {settings.mode === 'individual' && (
+                  {(settings.mode === 'individual' || settings.mode === 'one-vs-all') && (
                     <div className="ea-color-swatches" role="group" aria-label={`Farbe für ${playerLabel}`}>
                       {ALL_ELEPHANT_COLORS.map((color) => {
                         const selected = player.elephantColor === color;
@@ -521,6 +542,19 @@ export function SetupScreen({
                         );
                       })}
                     </div>
+                  )}
+
+                  {settings.mode === 'one-vs-all' && (
+                    <button
+                      type="button"
+                      className={`ea-presenter-btn${isPresenter ? ' is-selected' : ''}`}
+                      aria-pressed={isPresenter}
+                      onClick={() =>
+                        setSettings((prev) => ({ ...prev, presenterPlayerId: player.id }))
+                      }
+                    >
+                      {isPresenter ? 'Macht vor ★' : 'Rät mit'}
+                    </button>
                   )}
 
                   {settings.mode === 'cooperative' && (
@@ -598,6 +632,18 @@ export function SetupScreen({
                 </span>
               </button>
             </div>
+          )}
+
+          {settings.mode === 'one-vs-all' && (
+            <p className="ea-setup-hint">
+              <strong>
+                {(
+                  players.find((p) => p.id === settings.presenterPlayerId) ?? players[0]
+                )?.name.trim() || 'Spieler 1'}
+              </strong>{' '}
+              macht nacheinander alle Aktivitäten vor – alle anderen raten! Wird erraten, rücken
+              Erklärer und Rater vor.
+            </p>
           )}
 
           {teamNotice && (

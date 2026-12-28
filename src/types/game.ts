@@ -1,6 +1,6 @@
 export type TileColor = 'red' | 'yellow' | 'green' | 'blue';
 
-export type GameMode = 'teams' | 'individual' | 'cooperative';
+export type GameMode = 'teams' | 'individual' | 'cooperative' | 'one-vs-all';
 
 export type BoardLength = 'short' | 'medium' | 'long';
 
@@ -112,6 +112,7 @@ export interface GameSettings {
   voiceEnabled: boolean;
   teamFigures?: { 'team-1': FigureType; 'team-2': FigureType };
   coopFigure?: FigureType;
+  presenterPlayerId?: string;
 }
 
 export interface GameState {

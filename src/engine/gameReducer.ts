@@ -166,7 +166,7 @@ function startGame(
     const firstPlayerId = team1Ids[0];
     const foundIndex = finalPlayers.findIndex((player) => player.id === firstPlayerId);
     activePlayerIndex = foundIndex >= 0 ? foundIndex : 0;
-  } else if (settings.mode === 'individual') {
+  } else if (settings.mode === 'individual' || settings.mode === 'one-vs-all') {
     tokens = finalPlayers.map((player) => ({
       id: player.id,
       label: player.name,
@@ -175,6 +175,10 @@ function startGame(
       position: 0,
       memberIds: [player.id],
     }));
+    if (settings.mode === 'one-vs-all' && settings.presenterPlayerId) {
+      const presenterIdx = finalPlayers.findIndex((p) => p.id === settings.presenterPlayerId);
+      activePlayerIndex = presenterIdx >= 0 ? presenterIdx : 0;
+    }
   } else {
     const coopFigure = settings.coopFigure ?? 'elephant';
     tokens = [
@@ -195,6 +199,9 @@ function startGame(
       ...settings,
       boardTheme: settings.boardTheme ?? 'meadow',
       adultTimerSeconds: settings.adultTimerSeconds ?? 30,
+      ...(settings.mode === 'one-vs-all'
+        ? { presenterPlayerId: finalPlayers[activePlayerIndex]?.id }
+        : {}),
       ...(settings.teamFigures ? { teamFigures: { ...settings.teamFigures } } : {}),
     },
     players: finalPlayers,
@@ -331,7 +338,11 @@ export function createGameReducer(
         const cardsGuessed = state.cardsGuessed + (action.guessed ? 1 : 0);
         const previousPositions = snapshotPositions(state.tokens);
 
-        if (action.guessed && state.settings.mode === 'individual' && state.players.length > 2) {
+        if (
+          action.guessed &&
+          (state.settings.mode === 'individual' || state.settings.mode === 'one-vs-all') &&
+          state.players.length > 2
+        ) {
           return {
             ...state,
             phase: 'ROUND_RESULT',
@@ -371,17 +382,36 @@ export function createGameReducer(
           };
         }
 
+        const twoPlayerOneVsAllGuesserId =
+          state.settings.mode === 'one-vs-all'
+            ? state.players.find((player) => player.id !== activePlayer.id)?.id
+            : undefined;
+
         const movedTokenIds: string[] = [];
         const tokens = state.tokens.map((token) => {
-          if (!token.memberIds.includes(activePlayer.id)) return token;
-          const nextPosition = findNextColorPosition(state.board, token.position, card.color);
-          if (nextPosition !== token.position) {
-            movedTokenIds.push(token.id);
+          if (token.memberIds.includes(activePlayer.id)) {
+            const nextPosition = findNextColorPosition(state.board, token.position, card.color);
+            if (nextPosition !== token.position) {
+              movedTokenIds.push(token.id);
+            }
+            return {
+              ...token,
+              position: nextPosition,
+            };
           }
-          return {
-            ...token,
-            position: nextPosition,
-          };
+
+          if (twoPlayerOneVsAllGuesserId && token.memberIds.includes(twoPlayerOneVsAllGuesserId)) {
+            const nextPosition = advanceBySteps(state.board, token.position, 1);
+            if (nextPosition !== token.position) {
+              movedTokenIds.push(token.id);
+            }
+            return {
+              ...token,
+              position: nextPosition,
+            };
+          }
+
+          return token;
         });
         const newPositions = snapshotPositions(tokens);
 
@@ -398,6 +428,7 @@ export function createGameReducer(
             card,
             activity,
             actorPlayerId: activePlayer.id,
+            ...(twoPlayerOneVsAllGuesserId ? { guesserPlayerId: twoPlayerOneVsAllGuesserId } : {}),
             movedTokenIds,
             previousPositions,
             newPositions,
@@ -523,7 +554,11 @@ export function createGameReducer(
         }
 
         const nextPlayerIndex =
-          state.players.length > 0 ? (state.activePlayerIndex + 1) % state.players.length : 0;
+          state.settings.mode === 'one-vs-all'
+            ? state.activePlayerIndex
+            : state.players.length > 0
+              ? (state.activePlayerIndex + 1) % state.players.length
+              : 0;
 
         return {
           ...state,

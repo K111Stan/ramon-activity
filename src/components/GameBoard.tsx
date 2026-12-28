@@ -395,6 +395,9 @@ export function GameBoard({
     if (mode === 'cooperative') {
       return `${activePlayer.name} zieht für alle!`;
     }
+    if (mode === 'one-vs-all') {
+      return `${activePlayer.name} macht vor!`;
+    }
     return `${activePlayer.name} ist dran!`;
   }, [mode, activePlayer.name]);
 
@@ -404,6 +407,9 @@ export function GameBoard({
     }
     if (mode === 'cooperative') {
       return `Gemeinsam (${players.length}) · ${activeFigureName}`;
+    }
+    if (mode === 'one-vs-all') {
+      return `Erklärer · ${activeFigureName}`;
     }
     return activeFigureName;
   }, [mode, activeToken, activeFigureName, players.length]);

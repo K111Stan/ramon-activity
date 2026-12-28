@@ -370,6 +370,89 @@ describe('gameReducer', () => {
     expect(state.tokens.find((t) => t.id === 'p2')?.position).toBe(0);
   });
 
+  it('runs one-vs-all mode: fixed presenter, presenter + guesser advance on guess, nobody on miss', () => {
+    const reducer = createGameReducer(makeSeededRng(17));
+    const players = makePlayers([
+      { id: 'p1', name: 'Lina', figure: 'elephant' },
+      { id: 'p2', name: 'Ramon', figure: 'pikachu' },
+      { id: 'p3', name: 'Mia', figure: 'elsa' },
+    ]);
+
+    let state = reducer(createInitialState(), {
+      type: 'START_GAME',
+      settings: {
+        ...DEFAULT_SETTINGS,
+        mode: 'one-vs-all',
+        boardLength: 'short',
+        presenterPlayerId: 'p2',
+      },
+      players,
+    });
+
+    // Presenter p2 starts and owns their own token alongside everyone else
+    expect(state.tokens).toHaveLength(3);
+    expect(state.players[state.activePlayerIndex].id).toBe('p2');
+
+    // Round 1: Guessed -> asks who guessed (3+ players), then moves presenter (p2) + guesser (p3)
+    state = reducer(state, { type: 'DRAW_CARD' });
+    state = reducer(state, { type: 'CONFIRM_EYES_CLOSED' });
+    state = reducer(state, { type: 'SELECT_ACTIVITY', activity: 'mime' });
+    state = reducer(state, { type: 'RESOLVE_ROUND', guessed: true });
+    expect(state.phase).toBe('ROUND_RESULT');
+    expect(state.pendingGuesserSelection).toBe(true);
+
+    state = reducer(state, { type: 'CONFIRM_GUESSER', guesserPlayerId: 'p3' });
+    expect(state.pendingGuesserSelection).toBe(false);
+    const p1Token = state.tokens.find((t) => t.id === 'p1')!;
+    const p2Token = state.tokens.find((t) => t.id === 'p2')!;
+    const p3Token = state.tokens.find((t) => t.id === 'p3')!;
+    expect(p1Token.position).toBe(0); // did not guess
+    expect(p2Token.position).toBeGreaterThan(0); // presenter moved
+    expect(p3Token.position).toBe(1); // guesser moved +1
+
+    // Continue -> activePlayer stays p2 (presenter does all activities in sequence)
+    state = reducer(state, { type: 'CONTINUE_AFTER_RESULT' });
+    expect(state.phase).toBe('BOARD');
+    expect(state.players[state.activePlayerIndex].id).toBe('p2');
+
+    // Round 2: Not guessed -> nobody moves, activePlayer still stays p2
+    const prevPos = p2Token.position;
+    state = runToRoundResult(reducer, state, false);
+    expect(state.pendingGuesserSelection).toBe(false);
+    expect(state.tokens.find((t) => t.id === 'p2')!.position).toBe(prevPos);
+    expect(state.tokens.find((t) => t.id === 'p3')!.position).toBe(1);
+    state = reducer(state, { type: 'CONTINUE_AFTER_RESULT' });
+    expect(state.players[state.activePlayerIndex].id).toBe('p2');
+  });
+
+  it('runs one-vs-all mode with 2 players: automatically moves presenter and the other player on guess', () => {
+    const reducer = createGameReducer(makeSeededRng(23));
+    const players = makePlayers([
+      { id: 'p1', name: 'Lina' },
+      { id: 'p2', name: 'Ramon' },
+    ]);
+
+    let state = reducer(createInitialState(), {
+      type: 'START_GAME',
+      settings: {
+        ...DEFAULT_SETTINGS,
+        mode: 'one-vs-all',
+        boardLength: 'short',
+        presenterPlayerId: 'p1',
+      },
+      players,
+    });
+
+    state = runToRoundResult(reducer, state, true);
+    expect(state.pendingGuesserSelection).toBe(false);
+    expect(state.roundResult?.guesserPlayerId).toBe('p2');
+    expect(state.tokens.find((t) => t.id === 'p1')!.position).toBeGreaterThan(0);
+    expect(state.tokens.find((t) => t.id === 'p2')!.position).toBe(1);
+
+    state = reducer(state, { type: 'CONTINUE_AFTER_RESULT' });
+    expect(state.players[state.activePlayerIndex].id).toBe('p1');
+  });
+
   it('runs cooperative mode with one shared token and rotates players', () => {
     const reducer = createGameReducer(makeSeededRng(70));
     const players = makePlayers([

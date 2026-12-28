@@ -15,6 +15,7 @@ const MODE_BADGE_LABELS: Record<GameMode, string> = {
   teams: '2 Teams',
   individual: 'Jeder-gegen-Jeden',
   cooperative: 'Kooperativ',
+  'one-vs-all': 'Einer gegen alle',
 };
 
 export function HeaderBar({
@@ -300,7 +301,7 @@ export function HeaderBar({
             </ol>
 
             <div className="ea-rules-modes">
-              <h3>Die 3 Spielmodi</h3>
+              <h3>Die 4 Spielmodi</h3>
               <p>
                 <strong>2 Teams:</strong> Das klassische Activity-Spiel mit zwei Spielfiguren. Immer abwechselnd
                 spielt ein Kind aus Team 1 und eins aus Team 2.
@@ -312,6 +313,10 @@ export function HeaderBar({
               <p>
                 <strong>Kooperativ:</strong> Alle helfen zusammen und bringen eine gemeinsame Spielfigur
                 bis ins Ziel.
+              </p>
+              <p>
+                <strong>Einer gegen alle:</strong> Ein Spieler macht nacheinander alle Aktivitäten vor,
+                alle anderen raten nur. Wird erraten, rücken Erklärer und Rater vor!
               </p>
             </div>
 
