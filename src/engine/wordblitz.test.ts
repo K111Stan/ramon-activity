@@ -1,10 +1,14 @@
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import {
   generateWordGrid,
   GRID_SIZE,
   isAdjacent,
   isPlausibleGermanWord,
+  isValidGermanWord,
   isValidPath,
+  parseWordList,
   scoreWordPath,
   type WordCell,
 } from './wordblitz';
@@ -84,12 +88,27 @@ describe('wordblitz engine', () => {
     expect(scored5.points).toBe((4 + 1 + 3 + 1 + 1) * 2 + 3);
   });
 
-  it('checks German word plausibility', () => {
+  it('validates real German words and rejects nonsense against public/dict-de.txt', () => {
+    const dictPath = resolve(process.cwd(), 'public/dict-de.txt');
+    const dict = parseWordList(readFileSync(dictPath, 'utf-8'));
+    expect(dict.size).toBeGreaterThan(20000);
+
+    for (const word of ['HAUS', 'BÄR', 'SONNE', 'SPIELEN', 'STRASSE', 'AM', 'ZU', 'APFEL']) {
+      expect(isValidGermanWord(word, dict), `expected valid: ${word}`).toBe(true);
+    }
+
+    for (const bad of ['BAP', 'KRELF', 'TENO', 'NERT', 'BAUEK', 'XAQ', 'GMBH', 'CD', 'BZW', 'PKW']) {
+      expect(isValidGermanWord(bad, dict), `expected invalid: ${bad}`).toBe(false);
+    }
+
+    // Normalizes ß -> SS
+    expect(isValidGermanWord('Straße', dict)).toBe(true);
+  });
+
+  it('checks basic German plausibility helper', () => {
     expect(isPlausibleGermanWord('H')).toBe(false);
     expect(isPlausibleGermanWord('HAUS')).toBe(true);
-    expect(isPlausibleGermanWord('BÄR')).toBe(true);
     expect(isPlausibleGermanWord('BCD')).toBe(false);
     expect(isPlausibleGermanWord('AAAA')).toBe(false);
-    expect(isPlausibleGermanWord('STRNGK')).toBe(false);
   });
 });

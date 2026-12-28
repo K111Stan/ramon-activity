@@ -191,7 +191,49 @@ export function scoreWordPath(grid: WordCell[][], path: GridCoord[]): ScoredWord
 }
 
 /**
- * Lightweight client-side plausibility check for German words (no external dictionary API).
+ * Parses a newline-separated dictionary file into an uppercase Set.
+ */
+export function parseWordList(text: string): Set<string> {
+  const dict = new Set<string>();
+  const lines = text.split(/\r?\n/);
+  for (let i = 0; i < lines.length; i += 1) {
+    const w = lines[i].trim().replace(/ß/g, 'SS').toUpperCase();
+    if (w.length >= 2) dict.add(w);
+  }
+  return dict;
+}
+
+let cachedDictPromise: Promise<Set<string>> | null = null;
+
+/**
+ * Loads the bundled German dictionary from `./dict-de.txt` (cached across calls).
+ */
+export function loadGermanDictionary(): Promise<Set<string>> {
+  if (!cachedDictPromise) {
+    cachedDictPromise = fetch('./dict-de.txt')
+      .then((res) => {
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return res.text();
+      })
+      .then((text) => parseWordList(text))
+      .catch((err) => {
+        cachedDictPromise = null;
+        throw err;
+      });
+  }
+  return cachedDictPromise;
+}
+
+/**
+ * Checks whether `rawWord` exists in the German dictionary (normalizing `ß` -> `SS`).
+ */
+export function isValidGermanWord(rawWord: string, dict: Set<string>): boolean {
+  const word = rawWord.trim().replace(/ß/g, 'SS').toUpperCase();
+  return word.length >= 2 && dict.has(word);
+}
+
+/**
+ * Lightweight client-side plausibility check for German words (kept as helper).
  */
 export function isPlausibleGermanWord(rawWord: string): boolean {
   const word = rawWord.trim().toUpperCase();

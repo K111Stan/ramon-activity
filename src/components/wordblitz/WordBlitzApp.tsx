@@ -3,8 +3,9 @@ import { generateRoomCode, validateRoomCode } from '../../data/werIstEs';
 import {
   generateWordGrid,
   isAdjacent,
-  isPlausibleGermanWord,
+  isValidGermanWord,
   isValidPath,
+  loadGermanDictionary,
   pathToWord,
   scoreWordPath,
   type GridCoord,
@@ -95,6 +96,25 @@ export function WordBlitzApp({
   const [oppDoneRound, setOppDoneRound] = useState<number>(0);
   const [myTotal, setMyTotal] = useState<number>(0);
   const [oppTotal, setOppTotal] = useState<number>(0);
+  const [dict, setDict] = useState<Set<string> | null>(null);
+  const [dictError, setDictError] = useState<boolean>(false);
+
+  useEffect(() => {
+    let active = true;
+    loadGermanDictionary()
+      .then((loaded) => {
+        if (active) {
+          setDict(loaded);
+          setDictError(false);
+        }
+      })
+      .catch(() => {
+        if (active) setDictError(true);
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const soundRef = useRef(soundEnabled);
   soundRef.current = soundEnabled;
@@ -369,8 +389,17 @@ export function WordBlitzApp({
       return;
     }
     const scored = scoreWordPath(grid, path);
-    if (!isPlausibleGermanWord(scored.word)) {
-      setFeedback({ text: `„${scored.word}“ sieht nicht nach einem gültigen Wort aus.`, kind: 'err' });
+    if (!dict) {
+      setFeedback({
+        text: dictError
+          ? '⚠️ Wörterbuch konnte nicht geladen werden. Bitte Seite neu laden.'
+          : '⏳ Deutsches Wörterbuch wird noch geladen…',
+        kind: 'err',
+      });
+      return;
+    }
+    if (!isValidGermanWord(scored.word, dict)) {
+      setFeedback({ text: `❌ „${scored.word}“ ist kein gültiges deutsches Wort.`, kind: 'err' });
       playGentleMiss(soundEnabled);
       setPath([]);
       return;
@@ -547,6 +576,13 @@ export function WordBlitzApp({
                     <span>🟡 Verbinde mit Raum <strong>{normCode}</strong>…</span>
                   )}
                 </div>
+                <p className="ea-wb-empty" style={{ marginTop: 8 }}>
+                  {dict
+                    ? `📖 Deutsches Wörterbuch aktiv (${dict.size.toLocaleString('de-DE')} Wörter)`
+                    : dictError
+                      ? '⚠️ Wörterbuch konnte nicht geladen werden – bitte Seite neu laden.'
+                      : '⏳ Deutsches Wörterbuch wird geladen…'}
+                </p>
                 {startError && <p className="ea-setup-warning" role="alert">{startError}</p>}
               </section>
 
@@ -634,9 +670,9 @@ export function WordBlitzApp({
                 type="button"
                 className="ea-btn ea-btn-primary"
                 onClick={handleSubmitWord}
-                disabled={path.length < 2}
+                disabled={path.length < 2 || !dict}
               >
-                Wort prüfen ✓
+                {dict ? 'Wort prüfen ✓' : 'Wörterbuch lädt…'}
               </button>
             </div>
 
