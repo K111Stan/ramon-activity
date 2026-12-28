@@ -1992,3 +1992,567 @@ html.dark .ea-opp-toast {
     opacity: 1;
   }
 }
+
+/* ==========================================================================
+   Schlag den Star (TV-Show · 2 Spieler)
+   ========================================================================== */
+.ea-game-tile--sds {
+  border-color: #7c3aed;
+}
+
+.ea-game-tile-badge--sds {
+  background: #ede9fe;
+  color: #5b21b6;
+}
+
+.ea-sds-layout {
+  width: 100%;
+  max-width: 780px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  align-items: stretch;
+}
+
+.ea-sds-scoreboard {
+  display: grid;
+  grid-template-columns: minmax(110px, 1fr) auto minmax(110px, 1fr);
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 20px;
+  background: var(--card, #fffdf7);
+  border: 3px solid #7c3aed;
+  box-shadow: 0 4px 0 rgba(44, 42, 58, 0.12);
+}
+
+.ea-sds-sb-mid {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.ea-sds-goal {
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: #5b21b6;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.ea-sds-pills {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.ea-sds-pill {
+  min-width: 26px;
+  height: 26px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: #ebe6db;
+  color: #555264;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 0.8rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid transparent;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.ea-sds-pill.is-cur {
+  background: #f5bd33;
+  color: #231800;
+  border-color: #b87e00;
+  transform: scale(1.14);
+}
+
+.ea-sds-pill.is-me {
+  background: #58b970;
+  color: #fff;
+}
+
+.ea-sds-pill.is-opp {
+  background: #ee5d5b;
+  color: #fff;
+}
+
+.ea-sds-pill.is-draw {
+  background: #9ca3af;
+  color: #fff;
+}
+
+.ea-sds-matchball {
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #ef4444 0%, #f59e0b 100%);
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  animation: ea-sds-pulse 1s ease-in-out infinite alternate;
+}
+
+@keyframes ea-sds-pulse {
+  from {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.45);
+  }
+  to {
+    transform: scale(1.06);
+    box-shadow: 0 0 12px 2px rgba(245, 158, 11, 0.6);
+  }
+}
+
+.ea-sds-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 14px;
+}
+
+.ea-sds-pts-badge {
+  padding: 6px 16px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #5b21b6 0%, #7c3aed 100%);
+  color: #fff;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 0.95rem;
+}
+
+.ea-sds-cat {
+  padding: 3px 12px;
+  border-radius: 999px;
+  background: #ede9fe;
+  color: #5b21b6;
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 800;
+}
+
+.ea-sds-ready-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.ea-sds-summary {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  text-align: left;
+}
+
+.ea-sds-sum-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: rgba(44, 42, 58, 0.05);
+  font-size: 0.92rem;
+}
+
+/* Mini-game shared container */
+.ea-sds-mg {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: center;
+}
+
+.ea-sds-mg-bar {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 8px 14px;
+  border-radius: 14px;
+  background: rgba(124, 58, 237, 0.08);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.96rem;
+}
+
+.ea-sds-mg-timer {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #fffdf7;
+  border: 2px solid #7c3aed;
+  color: #4c1d95;
+  font-weight: 900;
+}
+
+.ea-sds-target-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ea-sds-wanted-emoji {
+  font-size: 1.85rem;
+  line-height: 1;
+  padding: 2px 8px;
+  border-radius: 12px;
+  background: #fef4d6;
+  border: 2px solid #f5bd33;
+}
+
+/* 1. Wimmelbild */
+.ea-sds-wimmel-board {
+  position: relative;
+  width: 100%;
+  height: 410px;
+  border-radius: 22px;
+  background: radial-gradient(circle at 25% 20%, #fffdf2 0%, #f1ead9 100%);
+  border: 3px solid #cbbda2;
+  overflow: hidden;
+  box-shadow: inset 0 2px 10px rgba(44, 42, 58, 0.08);
+  touch-action: manipulation;
+}
+
+.ea-sds-wimmel-item {
+  position: absolute;
+  border: none;
+  background: transparent;
+  padding: 4px;
+  font-size: 2rem;
+  line-height: 1;
+  cursor: pointer;
+  border-radius: 50%;
+  touch-action: manipulation;
+  user-select: none;
+  transition: opacity 0.2s ease, filter 0.2s ease;
+}
+
+.ea-sds-wimmel-item.is-found {
+  opacity: 0.28;
+  filter: grayscale(0.7);
+  pointer-events: none;
+}
+
+.ea-sds-wimmel-item.is-wrong {
+  background: rgba(238, 93, 91, 0.3);
+  animation: ea-sds-shake 0.35s ease;
+}
+
+@keyframes ea-sds-shake {
+  0%, 100% { margin-left: 0; }
+  25% { margin-left: -6px; }
+  75% { margin-left: 6px; }
+}
+
+/* 3. Ziel-Jagd */
+.ea-sds-arena {
+  position: relative;
+  width: 100%;
+  height: 310px;
+  border-radius: 22px;
+  background: linear-gradient(180deg, #dbeafe 0%, #ede9fe 100%);
+  border: 3px solid #6366f1;
+  overflow: hidden;
+  touch-action: manipulation;
+}
+
+.ea-sds-target {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  border: 3px solid #fff;
+  font-size: 1.9rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  touch-action: manipulation;
+  box-shadow: 0 5px 12px rgba(44, 42, 58, 0.25);
+  animation: ea-pop-in 0.22s ease;
+}
+
+.ea-sds-target.is-star {
+  background: linear-gradient(135deg, #fde047 0%, #f59e0b 100%);
+}
+
+.ea-sds-target.is-gem {
+  background: linear-gradient(135deg, #67e8f9 0%, #2563eb 100%);
+}
+
+.ea-sds-target.is-bomb {
+  background: linear-gradient(135deg, #4b5563 0%, #111827 100%);
+  border-color: #ef4444;
+}
+
+/* 4. Blitz-Reaktion */
+.ea-sds-react-box {
+  width: 100%;
+  min-height: 220px;
+  border-radius: 24px;
+  border: 4px solid rgba(0, 0, 0, 0.12);
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 4vw, 2rem);
+  font-weight: 900;
+  cursor: pointer;
+  touch-action: manipulation;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  transition: background 0.08s ease;
+}
+
+.ea-sds-react-box.is-wait {
+  background: linear-gradient(180deg, #dc2626 0%, #991b1b 100%);
+}
+
+.ea-sds-react-box.is-go {
+  background: linear-gradient(180deg, #22c55e 0%, #15803d 100%);
+}
+
+.ea-sds-react-box.is-flash {
+  background: linear-gradient(180deg, #3b82f6 0%, #1d4ed8 100%);
+}
+
+/* 5. Farb-Folge (Simon) */
+.ea-sds-simon-grid {
+  width: 100%;
+  max-width: 340px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+
+.ea-sds-simon-pad {
+  aspect-ratio: 1;
+  border-radius: 22px;
+  border: 4px solid rgba(255, 255, 255, 0.65);
+  cursor: pointer;
+  touch-action: manipulation;
+  opacity: 0.72;
+  transition: opacity 0.12s ease, transform 0.12s ease, filter 0.12s ease, box-shadow 0.12s ease;
+}
+
+.ea-sds-simon-pad:disabled {
+  cursor: default;
+}
+
+.ea-sds-simon-pad.is-lit {
+  opacity: 1;
+  transform: scale(1.06);
+  filter: brightness(1.3);
+  box-shadow: 0 0 24px rgba(255, 255, 255, 0.85);
+}
+
+/* 6. Schätz-Duell */
+.ea-sds-est-val {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 5vw, 2.5rem);
+  font-weight: 900;
+  color: #5b21b6;
+}
+
+.ea-sds-slider {
+  width: 100%;
+  max-width: 480px;
+  height: 12px;
+  accent-color: #7c3aed;
+  cursor: pointer;
+}
+
+/* 7. Mathe-Blitz & 8. Farb-Falle */
+.ea-sds-big-prompt {
+  font-family: var(--font-display);
+  font-size: clamp(2.1rem, 6vw, 3.2rem);
+  font-weight: 900;
+  padding: 14px 20px;
+  border-radius: 20px;
+  background: rgba(44, 42, 58, 0.05);
+  min-width: 220px;
+}
+
+.ea-sds-num-opt {
+  justify-content: center;
+  font-size: 1.35rem;
+  font-weight: 900;
+}
+
+.ea-sds-stroop-btn {
+  min-height: 64px;
+  padding: 12px 18px;
+  border-radius: 18px;
+  border: 3px solid rgba(255, 255, 255, 0.7);
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 900;
+  cursor: pointer;
+  touch-action: manipulation;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.25);
+}
+
+/* 9. Wort-Salat (Anagramm) */
+.ea-sds-anag-clue {
+  font-size: 3.4rem;
+  line-height: 1;
+}
+
+.ea-sds-anag-answer {
+  width: 100%;
+  min-height: 58px;
+  padding: 10px 16px;
+  border-radius: 16px;
+  border: 3px dashed #7c3aed;
+  background: #f5f3ff;
+  font-family: var(--font-display);
+  font-size: 1.65rem;
+  font-weight: 900;
+  letter-spacing: 0.14em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ea-sds-anag-answer.is-wrong {
+  border-color: #ee5d5b;
+  background: #fde4e3;
+  animation: ea-sds-shake 0.35s ease;
+}
+
+.ea-sds-anag-tiles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+}
+
+.ea-sds-anag-tile {
+  min-width: 48px;
+  height: 52px;
+  padding: 0 10px;
+  border-radius: 14px;
+  border: 3px solid #5b21b6;
+  background: #fffdf7;
+  color: #2c2a3a;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 900;
+  cursor: pointer;
+  touch-action: manipulation;
+  box-shadow: 0 4px 0 rgba(91, 33, 182, 0.3);
+}
+
+.ea-sds-anag-tile.is-used {
+  opacity: 0.25;
+  box-shadow: none;
+  cursor: default;
+}
+
+/* Dark mode overrides for Schlag den Star */
+html.dark .ea-sds-scoreboard {
+  background: #1b2033;
+  border-color: #8b5cf6;
+  color: #f4f6fc;
+}
+
+html.dark .ea-sds-goal {
+  color: #c4b5fd;
+}
+
+html.dark .ea-sds-pill:not(.is-me):not(.is-opp):not(.is-draw):not(.is-cur) {
+  background: #2d344e;
+  color: #d6dcf0;
+}
+
+html.dark .ea-sds-cat {
+  background: #2e1f5e;
+  color: #ddd6fe;
+}
+
+html.dark .ea-sds-sum-row,
+html.dark .ea-sds-big-prompt {
+  background: rgba(255, 255, 255, 0.07);
+}
+
+html.dark .ea-sds-mg-bar {
+  background: rgba(139, 92, 246, 0.18);
+}
+
+html.dark .ea-sds-mg-timer {
+  background: #231942;
+  border-color: #a78bfa;
+  color: #ede9fe;
+}
+
+html.dark .ea-sds-wanted-emoji {
+  background: #3d3110;
+  border-color: #f5bd33;
+}
+
+html.dark .ea-sds-wimmel-board {
+  background: radial-gradient(circle at 25% 20%, #262c44 0%, #191d30 100%);
+  border-color: #4f5878;
+}
+
+html.dark .ea-sds-arena {
+  background: linear-gradient(180deg, #1d2747 0%, #281c45 100%);
+  border-color: #818cf8;
+}
+
+html.dark .ea-sds-est-val {
+  color: #c4b5fd;
+}
+
+html.dark .ea-sds-anag-answer {
+  background: #241b3d;
+  border-color: #a78bfa;
+  color: #f5f3ff;
+}
+
+html.dark .ea-sds-anag-answer.is-wrong {
+  background: #472124;
+  border-color: #ee5d5b;
+}
+
+html.dark .ea-sds-anag-tile {
+  background: #252b45;
+  border-color: #a78bfa;
+  color: #f5f3ff;
+}
+
+@media (max-width: 680px) {
+  .ea-sds-scoreboard {
+    grid-template-columns: 1fr 1fr;
+  }
+  .ea-sds-sb-mid {
+    grid-column: 1 / -1;
+    order: -1;
+  }
+  .ea-sds-wimmel-board {
+    height: 350px;
+  }
+  .ea-sds-wimmel-item {
+    font-size: 1.7rem;
+  }
+  .ea-sds-arena {
+    height: 270px;
+  }
+}
+

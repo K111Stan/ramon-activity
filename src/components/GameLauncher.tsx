@@ -12,7 +12,8 @@ export type SelectedGame =
   | 'quizduell'
   | 'millionaire'
   | 'gefragt'
-  | 'deal';
+  | 'deal'
+  | 'schlagdenstar';
 
 export interface GameLauncherProps {
   onSelectGame: (
@@ -27,7 +28,8 @@ export interface GameLauncherProps {
       | 'quizduell'
       | 'millionaire'
       | 'gefragt'
-      | 'deal',
+      | 'deal'
+      | 'schlagdenstar',
   ) => void;
   darkMode?: boolean;
   onToggleDarkMode?: () => void;
@@ -312,6 +314,28 @@ export function GameLauncher({ onSelectGame, darkMode = false, onToggleDarkMode 
               <span>Koop-Voting</span>
             </div>
             <span className="ea-game-tile-cta">Koffer wählen →</span>
+          </button>
+
+          <button
+            type="button"
+            className="ea-game-tile ea-game-tile--sds"
+            onClick={() => onSelectGame('schlagdenstar')}
+          >
+            <div className="ea-game-tile-top">
+              <span className="ea-game-tile-badge ea-game-tile-badge--sds">TV-Show · 2 Spieler</span>
+              <span style={{ fontSize: '2.1rem' }} aria-hidden="true">🏆⚡</span>
+            </div>
+            <h2 className="ea-game-tile-name">Schlag den Star</h2>
+            <p className="ea-game-tile-desc">
+              Steigende Punkte (1, 2, 3, …) in 9 Minispielen: Wimmelbild, Wissen, Geschick, Reaktion,
+              Gedächtnis, Schätzen, Mathe &amp; mehr!
+            </p>
+            <div className="ea-game-tile-tags">
+              <span>Raumcode</span>
+              <span>9 Minispiele</span>
+              <span>Wimmelbild &amp; mehr</span>
+            </div>
+            <span className="ea-game-tile-cta">Show starten →</span>
           </button>
         </div>
       </div>

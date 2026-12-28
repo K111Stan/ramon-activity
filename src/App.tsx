@@ -15,6 +15,7 @@ import { GefragtGejagtApp } from './components/gefragt/GefragtGejagtApp';
 import { MillApp } from './components/mill/MillApp';
 import { MillionaireApp } from './components/millionaire/MillionaireApp';
 import { QuizDuellApp } from './components/quizduell/QuizDuellApp';
+import { SchlagDenStarApp } from './components/sds/SchlagDenStarApp';
 import { WerIstEsApp } from './components/weristes/WerIstEsApp';
 import { WordBlitzApp } from './components/wordblitz/WordBlitzApp';
 import { VictoryScreen } from './components/VictoryScreen';
@@ -390,6 +391,16 @@ export function App() {
   if (selectedGame === 'deal') {
     return (
       <DealOrNoDealApp
+        onBackToLauncher={() => setSelectedGame('launcher')}
+        darkMode={darkMode}
+        onToggleDarkMode={toggleDarkMode}
+      />
+    );
+  }
+
+  if (selectedGame === 'schlagdenstar') {
+    return (
+      <SchlagDenStarApp
         onBackToLauncher={() => setSelectedGame('launcher')}
         darkMode={darkMode}
         onToggleDarkMode={toggleDarkMode}
