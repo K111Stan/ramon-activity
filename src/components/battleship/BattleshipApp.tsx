@@ -127,8 +127,6 @@ function SeaGrid({
   );
 }
 
-const LOCAL_MARK_CYCLE: CellShotState[] = ['unknown', 'miss', 'hit', 'sunk'];
-
 export function BattleshipApp({ onBackToLauncher, darkMode = false, onToggleDarkMode }: BattleshipAppProps) {
   const [mode, setMode] = useState<BattleshipMode>('remote');
   const [roomCode, setRoomCode] = useState<string>(() => generateRoomCode());
@@ -183,12 +181,8 @@ export function BattleshipApp({ onBackToLauncher, darkMode = false, onToggleDark
     setPartnerId(null);
   }, []);
 
-  // Live lobby connection in remote mode
+  // Live lobby connection in both local & remote 2-device modes
   useEffect(() => {
-    if (mode !== 'remote') {
-      closeConnection();
-      return;
-    }
     const check = validateRoomCode(roomCode);
     const norm = check.normalized;
     setPartnerRoomCode(null);
@@ -299,14 +293,14 @@ export function BattleshipApp({ onBackToLauncher, darkMode = false, onToggleDark
   }, [mode, roomCode, reconnectNonce, closeConnection]);
 
   useEffect(() => {
-    if (mode === 'remote' && connRef.current) {
+    if (connRef.current) {
       connRef.current.updatePresence(playerName.trim() || 'Spieler', myReady);
     }
-  }, [playerName, myReady, mode]);
+  }, [playerName, myReady]);
 
-  // Start remote battle automatically once both players confirmed their fleet
+  // Start battle automatically once both players confirmed their fleet
   useEffect(() => {
-    if (mode === 'remote' && phase === 'PLACING' && myReady && partnerReady && connRef.current && partnerId) {
+    if (phase === 'PLACING' && myReady && partnerReady && connRef.current && partnerId) {
       const iGoFirst = connRef.current.senderId < partnerId;
       setIsMyTurnRemote(iGoFirst);
       setStatusBanner(
@@ -316,7 +310,7 @@ export function BattleshipApp({ onBackToLauncher, darkMode = false, onToggleDark
       );
       setPhase('PLAYING');
     }
-  }, [mode, phase, myReady, partnerReady, partnerId, partnerName]);
+  }, [phase, myReady, partnerReady, partnerId, partnerName]);
 
   useEffect(() => {
     return () => {
@@ -331,7 +325,7 @@ export function BattleshipApp({ onBackToLauncher, darkMode = false, onToggleDark
       setStartError(check.error ?? 'Ungültiger Raumcode.');
       return;
     }
-    if (mode === 'remote' && !(syncStatus === 'connected' && partnerRoomCode === check.normalized)) {
+    if (!(syncStatus === 'connected' && partnerRoomCode === check.normalized)) {
       setStartError(
         `Raumcode ${check.normalized} ist noch nicht mit dem 2. Gerät verbunden. Bitte auf beiden Geräten denselben Code eingeben!`,
       );
@@ -417,22 +411,12 @@ export function BattleshipApp({ onBackToLauncher, darkMode = false, onToggleDark
       setPlaceHint('Bitte erst alle 5 Schiffe auf deinem Meer platzieren!');
       return;
     }
-    if (mode === 'remote') {
-      setMyReady(true);
-      setStatusBanner(`Flotte bereit! Warte auf ${partnerName}…`);
-      return;
-    }
-
-    // Local 2-device mode: start right away on this tablet
-    setStatusBanner(
-      'Ihr spielt auf 2 Geräten im Zimmer: Sagt euch abwechselnd Felder (z. B. „B4!“) und tippt hier an!',
-    );
-    setPhase('PLAYING');
-    playCardFlip(soundEnabled);
+    setMyReady(true);
+    setStatusBanner(`Flotte bereit! Warte auf ${partnerName}…`);
   };
 
   const handleRemoteShot = (r: number, c: number) => {
-    if (phase !== 'PLAYING' || mode !== 'remote' || !isMyTurnRemote || waitingShotReply) return;
+    if (phase !== 'PLAYING' || !isMyTurnRemote || waitingShotReply) return;
     setWaitingShotReply(true);
     setStatusBanner(`Schuss auf ${formatCoord(r, c)} unterwegs…`);
     connRef.current?.send({
@@ -441,43 +425,6 @@ export function BattleshipApp({ onBackToLauncher, darkMode = false, onToggleDark
       r,
       c,
     });
-  };
-
-  const handleLocalMarkEnemyCell = (r: number, c: number) => {
-    playCardFlip(soundEnabled);
-    setEnemyShotsMarked((prev) => {
-      const k = cellKey(r, c);
-      const cur = prev[k] ?? 'unknown';
-      const nextState = LOCAL_MARK_CYCLE[(LOCAL_MARK_CYCLE.indexOf(cur) + 1) % LOCAL_MARK_CYCLE.length];
-      return { ...prev, [k]: nextState };
-    });
-  };
-
-  const handleLocalOwnCellShot = (r: number, c: number) => {
-    const res = evaluateShot(myFleet, myShotsReceived, r, c);
-    if (res.outcome === 'already') return;
-    setMyShotsReceived(res.nextShots);
-
-    const coord = formatCoord(r, c);
-    if (res.allSunk) {
-      playGentleMiss(soundEnabled);
-      speakGerman('Alle deine Schiffe wurden versenkt!', voiceEnabled);
-      setResultTitle('Flotte versenkt!');
-      setResultSub('Alle deine 5 Schiffe wurden im Raumcode-Duell versenkt.');
-      setPhase('RESULT');
-    } else if (res.outcome === 'sunk') {
-      playSuccessFanfare(soundEnabled);
-      speakGerman(`${coord}: ${res.shipName} versenkt!`, voiceEnabled);
-      setStatusBanner(`🏴‍☠️ ${coord}: Dein ${res.shipName} wurde versenkt!`);
-    } else if (res.outcome === 'hit') {
-      playSuccessFanfare(soundEnabled);
-      speakGerman(`Treffer auf ${coord}!`, voiceEnabled);
-      setStatusBanner(`💥 ${coord}: Treffer auf dein ${res.shipName}!`);
-    } else {
-      playGentleMiss(soundEnabled);
-      speakGerman(`Wasser auf ${coord}!`, voiceEnabled);
-      setStatusBanner(`💦 ${coord}: Wasser! Jetzt darfst du schießen!`);
-    }
   };
 
   const codeCheck = validateRoomCode(roomCode);
@@ -591,7 +538,7 @@ export function BattleshipApp({ onBackToLauncher, darkMode = false, onToggleDark
                         Lokal (2 Geräte im Zimmer)
                       </strong>
                       <span className="ea-mode-card-desc">
-                        Gleicher Raumcode, ohne Internet · Mündlich ansagen &amp; antippen
+                        2 Geräte im Zimmer per Raumcode verbinden · Treffer werden automatisch gewertet
                       </span>
                     </span>
                   </button>
@@ -635,46 +582,33 @@ export function BattleshipApp({ onBackToLauncher, darkMode = false, onToggleDark
                   </div>
                 </div>
 
-                {mode === 'remote' ? (
-                  <div className={`ea-wie-lobby-status is-${!codeCheck.valid ? 'error' : isCodeMatch ? 'connected' : syncStatus}`} role="status">
-                    {!codeCheck.valid ? (
-                      <span>⚠️ {codeCheck.error}</span>
-                    ) : isCodeMatch ? (
-                      <span>
-                        🟢 <strong>Verbunden!</strong> Raumcode <strong>{normCode}</strong> passt –{' '}
-                        <strong>{partnerName}</strong> ist im Raum!
-                      </span>
-                    ) : syncStatus === 'waiting' ? (
-                      <span>
-                        🟡 Raum <strong>{normCode}</strong> ist offen – warte auf das 2. Gerät…
-                      </span>
-                    ) : syncStatus === 'error' ? (
-                      <span>
-                        🔴 Verbindungsfehler.{' '}
-                        <button
-                          type="button"
-                          className="ea-pill-btn"
-                          onClick={() => setReconnectNonce((n) => n + 1)}
-                        >
-                          Neu verbinden
-                        </button>
-                      </span>
-                    ) : (
-                      <span>🟡 Verbinde mit Raum <strong>{normCode}</strong>…</span>
-                    )}
-                  </div>
-                ) : (
-                  <div className={`ea-wie-lobby-status is-${codeCheck.valid ? 'connected' : 'error'}`} role="status">
-                    {codeCheck.valid ? (
-                      <span>
-                        ✅ Raumcode <strong>{normCode}</strong> gültig · Kontrollzeichen:{' '}
-                        <strong>{codeCheck.checkIcons}</strong> (muss auf beiden Geräten gleich sein!)
-                      </span>
-                    ) : (
-                      <span>⚠️ {codeCheck.error}</span>
-                    )}
-                  </div>
-                )}
+                <div className={`ea-wie-lobby-status is-${!codeCheck.valid ? 'error' : isCodeMatch ? 'connected' : syncStatus}`} role="status">
+                  {!codeCheck.valid ? (
+                    <span>⚠️ {codeCheck.error}</span>
+                  ) : isCodeMatch ? (
+                    <span>
+                      🟢 <strong>Verbunden!</strong> Raumcode <strong>{normCode}</strong> passt –{' '}
+                      <strong>{partnerName}</strong> ist im Raum!
+                    </span>
+                  ) : syncStatus === 'waiting' ? (
+                    <span>
+                      🟡 Raum <strong>{normCode}</strong> ist offen – warte auf das 2. Gerät…
+                    </span>
+                  ) : syncStatus === 'error' ? (
+                    <span>
+                      🔴 Verbindungsfehler.{' '}
+                      <button
+                        type="button"
+                        className="ea-pill-btn"
+                        onClick={() => setReconnectNonce((n) => n + 1)}
+                      >
+                        Neu verbinden
+                      </button>
+                    </span>
+                  ) : (
+                    <span>🟡 Verbinde mit Raum <strong>{normCode}</strong>…</span>
+                  )}
+                </div>
                 {startError && <p className="ea-setup-warning" role="alert">{startError}</p>}
               </section>
 
@@ -684,11 +618,9 @@ export function BattleshipApp({ onBackToLauncher, darkMode = false, onToggleDark
                   className="ea-btn ea-btn-primary"
                   onClick={startSetup}
                 >
-                  {mode === 'remote'
-                    ? isCodeMatch
-                      ? `Schiffe aufstellen mit ${partnerName}!`
-                      : 'Raumcode prüfen & aufstellen'
-                    : `Lokal starten (${codeCheck.checkIcons || 'Code prüfen'})`}
+                  {isCodeMatch
+                    ? `Schiffe aufstellen mit ${partnerName}!`
+                    : 'Raumcode prüfen & aufstellen'}
                 </button>
               </div>
             </div>
@@ -807,66 +739,30 @@ export function BattleshipApp({ onBackToLauncher, darkMode = false, onToggleDark
                 <span className="ea-wie-pill">
                   Code: <strong>{normCode}</strong>
                 </span>
-                {mode === 'remote' ? (
-                  <span className={`ea-wie-pill ${isMyTurnRemote ? 'ea-wie-pill--connected' : 'ea-wie-pill--waiting'}`}>
-                    {isMyTurnRemote ? '🎯 Du bist dran!' : `⏳ ${partnerName} schießt…`}
-                  </span>
-                ) : (
-                  <span className="ea-wie-pill ea-wie-pill--connected">
-                    🛋️ Lokal (2 Geräte im Zimmer)
-                  </span>
-                )}
+                <span className={`ea-wie-pill ${isMyTurnRemote ? 'ea-wie-pill--connected' : 'ea-wie-pill--waiting'}`}>
+                  {isMyTurnRemote ? '🎯 Du bist dran!' : `⏳ ${partnerName} schießt…`}
+                </span>
               </div>
-              {mode === 'local' && (
-                <button
-                  type="button"
-                  className="ea-btn ea-btn-mint"
-                  onClick={() => {
-                    playVictoryFanfare(soundEnabled);
-                    setResultTitle(`${playerName.trim() || 'Du'} gewinnt!`);
-                    setResultSub('Alle gegnerischen Schiffe wurden im Zimmer-Duell versenkt!');
-                    setPhase('RESULT');
-                  }}
-                >
-                  🏆 Ich habe gewonnen!
-                </button>
-              )}
             </div>
 
             {statusBanner && <div className="ea-wie-banner">{statusBanner}</div>}
 
             <div className="ea-ship-battle-grids">
               <SeaGrid
-                title={
-                  mode === 'remote'
-                    ? `Meer von ${partnerName} (hier schießen!)`
-                    : 'Gegner-Meer (deine Schüsse markieren)'
-                }
-                subtitle={
-                  mode === 'local'
-                    ? 'Tippen zum Markieren: 💦 Wasser → 💥 Treffer → 🏴‍☠️ Versenkt'
-                    : undefined
-                }
+                title={`Meer von ${partnerName} (hier schießen!)`}
                 shots={enemyShotsMarked}
                 showShips={false}
-                interactive={mode === 'local' || (isMyTurnRemote && !waitingShotReply)}
-                allowRetap={mode === 'local'}
-                onCellClick={mode === 'local' ? handleLocalMarkEnemyCell : handleRemoteShot}
+                interactive={isMyTurnRemote && !waitingShotReply}
+                onCellClick={handleRemoteShot}
               />
 
               <SeaGrid
                 title="Dein eigenes Meer"
-                subtitle={
-                  mode === 'local'
-                    ? 'Wenn dein Mitspieler ein Feld ruft, hier antippen!'
-                    : undefined
-                }
                 fleet={myFleet}
                 shots={myShotsReceived}
                 showShips
-                interactive={mode === 'local'}
-                onCellClick={mode === 'local' ? handleLocalOwnCellShot : undefined}
-                compact={mode === 'remote'}
+                interactive={false}
+                compact
               />
             </div>
           </div>

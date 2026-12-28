@@ -113,9 +113,7 @@ export function WerIstEsApp({ onBackToLauncher, darkMode = false, onToggleDarkMo
       setPartnerOpenCount(24);
       setPhase('PLAYING');
       playCardFlip(soundRef.current);
-      if (mode === 'remote') {
-        connRef.current?.updatePresence(playerName.trim() || 'Spieler', true, 24);
-      }
+      connRef.current?.updatePresence(playerName.trim() || 'Spieler', true, 24);
     },
     [pickRandomSecret, playerName],
   );
@@ -123,12 +121,8 @@ export function WerIstEsApp({ onBackToLauncher, darkMode = false, onToggleDarkMo
   const beginPlayingRef = useRef(beginPlayingLocally);
   beginPlayingRef.current = beginPlayingLocally;
 
-  // Live lobby + game room connection whenever remote mode is active and code >= 3 chars
+  // Live lobby + game room connection whenever a valid room code is entered (both local & remote)
   useEffect(() => {
-    if (linkMode !== 'remote') {
-      closeConnection();
-      return;
-    }
     const check = validateRoomCode(roomCode);
     const norm = check.normalized;
     setPartnerRoomCode(null);
@@ -236,17 +230,17 @@ export function WerIstEsApp({ onBackToLauncher, darkMode = false, onToggleDarkMo
       window.clearTimeout(timer);
       closeConnection();
     };
-  }, [linkMode, roomCode, reconnectNonce, closeConnection]);
+  }, [roomCode, reconnectNonce, closeConnection]);
 
   useEffect(() => {
-    if (linkMode === 'remote' && connRef.current) {
+    if (connRef.current) {
       connRef.current.updatePresence(
         playerName.trim() || 'Spieler',
         phase === 'PLAYING',
         openCount,
       );
     }
-  }, [playerName, phase, openCount, linkMode]);
+  }, [playerName, phase, openCount]);
 
   useEffect(() => {
     return () => {
@@ -261,7 +255,7 @@ export function WerIstEsApp({ onBackToLauncher, darkMode = false, onToggleDarkMo
       setStartError(check.error ?? 'Ungültiger Raumcode.');
       return;
     }
-    if (linkMode === 'remote' && !(syncStatus === 'connected' && partnerRoomCode === check.normalized)) {
+    if (!(syncStatus === 'connected' && partnerRoomCode === check.normalized)) {
       setStartError(
         `Raumcode ${check.normalized} ist noch nicht mit dem 2. Gerät verbunden. Bitte auf beiden Geräten denselben Code eingeben!`,
       );
@@ -269,27 +263,21 @@ export function WerIstEsApp({ onBackToLauncher, darkMode = false, onToggleDarkMo
     }
     setStartError(null);
     beginPlayingLocally(check.normalized, linkMode);
-    if (linkMode === 'remote') {
-      connRef.current?.send({
-        type: 'START_ROUND',
-        senderId: connRef.current.senderId,
-        roomCode: check.normalized,
-      });
-    }
+    connRef.current?.send({
+      type: 'START_ROUND',
+      senderId: connRef.current.senderId,
+      roomCode: check.normalized,
+    });
   };
 
   const toggleCard = (figId: FigureType) => {
     if (guessMode) {
-      if (linkMode === 'remote') {
-        connRef.current?.send({
-          type: 'GUESS',
-          senderId: connRef.current.senderId,
-          figureId: figId,
-        });
-        setLastExchange(`Tipp gesendet: ${FIGURE_META_MAP[figId]?.name}…`);
-      } else {
-        setPendingLocalGuess(figId);
-      }
+      connRef.current?.send({
+        type: 'GUESS',
+        senderId: connRef.current.senderId,
+        figureId: figId,
+      });
+      setLastExchange(`Tipp gesendet: ${FIGURE_META_MAP[figId]?.name}…`);
       return;
     }
 
@@ -299,19 +287,17 @@ export function WerIstEsApp({ onBackToLauncher, darkMode = false, onToggleDarkMo
       if (next.has(figId)) next.delete(figId);
       else next.add(figId);
       const nextOpen = Math.max(0, boardFigures.length - next.size);
-      if (linkMode === 'remote') {
-        connRef.current?.send({
-          type: 'OPEN_COUNT',
-          senderId: connRef.current.senderId,
-          openCount: nextOpen,
-        });
-      }
+      connRef.current?.send({
+        type: 'OPEN_COUNT',
+        senderId: connRef.current.senderId,
+        openCount: nextOpen,
+      });
       return next;
     });
   };
 
   const handleAskQuestion = (q: YesNoQuestion) => {
-    if (linkMode !== 'remote' || waitingReply) return;
+    if (waitingReply) return;
     setWaitingReply(true);
     setLastExchange(`Frage gesendet: „${q.label}“ …`);
     connRef.current?.send({
@@ -435,7 +421,7 @@ export function WerIstEsApp({ onBackToLauncher, darkMode = false, onToggleDarkMo
                         Lokal (Selbes Zimmer)
                       </strong>
                       <span className="ea-mode-card-desc">
-                        Gleicher Raumcode, ohne Internet · Mündlich fragen &amp; umklappen
+                        2 Geräte im Zimmer per Raumcode verbinden · Geheime Figur startet verdeckt
                       </span>
                     </span>
                   </button>
@@ -481,47 +467,34 @@ export function WerIstEsApp({ onBackToLauncher, darkMode = false, onToggleDarkMo
                   </div>
                 </div>
 
-                {linkMode === 'remote' ? (
-                  <div className={`ea-wie-lobby-status is-${!codeCheck.valid ? 'error' : isCodeMatch ? 'connected' : syncStatus}`} role="status">
-                    {!codeCheck.valid ? (
-                      <span>⚠️ {codeCheck.error}</span>
-                    ) : isCodeMatch ? (
-                      <span>
-                        🟢 <strong>Verbunden!</strong> Raumcode <strong>{normCode}</strong> passt –{' '}
-                        <strong>{partnerName}</strong> ist im Raum und bereit!
-                      </span>
-                    ) : syncStatus === 'waiting' ? (
-                      <span>
-                        🟡 Raum <strong>{normCode}</strong> ist offen – warte auf das 2. Gerät mit
-                        demselben Code…
-                      </span>
-                    ) : syncStatus === 'error' ? (
-                      <span>
-                        🔴 Verbindung fehlgeschlagen.{' '}
-                        <button
-                          type="button"
-                          className="ea-pill-btn"
-                          onClick={() => setReconnectNonce((n) => n + 1)}
-                        >
-                          Neu verbinden
-                        </button>
-                      </span>
-                    ) : (
-                      <span>🟡 Verbinde mit Raum <strong>{normCode}</strong>…</span>
-                    )}
-                  </div>
-                ) : (
-                  <div className={`ea-wie-lobby-status is-${codeCheck.valid ? 'connected' : 'error'}`} role="status">
-                    {codeCheck.valid ? (
-                      <span>
-                        ✅ Raumcode <strong>{normCode}</strong> gültig · Kontrollzeichen:{' '}
-                        <strong>{codeCheck.checkIcons}</strong> (muss auf beiden Geräten gleich sein!)
-                      </span>
-                    ) : (
-                      <span>⚠️ {codeCheck.error}</span>
-                    )}
-                  </div>
-                )}
+                <div className={`ea-wie-lobby-status is-${!codeCheck.valid ? 'error' : isCodeMatch ? 'connected' : syncStatus}`} role="status">
+                  {!codeCheck.valid ? (
+                    <span>⚠️ {codeCheck.error}</span>
+                  ) : isCodeMatch ? (
+                    <span>
+                      🟢 <strong>Verbunden!</strong> Raumcode <strong>{normCode}</strong> passt –{' '}
+                      <strong>{partnerName}</strong> ist im Raum und bereit!
+                    </span>
+                  ) : syncStatus === 'waiting' ? (
+                    <span>
+                      🟡 Raum <strong>{normCode}</strong> ist offen – warte auf das 2. Gerät mit
+                      demselben Code…
+                    </span>
+                  ) : syncStatus === 'error' ? (
+                    <span>
+                      🔴 Verbindung fehlgeschlagen.{' '}
+                      <button
+                        type="button"
+                        className="ea-pill-btn"
+                        onClick={() => setReconnectNonce((n) => n + 1)}
+                      >
+                        Neu verbinden
+                      </button>
+                    </span>
+                  ) : (
+                    <span>🟡 Verbinde mit Raum <strong>{normCode}</strong>…</span>
+                  )}
+                </div>
                 {startError && <p className="ea-setup-warning" role="alert">{startError}</p>}
               </section>
 
@@ -531,11 +504,9 @@ export function WerIstEsApp({ onBackToLauncher, darkMode = false, onToggleDarkMo
                   className="ea-btn ea-btn-primary"
                   onClick={handleStartRound}
                 >
-                  {linkMode === 'remote'
-                    ? isCodeMatch
-                      ? `Runde mit ${partnerName} starten!`
-                      : 'Raumcode prüfen & starten'
-                    : `Lokal starten (${codeCheck.checkIcons || 'Code prüfen'})`}
+                  {isCodeMatch
+                    ? `Runde mit ${partnerName} starten!`
+                    : 'Raumcode prüfen & starten'}
                 </button>
               </div>
             </div>
@@ -577,17 +548,15 @@ export function WerIstEsApp({ onBackToLauncher, darkMode = false, onToggleDarkMo
                 <span className="ea-wie-pill">
                   Offen: <strong>{openCount} / 24</strong>
                 </span>
-                {linkMode === 'remote' && (
-                  <span className={`ea-wie-pill ea-wie-pill--${syncStatus}`}>
-                    {syncStatus === 'connected'
-                      ? `🟢 ${partnerName}: ${partnerOpenCount}/24 offen`
-                      : syncStatus === 'waiting'
-                        ? '🟡 Warte auf 2. Gerät…'
-                        : syncStatus === 'error'
-                          ? '🔴 Verbindungsfehler'
-                          : '🟡 Verbinde…'}
-                  </span>
-                )}
+                <span className={`ea-wie-pill ea-wie-pill--${syncStatus}`}>
+                  {syncStatus === 'connected'
+                    ? `🟢 ${partnerName}: ${partnerOpenCount}/24 offen`
+                    : syncStatus === 'waiting'
+                      ? '🟡 Warte auf 2. Gerät…'
+                      : syncStatus === 'error'
+                        ? '🔴 Verbindungsfehler'
+                        : '🟡 Verbinde…'}
+                </span>
               </div>
 
               <button
@@ -607,7 +576,7 @@ export function WerIstEsApp({ onBackToLauncher, darkMode = false, onToggleDarkMo
 
             {lastExchange && !guessMode && <div className="ea-wie-banner">{lastExchange}</div>}
 
-            {linkMode === 'remote' && !guessMode && (
+            {!guessMode && (
               <div className="ea-wie-questions" aria-label="Schnell-Fragen senden">
                 {WER_IST_ES_QUESTIONS.map((q) => (
                   <button
@@ -732,15 +701,12 @@ export function WerIstEsApp({ onBackToLauncher, darkMode = false, onToggleDarkMo
                   type="button"
                   className="ea-btn ea-btn-primary"
                   onClick={() => {
-                    const nextCode = linkMode === 'remote' ? roomCode : generateRoomCode();
-                    beginPlayingLocally(nextCode, linkMode);
-                    if (linkMode === 'remote') {
-                      connRef.current?.send({
-                        type: 'START_ROUND',
-                        senderId: connRef.current.senderId,
-                        roomCode: nextCode,
-                      });
-                    }
+                    beginPlayingLocally(roomCode, linkMode);
+                    connRef.current?.send({
+                      type: 'START_ROUND',
+                      senderId: connRef.current.senderId,
+                      roomCode,
+                    });
                   }}
                 >
                   Neue Runde

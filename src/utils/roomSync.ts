@@ -44,19 +44,55 @@ export function connectToRoom(
   let curInGame = false;
   let curOpenCount = 24;
 
+  let bc: BroadcastChannel | null = null;
+  try {
+    if (typeof BroadcastChannel !== 'undefined') {
+      bc = new BroadcastChannel(topic);
+    }
+  } catch {
+    bc = null;
+  }
+
+  const handleIncoming = (parsed: RoomMessage) => {
+    if (closed || !parsed || parsed.senderId === senderId) return;
+    const wasSeen = partnerSeen;
+    partnerSeen = true;
+    lastPartnerAt = Date.now();
+    if (!wasSeen) {
+      onStatus('connected');
+      publishHello();
+    }
+    onMessage(parsed);
+  };
+
+  if (bc) {
+    bc.onmessage = (ev) => {
+      handleIncoming(ev.data as RoomMessage);
+    };
+  }
+
+  const publishMsg = (msg: RoomMessage) => {
+    if (closed) return;
+    if (client && client.connected) {
+      client.publish(topic, JSON.stringify(msg));
+    }
+    try {
+      bc?.postMessage(msg);
+    } catch {
+      // Ignore BroadcastChannel errors
+    }
+  };
+
   const publishHello = () => {
-    if (closed || !client || !client.connected) return;
-    client.publish(
-      topic,
-      JSON.stringify({
-        type: 'HELLO',
-        senderId,
-        name: curName,
-        roomCode,
-        inGame: curInGame,
-        openCount: curOpenCount,
-      } satisfies RoomMessage),
-    );
+    if (closed) return;
+    publishMsg({
+      type: 'HELLO',
+      senderId,
+      name: curName,
+      roomCode,
+      inGame: curInGame,
+      openCount: curOpenCount,
+    } satisfies RoomMessage);
   };
 
   const startClient = () => {
@@ -81,7 +117,7 @@ export function connectToRoom(
       brokerIdx += 1;
       if (brokerIdx < BROKERS.length) {
         startClient();
-      } else {
+      } else if (!partnerSeen) {
         onStatus('error');
       }
     };
@@ -98,7 +134,7 @@ export function connectToRoom(
       window.clearTimeout(watchdogId);
       c.subscribe(topic, { qos: 0 }, (err) => {
         if (err) {
-          onStatus('error');
+          if (!partnerSeen) onStatus('error');
           return;
         }
         onStatus(partnerSeen ? 'connected' : 'waiting');
@@ -118,15 +154,7 @@ export function connectToRoom(
       if (closed) return;
       try {
         const parsed = JSON.parse(payload.toString()) as RoomMessage;
-        if (!parsed || parsed.senderId === senderId) return;
-        const wasSeen = partnerSeen;
-        partnerSeen = true;
-        lastPartnerAt = Date.now();
-        if (!wasSeen) {
-          onStatus('connected');
-          publishHello();
-        }
-        onMessage(parsed);
+        handleIncoming(parsed);
       } catch {
         // Ignore malformed packets
       }
@@ -142,8 +170,7 @@ export function connectToRoom(
   return {
     senderId,
     send: (msg: RoomMessage) => {
-      if (closed || !client || !client.connected) return;
-      client.publish(topic, JSON.stringify(msg));
+      publishMsg(msg);
     },
     updatePresence: (name: string, inGame: boolean, openCount: number) => {
       curName = name;
@@ -156,6 +183,10 @@ export function connectToRoom(
       if (heartbeatId !== null) {
         window.clearInterval(heartbeatId);
         heartbeatId = null;
+      }
+      if (bc) {
+        bc.close();
+        bc = null;
       }
       if (client) {
         client.end(true);
