@@ -1,4 +1,3 @@
-import { TransportDiagLine } from '../TransportDiagLine';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { FIGURE_META_MAP, type FigureMeta } from '../../data/figures';
 import {
@@ -27,7 +26,6 @@ import {
 } from '../../utils/roomSync';
 import { FigureAvatar } from '../GameFigures';
 
-export type PlayLinkMode = 'local' | 'remote';
 type WerIstEsPhase = 'SETUP' | 'PLAYING' | 'RESULT';
 
 export interface WerIstEsAppProps {
@@ -37,7 +35,6 @@ export interface WerIstEsAppProps {
 }
 
 export function WerIstEsApp({ onBackToLauncher, darkMode = false, onToggleDarkMode }: WerIstEsAppProps) {
-  const [linkMode, setLinkMode] = useState<PlayLinkMode>('remote');
   const [roomCode, setRoomCode] = useState<string>(() => generateRoomCode());
   const [playerName, setPlayerName] = useState<string>('Spieler 1');
   const [phase, setPhase] = useState<WerIstEsPhase>('SETUP');
@@ -98,14 +95,14 @@ export function WerIstEsApp({ onBackToLauncher, darkMode = false, onToggleDarkMo
   }, []);
 
   const beginPlayingLocally = useCallback(
-    (seedCode: string, mode: PlayLinkMode) => {
+    (seedCode: string) => {
       const norm = normalizeRoomCode(seedCode) || 'BAER42';
       const nextBoard = buildBoardFromRoomCode(norm);
       const nextSecret = pickRandomSecret(nextBoard);
       setRoomCode(norm);
       setBoardSeed(norm);
       setSecretFigure(nextSecret);
-      setSecretHidden(mode === 'local');
+      setSecretHidden(false);
       setFlippedIds(new Set());
       setGuessMode(false);
       setOutcome(null);
@@ -153,7 +150,7 @@ export function WerIstEsApp({ onBackToLauncher, darkMode = false, onToggleDarkMo
             setPartnerOpenCount(msg.openCount);
           } else if (msg.type === 'START_ROUND') {
             if (phaseRef.current !== 'PLAYING') {
-              beginPlayingRef.current(msg.roomCode, 'remote');
+              beginPlayingRef.current(msg.roomCode);
             }
           } else if (msg.type === 'OPEN_COUNT') {
             setPartnerOpenCount(msg.openCount);
@@ -263,7 +260,7 @@ export function WerIstEsApp({ onBackToLauncher, darkMode = false, onToggleDarkMo
       return;
     }
     setStartError(null);
-    beginPlayingLocally(check.normalized, linkMode);
+    beginPlayingLocally(check.normalized);
     connRef.current?.send({
       type: 'START_ROUND',
       senderId: connRef.current.senderId,
@@ -390,47 +387,8 @@ export function WerIstEsApp({ onBackToLauncher, darkMode = false, onToggleDarkMo
                 </div>
               </div>
 
-              <section className="ea-setup-section" aria-label="Verbindungsart">
-                <h2 className="ea-setup-label">1. Wie spielt ihr?</h2>
-                <div className="ea-setup-modes">
-                  <button
-                    type="button"
-                    className={`ea-mode-card${linkMode === 'remote' ? ' is-selected' : ''}`}
-                    aria-pressed={linkMode === 'remote'}
-                    onClick={() => setLinkMode('remote')}
-                  >
-                    <span style={{ fontSize: '2rem' }} aria-hidden="true">🌐</span>
-                    <span>
-                      <strong className="ea-mode-card-title" style={{ display: 'block' }}>
-                        Entfernt (Online)
-                      </strong>
-                      <span className="ea-mode-card-desc">
-                        2 Geräte über Raumcode verbinden · Live-Status vor dem Start
-                      </span>
-                    </span>
-                  </button>
-
-                  <button
-                    type="button"
-                    className={`ea-mode-card${linkMode === 'local' ? ' is-selected' : ''}`}
-                    aria-pressed={linkMode === 'local'}
-                    onClick={() => setLinkMode('local')}
-                  >
-                    <span style={{ fontSize: '2rem' }} aria-hidden="true">🛋️</span>
-                    <span>
-                      <strong className="ea-mode-card-title" style={{ display: 'block' }}>
-                        Lokal (Selbes Zimmer)
-                      </strong>
-                      <span className="ea-mode-card-desc">
-                        2 Geräte im Zimmer per Raumcode verbinden · Geheime Figur startet verdeckt
-                      </span>
-                    </span>
-                  </button>
-                </div>
-              </section>
-
               <section className="ea-setup-section" aria-label="Raumcode und Name">
-                <h2 className="ea-setup-label">2. Raumcode &amp; dein Name</h2>
+                <h2 className="ea-setup-label">Raumcode &amp; dein Name</h2>
                 <div className="ea-wie-setup-row">
                   <div className="ea-wie-field">
                     <label htmlFor="wie-room-code">Raumcode (auf beiden Geräten gleich)</label>
@@ -496,7 +454,6 @@ export function WerIstEsApp({ onBackToLauncher, darkMode = false, onToggleDarkMo
                     <span>🟡 Verbinde mit Raum <strong>{normCode}</strong>…</span>
                   )}
                 </div>
-                {codeCheck.valid && <TransportDiagLine />}
                 {startError && <p className="ea-setup-warning" role="alert">{startError}</p>}
               </section>
 
@@ -703,7 +660,7 @@ export function WerIstEsApp({ onBackToLauncher, darkMode = false, onToggleDarkMo
                   type="button"
                   className="ea-btn ea-btn-primary"
                   onClick={() => {
-                    beginPlayingLocally(roomCode, linkMode);
+                    beginPlayingLocally(roomCode);
                     connRef.current?.send({
                       type: 'START_ROUND',
                       senderId: connRef.current.senderId,

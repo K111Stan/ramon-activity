@@ -1,4 +1,3 @@
-import { TransportDiagLine } from '../TransportDiagLine';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { generateRoomCode, validateRoomCode } from '../../data/werIstEs';
 import {
@@ -29,7 +28,6 @@ import {
 } from '../../utils/battleshipSync';
 import type { RoomSyncStatus } from '../../utils/roomSync';
 
-export type BattleshipMode = 'remote' | 'local';
 type BattleshipPhase = 'SETUP' | 'PLACING' | 'PLAYING' | 'RESULT';
 
 export interface BattleshipAppProps {
@@ -129,7 +127,6 @@ function SeaGrid({
 }
 
 export function BattleshipApp({ onBackToLauncher, darkMode = false, onToggleDarkMode }: BattleshipAppProps) {
-  const [mode, setMode] = useState<BattleshipMode>('remote');
   const [roomCode, setRoomCode] = useState<string>(() => generateRoomCode());
   const [playerName, setPlayerName] = useState('Spieler 1');
   const [phase, setPhase] = useState<BattleshipPhase>('SETUP');
@@ -291,7 +288,7 @@ export function BattleshipApp({ onBackToLauncher, darkMode = false, onToggleDark
       window.clearTimeout(timer);
       closeConnection();
     };
-  }, [mode, roomCode, reconnectNonce, closeConnection]);
+  }, [roomCode, reconnectNonce, closeConnection]);
 
   useEffect(() => {
     if (connRef.current) {
@@ -507,47 +504,8 @@ export function BattleshipApp({ onBackToLauncher, darkMode = false, onToggleDark
                 </div>
               </div>
 
-              <section className="ea-setup-section" aria-label="Verbindungsart">
-                <h2 className="ea-setup-label">1. Wie spielt ihr?</h2>
-                <div className="ea-setup-modes">
-                  <button
-                    type="button"
-                    className={`ea-mode-card${mode === 'remote' ? ' is-selected' : ''}`}
-                    aria-pressed={mode === 'remote'}
-                    onClick={() => setMode('remote')}
-                  >
-                    <span style={{ fontSize: '2rem' }} aria-hidden="true">🌐</span>
-                    <span>
-                      <strong className="ea-mode-card-title" style={{ display: 'block' }}>
-                        Entfernt (Online)
-                      </strong>
-                      <span className="ea-mode-card-desc">
-                        2 Geräte über Raumcode verbinden · Schüsse automatisch abgleichen
-                      </span>
-                    </span>
-                  </button>
-
-                  <button
-                    type="button"
-                    className={`ea-mode-card${mode === 'local' ? ' is-selected' : ''}`}
-                    aria-pressed={mode === 'local'}
-                    onClick={() => setMode('local')}
-                  >
-                    <span style={{ fontSize: '2rem' }} aria-hidden="true">🛋️</span>
-                    <span>
-                      <strong className="ea-mode-card-title" style={{ display: 'block' }}>
-                        Lokal (2 Geräte im Zimmer)
-                      </strong>
-                      <span className="ea-mode-card-desc">
-                        2 Geräte im Zimmer per Raumcode verbinden · Treffer werden automatisch gewertet
-                      </span>
-                    </span>
-                  </button>
-                </div>
-              </section>
-
               <section className="ea-setup-section" aria-label="Raumcode und Name">
-                <h2 className="ea-setup-label">2. Raumcode &amp; dein Name</h2>
+                <h2 className="ea-setup-label">Raumcode &amp; dein Name</h2>
                 <div className="ea-wie-setup-row">
                   <div className="ea-wie-field">
                     <label htmlFor="ship-room-code">Raumcode (auf beiden Geräten gleich)</label>
@@ -610,7 +568,6 @@ export function BattleshipApp({ onBackToLauncher, darkMode = false, onToggleDark
                     <span>🟡 Verbinde mit Raum <strong>{normCode}</strong>…</span>
                   )}
                 </div>
-                {codeCheck.valid && <TransportDiagLine />}
                 {startError && <p className="ea-setup-warning" role="alert">{startError}</p>}
               </section>
 
