@@ -1,9 +1,9 @@
 import { FigureAvatar } from './GameFigures';
 
-export type SelectedGame = 'launcher' | 'activity' | 'trivia';
+export type SelectedGame = 'launcher' | 'activity' | 'trivia' | 'weristes';
 
 export interface GameLauncherProps {
-  onSelectGame: (game: 'activity' | 'trivia') => void;
+  onSelectGame: (game: 'activity' | 'trivia' | 'weristes') => void;
 }
 
 export function GameLauncher({ onSelectGame }: GameLauncherProps) {
@@ -78,6 +78,30 @@ export function GameLauncher({ onSelectGame }: GameLauncherProps) {
               <span>Vorlese-Hilfe</span>
             </div>
             <span className="ea-game-tile-cta">Quiz starten →</span>
+          </button>
+
+          <button
+            type="button"
+            className="ea-game-tile ea-game-tile--weristes"
+            onClick={() => onSelectGame('weristes')}
+          >
+            <div className="ea-game-tile-top">
+              <span className="ea-game-tile-badge ea-game-tile-badge--wer">2 Geräte</span>
+              <span className="ea-game-tile-figs" aria-hidden="true">
+                <FigureAvatar figure="karls-poggy" color="mint" size={44} />
+                <FigureAvatar figure="racer-flame" color="coral" size={44} />
+              </span>
+            </div>
+            <h2 className="ea-game-tile-name">Wer ist es?</h2>
+            <p className="ea-game-tile-desc">
+              Verbindet 2 Geräte mit demselben Raumcode (lokal oder online) und erratet die geheime Figur!
+            </p>
+            <div className="ea-game-tile-tags">
+              <span>Raumcode</span>
+              <span>Lokal &amp; Entfernt</span>
+              <span>24 Figuren</span>
+            </div>
+            <span className="ea-game-tile-cta">Verbinden &amp; raten →</span>
           </button>
         </div>
       </div>

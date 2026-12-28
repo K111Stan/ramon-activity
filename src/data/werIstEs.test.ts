@@ -1,0 +1,41 @@
+import { describe, expect, it } from 'vitest';
+import { FIGURES } from './figures';
+import {
+  buildBoardFromRoomCode,
+  doesFigureHaveTrait,
+  FIGURE_TRAITS,
+  generateRoomCode,
+  normalizeRoomCode,
+} from './werIstEs';
+
+describe('werIstEs data & deterministic room boards', () => {
+  it('builds identical 24-figure boards for the same room code across devices', () => {
+    const boardA = buildBoardFromRoomCode('baer42');
+    const boardB = buildBoardFromRoomCode('BAER-42');
+
+    expect(boardA).toHaveLength(24);
+    expect(boardB).toHaveLength(24);
+    expect(boardA.map((f) => f.id)).toEqual(boardB.map((f) => f.id));
+    expect(new Set(boardA.map((f) => f.id)).size).toBe(24);
+
+    const otherBoard = buildBoardFromRoomCode('DINO99');
+    expect(otherBoard.map((f) => f.id)).not.toEqual(boardA.map((f) => f.id));
+  });
+
+  it('defines traits for every one of the 48 figures', () => {
+    for (const fig of FIGURES) {
+      expect(FIGURE_TRAITS[fig.id]).toBeDefined();
+      expect(FIGURE_TRAITS[fig.id].length).toBeGreaterThan(0);
+    }
+
+    expect(doesFigureHaveTrait('racer-flame', 'wheels')).toBe(true);
+    expect(doesFigureHaveTrait('racer-flame', 'animal')).toBe(false);
+    expect(doesFigureHaveTrait('dino-trex', 'dino')).toBe(true);
+  });
+
+  it('normalizes and generates valid room codes', () => {
+    expect(normalizeRoomCode(' baer-42! ')).toBe('BAER42');
+    const code = generateRoomCode(() => 0.25);
+    expect(code).toMatch(/^[A-Z0-9]{4,8}$/);
+  });
+});
