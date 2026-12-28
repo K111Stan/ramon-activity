@@ -123,6 +123,44 @@ export function normalizeRoomCode(raw: string): string {
     .slice(0, 8);
 }
 
+const CHECK_ICONS = ['🐻', '🦖', '⭐', '🍓', '🚀', '🦄', '⚡', '🐙', '👑', '🌈'];
+
+export interface RoomCodeValidation {
+  valid: boolean;
+  normalized: string;
+  error?: string;
+  checkIcons: string;
+}
+
+export function validateRoomCode(raw: string): RoomCodeValidation {
+  const cleaned = raw.trim().toUpperCase();
+  if (/[^A-Z0-9-]/.test(cleaned)) {
+    return {
+      valid: false,
+      normalized: normalizeRoomCode(raw),
+      error: 'Nur Buchstaben (A–Z) und Zahlen (0–9) verwenden.',
+      checkIcons: '',
+    };
+  }
+  const normalized = normalizeRoomCode(raw);
+  if (normalized.length < 4) {
+    return {
+      valid: false,
+      normalized,
+      error: 'Der Raumcode muss mindestens 4 Zeichen lang sein (z. B. BAER42).',
+      checkIcons: '',
+    };
+  }
+  const h = hashSeed(normalized);
+  const icon1 = CHECK_ICONS[h % CHECK_ICONS.length];
+  const icon2 = CHECK_ICONS[Math.floor(h / CHECK_ICONS.length) % CHECK_ICONS.length];
+  return {
+    valid: true,
+    normalized,
+    checkIcons: `${icon1}${icon2}`,
+  };
+}
+
 const CODE_WORDS = ['BAER', 'DINO', 'MONO', 'STAR', 'KIKI', 'LUNA', 'ELSA', 'PIKA', 'FLITZ'];
 
 export function generateRoomCode(rng: () => number = Math.random): string {

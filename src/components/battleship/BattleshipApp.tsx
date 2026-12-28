@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { generateRoomCode, normalizeRoomCode } from '../../data/werIstEs';
+import { generateRoomCode, validateRoomCode } from '../../data/werIstEs';
 import {
   cellKey,
   COL_LABELS,
@@ -145,6 +145,7 @@ export function BattleshipApp({ onBackToLauncher }: BattleshipAppProps) {
   const [isMyTurnRemote, setIsMyTurnRemote] = useState(false);
   const [waitingShotReply, setWaitingShotReply] = useState(false);
   const [reconnectNonce, setReconnectNonce] = useState(0);
+  const [startError, setStartError] = useState<string | null>(null);
 
   const [statusBanner, setStatusBanner] = useState<string | null>(null);
   const [resultTitle, setResultTitle] = useState<string>('Spiel beendet!');
@@ -178,11 +179,15 @@ export function BattleshipApp({ onBackToLauncher }: BattleshipAppProps) {
       closeConnection();
       return;
     }
-    const norm = normalizeRoomCode(roomCode);
-    if (norm.length < 3) {
+    const check = validateRoomCode(roomCode);
+    const norm = check.normalized;
+    setPartnerRoomCode(null);
+    setPartnerReady(false);
+    if (!check.valid) {
       closeConnection();
       return;
     }
+    setSyncStatus('connecting');
 
     const timer = window.setTimeout(() => {
       closeConnection();
@@ -311,6 +316,19 @@ export function BattleshipApp({ onBackToLauncher }: BattleshipAppProps) {
   }, [closeConnection]);
 
   const startSetup = () => {
+    const check = validateRoomCode(roomCode);
+    if (!check.valid) {
+      setStartError(check.error ?? 'Ungültiger Raumcode.');
+      return;
+    }
+    if (mode === 'remote' && !(syncStatus === 'connected' && partnerRoomCode === check.normalized)) {
+      setStartError(
+        `Raumcode ${check.normalized} ist noch nicht mit dem 2. Gerät verbunden. Bitte auf beiden Geräten denselben Code eingeben!`,
+      );
+      return;
+    }
+    setStartError(null);
+    setRoomCode(check.normalized);
     setMyFleet(placeFleetRandomly());
     setMyShotsReceived({});
     setEnemyShotsMarked({});
@@ -385,8 +403,9 @@ export function BattleshipApp({ onBackToLauncher }: BattleshipAppProps) {
     }
   };
 
-  const normCode = normalizeRoomCode(roomCode);
-  const isCodeMatch = syncStatus === 'connected' && partnerRoomCode === normCode;
+  const codeCheck = validateRoomCode(roomCode);
+  const normCode = codeCheck.normalized;
+  const isCodeMatch = codeCheck.valid && syncStatus === 'connected' && partnerRoomCode === normCode;
 
   return (
     <div className="ea-app">
@@ -504,12 +523,12 @@ export function BattleshipApp({ onBackToLauncher }: BattleshipAppProps) {
                         className="ea-player-input ea-wie-code-input"
                         value={roomCode}
                         maxLength={8}
-                        onChange={(e) => setRoomCode(normalizeRoomCode(e.target.value))}
+                        onChange={(e) => { setStartError(null); setPartnerRoomCode(null); setRoomCode(e.target.value.toUpperCase().slice(0, 8)); }}
                       />
                       <button
                         type="button"
                         className="ea-pill-btn"
-                        onClick={() => setRoomCode(generateRoomCode())}
+                        onClick={() => { setStartError(null); setPartnerRoomCode(null); setRoomCode(generateRoomCode()); }}
                       >
                         🎲 Neuer Code
                       </button>
@@ -529,10 +548,10 @@ export function BattleshipApp({ onBackToLauncher }: BattleshipAppProps) {
                   </div>
                 </div>
 
-                {mode === 'remote' && (
-                  <div className={`ea-wie-lobby-status is-${isCodeMatch ? 'connected' : syncStatus}`} role="status">
-                    {normCode.length < 3 ? (
-                      <span>ℹ️ Bitte einen Raumcode mit mindestens 3 Zeichen eingeben.</span>
+                {mode === 'remote' ? (
+                  <div className={`ea-wie-lobby-status is-${!codeCheck.valid ? 'error' : isCodeMatch ? 'connected' : syncStatus}`} role="status">
+                    {!codeCheck.valid ? (
+                      <span>⚠️ {codeCheck.error}</span>
                     ) : isCodeMatch ? (
                       <span>
                         🟢 <strong>Verbunden!</strong> Raumcode <strong>{normCode}</strong> passt –{' '}
@@ -557,21 +576,32 @@ export function BattleshipApp({ onBackToLauncher }: BattleshipAppProps) {
                       <span>🟡 Verbinde mit Raum <strong>{normCode}</strong>…</span>
                     )}
                   </div>
+                ) : (
+                  <div className={`ea-wie-lobby-status is-${codeCheck.valid ? 'connected' : 'error'}`} role="status">
+                    {codeCheck.valid ? (
+                      <span>
+                        ✅ Raumcode <strong>{normCode}</strong> gültig · Kontrollzeichen:{' '}
+                        <strong>{codeCheck.checkIcons}</strong> (muss auf beiden Geräten gleich sein!)
+                      </span>
+                    ) : (
+                      <span>⚠️ {codeCheck.error}</span>
+                    )}
+                  </div>
                 )}
+                {startError && <p className="ea-setup-warning" role="alert">{startError}</p>}
               </section>
 
               <div className="ea-setup-submit">
                 <button
                   type="button"
                   className="ea-btn ea-btn-primary"
-                  disabled={normCode.length < 3 || (mode === 'remote' && !isCodeMatch)}
                   onClick={startSetup}
                 >
                   {mode === 'remote'
                     ? isCodeMatch
                       ? `Schiffe aufstellen mit ${partnerName}!`
-                      : 'Warte auf Mitspieler…'
-                    : `Mit Raumcode ${normCode} lokal starten!`}
+                      : 'Raumcode prüfen & aufstellen'
+                    : `Lokal starten (${codeCheck.checkIcons || 'Code prüfen'})`}
                 </button>
               </div>
             </div>

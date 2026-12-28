@@ -6,6 +6,7 @@ import {
   FIGURE_TRAITS,
   generateRoomCode,
   normalizeRoomCode,
+  validateRoomCode,
 } from './werIstEs';
 
 function boardContainsNoRacers() {
@@ -44,5 +45,9 @@ describe('werIstEs data & deterministic room boards', () => {
     expect(normalizeRoomCode(' baer-42! ')).toBe('BAER42');
     const code = generateRoomCode(() => 0.25);
     expect(code).toMatch(/^[A-Z0-9]{4,8}$/);
+    expect(validateRoomCode('baer42').valid).toBe(true);
+    expect(validateRoomCode('baer42').checkIcons).toBe(validateRoomCode('BAER42').checkIcons);
+    expect(validateRoomCode('ab').valid).toBe(false);
+    expect(validateRoomCode('BAER!').valid).toBe(false);
   });
 });
