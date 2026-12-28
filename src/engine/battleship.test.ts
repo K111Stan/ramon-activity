@@ -6,7 +6,10 @@ import {
   FLEET_SPECS,
   GRID_SIZE,
   placeFleetRandomly,
+  placeOrMoveShip,
+  rotateShipInPlace,
   type CellShotState,
+  type PlacedShip,
 } from './battleship';
 
 describe('battleship engine', () => {
@@ -67,5 +70,56 @@ describe('battleship engine', () => {
     }
 
     expect(areAllShipsSunk(fleet, shots)).toBe(true);
+  });
+
+  it('allows free placement, moving, and rotation while rejecting overlaps and out-of-bounds', () => {
+    let fleet: PlacedShip[] = [];
+    const carrier = FLEET_SPECS[0]; // length 4
+    const cruiser = FLEET_SPECS[1]; // length 3
+
+    // Place carrier horizontally at (0, 0)
+    const afterCarrier = placeOrMoveShip(fleet, carrier, 0, 0, true);
+    expect(afterCarrier).not.toBeNull();
+    fleet = afterCarrier!;
+    expect(fleet).toHaveLength(1);
+    expect(fleet[0].cells).toEqual([
+      { r: 0, c: 0 },
+      { r: 0, c: 1 },
+      { r: 0, c: 2 },
+      { r: 0, c: 3 },
+    ]);
+
+    // Reject out-of-bounds placement for cruiser at (0, 6) horizontal (length 3 -> cols 6,7,8)
+    expect(placeOrMoveShip(fleet, cruiser, 0, 6, true)).toBeNull();
+
+    // Reject overlapping placement with carrier at (0, 2) vertical
+    expect(placeOrMoveShip(fleet, cruiser, 0, 2, false)).toBeNull();
+
+    // Place cruiser validly at (2, 1) horizontal
+    const afterCruiser = placeOrMoveShip(fleet, cruiser, 2, 1, true);
+    expect(afterCruiser).not.toBeNull();
+    fleet = afterCruiser!;
+    expect(fleet).toHaveLength(2);
+
+    // Move carrier to (4, 4) vertical
+    const movedCarrier = placeOrMoveShip(fleet, carrier, 4, 4, false);
+    expect(movedCarrier).not.toBeNull();
+    fleet = movedCarrier!;
+    expect(fleet.find((s) => s.id === carrier.id)?.cells).toEqual([
+      { r: 4, c: 4 },
+      { r: 5, c: 4 },
+      { r: 6, c: 4 },
+      { r: 7, c: 4 },
+    ]);
+
+    // Rotate cruiser in place at (2, 1) -> becomes vertical (2,1),(3,1),(4,1)
+    const rotated = rotateShipInPlace(fleet, cruiser.id);
+    expect(rotated).not.toBeNull();
+    expect(rotated!.find((s) => s.id === cruiser.id)?.horizontal).toBe(false);
+    expect(rotated!.find((s) => s.id === cruiser.id)?.cells).toEqual([
+      { r: 2, c: 1 },
+      { r: 3, c: 1 },
+      { r: 4, c: 1 },
+    ]);
   });
 });

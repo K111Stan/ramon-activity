@@ -92,9 +92,11 @@ function PlayerPie({ wedges, size = 44 }: { wedges: TriviaCategoryId[]; size?: n
 
 export interface TriviaGameAppProps {
   onBackToLauncher: () => void;
+  darkMode?: boolean;
+  onToggleDarkMode?: () => void;
 }
 
-export function TriviaGameApp({ onBackToLauncher }: TriviaGameAppProps) {
+export function TriviaGameApp({ onBackToLauncher, darkMode = false, onToggleDarkMode }: TriviaGameAppProps) {
   const [state, dispatch] = useReducer(triviaReducer, undefined, () => createInitialTriviaState(true, true));
   const [setupPlayers, setSetupPlayers] = useState<Array<Omit<TriviaPlayer, 'wedges'>>>(() =>
     state.players.map(({ wedges: _w, ...rest }) => rest),
@@ -222,6 +224,16 @@ export function TriviaGameApp({ onBackToLauncher }: TriviaGameAppProps) {
           </div>
         </div>
         <div className="ea-header-actions">
+          {onToggleDarkMode && (
+            <button
+              type="button"
+              className="ea-header-btn"
+              aria-pressed={darkMode}
+              onClick={onToggleDarkMode}
+            >
+              {darkMode ? '☀️ Hell' : '🌙 Dunkel'}
+            </button>
+          )}
           <button
             type="button"
             className="ea-header-btn"

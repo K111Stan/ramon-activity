@@ -6,6 +6,8 @@ export interface HeaderBarProps {
   mode: GameMode;
   soundEnabled: boolean;
   voiceEnabled: boolean;
+  darkMode?: boolean;
+  onToggleDarkMode?: () => void;
   onToggleSound: () => void;
   onToggleVoice: () => void;
   onOpenMenu: () => void;
@@ -24,6 +26,8 @@ export function HeaderBar({
   mode,
   soundEnabled,
   voiceEnabled,
+  darkMode = false,
+  onToggleDarkMode,
   onToggleSound,
   onToggleVoice,
   onOpenMenu,
@@ -105,6 +109,19 @@ export function HeaderBar({
         </div>
 
         <nav className="ea-header-actions" aria-label="Steuerung">
+          {onToggleDarkMode && (
+            <button
+              type="button"
+              className={`ea-header-pill-btn ${darkMode ? 'is-on' : 'is-off'}`}
+              onClick={onToggleDarkMode}
+              aria-pressed={darkMode}
+              aria-label={darkMode ? 'Hellmodus aktivieren' : 'Dunkelmodus aktivieren'}
+              title={darkMode ? 'Hellmodus' : 'Dunkelmodus'}
+            >
+              <span aria-hidden="true">{darkMode ? '☀️' : '🌙'}</span>
+              <span className="ea-header-btn-label">{darkMode ? 'Hell' : 'Dunkel'}</span>
+            </button>
+          )}
           <button
             type="button"
             className={`ea-header-pill-btn ${soundEnabled ? 'is-on' : 'is-off'}`}

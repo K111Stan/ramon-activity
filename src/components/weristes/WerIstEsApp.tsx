@@ -31,9 +31,11 @@ type WerIstEsPhase = 'SETUP' | 'PLAYING' | 'RESULT';
 
 export interface WerIstEsAppProps {
   onBackToLauncher: () => void;
+  darkMode?: boolean;
+  onToggleDarkMode?: () => void;
 }
 
-export function WerIstEsApp({ onBackToLauncher }: WerIstEsAppProps) {
+export function WerIstEsApp({ onBackToLauncher, darkMode = false, onToggleDarkMode }: WerIstEsAppProps) {
   const [linkMode, setLinkMode] = useState<PlayLinkMode>('remote');
   const [roomCode, setRoomCode] = useState<string>(() => generateRoomCode());
   const [playerName, setPlayerName] = useState<string>('Spieler 1');
@@ -341,6 +343,16 @@ export function WerIstEsApp({ onBackToLauncher }: WerIstEsAppProps) {
         </div>
 
         <div className="ea-header-actions">
+          {onToggleDarkMode && (
+            <button
+              type="button"
+              className="ea-header-btn"
+              aria-pressed={darkMode}
+              onClick={onToggleDarkMode}
+            >
+              {darkMode ? '☀️ Hell' : '🌙 Dunkel'}
+            </button>
+          )}
           <button
             type="button"
             className="ea-header-btn"

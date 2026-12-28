@@ -4,12 +4,26 @@ export type SelectedGame = 'launcher' | 'activity' | 'trivia' | 'weristes' | 'ba
 
 export interface GameLauncherProps {
   onSelectGame: (game: 'activity' | 'trivia' | 'weristes' | 'battleship') => void;
+  darkMode?: boolean;
+  onToggleDarkMode?: () => void;
 }
 
-export function GameLauncher({ onSelectGame }: GameLauncherProps) {
+export function GameLauncher({ onSelectGame, darkMode = false, onToggleDarkMode }: GameLauncherProps) {
   return (
     <div className="ea-launcher">
       <div className="ea-launcher-card">
+        {onToggleDarkMode && (
+          <div className="ea-launcher-topbar">
+            <button
+              type="button"
+              className="ea-header-btn ea-theme-toggle"
+              aria-pressed={darkMode}
+              onClick={onToggleDarkMode}
+            >
+              {darkMode ? '☀️ Hellmodus' : '🌙 Dunkelmodus'}
+            </button>
+          </div>
+        )}
         <header className="ea-launcher-hero">
           <div className="ea-launcher-avatars" aria-hidden="true">
             <FigureAvatar figure="unicorn" color="pink" size={62} />

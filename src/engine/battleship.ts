@@ -72,6 +72,36 @@ export function buildShipCells(r: number, c: number, length: number, horizontal:
   return cells;
 }
 
+export function placeOrMoveShip(
+  fleet: PlacedShip[],
+  spec: ShipSpec,
+  r: number,
+  c: number,
+  horizontal: boolean,
+): PlacedShip[] | null {
+  if (!canPlaceShip(fleet, spec.length, r, c, horizontal, spec.id)) {
+    return null;
+  }
+  const placedShip: PlacedShip = {
+    ...spec,
+    horizontal,
+    cells: buildShipCells(r, c, spec.length, horizontal),
+  };
+  const idx = fleet.findIndex((s) => s.id === spec.id);
+  if (idx === -1) {
+    return [...fleet, placedShip];
+  }
+  return fleet.map((s) => (s.id === spec.id ? placedShip : s));
+}
+
+export function rotateShipInPlace(fleet: PlacedShip[], shipId: string): PlacedShip[] | null {
+  const ship = fleet.find((s) => s.id === shipId);
+  if (!ship || ship.cells.length === 0) return null;
+  const anchor = ship.cells[0];
+  const nextHorizontal = !ship.horizontal;
+  return placeOrMoveShip(fleet, ship, anchor.r, anchor.c, nextHorizontal);
+}
+
 export function placeFleetRandomly(rng: () => number = Math.random): PlacedShip[] {
   const placed: PlacedShip[] = [];
   for (const spec of FLEET_SPECS) {

@@ -8,6 +8,8 @@ import {
   formatCoord,
   GRID_SIZE,
   placeFleetRandomly,
+  placeOrMoveShip,
+  rotateShipInPlace,
   type CellShotState,
   type PlacedShip,
 } from '../../engine/battleship';
@@ -31,6 +33,8 @@ type BattleshipPhase = 'SETUP' | 'PLACING' | 'PLAYING' | 'RESULT';
 
 export interface BattleshipAppProps {
   onBackToLauncher: () => void;
+  darkMode?: boolean;
+  onToggleDarkMode?: () => void;
 }
 
 function buildShipCellMap(fleet: PlacedShip[]): Map<string, PlacedShip> {
@@ -51,6 +55,7 @@ function SeaGrid({
   showShips,
   interactive,
   allowRetap = false,
+  selectedShipId = null,
   onCellClick,
   compact = false,
 }: {
@@ -61,6 +66,7 @@ function SeaGrid({
   showShips: boolean;
   interactive: boolean;
   allowRetap?: boolean;
+  selectedShipId?: string | null;
   onCellClick?: (r: number, c: number) => void;
   compact?: boolean;
 }) {
@@ -89,6 +95,7 @@ function SeaGrid({
               const canTap = interactive && (allowRetap || shot === 'unknown');
               let cls = 'ea-ship-cell';
               if (ship) cls += ' has-ship';
+              if (ship && selectedShipId && ship.id === selectedShipId) cls += ' is-selected-ship';
               if (shot === 'miss') cls += ' is-miss';
               if (shot === 'hit') cls += ' is-hit';
               if (shot === 'sunk') cls += ' is-sunk';
@@ -122,7 +129,7 @@ function SeaGrid({
 
 const LOCAL_MARK_CYCLE: CellShotState[] = ['unknown', 'miss', 'hit', 'sunk'];
 
-export function BattleshipApp({ onBackToLauncher }: BattleshipAppProps) {
+export function BattleshipApp({ onBackToLauncher, darkMode = false, onToggleDarkMode }: BattleshipAppProps) {
   const [mode, setMode] = useState<BattleshipMode>('remote');
   const [roomCode, setRoomCode] = useState<string>(() => generateRoomCode());
   const [playerName, setPlayerName] = useState('Spieler 1');
@@ -131,6 +138,9 @@ export function BattleshipApp({ onBackToLauncher }: BattleshipAppProps) {
   const [voiceEnabled, setVoiceEnabled] = useState(true);
 
   const [myFleet, setMyFleet] = useState<PlacedShip[]>(() => placeFleetRandomly());
+  const [selectedShipId, setSelectedShipId] = useState<string | null>(FLEET_SPECS[0].id);
+  const [placeHorizontal, setPlaceHorizontal] = useState(true);
+  const [placeHint, setPlaceHint] = useState<string | null>(null);
   const [myShotsReceived, setMyShotsReceived] = useState<Record<string, CellShotState>>({});
   const [enemyShotsMarked, setEnemyShotsMarked] = useState<Record<string, CellShotState>>({});
 
@@ -330,6 +340,9 @@ export function BattleshipApp({ onBackToLauncher }: BattleshipAppProps) {
     setStartError(null);
     setRoomCode(check.normalized);
     setMyFleet(placeFleetRandomly());
+    setSelectedShipId(FLEET_SPECS[0].id);
+    setPlaceHorizontal(true);
+    setPlaceHint(null);
     setMyShotsReceived({});
     setEnemyShotsMarked({});
     setMyReady(false);
@@ -339,7 +352,71 @@ export function BattleshipApp({ onBackToLauncher }: BattleshipAppProps) {
     playCardFlip(soundEnabled);
   };
 
+  const handleSelectShip = (shipId: string) => {
+    if (myReady) return;
+    setSelectedShipId(shipId);
+    setPlaceHint(null);
+    const existing = myFleet.find((s) => s.id === shipId);
+    if (existing) {
+      setPlaceHorizontal(existing.horizontal);
+    }
+  };
+
+  const handleRotateSelectedShip = () => {
+    if (myReady) return;
+    const nextHorizontal = !placeHorizontal;
+    setPlaceHorizontal(nextHorizontal);
+    setPlaceHint(null);
+    if (!selectedShipId) return;
+    const existing = myFleet.find((s) => s.id === selectedShipId);
+    if (!existing) return;
+    const rotated = rotateShipInPlace(myFleet, selectedShipId);
+    if (rotated) {
+      setMyFleet(rotated);
+      playCardFlip(soundEnabled);
+    } else {
+      playGentleMiss(soundEnabled);
+      setPlaceHint('Drehen direkt hier nicht möglich – tippe ein passendes Feld für das gedrehte Schiff an!');
+    }
+  };
+
+  const handlePlaceCellClick = (r: number, c: number) => {
+    if (myReady) return;
+    const tappedShip = myFleet.find((s) => s.cells.some((cell) => cell.r === r && cell.c === c));
+    if (tappedShip && tappedShip.id !== selectedShipId) {
+      setSelectedShipId(tappedShip.id);
+      setPlaceHorizontal(tappedShip.horizontal);
+      setPlaceHint(`${tappedShip.emoji} ${tappedShip.name} ausgewählt – tippe auf ein freies Feld zum Verschieben oder drehe es!`);
+      playCardFlip(soundEnabled);
+      return;
+    }
+
+    const activeSpec = FLEET_SPECS.find((s) => s.id === selectedShipId) ?? FLEET_SPECS[0];
+    const nextFleet = placeOrMoveShip(myFleet, activeSpec, r, c, placeHorizontal);
+    if (!nextFleet) {
+      playGentleMiss(soundEnabled);
+      setPlaceHint(
+        `${activeSpec.emoji} ${activeSpec.name} (${activeSpec.length} Felder ${placeHorizontal ? 'waagerecht' : 'senkrecht'}) passt dort nicht hin!`,
+      );
+      return;
+    }
+
+    setMyFleet(nextFleet);
+    setPlaceHint(null);
+    playCardFlip(soundEnabled);
+
+    // Auto-advance to next unplaced ship if any
+    const nextUnplaced = FLEET_SPECS.find((spec) => !nextFleet.some((s) => s.id === spec.id));
+    if (nextUnplaced) {
+      setSelectedShipId(nextUnplaced.id);
+    }
+  };
+
   const handleConfirmFleet = () => {
+    if (myFleet.length < FLEET_SPECS.length) {
+      setPlaceHint('Bitte erst alle 5 Schiffe auf deinem Meer platzieren!');
+      return;
+    }
     if (mode === 'remote') {
       setMyReady(true);
       setStatusBanner(`Flotte bereit! Warte auf ${partnerName}…`);
@@ -425,6 +502,16 @@ export function BattleshipApp({ onBackToLauncher }: BattleshipAppProps) {
           <span className="ea-header-title">Schiffe versenken</span>
         </div>
         <div className="ea-header-actions">
+          {onToggleDarkMode && (
+            <button
+              type="button"
+              className="ea-header-btn"
+              aria-pressed={darkMode}
+              onClick={onToggleDarkMode}
+            >
+              {darkMode ? '☀️ Hell' : '🌙 Dunkel'}
+            </button>
+          )}
           <button
             type="button"
             className="ea-header-btn"
@@ -614,43 +701,99 @@ export function BattleshipApp({ onBackToLauncher }: BattleshipAppProps) {
               <h2 className="ea-setup-label" style={{ textAlign: 'center' }}>
                 {playerName}: Deine Flotte aufstellen (Raum {normCode})
               </h2>
+              <p className="ea-ship-grid-sub">
+                Wähle ein Schiff und tippe auf dein Meer, um es frei zu platzieren oder zu verschieben.
+              </p>
               {statusBanner && <div className="ea-wie-banner">{statusBanner}</div>}
+              {placeHint && (
+                <div className="ea-setup-warning" role="status">
+                  {placeHint}
+                </div>
+              )}
 
-              <SeaGrid
-                title="Dein Meer (8 × 8)"
-                fleet={myFleet}
-                shots={{}}
-                showShips
-                interactive={false}
-              />
-
-              <div className="ea-ship-fleet-legend">
-                {FLEET_SPECS.map((s) => (
-                  <span key={s.id} className="ea-wie-pill">
-                    {s.emoji} {s.name} ({s.length})
-                  </span>
-                ))}
+              <div className="ea-ship-fleet-legend" role="group" aria-label="Schiff auswählen">
+                {FLEET_SPECS.map((s) => {
+                  const isPlaced = myFleet.some((p) => p.id === s.id);
+                  const isSelected = selectedShipId === s.id;
+                  return (
+                    <button
+                      key={s.id}
+                      type="button"
+                      disabled={myReady}
+                      aria-pressed={isSelected}
+                      className={`ea-ship-pick-btn${isSelected ? ' is-selected' : ''}${isPlaced ? ' is-placed' : ''}`}
+                      onClick={() => handleSelectShip(s.id)}
+                    >
+                      <span>{s.emoji}</span>
+                      <span>
+                        {s.name} ({s.length})
+                      </span>
+                      <span>{isPlaced ? '✅' : '📍'}</span>
+                    </button>
+                  );
+                })}
               </div>
 
-              <div className="ea-victory-actions">
+              <div className="ea-ship-place-tools">
                 <button
                   type="button"
-                  className="ea-btn ea-btn-mint"
+                  className="ea-pill-btn"
+                  disabled={myReady}
+                  onClick={handleRotateSelectedShip}
+                >
+                  ↻ Drehen: {placeHorizontal ? 'Waagerecht ↔️' : 'Senkrecht ↕️'}
+                </button>
+                <button
+                  type="button"
+                  className="ea-pill-btn"
                   disabled={myReady}
                   onClick={() => {
                     playCardFlip(soundEnabled);
                     setMyFleet(placeFleetRandomly());
+                    setPlaceHint(null);
                   }}
                 >
-                  🎲 Schiffe neu verteilen
+                  🎲 Zufällig verteilen
                 </button>
                 <button
                   type="button"
+                  className="ea-pill-btn"
+                  disabled={myReady || myFleet.length === 0}
+                  onClick={() => {
+                    playCardFlip(soundEnabled);
+                    setMyFleet([]);
+                    setSelectedShipId(FLEET_SPECS[0].id);
+                    setPlaceHint('Meer geleert – tippe auf ein Feld, um deine Schiffe frei zu setzen!');
+                  }}
+                >
+                  🗑️ Alle abräumen
+                </button>
+              </div>
+
+              <SeaGrid
+                title="Dein Meer (8 × 8)"
+                subtitle="Tippe auf ein Feld zum Setzen · Tippe ein anderes Schiff zum Auswählen"
+                fleet={myFleet}
+                shots={{}}
+                showShips
+                interactive={!myReady}
+                allowRetap
+                selectedShipId={selectedShipId}
+                onCellClick={handlePlaceCellClick}
+              />
+
+              <div className="ea-victory-actions">
+                <button
+                  type="button"
                   className="ea-btn ea-btn-primary"
-                  disabled={myReady}
+                  disabled={myReady || myFleet.length < FLEET_SPECS.length}
                   onClick={handleConfirmFleet}
                 >
-                  {myReady ? 'Warte auf Mitspieler…' : 'Flotte fertig! →'}
+                  {myReady
+                    ? 'Warte auf Mitspieler…'
+                    : myFleet.length < FLEET_SPECS.length
+                      ? `Noch ${FLEET_SPECS.length - myFleet.length} Schiff(e) platzieren`
+                      : 'Flotte fertig! →'}
                 </button>
               </div>
             </div>

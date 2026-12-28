@@ -39,10 +39,31 @@ import { BOARD_THEME_MAP } from './data/boards';
 
 export function App() {
   const [selectedGame, setSelectedGame] = useState<SelectedGame>('launcher');
+  const [darkMode, setDarkMode] = useState<boolean>(() => {
+    try {
+      return window.localStorage.getItem('fantasie-dark-mode') === 'true';
+    } catch {
+      return false;
+    }
+  });
   const [state, dispatch] = useReducer(gameReducer, undefined, createInitialState);
   const prevPhaseRef = useRef(state.phase);
   const prevVictoryRef = useRef(false);
   const lastSpokenResultKeyRef = useRef<string | null>(null);
+
+  useEffect(() => {
+    document.documentElement.classList.toggle('dark', darkMode);
+    document.documentElement.setAttribute('data-theme', darkMode ? 'dark' : 'light');
+    try {
+      window.localStorage.setItem('fantasie-dark-mode', String(darkMode));
+    } catch {
+      // Ignore storage errors
+    }
+  }, [darkMode]);
+
+  const toggleDarkMode = useCallback(() => {
+    setDarkMode((prev) => !prev);
+  }, []);
 
   const activePlayer = getActivePlayer(state);
   const otherPlayers = getOtherPlayers(state);
@@ -260,19 +281,43 @@ export function App() {
   );
 
   if (selectedGame === 'launcher') {
-    return <GameLauncher onSelectGame={(g) => setSelectedGame(g)} />;
+    return (
+      <GameLauncher
+        onSelectGame={(g) => setSelectedGame(g)}
+        darkMode={darkMode}
+        onToggleDarkMode={toggleDarkMode}
+      />
+    );
   }
 
   if (selectedGame === 'trivia') {
-    return <TriviaGameApp onBackToLauncher={() => setSelectedGame('launcher')} />;
+    return (
+      <TriviaGameApp
+        onBackToLauncher={() => setSelectedGame('launcher')}
+        darkMode={darkMode}
+        onToggleDarkMode={toggleDarkMode}
+      />
+    );
   }
 
   if (selectedGame === 'weristes') {
-    return <WerIstEsApp onBackToLauncher={() => setSelectedGame('launcher')} />;
+    return (
+      <WerIstEsApp
+        onBackToLauncher={() => setSelectedGame('launcher')}
+        darkMode={darkMode}
+        onToggleDarkMode={toggleDarkMode}
+      />
+    );
   }
 
   if (selectedGame === 'battleship') {
-    return <BattleshipApp onBackToLauncher={() => setSelectedGame('launcher')} />;
+    return (
+      <BattleshipApp
+        onBackToLauncher={() => setSelectedGame('launcher')}
+        darkMode={darkMode}
+        onToggleDarkMode={toggleDarkMode}
+      />
+    );
   }
 
   return (
@@ -282,6 +327,8 @@ export function App() {
         mode={state.settings.mode}
         soundEnabled={state.settings.soundEnabled}
         voiceEnabled={state.settings.voiceEnabled}
+        darkMode={darkMode}
+        onToggleDarkMode={toggleDarkMode}
         onToggleSound={handleToggleSound}
         onToggleVoice={handleToggleVoice}
         onOpenMenu={handleOpenMenu}
