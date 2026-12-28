@@ -342,6 +342,162 @@ export function playFigureBoop(enabled: boolean, figure: FigureType = 'elephant'
         });
         break;
       }
+
+      // Minecraft (5)
+      case 'mc-steve':
+      case 'mc-alex': {
+        // 8-bit block-place pop + bright XP-orb ding
+        const base = figure === 'mc-alex' ? 1.12 : 1;
+        playTone(ctx, { freq: 260 * base, endFreq: 390 * base, startOffset: 0, duration: 0.06, type: 'square', volume: 0.05 });
+        playTone(ctx, { freq: 880 * base, endFreq: 1318.51 * base, startOffset: 0.075, duration: 0.13, type: 'sine', volume: 0.1 });
+        break;
+      }
+      case 'mc-creeper': {
+        // Rising hiss followed by a playful soft pop
+        playTone(ctx, { freq: 620, endFreq: 1480, startOffset: 0, duration: 0.14, type: 'sawtooth', volume: 0.035 });
+        playTone(ctx, { freq: 180, endFreq: 65, startOffset: 0.15, duration: 0.14, type: 'triangle', volume: 0.16 });
+        break;
+      }
+      case 'mc-enderman': {
+        // Mysterious teleport warp sweep
+        playTone(ctx, { freq: 220, endFreq: 880, startOffset: 0, duration: 0.12, type: 'sine', volume: 0.11 });
+        playTone(ctx, { freq: 880, endFreq: 260, startOffset: 0.11, duration: 0.16, type: 'triangle', volume: 0.09 });
+        break;
+      }
+      case 'mc-pig': {
+        // Cute double piggy oink-oink
+        playTone(ctx, { freq: 240, endFreq: 330, startOffset: 0, duration: 0.08, type: 'sawtooth', volume: 0.055 });
+        playTone(ctx, { freq: 260, endFreq: 360, startOffset: 0.1, duration: 0.09, type: 'sawtooth', volume: 0.055 });
+        break;
+      }
+
+      // Dinosaurier (5)
+      case 'dino-trex':
+      case 'dino-raptor': {
+        // Friendly mighty dino roar
+        const base = figure === 'dino-raptor' ? 1.35 : 1;
+        playTone(ctx, { freq: 150 * base, endFreq: 240 * base, startOffset: 0, duration: 0.12, type: 'sawtooth', volume: 0.07 });
+        playTone(ctx, { freq: 240 * base, endFreq: 115 * base, startOffset: 0.1, duration: 0.18, type: 'triangle', volume: 0.14 });
+        break;
+      }
+      case 'dino-triceratops': {
+        // Heavy stomp + horn blast
+        playTone(ctx, { freq: 130, endFreq: 65, startOffset: 0, duration: 0.1, type: 'sine', volume: 0.18 });
+        playTone(ctx, { freq: 220, endFreq: 293.66, startOffset: 0.09, duration: 0.16, type: 'sawtooth', volume: 0.06 });
+        break;
+      }
+      case 'dino-brachio': {
+        // Gentle long-neck low hum
+        playTone(ctx, { freq: 146.83, endFreq: 196, startOffset: 0, duration: 0.18, type: 'triangle', volume: 0.14 });
+        playTone(ctx, { freq: 196, endFreq: 164.81, startOffset: 0.16, duration: 0.16, type: 'sine', volume: 0.11 });
+        break;
+      }
+      case 'dino-stego': {
+        // Playful back-plate xylophone steps
+        [392, 493.88, 587.33, 440].forEach((freq, idx) => {
+          playTone(ctx, { freq, startOffset: idx * 0.055, duration: 0.09, type: 'triangle', volume: 0.1 });
+        });
+        break;
+      }
+
+      // KPop Dämonen Hunter (5)
+      case 'kpop-rumi': {
+        // Sparkling K-Pop chord + sword swish
+        playTone(ctx, { freq: 523.25, startOffset: 0, duration: 0.16, type: 'triangle', volume: 0.09 });
+        playTone(ctx, { freq: 659.25, startOffset: 0.04, duration: 0.16, type: 'triangle', volume: 0.09 });
+        playTone(ctx, { freq: 987.77, endFreq: 1760, startOffset: 0.08, duration: 0.14, type: 'sine', volume: 0.09 });
+        break;
+      }
+      case 'kpop-mira': {
+        // Catchy K-Pop synth pop-pop
+        playTone(ctx, { freq: 659.25, endFreq: 880, startOffset: 0, duration: 0.08, type: 'triangle', volume: 0.11 });
+        playTone(ctx, { freq: 880, endFreq: 1318.51, startOffset: 0.09, duration: 0.11, type: 'sine', volume: 0.11 });
+        break;
+      }
+      case 'kpop-zoey': {
+        // Bright bubbly Maknae arpeggio
+        [698.46, 880, 1046.5, 1396.91].forEach((freq, idx) => {
+          playTone(ctx, { freq, startOffset: idx * 0.045, duration: 0.1, type: 'sine', volume: 0.095 });
+        });
+        break;
+      }
+      case 'kpop-jinu': {
+        // Smooth idol synth slide
+        playTone(ctx, { freq: 329.63, endFreq: 493.88, startOffset: 0, duration: 0.11, type: 'triangle', volume: 0.11 });
+        playTone(ctx, { freq: 493.88, endFreq: 659.25, startOffset: 0.1, duration: 0.13, type: 'sine', volume: 0.1 });
+        break;
+      }
+      case 'kpop-derpy': {
+        // Playful blue tiger purr-chirp + bell
+        playTone(ctx, { freq: 340, endFreq: 520, startOffset: 0, duration: 0.1, type: 'triangle', volume: 0.11 });
+        playTone(ctx, { freq: 1174.66, startOffset: 0.09, duration: 0.18, type: 'sine', volume: 0.08 });
+        break;
+      }
+
+      // Hot Wheels Rennflitzer & Motorräder (5)
+      case 'racer-flame':
+      case 'racer-shark': {
+        // Fast race car vroom-vroom!
+        const pitch = figure === 'racer-shark' ? 1.15 : 1;
+        playTone(ctx, { freq: 140 * pitch, endFreq: 360 * pitch, startOffset: 0, duration: 0.13, type: 'sawtooth', volume: 0.065 });
+        playTone(ctx, { freq: 220 * pitch, endFreq: 480 * pitch, startOffset: 0.11, duration: 0.14, type: 'sawtooth', volume: 0.055 });
+        break;
+      }
+      case 'racer-monster': {
+        // Deep monster truck engine + cheerful horn
+        playTone(ctx, { freq: 95, endFreq: 165, startOffset: 0, duration: 0.14, type: 'sawtooth', volume: 0.075 });
+        playTone(ctx, { freq: 392, startOffset: 0.13, duration: 0.07, type: 'square', volume: 0.05 });
+        playTone(ctx, { freq: 493.88, startOffset: 0.21, duration: 0.09, type: 'square', volume: 0.05 });
+        break;
+      }
+      case 'moto-cross':
+      case 'moto-neon': {
+        // Sporty motorbike rev!
+        const pitch = figure === 'moto-neon' ? 1.25 : 1;
+        playTone(ctx, { freq: 180 * pitch, endFreq: 520 * pitch, startOffset: 0, duration: 0.15, type: 'sawtooth', volume: 0.06 });
+        playTone(ctx, { freq: 520 * pitch, endFreq: 260 * pitch, startOffset: 0.14, duration: 0.12, type: 'triangle', volume: 0.09 });
+        break;
+      }
+
+      // Karls Erdbeerhof & Karls Bande (6)
+      case 'karls-karlchen': {
+        // Warm cheerful bear hum + strawberry pop
+        playTone(ctx, { freq: 220, endFreq: 329.63, startOffset: 0, duration: 0.12, type: 'triangle', volume: 0.13 });
+        playTone(ctx, { freq: 523.25, endFreq: 659.25, startOffset: 0.11, duration: 0.1, type: 'sine', volume: 0.1 });
+        break;
+      }
+      case 'karls-karla': {
+        // Bright playful strawberry giggle
+        [587.33, 783.99, 987.77].forEach((freq, idx) => {
+          playTone(ctx, { freq, endFreq: freq * 1.08, startOffset: idx * 0.055, duration: 0.09, type: 'sine', volume: 0.1 });
+        });
+        break;
+      }
+      case 'karls-poggy': {
+        // Silly frog professor ribbit-boing
+        playTone(ctx, { freq: 210, endFreq: 540, startOffset: 0, duration: 0.09, type: 'triangle', volume: 0.13 });
+        playTone(ctx, { freq: 260, endFreq: 680, startOffset: 0.11, duration: 0.11, type: 'triangle', volume: 0.12 });
+        break;
+      }
+      case 'karls-hummi': {
+        // Buzzing cheerful bumblebee hum
+        playTone(ctx, { freq: 195, endFreq: 245, startOffset: 0, duration: 0.11, type: 'sawtooth', volume: 0.055 });
+        playTone(ctx, { freq: 245, endFreq: 210, startOffset: 0.1, duration: 0.12, type: 'sawtooth', volume: 0.05 });
+        break;
+      }
+      case 'karls-raupi': {
+        // Cute caterpillar tip-toe crawl
+        [440, 493.88, 523.25, 659.25].forEach((freq, idx) => {
+          playTone(ctx, { freq, startOffset: idx * 0.045, duration: 0.065, type: 'sine', volume: 0.09 });
+        });
+        break;
+      }
+      case 'karls-knolli': {
+        // Comical bouncy potato bloop-boing
+        playTone(ctx, { freq: 185, endFreq: 370, startOffset: 0, duration: 0.12, type: 'sine', volume: 0.14 });
+        playTone(ctx, { freq: 310, endFreq: 210, startOffset: 0.11, duration: 0.11, type: 'triangle', volume: 0.1 });
+        break;
+      }
     }
   });
 }
