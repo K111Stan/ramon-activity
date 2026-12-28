@@ -1293,3 +1293,441 @@ html.dark .ea-wwm-reveal {
     gap: 4px;
   }
 }
+
+/* ==========================================================================
+   Gefragt – Gejagt (Duell & Koop)
+   ========================================================================== */
+.ea-game-tile--gefragt {
+  border-color: #c62828;
+}
+
+.ea-game-tile-badge--gg {
+  background: #fde4e3;
+  color: #8e1f1e;
+}
+
+.ea-gg-wrap {
+  width: 100%;
+  max-width: 680px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ea-gg-flash {
+  padding: 8px 14px;
+  border-radius: 14px;
+  background: #fef4d6;
+  border: 2px solid #f5bd33;
+  color: #3d2c02;
+  font-family: var(--font-display);
+  font-weight: 800;
+  text-align: center;
+}
+
+html.dark .ea-gg-flash {
+  background: #332a12;
+  color: #ffe8a3;
+}
+
+.ea-gg-options {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+.ea-gg-opt {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 58px;
+  padding: 12px 16px;
+  border-radius: 18px;
+  border: 3px solid #2b4db8;
+  background: linear-gradient(180deg, #1b2f6e 0%, #101f4d 100%);
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+  touch-action: manipulation;
+  box-shadow: 0 4px 0 rgba(9, 18, 44, 0.35);
+}
+
+.ea-gg-opt:disabled {
+  cursor: default;
+  opacity: 0.78;
+}
+
+.ea-gg-opt.is-selected {
+  border-color: #f5bd33;
+  background: linear-gradient(180deg, #7d5706 0%, #5c3f02 100%);
+}
+
+.ea-gg-opt.is-correct {
+  border-color: #7ee29a;
+  background: linear-gradient(180deg, #2d8a47 0%, #1d6330 100%);
+}
+
+.ea-gg-opt.is-wrong {
+  border-color: #ff8e8c;
+  background: linear-gradient(180deg, #b83735 0%, #87201e 100%);
+}
+
+.ea-gg-opt-key {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.16);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  flex-shrink: 0;
+}
+
+.ea-gg-offers {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.ea-gg-offer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 16px 12px;
+  border-radius: 20px;
+  border: 3px solid #dfd7c8;
+  background: var(--card, #fffdf7);
+  color: var(--ink);
+  cursor: pointer;
+  touch-action: manipulation;
+  box-shadow: 0 4px 0 rgba(44, 42, 58, 0.12);
+}
+
+.ea-gg-offer.is-low {
+  border-color: #58b970;
+}
+.ea-gg-offer.is-mid {
+  border-color: #4ea3e3;
+}
+.ea-gg-offer.is-high {
+  border-color: #ee5d5b;
+}
+
+.ea-gg-offer-lbl {
+  font-size: 0.82rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  opacity: 0.8;
+}
+
+.ea-gg-offer-amt {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+}
+
+.ea-gg-offer-pos {
+  font-size: 0.82rem;
+  opacity: 0.78;
+}
+
+.ea-gg-chase-layout {
+  width: 100%;
+  max-width: 900px;
+  display: grid;
+  grid-template-columns: 230px minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.ea-gg-board {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 12px;
+  border-radius: 20px;
+  background: linear-gradient(180deg, #1b284d 0%, #0d152c 100%);
+  border: 3px solid #4ea3e3;
+  color: #fff;
+}
+
+.ea-gg-step {
+  min-height: 40px;
+  padding: 5px 10px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.08);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-display);
+  font-size: 0.86rem;
+}
+
+.ea-gg-step.is-goal {
+  background: rgba(88, 185, 112, 0.25);
+  border: 2px solid #58b970;
+}
+
+.ea-gg-step.has-chaser {
+  background: rgba(238, 93, 91, 0.35);
+  border: 2px solid #ee5d5b;
+}
+
+.ea-gg-step.has-player {
+  border: 2px solid #f5bd33;
+}
+
+.ea-gg-step-num {
+  width: 22px;
+  text-align: center;
+  font-weight: 900;
+  opacity: 0.85;
+}
+
+.ea-gg-step-content {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.ea-gg-badge {
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.ea-gg-badge.is-chaser {
+  background: #ee5d5b;
+  color: #fff;
+}
+
+.ea-gg-badge.is-player {
+  background: #f5bd33;
+  color: #1f1600;
+}
+
+html.dark .ea-gg-offer {
+  background: #1d2336;
+  color: #f3f5fc;
+}
+
+/* ==========================================================================
+   Deal or No Deal (Koop)
+   ========================================================================== */
+.ea-game-tile--deal {
+  border-color: #d49611;
+}
+
+.ea-game-tile-badge--dnd {
+  background: #fef4d6;
+  color: #7c5806;
+}
+
+.ea-dnd-layout {
+  width: 100%;
+  max-width: 1040px;
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr) 150px;
+  gap: 14px;
+  align-items: start;
+}
+
+.ea-dnd-board {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ea-dnd-val {
+  padding: 7px 10px;
+  border-radius: 10px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.9rem;
+  text-align: center;
+  color: #fff;
+  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.2);
+}
+
+.ea-dnd-board.is-low .ea-dnd-val {
+  background: linear-gradient(90deg, #1b5e9c 0%, #2d82cc 100%);
+}
+
+.ea-dnd-board.is-high .ea-dnd-val {
+  background: linear-gradient(90deg, #c9860a 0%, #f0b528 100%);
+  color: #1f1500;
+}
+
+.ea-dnd-val.is-out {
+  opacity: 0.25;
+  text-decoration: line-through;
+}
+
+.ea-dnd-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.ea-dnd-last {
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 14px;
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+}
+
+.ea-dnd-last.is-low {
+  background: #e1f5e6;
+  color: #1f5c2e;
+  border: 2px solid #58b970;
+}
+
+.ea-dnd-last.is-high {
+  background: #fde4e3;
+  color: #9e2b29;
+  border: 2px solid #ee5d5b;
+}
+
+html.dark .ea-dnd-last.is-low {
+  background: #1b3823;
+  color: #bbf0c9;
+}
+
+html.dark .ea-dnd-last.is-high {
+  background: #472124;
+  color: #ffc2c0;
+}
+
+.ea-dnd-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.ea-dnd-case {
+  position: relative;
+  min-height: 76px;
+  padding: 12px 8px;
+  border-radius: 14px;
+  border: 3px solid #6b7280;
+  background: linear-gradient(180deg, #e5e7eb 0%, #9ca3af 100%);
+  color: #111827;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 1.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  touch-action: manipulation;
+  box-shadow: 0 5px 0 #4b5563;
+  transition: transform 0.1s ease;
+}
+
+.ea-dnd-case-handle {
+  position: absolute;
+  top: -8px;
+  width: 34%;
+  height: 9px;
+  border: 3px solid #4b5563;
+  border-bottom: none;
+  border-radius: 6px 6px 0 0;
+}
+
+.ea-dnd-case.is-can-pick:hover {
+  transform: translateY(-2px);
+  border-color: #f5bd33;
+}
+
+.ea-dnd-case.is-own {
+  background: linear-gradient(180deg, #ffe082 0%, #d49611 100%);
+  border-color: #7c5806;
+  color: #1f1500;
+  box-shadow: 0 5px 0 #5c4003;
+}
+
+.ea-dnd-case.is-opened {
+  background: rgba(120, 125, 140, 0.2);
+  border-color: rgba(120, 125, 140, 0.35);
+  color: var(--ink);
+  font-size: 0.85rem;
+  box-shadow: none;
+  opacity: 0.65;
+  cursor: default;
+}
+
+.ea-dnd-offer-card {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+  padding: 22px 18px;
+}
+
+.ea-dnd-offer-amt {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 2.8rem);
+  font-weight: 900;
+  color: #d49611;
+}
+
+.ea-dnd-vote-row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.ea-dnd-deal-btn {
+  background: #3aa156;
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ea-dnd-nodeal-btn {
+  background: #d63a38;
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ea-dnd-deal-btn.is-voted,
+.ea-dnd-nodeal-btn.is-voted {
+  outline: 4px solid #f5bd33;
+}
+
+@media (max-width: 780px) {
+  .ea-gg-chase-layout,
+  .ea-gg-offers {
+    grid-template-columns: 1fr;
+  }
+  .ea-dnd-layout {
+    grid-template-columns: 1fr 1fr;
+  }
+  .ea-dnd-center {
+    grid-column: 1 / -1;
+    order: -1;
+  }
+  .ea-dnd-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .ea-dnd-case {
+    min-height: 62px;
+    font-size: 1rem;
+  }
+}

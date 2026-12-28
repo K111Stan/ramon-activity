@@ -10,7 +10,9 @@ export type SelectedGame =
   | 'checkers'
   | 'mill'
   | 'quizduell'
-  | 'millionaire';
+  | 'millionaire'
+  | 'gefragt'
+  | 'deal';
 
 export interface GameLauncherProps {
   onSelectGame: (
@@ -23,7 +25,9 @@ export interface GameLauncherProps {
       | 'checkers'
       | 'mill'
       | 'quizduell'
-      | 'millionaire',
+      | 'millionaire'
+      | 'gefragt'
+      | 'deal',
   ) => void;
   darkMode?: boolean;
   onToggleDarkMode?: () => void;
@@ -264,6 +268,50 @@ export function GameLauncher({ onSelectGame, darkMode = false, onToggleDarkMode 
               <span>4 Joker</span>
             </div>
             <span className="ea-game-tile-cta">Million knacken →</span>
+          </button>
+
+          <button
+            type="button"
+            className="ea-game-tile ea-game-tile--gefragt"
+            onClick={() => onSelectGame('gefragt')}
+          >
+            <div className="ea-game-tile-top">
+              <span className="ea-game-tile-badge ea-game-tile-badge--gg">Duell &amp; Koop</span>
+              <span style={{ fontSize: '2.1rem' }} aria-hidden="true">🕵️🏃</span>
+            </div>
+            <h2 className="ea-game-tile-name">Gefragt – Gejagt</h2>
+            <p className="ea-game-tile-desc">
+              Schnellraterunde, 3 Angebote, Verfolgungsjagd auf 7 Stufen und Finale mit Rücksetzer –
+              Duell oder Koop gegen den KI-Jäger!
+            </p>
+            <div className="ea-game-tile-tags">
+              <span>Raumcode</span>
+              <span>7 Stufen</span>
+              <span>Rücksetzer</span>
+            </div>
+            <span className="ea-game-tile-cta">Jagd starten →</span>
+          </button>
+
+          <button
+            type="button"
+            className="ea-game-tile ea-game-tile--deal"
+            onClick={() => onSelectGame('deal')}
+          >
+            <div className="ea-game-tile-top">
+              <span className="ea-game-tile-badge ea-game-tile-badge--dnd">Koop · 2 Spieler</span>
+              <span style={{ fontSize: '2.1rem' }} aria-hidden="true">💼💰</span>
+            </div>
+            <h2 className="ea-game-tile-name">Deal or No Deal</h2>
+            <p className="ea-game-tile-desc">
+              16 Geldkoffer bis 250.000 €! Öffnet abwechselnd Koffer und stimmt gemeinsam über jedes
+              Bankangebot ab!
+            </p>
+            <div className="ea-game-tile-tags">
+              <span>Raumcode</span>
+              <span>16 Koffer</span>
+              <span>Koop-Voting</span>
+            </div>
+            <span className="ea-game-tile-cta">Koffer wählen →</span>
           </button>
         </div>
       </div>

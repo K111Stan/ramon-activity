@@ -10,6 +10,8 @@ import { SetupScreen } from './components/SetupScreen';
 import { TriviaGameApp } from './components/trivia/TriviaGameApp';
 import { BattleshipApp } from './components/battleship/BattleshipApp';
 import { CheckersApp } from './components/checkers/CheckersApp';
+import { DealOrNoDealApp } from './components/deal/DealOrNoDealApp';
+import { GefragtGejagtApp } from './components/gefragt/GefragtGejagtApp';
 import { MillApp } from './components/mill/MillApp';
 import { MillionaireApp } from './components/millionaire/MillionaireApp';
 import { QuizDuellApp } from './components/quizduell/QuizDuellApp';
@@ -368,6 +370,26 @@ export function App() {
   if (selectedGame === 'millionaire') {
     return (
       <MillionaireApp
+        onBackToLauncher={() => setSelectedGame('launcher')}
+        darkMode={darkMode}
+        onToggleDarkMode={toggleDarkMode}
+      />
+    );
+  }
+
+  if (selectedGame === 'gefragt') {
+    return (
+      <GefragtGejagtApp
+        onBackToLauncher={() => setSelectedGame('launcher')}
+        darkMode={darkMode}
+        onToggleDarkMode={toggleDarkMode}
+      />
+    );
+  }
+
+  if (selectedGame === 'deal') {
+    return (
+      <DealOrNoDealApp
         onBackToLauncher={() => setSelectedGame('launcher')}
         darkMode={darkMode}
         onToggleDarkMode={toggleDarkMode}
