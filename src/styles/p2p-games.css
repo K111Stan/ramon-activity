@@ -847,3 +847,449 @@ html.dark .ea-trivia-opt.is-wrong {
     grid-template-columns: 1fr;
   }
 }
+
+/* ==========================================================================
+   Partner Disconnect Overlay
+   ========================================================================== */
+.ea-disconnect-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  background: rgba(18, 22, 36, 0.72);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+}
+
+.ea-disconnect-card {
+  width: 100%;
+  max-width: 440px;
+  background: var(--card, #fffdf7);
+  color: var(--ink);
+  border-radius: 26px;
+  border: 4px solid #f5bd33;
+  padding: 24px 22px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.35);
+}
+
+.ea-disconnect-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+}
+
+.ea-disconnect-code-box {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 24px;
+  border-radius: 18px;
+  background: #fef4d6;
+  border: 2.5px dashed #d49611;
+}
+
+.ea-disconnect-code-label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #7c5806;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.ea-disconnect-code-value {
+  font-family: var(--font-display);
+  font-size: 1.85rem;
+  letter-spacing: 0.14em;
+  color: #2c2a3a;
+}
+
+.ea-disconnect-hint {
+  margin: 0;
+  font-size: 0.96rem;
+  line-height: 1.4;
+}
+
+.ea-disconnect-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+html.dark .ea-disconnect-card {
+  background: #1b2033;
+  color: #f4f6fc;
+  border-color: #f5bd33;
+}
+
+html.dark .ea-disconnect-code-box {
+  background: #332a12;
+  border-color: #f5bd33;
+}
+
+html.dark .ea-disconnect-code-label {
+  color: #ffd978;
+}
+
+html.dark .ea-disconnect-code-value {
+  color: #fff6d6;
+}
+
+/* ==========================================================================
+   Wer wird Millionär (Koop)
+   ========================================================================== */
+.ea-game-tile--millionaire {
+  border-color: #2b4db8;
+}
+
+.ea-game-tile-badge--wwm {
+  background: #dce5ff;
+  color: #162e7a;
+}
+
+.ea-wwm-layout {
+  width: 100%;
+  max-width: 980px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 210px;
+  gap: 16px;
+  align-items: start;
+}
+
+.ea-wwm-main {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.ea-wwm-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.ea-wwm-level-badge {
+  display: flex;
+  flex-direction: column;
+  padding: 8px 16px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #0d2259 0%, #1d3f9c 100%);
+  color: #ffd86b;
+  border: 2.5px solid #f5bd33;
+  font-family: var(--font-display);
+}
+
+.ea-wwm-level-badge span {
+  font-size: 0.78rem;
+  color: #dbe6ff;
+}
+
+.ea-wwm-level-badge strong {
+  font-size: 1.35rem;
+}
+
+.ea-wwm-lifelines {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.ea-wwm-joker {
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 2.5px solid #f5bd33;
+  background: linear-gradient(180deg, #17347f 0%, #0d1f52 100%);
+  color: #ffe89e;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.9rem;
+  cursor: pointer;
+  touch-action: manipulation;
+  box-shadow: 0 3px 0 rgba(10, 20, 50, 0.35);
+}
+
+.ea-wwm-joker.is-used,
+.ea-wwm-joker:disabled {
+  opacity: 0.4;
+  text-decoration: line-through;
+  cursor: default;
+}
+
+.ea-wwm-question-card {
+  padding: 20px 22px;
+  border-radius: 24px;
+  background: linear-gradient(180deg, #102a6e 0%, #091844 100%);
+  color: #fff;
+  border: 3px solid #f5bd33;
+  text-align: center;
+  box-shadow: 0 8px 24px rgba(9, 24, 68, 0.35);
+}
+
+.ea-wwm-question-text {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.2rem, 2.7vw, 1.55rem);
+  font-weight: 800;
+  line-height: 1.35;
+}
+
+.ea-wwm-poll {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  padding: 14px;
+  border-radius: 20px;
+  background: #0d1e4d;
+  border: 2.5px solid #3f66d1;
+  color: #fff;
+}
+
+.ea-wwm-poll-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.ea-wwm-poll-pct {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.95rem;
+  color: #ffd86b;
+}
+
+.ea-wwm-poll-track {
+  width: 34px;
+  height: 82px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.14);
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+}
+
+.ea-wwm-poll-bar {
+  width: 100%;
+  background: linear-gradient(180deg, #ffd86b 0%, #f5a623 100%);
+  border-radius: 8px 8px 0 0;
+  transition: height 0.35s ease;
+}
+
+.ea-wwm-poll-lbl {
+  font-family: var(--font-display);
+  font-weight: 800;
+}
+
+.ea-wwm-expert {
+  padding: 12px 16px;
+  border-radius: 16px;
+  background: #fef4d6;
+  border: 2.5px solid #f5bd33;
+  color: #3d2c02;
+  font-size: 0.96rem;
+  line-height: 1.4;
+}
+
+html.dark .ea-wwm-expert {
+  background: #332a12;
+  color: #ffeaad;
+}
+
+.ea-wwm-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.ea-wwm-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 64px;
+  padding: 12px 16px;
+  border-radius: 999px;
+  border: 3px solid #3f66d1;
+  background: linear-gradient(180deg, #16337a 0%, #0c1f52 100%);
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+  touch-action: manipulation;
+  box-shadow: 0 4px 0 rgba(8, 17, 46, 0.45);
+  transition: transform 0.1s ease, border-color 0.1s ease;
+}
+
+.ea-wwm-option:hover:not(:disabled) {
+  border-color: #f5bd33;
+}
+
+.ea-wwm-option.is-eliminated {
+  opacity: 0.32;
+  cursor: default;
+}
+
+.ea-wwm-option.is-voted {
+  border-color: #f5bd33;
+  background: linear-gradient(180deg, #7d5706 0%, #5c3f02 100%);
+}
+
+.ea-wwm-option.is-agreed {
+  border-color: #58b970;
+  background: linear-gradient(180deg, #2b7540 0%, #1d532c 100%);
+}
+
+.ea-wwm-option.is-correct {
+  border-color: #79e594;
+  background: linear-gradient(180deg, #32944c 0%, #1f6b33 100%);
+}
+
+.ea-wwm-option.is-wrong {
+  border-color: #ff8e8c;
+  background: linear-gradient(180deg, #b83735 0%, #87201e 100%);
+}
+
+.ea-wwm-opt-key {
+  color: #ffd86b;
+  font-weight: 900;
+  flex-shrink: 0;
+}
+
+.ea-wwm-opt-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.ea-wwm-votes {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.ea-wwm-vote-badge {
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+
+.ea-wwm-vote-badge.is-me {
+  background: #ffd86b;
+  color: #2c2000;
+}
+
+.ea-wwm-vote-badge.is-opp {
+  background: #7cd4ff;
+  color: #06283d;
+}
+
+.ea-wwm-action-bar,
+.ea-wwm-reveal {
+  padding: 14px 16px;
+  border-radius: 20px;
+  background: var(--card, #fffdf7);
+  border: 2.5px solid #dfd7c8;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+}
+
+html.dark .ea-wwm-action-bar,
+html.dark .ea-wwm-reveal {
+  background: #1a2033;
+  border-color: #364166;
+  color: #f3f5fc;
+}
+
+.ea-wwm-vote-hint,
+.ea-wwm-reveal p {
+  margin: 0;
+  font-weight: 700;
+}
+
+.ea-wwm-disagree {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+}
+
+.ea-wwm-lock-btn.is-agreed {
+  background: #3aa156;
+  color: #fff;
+  border-color: #236e38;
+}
+
+.ea-wwm-lock-btn.is-warn {
+  background: #e39a19;
+  color: #1f1400;
+  border-color: #a66c08;
+}
+
+.ea-wwm-ladder {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px;
+  border-radius: 20px;
+  background: linear-gradient(180deg, #0d2259 0%, #071233 100%);
+  border: 3px solid #f5bd33;
+  color: #ffd86b;
+  font-family: var(--font-display);
+}
+
+.ea-wwm-rung {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 10px;
+  font-size: 0.86rem;
+  font-weight: 700;
+  opacity: 0.72;
+}
+
+.ea-wwm-rung.is-safe {
+  color: #ffffff;
+  opacity: 0.95;
+}
+
+.ea-wwm-rung.is-passed {
+  color: #7ee29a;
+  opacity: 0.9;
+}
+
+.ea-wwm-rung.is-current {
+  background: linear-gradient(90deg, #f5bd33 0%, #e09612 100%);
+  color: #1c1300;
+  opacity: 1;
+  font-weight: 900;
+}
+
+@media (max-width: 780px) {
+  .ea-wwm-layout {
+    grid-template-columns: 1fr;
+  }
+  .ea-wwm-options {
+    grid-template-columns: 1fr;
+  }
+  .ea-wwm-ladder {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 4px;
+  }
+}

@@ -1,12 +1,17 @@
 import type { FigureTrait } from '../data/werIstEs';
 import type { FigureType } from '../types/game';
-import { createRoomTransport, type RoomSyncStatus } from './roomTransport';
+import {
+  createRoomTransport,
+  type PartnerDisconnectReason,
+  type RoomSyncStatus,
+} from './roomTransport';
 
-export type { RoomSyncStatus };
+export type { PartnerDisconnectReason, RoomSyncStatus };
 
 export type RoomMessage =
   | { type: 'HELLO'; senderId: string; name: string; roomCode: string; inGame: boolean; openCount: number }
   | { type: 'START_ROUND'; senderId: string; roomCode: string }
+  | { type: 'SYNC_STATE'; senderId: string; roomCode: string; openCount: number }
   | { type: 'OPEN_COUNT'; senderId: string; openCount: number }
   | { type: 'ASK'; senderId: string; questionLabel: string; trait: FigureTrait }
   | { type: 'ANSWER'; senderId: string; questionLabel: string; answer: boolean }
@@ -25,6 +30,7 @@ export function connectToRoom(
   initialName: string,
   onStatus: (status: RoomSyncStatus) => void,
   onMessage: (msg: RoomMessage) => void,
+  onPartnerDisconnect?: (reason: PartnerDisconnectReason) => void,
 ): RoomConnection {
   let curName = initialName;
   let curInGame = false;
@@ -43,6 +49,7 @@ export function connectToRoom(
     }),
     onStatus,
     onMessage,
+    onPartnerDisconnect,
   );
 
   return {

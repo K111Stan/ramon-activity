@@ -9,7 +9,8 @@ export type SelectedGame =
   | 'wordblitz'
   | 'checkers'
   | 'mill'
-  | 'quizduell';
+  | 'quizduell'
+  | 'millionaire';
 
 export interface GameLauncherProps {
   onSelectGame: (
@@ -21,7 +22,8 @@ export interface GameLauncherProps {
       | 'wordblitz'
       | 'checkers'
       | 'mill'
-      | 'quizduell',
+      | 'quizduell'
+      | 'millionaire',
   ) => void;
   darkMode?: boolean;
   onToggleDarkMode?: () => void;
@@ -240,6 +242,28 @@ export function GameLauncher({ onSelectGame, darkMode = false, onToggleDarkMode 
               <span>Vorlese-Hilfe</span>
             </div>
             <span className="ea-game-tile-cta">Duell starten →</span>
+          </button>
+
+          <button
+            type="button"
+            className="ea-game-tile ea-game-tile--millionaire"
+            onClick={() => onSelectGame('millionaire')}
+          >
+            <div className="ea-game-tile-top">
+              <span className="ea-game-tile-badge ea-game-tile-badge--wwm">Koop · 2 Spieler</span>
+              <span style={{ fontSize: '2.1rem' }} aria-hidden="true">💎🏆</span>
+            </div>
+            <h2 className="ea-game-tile-name">Wer wird Millionär</h2>
+            <p className="ea-game-tile-desc">
+              Gemeinsam um 1.000.000 €! Schlagt Antworten vor, nutzt 4 geteilte Joker und loggt
+              zusammen ein!
+            </p>
+            <div className="ea-game-tile-tags">
+              <span>Raumcode</span>
+              <span>Koop-Voting</span>
+              <span>4 Joker</span>
+            </div>
+            <span className="ea-game-tile-cta">Million knacken →</span>
           </button>
         </div>
       </div>

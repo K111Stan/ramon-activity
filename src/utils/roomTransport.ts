@@ -1,6 +1,7 @@
 import Peer, { type DataConnection } from 'peerjs';
 
 export type RoomSyncStatus = 'disconnected' | 'connecting' | 'waiting' | 'connected' | 'error';
+export type PartnerDisconnectReason = 'left' | 'lost';
 
 export interface BaseRoomMessage {
   type: string;
@@ -18,7 +19,9 @@ export interface RoomTransport<T extends BaseRoomMessage> {
 
 interface Envelope<T> {
   __mid: string;
-  d: T;
+  __ctrl?: 'BYE' | 'PING' | 'PONG';
+  __sender?: string;
+  d?: T;
 }
 
 /** Optional debug switch via URL, e.g. ?nobc=1 (disable same-device channel). */
@@ -34,7 +37,8 @@ function debugFlag(name: string): boolean {
  * Connects two devices via a room topic using:
  * 1. BroadcastChannel (instant same-device / multiple tabs)
  * 2. PeerJS WebRTC DataChannel (signaling on HTTPS port 443, STUN/TURN for NAT)
- * Messages are de-duplicated by id.
+ * Messages are de-duplicated by id. Sends heartbeat PING/PONG and BYE control
+ * frames to detect disconnects and let the remaining peer become host for rejoin.
  */
 export function createRoomTransport<T extends BaseRoomMessage>(
   topicSlug: string,
@@ -42,6 +46,7 @@ export function createRoomTransport<T extends BaseRoomMessage>(
   buildHello: (senderId: string) => T,
   onStatus: (status: RoomSyncStatus) => void,
   onMessage: (msg: T) => void,
+  onPartnerDisconnect?: (reason: PartnerDisconnectReason) => void,
 ): RoomTransport<T> {
   const senderId = `${senderPrefix}-${Math.random().toString(36).slice(2, 10)}`;
   const safeTopic = topicSlug.replace(/[^a-zA-Z0-9_-]/g, '-');
@@ -49,6 +54,8 @@ export function createRoomTransport<T extends BaseRoomMessage>(
 
   let closed = false;
   let partnerSeen = false;
+  let isHost = false;
+  let lastPartnerActivityMs = 0;
   let lastStatus: RoomSyncStatus | null = null;
   let p2pState: P2PState = 'connecting';
   const seenMids = new Set<string>();
@@ -82,24 +89,6 @@ export function createRoomTransport<T extends BaseRoomMessage>(
     if (state === 'open') publish(buildHello(senderId));
   };
 
-  const handleEnvelope = (raw: unknown) => {
-    if (closed || !raw || typeof raw !== 'object') return;
-    const env = raw as Envelope<T>;
-    if (!env.__mid || !env.d) return;
-    if (seenMids.has(env.__mid)) return;
-    seenMids.add(env.__mid);
-    if (seenMids.size > 2000) seenMids.clear();
-    const msg = env.d;
-    if (msg.senderId === senderId) return;
-    const wasSeen = partnerSeen;
-    partnerSeen = true;
-    if (!wasSeen) {
-      emitStatus();
-      publish(buildHello(senderId));
-    }
-    onMessage(msg);
-  };
-
   // ---------- 1. BroadcastChannel ----------
   let bc: BroadcastChannel | null = null;
   try {
@@ -114,6 +103,100 @@ export function createRoomTransport<T extends BaseRoomMessage>(
   // ---------- 2. PeerJS (WebRTC) ----------
   let peer: Peer | null = null;
   const peerConns = new Set<DataConnection>();
+
+  const rawSend = (env: Envelope<T>) => {
+    try {
+      bc?.postMessage(env);
+    } catch {
+      // ignore
+    }
+    peerConns.forEach((conn) => {
+      try {
+        if (conn.open) conn.send(env);
+      } catch {
+        // ignore
+      }
+    });
+  };
+
+  const publishCtrl = (ctrl: 'BYE' | 'PING' | 'PONG') => {
+    const env: Envelope<T> = {
+      __mid: `${senderId}-c-${Math.random().toString(36).slice(2, 10)}`,
+      __ctrl: ctrl,
+      __sender: senderId,
+    };
+    seenMids.add(env.__mid);
+    rawSend(env);
+  };
+
+  const destroyPeer = () => {
+    peerConns.forEach((c) => {
+      try {
+        c.close();
+      } catch {
+        // ignore
+      }
+    });
+    peerConns.clear();
+    if (peer) {
+      try {
+        peer.destroy();
+      } catch {
+        // ignore
+      }
+      peer = null;
+    }
+    isHost = false;
+  };
+
+  const handlePartnerDrop = (reason: PartnerDisconnectReason) => {
+    if (closed || !partnerSeen) return;
+    partnerSeen = false;
+    lastPartnerActivityMs = 0;
+    onPartnerDisconnect?.(reason);
+    emitStatus();
+    if (!isHost) {
+      // Claim host ID so the partner can seamlessly reconnect using the same room code
+      destroyPeer();
+      setP2PState('connecting');
+      later(startPeer, 700);
+    }
+  };
+
+  const handleEnvelope = (raw: unknown) => {
+    if (closed || !raw || typeof raw !== 'object') return;
+    const env = raw as Envelope<T>;
+    if (!env.__mid) return;
+    if (env.__sender === senderId || env.d?.senderId === senderId) return;
+    if (seenMids.has(env.__mid)) return;
+    seenMids.add(env.__mid);
+    if (seenMids.size > 2000) seenMids.clear();
+
+    if (env.__ctrl === 'BYE') {
+      handlePartnerDrop('left');
+      return;
+    }
+
+    lastPartnerActivityMs = Date.now();
+
+    if (env.__ctrl === 'PING') {
+      publishCtrl('PONG');
+      return;
+    }
+    if (env.__ctrl === 'PONG') {
+      return;
+    }
+
+    if (!env.d) return;
+    const msg = env.d;
+    const wasSeen = partnerSeen;
+    partnerSeen = true;
+    if (!wasSeen) {
+      emitStatus();
+      publish(buildHello(senderId));
+    }
+    onMessage(msg);
+  };
 
   const setupConn = (conn: DataConnection, isGuest: boolean) => {
     conn.on('open', () => {
@@ -134,38 +217,23 @@ export function createRoomTransport<T extends BaseRoomMessage>(
     });
     const drop = () => {
       peerConns.delete(conn);
-      if (isGuest && !closed) {
-        // Host vanished -> start over (maybe become host ourselves)
+      if (closed) return;
+      if (peerConns.size === 0 && partnerSeen) {
+        handlePartnerDrop('lost');
+      } else if (isGuest) {
+        // Host vanished before/after partnerSeen -> try becoming host ourselves
         setP2PState('connecting');
         destroyPeer();
-        later(startPeer, 1500);
+        later(startPeer, 1000);
       }
     };
     conn.on('close', drop);
     conn.on('error', drop);
   };
 
-  const destroyPeer = () => {
-    peerConns.forEach((c) => {
-      try {
-        c.close();
-      } catch {
-        // ignore
-      }
-    });
-    peerConns.clear();
-    if (peer) {
-      try {
-        peer.destroy();
-      } catch {
-        // ignore
-      }
-      peer = null;
-    }
-  };
-
   const startGuest = () => {
     if (closed) return;
+    isHost = false;
     const p = new Peer({ debug: 0 });
     peer = p;
     let connected = false;
@@ -212,6 +280,7 @@ export function createRoomTransport<T extends BaseRoomMessage>(
     peer = p;
     p.on('open', () => {
       if (closed || peer !== p) return;
+      isHost = true;
       // We are host: signaling works -> channel usable as soon as guest connects
       setP2PState('open');
     });
@@ -242,24 +311,35 @@ export function createRoomTransport<T extends BaseRoomMessage>(
     });
   };
 
-  // ---------- publish to all channels ----------
+  // ---------- publish game message to all channels ----------
   function publish(msg: T) {
     if (closed) return;
-    const env: Envelope<T> = { __mid: `${senderId}-${Math.random().toString(36).slice(2, 10)}`, d: msg };
+    const env: Envelope<T> = {
+      __mid: `${senderId}-${Math.random().toString(36).slice(2, 10)}`,
+      __sender: senderId,
+      d: msg,
+    };
     seenMids.add(env.__mid);
-    try {
-      bc?.postMessage(env);
-    } catch {
-      // ignore
-    }
-    peerConns.forEach((conn) => {
-      try {
-        if (conn.open) conn.send(env);
-      } catch {
-        // ignore
-      }
-    });
+    rawSend(env);
   }
+
+  // Heartbeat for detecting silent tab closes / dropped mobile connections
+  const heartbeatId = window.setInterval(() => {
+    if (closed || !partnerSeen) return;
+    publishCtrl('PING');
+    if (lastPartnerActivityMs > 0 && Date.now() - lastPartnerActivityMs > 9500) {
+      handlePartnerDrop('lost');
+    }
+  }, 3000);
+
+  // Send BYE immediately when tab is closed, reloaded, or navigated away
+  const handlePageLeave = () => {
+    if (!closed) {
+      publishCtrl('BYE');
+    }
+  };
+  window.addEventListener('pagehide', handlePageLeave);
+  window.addEventListener('beforeunload', handlePageLeave);
 
   emitStatus();
   startPeer();
@@ -271,7 +351,12 @@ export function createRoomTransport<T extends BaseRoomMessage>(
     send: (msg: T) => publish(msg),
     triggerHello: () => publish(buildHello(senderId)),
     close: () => {
+      if (closed) return;
+      publishCtrl('BYE');
       closed = true;
+      window.clearInterval(heartbeatId);
+      window.removeEventListener('pagehide', handlePageLeave);
+      window.removeEventListener('beforeunload', handlePageLeave);
       timers.forEach((id) => window.clearTimeout(id));
       timers.clear();
       if (bc) {

@@ -1,9 +1,24 @@
-import type { CellCoord } from '../engine/battleship';
-import { createRoomTransport, type RoomSyncStatus } from './roomTransport';
+import type { CellCoord, CellShotState } from '../engine/battleship';
+import {
+  createRoomTransport,
+  type PartnerDisconnectReason,
+  type RoomSyncStatus,
+} from './roomTransport';
+
+export type { PartnerDisconnectReason, RoomSyncStatus };
 
 export type BattleshipMessage =
   | { type: 'HELLO'; senderId: string; name: string; roomCode: string; ready: boolean }
   | { type: 'START_ROUND'; senderId: string; roomCode: string }
+  | {
+      type: 'SYNC_STATE';
+      senderId: string;
+      roomCode: string;
+      phase: 'PLACING' | 'PLAYING';
+      hostReady: boolean;
+      hostIsTurn: boolean;
+      hostEnemyShots: Record<string, CellShotState>;
+    }
   | { type: 'SHOT'; senderId: string; r: number; c: number }
   | {
       type: 'SHOT_RESULT';
@@ -28,6 +43,7 @@ export function connectBattleshipRoom(
   initialName: string,
   onStatus: (status: RoomSyncStatus) => void,
   onMessage: (msg: BattleshipMessage) => void,
+  onPartnerDisconnect?: (reason: PartnerDisconnectReason) => void,
 ): BattleshipConnection {
   let curName = initialName;
   let curReady = false;
@@ -44,6 +60,7 @@ export function connectBattleshipRoom(
     }),
     onStatus,
     onMessage,
+    onPartnerDisconnect,
   );
 
   return {

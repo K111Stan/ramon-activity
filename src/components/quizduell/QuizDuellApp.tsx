@@ -27,15 +27,32 @@ import {
 } from '../../utils/audio';
 import {
   createRoomTransport,
+  type PartnerDisconnectReason,
   type RoomSyncStatus,
   type RoomTransport,
 } from '../../utils/roomTransport';
+import { PartnerDisconnectOverlay } from '../PartnerDisconnectOverlay';
 
 const QUESTION_SECONDS = 15;
 
 type QuizMessage =
   | { type: 'HELLO'; senderId: string; name: string; roomCode: string; ageGroup: TriviaAgeGroup }
   | { type: 'START_MATCH'; senderId: string; seed: string; ageGroup: TriviaAgeGroup }
+  | {
+      type: 'SYNC_STATE';
+      senderId: string;
+      matchSeed: string;
+      ageGroup: TriviaAgeGroup;
+      roundIdx: number;
+      usedCategories: TriviaCategoryId[];
+      usedQuestionIds: string[];
+      currentCatId: TriviaCategoryId | null;
+      currentQuestionIds: string[];
+      hostAnswers: Record<string, boolean>;
+      guestAnswers: Record<string, boolean>;
+      yourPlayer1: boolean;
+      phase: 'CATEGORY_PICK' | 'QUESTION' | 'ROUND_WAIT' | 'RESULT';
+    }
   | {
       type: 'PICK_CATEGORY';
       senderId: string;
@@ -80,6 +97,10 @@ export function QuizDuellApp({
   const [partnerRoomCode, setPartnerRoomCode] = useState<string | null>(null);
   const [partnerId, setPartnerId] = useState<string | null>(null);
   const [mySenderId, setMySenderId] = useState<string>('');
+  const [assignedPlayer1, setAssignedPlayer1] = useState<boolean | null>(null);
+  const [partnerDisconnect, setPartnerDisconnect] = useState<{
+    reason: PartnerDisconnectReason;
+  } | null>(null);
   const [reconnectNonce, setReconnectNonce] = useState(0);
   const [startError, setStartError] = useState<string | null>(null);
 
@@ -105,11 +126,33 @@ export function QuizDuellApp({
   playerNameRef.current = playerName;
   const ageGroupRef = useRef(ageGroup);
   ageGroupRef.current = ageGroup;
+  const phaseRef = useRef(phase);
+  phaseRef.current = phase;
+  const matchSeedRef = useRef(matchSeed);
+  matchSeedRef.current = matchSeed;
+  const roundIdxRef = useRef(roundIdx);
+  roundIdxRef.current = roundIdx;
+  const usedCatsRef = useRef(usedCategories);
+  usedCatsRef.current = usedCategories;
+  const usedQIdsRef = useRef(usedQuestionIds);
+  usedQIdsRef.current = usedQuestionIds;
+  const currentCatIdRef = useRef(currentCatId);
+  currentCatIdRef.current = currentCatId;
+  const currentQIdsRef = useRef(currentQuestionIds);
+  currentQIdsRef.current = currentQuestionIds;
+  const myAnswersRef = useRef(myAnswers);
+  myAnswersRef.current = myAnswers;
+  const oppAnswersRef = useRef(oppAnswers);
+  oppAnswersRef.current = oppAnswers;
 
   const iAmPlayer1 = useMemo(() => {
+    if (assignedPlayer1 !== null) return assignedPlayer1;
     if (!mySenderId || !partnerId) return true;
     return mySenderId < partnerId;
-  }, [mySenderId, partnerId]);
+  }, [assignedPlayer1, mySenderId, partnerId]);
+
+  const iAmPlayer1Ref = useRef(iAmPlayer1);
+  iAmPlayer1Ref.current = iAmPlayer1;
 
   const myTurnToPick = (roundIdx % 2 === 0) === iAmPlayer1;
 
@@ -136,6 +179,7 @@ export function QuizDuellApp({
     setOppAnswers({});
     setChosenIdx(null);
     setSecondsLeft(QUESTION_SECONDS);
+    setPartnerDisconnect(null);
     setPhase('CATEGORY_PICK');
     playCardFlip(soundRef.current);
   }, []);
@@ -166,6 +210,8 @@ export function QuizDuellApp({
     const check = validateRoomCode(roomCode);
     const norm = check.normalized;
     setPartnerRoomCode(null);
+    setAssignedPlayer1(null);
+    setPartnerDisconnect(null);
     if (!check.valid) {
       closeConnection();
       return;
@@ -195,8 +241,58 @@ export function QuizDuellApp({
             setPartnerName(msg.name || 'Mitspieler');
             setPartnerRoomCode(msg.roomCode);
             setPartnerId(msg.senderId);
+            setPartnerDisconnect(null);
+            if (phaseRef.current !== 'SETUP') {
+              transport.send({
+                type: 'SYNC_STATE',
+                senderId: transport.senderId,
+                matchSeed: matchSeedRef.current,
+                ageGroup: ageGroupRef.current,
+                roundIdx: roundIdxRef.current,
+                usedCategories: usedCatsRef.current,
+                usedQuestionIds: usedQIdsRef.current,
+                currentCatId: currentCatIdRef.current,
+                currentQuestionIds: currentQIdsRef.current,
+                hostAnswers: myAnswersRef.current,
+                guestAnswers: oppAnswersRef.current,
+                yourPlayer1: !iAmPlayer1Ref.current,
+                phase: phaseRef.current,
+              });
+            }
           } else if (msg.type === 'START_MATCH' || msg.type === 'REMATCH') {
+            setAssignedPlayer1(null);
             beginMatchRef.current(msg.seed, msg.ageGroup);
+          } else if (msg.type === 'SYNC_STATE') {
+            setAssignedPlayer1(msg.yourPlayer1);
+            setMatchSeed(msg.matchSeed);
+            setAgeGroup(msg.ageGroup);
+            setRoundIdx(msg.roundIdx);
+            setUsedCategories(msg.usedCategories);
+            setUsedQuestionIds(msg.usedQuestionIds);
+            setCurrentCatId(msg.currentCatId);
+            setCurrentQuestionIds(msg.currentQuestionIds);
+            setMyAnswers(msg.guestAnswers);
+            setOppAnswers(msg.hostAnswers);
+            setChosenIdx(null);
+            setSecondsLeft(QUESTION_SECONDS);
+            setPartnerDisconnect(null);
+            if (msg.phase === 'QUESTION') {
+              let firstUnanswered = QUESTIONS_PER_ROUND;
+              for (let i = 0; i < QUESTIONS_PER_ROUND; i += 1) {
+                if (msg.guestAnswers[`${msg.roundIdx}-${i}`] === undefined) {
+                  firstUnanswered = i;
+                  break;
+                }
+              }
+              if (firstUnanswered >= QUESTIONS_PER_ROUND) {
+                setPhase('ROUND_WAIT');
+              } else {
+                setQIdx(firstUnanswered);
+                setPhase('QUESTION');
+              }
+            } else {
+              setPhase(msg.phase);
+            }
           } else if (msg.type === 'PICK_CATEGORY') {
             applyPickedCategoryRef.current(msg.roundIdx, msg.categoryId, msg.questionIds);
           } else if (msg.type === 'ANSWER') {
@@ -204,6 +300,11 @@ export function QuizDuellApp({
               ...prev,
               [`${msg.roundIdx}-${msg.qIdx}`]: msg.correct,
             }));
+          }
+        },
+        (reason) => {
+          if (phaseRef.current !== 'SETUP') {
+            setPartnerDisconnect({ reason });
           }
         },
       );
@@ -269,9 +370,9 @@ export function QuizDuellApp({
     [phase, chosenIdx, currentQuestion, roundIdx, qIdx],
   );
 
-  // Countdown timer for active question
+  // Countdown timer for active question (paused while partner is disconnected)
   useEffect(() => {
-    if (phase !== 'QUESTION' || chosenIdx !== null || !currentQuestion) return;
+    if (phase !== 'QUESTION' || chosenIdx !== null || !currentQuestion || partnerDisconnect !== null) return;
     if (secondsLeft <= 0) {
       playTimerEnd(soundRef.current);
       submitAnswer(-1);
@@ -284,7 +385,7 @@ export function QuizDuellApp({
       setSecondsLeft((s) => Math.max(0, s - 1));
     }, 1000);
     return () => window.clearTimeout(id);
-  }, [phase, chosenIdx, secondsLeft, currentQuestion, submitAnswer]);
+  }, [phase, chosenIdx, secondsLeft, currentQuestion, submitAnswer, partnerDisconnect]);
 
   // Check if opponent finished this round while we are waiting
   const oppFinishedCurrentRound = useMemo(() => {
@@ -730,6 +831,22 @@ export function QuizDuellApp({
           </div>
         )}
       </main>
+      {partnerDisconnect && phase !== 'SETUP' && (
+        <PartnerDisconnectOverlay
+          partnerName={partnerName}
+          roomCode={normCode}
+          reason={partnerDisconnect.reason}
+          onBackToLobby={() => {
+            setPartnerDisconnect(null);
+            setPhase('SETUP');
+          }}
+          onExitGame={() => {
+            stopSpeech();
+            closeConnection();
+            onBackToLauncher();
+          }}
+        />
+      )}
     </div>
   );
 }

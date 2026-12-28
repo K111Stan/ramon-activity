@@ -11,6 +11,7 @@ import { TriviaGameApp } from './components/trivia/TriviaGameApp';
 import { BattleshipApp } from './components/battleship/BattleshipApp';
 import { CheckersApp } from './components/checkers/CheckersApp';
 import { MillApp } from './components/mill/MillApp';
+import { MillionaireApp } from './components/millionaire/MillionaireApp';
 import { QuizDuellApp } from './components/quizduell/QuizDuellApp';
 import { WerIstEsApp } from './components/weristes/WerIstEsApp';
 import { WordBlitzApp } from './components/wordblitz/WordBlitzApp';
@@ -357,6 +358,16 @@ export function App() {
   if (selectedGame === 'quizduell') {
     return (
       <QuizDuellApp
+        onBackToLauncher={() => setSelectedGame('launcher')}
+        darkMode={darkMode}
+        onToggleDarkMode={toggleDarkMode}
+      />
+    );
+  }
+
+  if (selectedGame === 'millionaire') {
+    return (
+      <MillionaireApp
         onBackToLauncher={() => setSelectedGame('launcher')}
         darkMode={darkMode}
         onToggleDarkMode={toggleDarkMode}

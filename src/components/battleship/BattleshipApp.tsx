@@ -26,7 +26,8 @@ import {
   type BattleshipConnection,
   type BattleshipMessage,
 } from '../../utils/battleshipSync';
-import type { RoomSyncStatus } from '../../utils/roomSync';
+import type { PartnerDisconnectReason, RoomSyncStatus } from '../../utils/roomSync';
+import { PartnerDisconnectOverlay } from '../PartnerDisconnectOverlay';
 
 type BattleshipPhase = 'SETUP' | 'PLACING' | 'PLAYING' | 'RESULT';
 
@@ -150,6 +151,9 @@ export function BattleshipApp({ onBackToLauncher, darkMode = false, onToggleDark
   const [partnerId, setPartnerId] = useState<string | null>(null);
   const [isMyTurnRemote, setIsMyTurnRemote] = useState(false);
   const [waitingShotReply, setWaitingShotReply] = useState(false);
+  const [partnerDisconnect, setPartnerDisconnect] = useState<{
+    reason: PartnerDisconnectReason;
+  } | null>(null);
   const [reconnectNonce, setReconnectNonce] = useState(0);
   const [startError, setStartError] = useState<string | null>(null);
 
@@ -161,12 +165,35 @@ export function BattleshipApp({ onBackToLauncher, darkMode = false, onToggleDark
   myFleetRef.current = myFleet;
   const myShotsRef = useRef(myShotsReceived);
   myShotsRef.current = myShotsReceived;
+  const enemyShotsRef = useRef(enemyShotsMarked);
+  enemyShotsRef.current = enemyShotsMarked;
+  const myReadyRef = useRef(myReady);
+  myReadyRef.current = myReady;
+  const isMyTurnRef = useRef(isMyTurnRemote);
+  isMyTurnRef.current = isMyTurnRemote;
+  const phaseRef = useRef(phase);
+  phaseRef.current = phase;
   const partnerNameRef = useRef(partnerName);
   partnerNameRef.current = partnerName;
   const soundRef = useRef(soundEnabled);
   soundRef.current = soundEnabled;
   const voiceRef = useRef(voiceEnabled);
   voiceRef.current = voiceEnabled;
+
+  // Persist fleet & shots for seamless rejoin
+  useEffect(() => {
+    if (phase !== 'PLACING' && phase !== 'PLAYING') return;
+    const norm = validateRoomCode(roomCode).normalized;
+    if (!norm) return;
+    try {
+      window.sessionStorage.setItem(
+        `fsw-ship-${norm}`,
+        JSON.stringify({ myFleet, myShotsReceived, enemyShotsMarked, myReady }),
+      );
+    } catch {
+      // ignore storage errors
+    }
+  }, [phase, roomCode, myFleet, myShotsReceived, enemyShotsMarked, myReady]);
 
   const closeConnection = useCallback(() => {
     if (connRef.current) {
@@ -179,12 +206,13 @@ export function BattleshipApp({ onBackToLauncher, darkMode = false, onToggleDark
     setPartnerId(null);
   }, []);
 
-  // Live lobby connection in both local & remote 2-device modes
+  // Live lobby connection
   useEffect(() => {
     const check = validateRoomCode(roomCode);
     const norm = check.normalized;
     setPartnerRoomCode(null);
     setPartnerReady(false);
+    setPartnerDisconnect(null);
     if (!check.valid) {
       closeConnection();
       return;
@@ -210,6 +238,50 @@ export function BattleshipApp({ onBackToLauncher, darkMode = false, onToggleDark
             setPartnerRoomCode(msg.roomCode);
             setPartnerReady(msg.ready);
             setPartnerId(msg.senderId);
+            setPartnerDisconnect(null);
+            if (phaseRef.current === 'PLACING' || phaseRef.current === 'PLAYING') {
+              conn.send({
+                type: 'SYNC_STATE',
+                senderId: conn.senderId,
+                roomCode: norm,
+                phase: phaseRef.current,
+                hostReady: myReadyRef.current,
+                hostIsTurn: isMyTurnRef.current,
+                hostEnemyShots: enemyShotsRef.current,
+              });
+            }
+          } else if (msg.type === 'SYNC_STATE') {
+            setPartnerDisconnect(null);
+            setPartnerReady(msg.hostReady);
+            setIsMyTurnRemote(!msg.hostIsTurn);
+            try {
+              const raw = window.sessionStorage.getItem(`fsw-ship-${msg.roomCode}`);
+              if (raw) {
+                const parsed = JSON.parse(raw) as {
+                  myFleet?: PlacedShip[];
+                  myShotsReceived?: Record<string, CellShotState>;
+                  enemyShotsMarked?: Record<string, CellShotState>;
+                  myReady?: boolean;
+                };
+                if (parsed.myFleet && parsed.myFleet.length > 0) setMyFleet(parsed.myFleet);
+                setMyShotsReceived({
+                  ...(parsed.myShotsReceived ?? {}),
+                  ...(msg.hostEnemyShots ?? {}),
+                });
+                if (parsed.enemyShotsMarked) setEnemyShotsMarked(parsed.enemyShotsMarked);
+                if (typeof parsed.myReady === 'boolean') setMyReady(parsed.myReady);
+              } else {
+                setMyShotsReceived(msg.hostEnemyShots ?? {});
+              }
+            } catch {
+              setMyShotsReceived(msg.hostEnemyShots ?? {});
+            }
+            setPhase(msg.phase);
+            setStatusBanner(
+              !msg.hostIsTurn
+                ? 'Wieder verbunden – du bist dran!'
+                : `Wieder verbunden – ${partnerNameRef.current} ist dran!`,
+            );
           } else if (msg.type === 'SHOT') {
             const res = evaluateShot(myFleetRef.current, myShotsRef.current, msg.r, msg.c);
             setMyShotsReceived(res.nextShots);
@@ -278,6 +350,11 @@ export function BattleshipApp({ onBackToLauncher, darkMode = false, onToggleDark
               setStatusBanner(`💦 Wasser auf ${coord} – ${partnerNameRef.current} ist dran!`);
               setIsMyTurnRemote(false);
             }
+          }
+        },
+        (reason) => {
+          if (phaseRef.current !== 'SETUP') {
+            setPartnerDisconnect({ reason });
           }
         },
       );
@@ -762,6 +839,23 @@ export function BattleshipApp({ onBackToLauncher, darkMode = false, onToggleDark
           </div>
         )}
       </main>
+      {partnerDisconnect && phase !== 'SETUP' && (
+        <PartnerDisconnectOverlay
+          partnerName={partnerName}
+          roomCode={normCode}
+          reason={partnerDisconnect.reason}
+          onBackToLobby={() => {
+            setPartnerDisconnect(null);
+            setMyReady(false);
+            setPhase('SETUP');
+          }}
+          onExitGame={() => {
+            stopSpeech();
+            closeConnection();
+            onBackToLauncher();
+          }}
+        />
+      )}
     </div>
   );
 }

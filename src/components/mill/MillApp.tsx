@@ -24,13 +24,22 @@ import {
 } from '../../utils/audio';
 import {
   createRoomTransport,
+  type PartnerDisconnectReason,
   type RoomSyncStatus,
   type RoomTransport,
 } from '../../utils/roomTransport';
+import { PartnerDisconnectOverlay } from '../PartnerDisconnectOverlay';
 
 type MillMessage =
   | { type: 'HELLO'; senderId: string; name: string; roomCode: string }
   | { type: 'START_GAME'; senderId: string }
+  | {
+      type: 'SYNC_STATE';
+      senderId: string;
+      game: MillState;
+      yourColor: MillColor;
+      phase: 'PLAYING' | 'RESULT';
+    }
   | { type: 'PLACE'; senderId: string; node: number }
   | { type: 'MOVE'; senderId: string; from: number; to: number }
   | { type: 'REMOVE'; senderId: string; node: number }
@@ -73,6 +82,10 @@ export function MillApp({
   const [partnerRoomCode, setPartnerRoomCode] = useState<string | null>(null);
   const [partnerId, setPartnerId] = useState<string | null>(null);
   const [mySenderId, setMySenderId] = useState<string>('');
+  const [assignedColor, setAssignedColor] = useState<MillColor | null>(null);
+  const [partnerDisconnect, setPartnerDisconnect] = useState<{
+    reason: PartnerDisconnectReason;
+  } | null>(null);
   const [reconnectNonce, setReconnectNonce] = useState(0);
   const [startError, setStartError] = useState<string | null>(null);
 
@@ -84,11 +97,16 @@ export function MillApp({
   soundRef.current = soundEnabled;
   const playerNameRef = useRef(playerName);
   playerNameRef.current = playerName;
+  const phaseRef = useRef(phase);
+  phaseRef.current = phase;
+  const gameRef = useRef(game);
+  gameRef.current = game;
 
   const myColor: MillColor = useMemo(() => {
+    if (assignedColor) return assignedColor;
     if (!mySenderId || !partnerId) return 'white';
     return mySenderId < partnerId ? 'white' : 'black';
-  }, [mySenderId, partnerId]);
+  }, [assignedColor, mySenderId, partnerId]);
 
   const myColorRef = useRef(myColor);
   myColorRef.current = myColor;
@@ -106,6 +124,7 @@ export function MillApp({
   const resetGame = useCallback(() => {
     setGame(createInitialMillState());
     setSelectedNode(null);
+    setPartnerDisconnect(null);
     setPhase('PLAYING');
     playCardFlip(soundRef.current);
   }, []);
@@ -117,6 +136,8 @@ export function MillApp({
     const check = validateRoomCode(roomCode);
     const norm = check.normalized;
     setPartnerRoomCode(null);
+    setAssignedColor(null);
+    setPartnerDisconnect(null);
     if (!check.valid) {
       closeConnection();
       return;
@@ -145,8 +166,25 @@ export function MillApp({
             setPartnerName(msg.name || 'Mitspieler');
             setPartnerRoomCode(msg.roomCode);
             setPartnerId(msg.senderId);
+            setPartnerDisconnect(null);
+            if (phaseRef.current !== 'SETUP') {
+              transport.send({
+                type: 'SYNC_STATE',
+                senderId: transport.senderId,
+                game: gameRef.current,
+                yourColor: oppositeMillColor(myColorRef.current),
+                phase: phaseRef.current,
+              });
+            }
           } else if (msg.type === 'START_GAME' || msg.type === 'REMATCH') {
+            setAssignedColor(null);
             resetGameRef.current();
+          } else if (msg.type === 'SYNC_STATE') {
+            setAssignedColor(msg.yourColor);
+            setGame(msg.game);
+            setSelectedNode(null);
+            setPartnerDisconnect(null);
+            setPhase(msg.phase);
           } else if (msg.type === 'PLACE') {
             setGame((prev) => {
               const next = placeStone(prev, msg.node);
@@ -189,6 +227,11 @@ export function MillApp({
               return next;
             });
             setSelectedNode(null);
+          }
+        },
+        (reason) => {
+          if (phaseRef.current !== 'SETUP') {
+            setPartnerDisconnect({ reason });
           }
         },
       );
@@ -599,6 +642,21 @@ export function MillApp({
           </div>
         )}
       </main>
+      {partnerDisconnect && phase !== 'SETUP' && (
+        <PartnerDisconnectOverlay
+          partnerName={partnerName}
+          roomCode={normCode}
+          reason={partnerDisconnect.reason}
+          onBackToLobby={() => {
+            setPartnerDisconnect(null);
+            setPhase('SETUP');
+          }}
+          onExitGame={() => {
+            closeConnection();
+            onBackToLauncher();
+          }}
+        />
+      )}
     </div>
   );
 }

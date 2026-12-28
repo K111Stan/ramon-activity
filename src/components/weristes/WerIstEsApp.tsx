@@ -20,11 +20,13 @@ import {
 } from '../../utils/audio';
 import {
   connectToRoom,
+  type PartnerDisconnectReason,
   type RoomConnection,
   type RoomMessage,
   type RoomSyncStatus,
 } from '../../utils/roomSync';
 import { FigureAvatar } from '../GameFigures';
+import { PartnerDisconnectOverlay } from '../PartnerDisconnectOverlay';
 
 type WerIstEsPhase = 'SETUP' | 'PLAYING' | 'RESULT';
 
@@ -68,6 +70,9 @@ export function WerIstEsApp({ onBackToLauncher, darkMode = false, onToggleDarkMo
   const [partnerName, setPartnerName] = useState<string>('Mitspieler');
   const [partnerRoomCode, setPartnerRoomCode] = useState<string | null>(null);
   const [partnerOpenCount, setPartnerOpenCount] = useState<number>(24);
+  const [partnerDisconnect, setPartnerDisconnect] = useState<{
+    reason: PartnerDisconnectReason;
+  } | null>(null);
   const [lastExchange, setLastExchange] = useState<string | null>(null);
   const [waitingReply, setWaitingReply] = useState(false);
   const [reconnectNonce, setReconnectNonce] = useState(0);
@@ -79,6 +84,23 @@ export function WerIstEsApp({ onBackToLauncher, darkMode = false, onToggleDarkMo
   } | null>(null);
 
   const openCount = Math.max(0, boardFigures.length - flippedIds.size);
+  const openCountRef = useRef(openCount);
+  openCountRef.current = openCount;
+
+  // Persist secret & flipped cards for seamless rejoin
+  useEffect(() => {
+    if (phase !== 'PLAYING') return;
+    const norm = normalizeRoomCode(roomCode);
+    if (!norm) return;
+    try {
+      window.sessionStorage.setItem(
+        `fsw-wie-${norm}`,
+        JSON.stringify({ secretFigure, flippedIds: Array.from(flippedIds) }),
+      );
+    } catch {
+      // ignore storage errors
+    }
+  }, [phase, roomCode, secretFigure, flippedIds]);
 
   const closeConnection = useCallback(() => {
     if (connRef.current) {
@@ -109,6 +131,7 @@ export function WerIstEsApp({ onBackToLauncher, darkMode = false, onToggleDarkMo
       setLastExchange(null);
       setWaitingReply(false);
       setPartnerOpenCount(24);
+      setPartnerDisconnect(null);
       setPhase('PLAYING');
       playCardFlip(soundRef.current);
       connRef.current?.updatePresence(playerName.trim() || 'Spieler', true, 24);
@@ -119,11 +142,12 @@ export function WerIstEsApp({ onBackToLauncher, darkMode = false, onToggleDarkMo
   const beginPlayingRef = useRef(beginPlayingLocally);
   beginPlayingRef.current = beginPlayingLocally;
 
-  // Live lobby + game room connection whenever a valid room code is entered (both local & remote)
+  // Live lobby + game room connection whenever a valid room code is entered
   useEffect(() => {
     const check = validateRoomCode(roomCode);
     const norm = check.normalized;
     setPartnerRoomCode(null);
+    setPartnerDisconnect(null);
     if (!check.valid) {
       closeConnection();
       return;
@@ -148,10 +172,45 @@ export function WerIstEsApp({ onBackToLauncher, darkMode = false, onToggleDarkMo
             setPartnerName(pName);
             setPartnerRoomCode(msg.roomCode);
             setPartnerOpenCount(msg.openCount);
+            setPartnerDisconnect(null);
+            if (phaseRef.current === 'PLAYING') {
+              conn.send({
+                type: 'SYNC_STATE',
+                senderId: conn.senderId,
+                roomCode: norm,
+                openCount: openCountRef.current,
+              });
+            }
           } else if (msg.type === 'START_ROUND') {
             if (phaseRef.current !== 'PLAYING') {
               beginPlayingRef.current(msg.roomCode);
             }
+          } else if (msg.type === 'SYNC_STATE') {
+            const nextNorm = normalizeRoomCode(msg.roomCode) || norm;
+            const nextBoard = buildBoardFromRoomCode(nextNorm);
+            setBoardSeed(nextNorm);
+            setPartnerOpenCount(msg.openCount);
+            setPartnerDisconnect(null);
+            try {
+              const raw = window.sessionStorage.getItem(`fsw-wie-${nextNorm}`);
+              if (raw) {
+                const parsed = JSON.parse(raw) as {
+                  secretFigure?: FigureType;
+                  flippedIds?: FigureType[];
+                };
+                if (parsed.secretFigure && FIGURE_META_MAP[parsed.secretFigure]) {
+                  setSecretFigure(parsed.secretFigure);
+                } else {
+                  setSecretFigure(pickRandomSecret(nextBoard));
+                }
+                setFlippedIds(new Set(parsed.flippedIds ?? []));
+              } else {
+                setSecretFigure(pickRandomSecret(nextBoard));
+              }
+            } catch {
+              setSecretFigure(pickRandomSecret(nextBoard));
+            }
+            setPhase('PLAYING');
           } else if (msg.type === 'OPEN_COUNT') {
             setPartnerOpenCount(msg.openCount);
           } else if (msg.type === 'ASK') {
@@ -218,6 +277,11 @@ export function WerIstEsApp({ onBackToLauncher, darkMode = false, onToggleDarkMo
                 `❌ Falsch geraten! Es ist nicht ${guessedName} – Karte wurde zugeklappt.`,
               );
             }
+          }
+        },
+        (reason) => {
+          if (phaseRef.current !== 'SETUP') {
+            setPartnerDisconnect({ reason });
           }
         },
       );
@@ -692,6 +756,22 @@ export function WerIstEsApp({ onBackToLauncher, darkMode = false, onToggleDarkMo
           </div>
         )}
       </main>
+      {partnerDisconnect && phase !== 'SETUP' && (
+        <PartnerDisconnectOverlay
+          partnerName={partnerName}
+          roomCode={normCode}
+          reason={partnerDisconnect.reason}
+          onBackToLobby={() => {
+            setPartnerDisconnect(null);
+            setPhase('SETUP');
+          }}
+          onExitGame={() => {
+            stopSpeech();
+            closeConnection();
+            onBackToLauncher();
+          }}
+        />
+      )}
     </div>
   );
 }

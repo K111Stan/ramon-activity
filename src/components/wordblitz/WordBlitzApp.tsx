@@ -19,9 +19,11 @@ import {
 } from '../../utils/audio';
 import {
   createRoomTransport,
+  type PartnerDisconnectReason,
   type RoomSyncStatus,
   type RoomTransport,
 } from '../../utils/roomTransport';
+import { PartnerDisconnectOverlay } from '../PartnerDisconnectOverlay';
 
 const TOTAL_ROUNDS = 3;
 const ROUND_SECONDS = 60;
@@ -34,6 +36,19 @@ interface WordEntry {
 type WordBlitzMessage =
   | { type: 'HELLO'; senderId: string; name: string; roomCode: string }
   | { type: 'START_MATCH'; senderId: string; seed: string; roundSeconds: number }
+  | {
+      type: 'SYNC_STATE';
+      senderId: string;
+      matchSeed: string;
+      round: number;
+      secondsLeft: number;
+      phase: 'PLAYING' | 'ROUND_SUMMARY' | 'RESULT';
+      hostWords: WordEntry[];
+      hostTotal: number;
+      guestWords: WordEntry[];
+      guestTotal: number;
+      hostDoneRound: number;
+    }
   | { type: 'WORD_FOUND'; senderId: string; round: number; word: string; points: number }
   | { type: 'ROUND_DONE'; senderId: string; round: number; entries: WordEntry[]; totalPoints: number }
   | { type: 'NEXT_ROUND'; senderId: string; round: number };
@@ -61,6 +76,9 @@ export function WordBlitzApp({
   const [syncStatus, setSyncStatus] = useState<RoomSyncStatus>('disconnected');
   const [partnerName, setPartnerName] = useState('Mitspieler');
   const [partnerRoomCode, setPartnerRoomCode] = useState<string | null>(null);
+  const [partnerDisconnect, setPartnerDisconnect] = useState<{
+    reason: PartnerDisconnectReason;
+  } | null>(null);
   const [reconnectNonce, setReconnectNonce] = useState(0);
   const [startError, setStartError] = useState<string | null>(null);
 
@@ -84,8 +102,18 @@ export function WordBlitzApp({
   playerNameRef.current = playerName;
   const roundRef = useRef(round);
   roundRef.current = round;
+  const phaseRef = useRef(phase);
+  phaseRef.current = phase;
+  const secondsLeftRef = useRef(secondsLeft);
+  secondsLeftRef.current = secondsLeft;
   const myWordsRef = useRef(myWords);
   myWordsRef.current = myWords;
+  const oppWordsRef = useRef(oppWords);
+  oppWordsRef.current = oppWords;
+  const myTotalRef = useRef(myTotal);
+  myTotalRef.current = myTotal;
+  const oppTotalRef = useRef(oppTotal);
+  oppTotalRef.current = oppTotal;
   const myDoneSentForRoundRef = useRef<number>(0);
 
   const grid = useMemo(() => generateWordGrid(matchSeed, round), [matchSeed, round]);
@@ -114,6 +142,7 @@ export function WordBlitzApp({
     setOppWords([]);
     setOppRoundScore(0);
     setFeedback(null);
+    setPartnerDisconnect(null);
     myDoneSentForRoundRef.current = 0;
     setPhase('PLAYING');
     playCardFlip(soundRef.current);
@@ -140,6 +169,7 @@ export function WordBlitzApp({
     const check = validateRoomCode(roomCode);
     const norm = check.normalized;
     setPartnerRoomCode(null);
+    setPartnerDisconnect(null);
     if (!check.valid) {
       closeConnection();
       return;
@@ -167,8 +197,37 @@ export function WordBlitzApp({
           if (msg.type === 'HELLO') {
             setPartnerName(msg.name || 'Mitspieler');
             setPartnerRoomCode(msg.roomCode);
+            setPartnerDisconnect(null);
+            if (phaseRef.current !== 'SETUP') {
+              transport.send({
+                type: 'SYNC_STATE',
+                senderId: transport.senderId,
+                matchSeed: matchSeedRef.current,
+                round: roundRef.current,
+                secondsLeft: secondsLeftRef.current,
+                phase: phaseRef.current,
+                hostWords: myWordsRef.current,
+                hostTotal: myTotalRef.current,
+                guestWords: oppWordsRef.current,
+                guestTotal: oppTotalRef.current,
+                hostDoneRound: myDoneSentForRoundRef.current,
+              });
+            }
           } else if (msg.type === 'START_MATCH') {
             beginMatchRef.current(msg.seed);
+          } else if (msg.type === 'SYNC_STATE') {
+            setMatchSeed(msg.matchSeed);
+            setRound(msg.round);
+            setSecondsLeft(msg.secondsLeft);
+            setMyWords(msg.guestWords);
+            setMyTotal(msg.guestTotal);
+            setOppWords(msg.hostWords);
+            setOppRoundScore(msg.hostWords.reduce((s, w) => s + w.points, 0));
+            setOppTotal(msg.hostTotal);
+            setOppDoneRound(msg.hostDoneRound);
+            setPath([]);
+            setPartnerDisconnect(null);
+            setPhase(msg.phase);
           } else if (msg.type === 'WORD_FOUND') {
             if (msg.round === roundRef.current) {
               setOppWords((prev) =>
@@ -186,6 +245,11 @@ export function WordBlitzApp({
             }
           } else if (msg.type === 'NEXT_ROUND') {
             beginRoundRef.current(matchSeedRef.current, msg.round);
+          }
+        },
+        (reason) => {
+          if (phaseRef.current !== 'SETUP') {
+            setPartnerDisconnect({ reason });
           }
         },
       );
@@ -206,9 +270,9 @@ export function WordBlitzApp({
     transportRef.current?.triggerHello();
   }, [playerName]);
 
-  // Round countdown timer
+  // Round countdown timer (paused while partner is disconnected)
   useEffect(() => {
-    if (phase !== 'PLAYING') return;
+    if (phase !== 'PLAYING' || partnerDisconnect !== null) return;
     if (secondsLeft <= 0) {
       playTimerEnd(soundRef.current);
       const totalPts = myWordsRef.current.reduce((s, w) => s + w.points, 0);
@@ -234,7 +298,7 @@ export function WordBlitzApp({
       setSecondsLeft((s) => Math.max(0, s - 1));
     }, 1000);
     return () => window.clearTimeout(id);
-  }, [phase, secondsLeft, round]);
+  }, [phase, secondsLeft, round, partnerDisconnect]);
 
   // Update opponent total when opponent finishes a round
   const prevOppDoneRef = useRef(0);
@@ -682,6 +746,21 @@ export function WordBlitzApp({
           </div>
         )}
       </main>
+      {partnerDisconnect && phase !== 'SETUP' && (
+        <PartnerDisconnectOverlay
+          partnerName={partnerName}
+          roomCode={normCode}
+          reason={partnerDisconnect.reason}
+          onBackToLobby={() => {
+            setPartnerDisconnect(null);
+            setPhase('SETUP');
+          }}
+          onExitGame={() => {
+            closeConnection();
+            onBackToLauncher();
+          }}
+        />
+      )}
     </div>
   );
 }

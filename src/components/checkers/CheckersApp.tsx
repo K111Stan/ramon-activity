@@ -19,13 +19,23 @@ import {
 } from '../../utils/audio';
 import {
   createRoomTransport,
+  type PartnerDisconnectReason,
   type RoomSyncStatus,
   type RoomTransport,
 } from '../../utils/roomTransport';
+import { PartnerDisconnectOverlay } from '../PartnerDisconnectOverlay';
+import { oppositeCheckersColor } from '../../engine/checkers';
 
 type CheckersMessage =
   | { type: 'HELLO'; senderId: string; name: string; roomCode: string }
   | { type: 'START_GAME'; senderId: string }
+  | {
+      type: 'SYNC_STATE';
+      senderId: string;
+      game: CheckersState;
+      yourColor: CheckersColor;
+      phase: 'PLAYING' | 'RESULT';
+    }
   | { type: 'MOVE'; senderId: string; fromR: number; fromC: number; toR: number; toC: number }
   | { type: 'REMATCH'; senderId: string };
 
@@ -54,6 +64,10 @@ export function CheckersApp({
   const [partnerRoomCode, setPartnerRoomCode] = useState<string | null>(null);
   const [partnerId, setPartnerId] = useState<string | null>(null);
   const [mySenderId, setMySenderId] = useState<string>('');
+  const [assignedColor, setAssignedColor] = useState<CheckersColor | null>(null);
+  const [partnerDisconnect, setPartnerDisconnect] = useState<{
+    reason: PartnerDisconnectReason;
+  } | null>(null);
   const [reconnectNonce, setReconnectNonce] = useState(0);
   const [startError, setStartError] = useState<string | null>(null);
 
@@ -65,11 +79,16 @@ export function CheckersApp({
   soundRef.current = soundEnabled;
   const playerNameRef = useRef(playerName);
   playerNameRef.current = playerName;
+  const phaseRef = useRef(phase);
+  phaseRef.current = phase;
+  const gameRef = useRef(game);
+  gameRef.current = game;
 
   const myColor: CheckersColor = useMemo(() => {
+    if (assignedColor) return assignedColor;
     if (!mySenderId || !partnerId) return 'white';
     return mySenderId < partnerId ? 'white' : 'red';
-  }, [mySenderId, partnerId]);
+  }, [assignedColor, mySenderId, partnerId]);
 
   const myColorRef = useRef(myColor);
   myColorRef.current = myColor;
@@ -87,6 +106,7 @@ export function CheckersApp({
   const resetGame = useCallback(() => {
     setGame(createInitialCheckersState());
     setSelected(null);
+    setPartnerDisconnect(null);
     setPhase('PLAYING');
     playCardFlip(soundRef.current);
   }, []);
@@ -98,6 +118,8 @@ export function CheckersApp({
     const check = validateRoomCode(roomCode);
     const norm = check.normalized;
     setPartnerRoomCode(null);
+    setAssignedColor(null);
+    setPartnerDisconnect(null);
     if (!check.valid) {
       closeConnection();
       return;
@@ -126,8 +148,25 @@ export function CheckersApp({
             setPartnerName(msg.name || 'Mitspieler');
             setPartnerRoomCode(msg.roomCode);
             setPartnerId(msg.senderId);
+            setPartnerDisconnect(null);
+            if (phaseRef.current !== 'SETUP') {
+              transport.send({
+                type: 'SYNC_STATE',
+                senderId: transport.senderId,
+                game: gameRef.current,
+                yourColor: oppositeCheckersColor(myColorRef.current),
+                phase: phaseRef.current,
+              });
+            }
           } else if (msg.type === 'START_GAME' || msg.type === 'REMATCH') {
+            setAssignedColor(null);
             resetGameRef.current();
+          } else if (msg.type === 'SYNC_STATE') {
+            setAssignedColor(msg.yourColor);
+            setGame(msg.game);
+            setSelected(null);
+            setPartnerDisconnect(null);
+            setPhase(msg.phase);
           } else if (msg.type === 'MOVE') {
             setGame((prev) => {
               const next = applyCheckersMove(prev, msg.fromR, msg.fromC, msg.toR, msg.toC);
@@ -144,6 +183,11 @@ export function CheckersApp({
               return next;
             });
             setSelected(null);
+          }
+        },
+        (reason) => {
+          if (phaseRef.current !== 'SETUP') {
+            setPartnerDisconnect({ reason });
           }
         },
       );
@@ -517,6 +561,21 @@ export function CheckersApp({
           </div>
         )}
       </main>
+      {partnerDisconnect && phase !== 'SETUP' && (
+        <PartnerDisconnectOverlay
+          partnerName={partnerName}
+          roomCode={normCode}
+          reason={partnerDisconnect.reason}
+          onBackToLobby={() => {
+            setPartnerDisconnect(null);
+            setPhase('SETUP');
+          }}
+          onExitGame={() => {
+            closeConnection();
+            onBackToLauncher();
+          }}
+        />
+      )}
     </div>
   );
 }
