@@ -152,12 +152,29 @@ function getStackOffsets(count: number): Point2D[] {
       { x: 30, y: 10 },
     ];
   }
-  return [
-    { x: -40, y: -20 },
-    { x: 40, y: -20 },
-    { x: -22, y: 14 },
-    { x: 22, y: 14 },
-  ];
+  if (count === 4) {
+    return [
+      { x: -40, y: -20 },
+      { x: 40, y: -20 },
+      { x: -22, y: 14 },
+      { x: 22, y: 14 },
+    ];
+  }
+  // 5..10 tokens: neat multi-row staggered grid so every figure stays visible
+  const cols = count <= 6 ? 3 : count <= 8 ? 4 : 5;
+  const rows = Math.ceil(count / cols);
+  const dx = count <= 6 ? 36 : count <= 8 ? 30 : 25;
+  const dy = 28;
+  const result: Point2D[] = [];
+  for (let i = 0; i < count; i++) {
+    const row = Math.floor(i / cols);
+    const col = i % cols;
+    const itemsInRow = row === rows - 1 ? count - row * cols : cols;
+    const x = (col - (itemsInRow - 1) / 2) * dx;
+    const y = (row - (rows - 1) / 2) * dy - 6;
+    result.push({ x, y });
+  }
+  return result;
 }
 
 function getLakeSpotOffsets(count: number): Point2D[] {
@@ -175,12 +192,28 @@ function getLakeSpotOffsets(count: number): Point2D[] {
       { x: 36, y: 10 },
     ];
   }
-  return [
-    { x: -42, y: -12 },
-    { x: 16, y: -18 },
-    { x: -24, y: 18 },
-    { x: 36, y: 14 },
-  ];
+  if (count === 4) {
+    return [
+      { x: -42, y: -12 },
+      { x: 16, y: -18 },
+      { x: -24, y: 18 },
+      { x: 36, y: 14 },
+    ];
+  }
+  const cols = count <= 6 ? 3 : count <= 8 ? 4 : 5;
+  const rows = Math.ceil(count / cols);
+  const dx = count <= 6 ? 44 : count <= 8 ? 36 : 30;
+  const dy = 28;
+  const result: Point2D[] = [];
+  for (let i = 0; i < count; i++) {
+    const row = Math.floor(i / cols);
+    const col = i % cols;
+    const itemsInRow = row === rows - 1 ? count - row * cols : cols;
+    const x = (col - (itemsInRow - 1) / 2) * dx;
+    const y = (row - (rows - 1) / 2) * dy;
+    result.push({ x, y });
+  }
+  return result;
 }
 
 export function GameBoard({

@@ -18,7 +18,17 @@ export interface GameCard {
   imagePath: string;
 }
 
-export type ElephantColor = 'blue' | 'coral' | 'sun' | 'mint';
+export type ElephantColor =
+  | 'blue'
+  | 'coral'
+  | 'sun'
+  | 'mint'
+  | 'purple'
+  | 'orange'
+  | 'pink'
+  | 'teal'
+  | 'lime'
+  | 'indigo';
 
 export type PlayerAgeGroup = 'child' | 'adult';
 
@@ -46,9 +56,49 @@ export type FigureType =
   | 'arielle'
   | 'unicorn'
   | 'gingerbread-man'
-  | 'gingerbread-woman';
+  | 'gingerbread-woman'
+  // Minecraft
+  | 'mc-steve'
+  | 'mc-alex'
+  | 'mc-creeper'
+  | 'mc-enderman'
+  | 'mc-pig'
+  // Dinosaurier
+  | 'dino-trex'
+  | 'dino-triceratops'
+  | 'dino-brachio'
+  | 'dino-stego'
+  | 'dino-raptor'
+  // KPop Dämonen Hunter
+  | 'kpop-rumi'
+  | 'kpop-mira'
+  | 'kpop-zoey'
+  | 'kpop-jinu'
+  | 'kpop-derpy'
+  // Hot Wheels Rennflitzer & Motorräder
+  | 'racer-flame'
+  | 'racer-shark'
+  | 'racer-monster'
+  | 'moto-cross'
+  | 'moto-neon'
+  // Karls Erdbeerhof & Karls Bande
+  | 'karls-karlchen'
+  | 'karls-karla'
+  | 'karls-poggy'
+  | 'karls-hummi'
+  | 'karls-raupi'
+  | 'karls-knolli';
 
-export type FigureCategory = 'animals' | 'pokemon' | 'disney' | 'fantasy';
+export type FigureCategory =
+  | 'animals'
+  | 'pokemon'
+  | 'disney'
+  | 'minecraft'
+  | 'dinos'
+  | 'kpop'
+  | 'racers'
+  | 'karls'
+  | 'fantasy';
 
 export interface Player {
   id: string;

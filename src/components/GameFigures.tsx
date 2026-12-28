@@ -12,6 +12,18 @@ import {
   PokemonFigureAvatar,
   isPokemonFigure,
 } from './PokemonFigures';
+import {
+  WORLD_A_CROWN_OFFSETS,
+  WorldFigureAAvatar,
+  WorldFigureABody,
+  isWorldFigureA,
+} from './WorldFiguresA';
+import {
+  WORLD_B_CROWN_OFFSETS,
+  WorldFigureBAvatar,
+  WorldFigureBBody,
+  isWorldFigureB,
+} from './WorldFiguresB';
 
 const WARM_INK = '#4A3F3A';
 const EYE_INK = '#2C2A3A';
@@ -454,6 +466,20 @@ export function FigureAvatar({
   if (isPokemonFigure(figure)) {
     return <PokemonFigureAvatar figure={figure} size={size} className={className} />;
   }
+  if (isWorldFigureA(figure)) {
+    return (
+      <svg width={size} height={size} viewBox="0 0 64 64" fill="none" className={className} aria-hidden="true">
+        <WorldFigureAAvatar figure={figure} />
+      </svg>
+    );
+  }
+  if (isWorldFigureB(figure)) {
+    return (
+      <svg width={size} height={size} viewBox="0 0 64 64" fill="none" className={className} aria-hidden="true">
+        <WorldFigureBAvatar figure={figure} />
+      </svg>
+    );
+  }
   return (
     <svg
       width={size}
@@ -492,6 +518,8 @@ const CROWN_TOP_OFFSET: Record<FigureType, number> = {
   'mother-gothel': -61,
   ...DISNEY_CROWN_OFFSETS,
   ...POKEMON_CROWN_OFFSETS,
+  ...WORLD_A_CROWN_OFFSETS,
+  ...WORLD_B_CROWN_OFFSETS,
 };
 
 function renderFullBodyFigure(figure: FigureType, color: ElephantColor) {
@@ -500,6 +528,12 @@ function renderFullBodyFigure(figure: FigureType, color: ElephantColor) {
   }
   if (isPokemonFigure(figure)) {
     return <PokemonBoardBody figure={figure} />;
+  }
+  if (isWorldFigureA(figure)) {
+    return <WorldFigureABody figure={figure} />;
+  }
+  if (isWorldFigureB(figure)) {
+    return <WorldFigureBBody figure={figure} />;
   }
   switch (figure) {
     case 'elephant': {

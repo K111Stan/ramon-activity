@@ -865,12 +865,12 @@ describe('FIGURES catalog integrity', () => {
     'evoli',
   ];
 
-  it('contains 22 figures (5 animals, 5 pokemon, 9 disney, 3 fantasy) with unique IDs matching FIGURE_META_MAP', () => {
-    expect(FIGURES).toHaveLength(22);
+  it('contains 48 figures across all 9 categories with unique IDs matching FIGURE_META_MAP', () => {
+    expect(FIGURES).toHaveLength(48);
 
     const uniqueIds = new Set(FIGURES.map((fig) => fig.id));
-    expect(uniqueIds.size).toBe(22);
-    expect(Object.keys(FIGURE_META_MAP)).toHaveLength(22);
+    expect(uniqueIds.size).toBe(48);
+    expect(Object.keys(FIGURE_META_MAP)).toHaveLength(48);
 
     const categoryCounts: Record<string, number> = {};
     for (const fig of FIGURES) {
@@ -882,6 +882,11 @@ describe('FIGURES catalog integrity', () => {
       animals: 5,
       pokemon: 5,
       disney: 9,
+      minecraft: 5,
+      dinos: 5,
+      kpop: 5,
+      racers: 5,
+      karls: 6,
       fantasy: 3,
     });
   });
@@ -1002,5 +1007,44 @@ describe('FIGURES catalog integrity', () => {
         figure: coopFigure,
       });
     }
+  });
+
+  it('supports up to 10 players with 10 distinct colors and new world figures', () => {
+    const reducer = createGameReducer(makeSeededRng(99));
+    const colors: Array<Player['elephantColor']> = [
+      'blue', 'coral', 'sun', 'mint', 'purple', 'orange', 'pink', 'teal', 'lime', 'indigo',
+    ];
+    const figs: FigureType[] = [
+      'mc-steve', 'mc-creeper', 'dino-trex', 'dino-triceratops',
+      'kpop-rumi', 'kpop-derpy', 'racer-flame', 'moto-cross',
+      'karls-karlchen', 'karls-poggy',
+    ];
+    const players: Player[] = colors.map((color, idx) => ({
+      id: `p${idx + 1}`,
+      name: `Spieler ${idx + 1}`,
+      teamId: idx % 2 === 0 ? 'team-1' : 'team-2',
+      elephantColor: color,
+      figure: figs[idx],
+      ageGroup: 'child',
+    }));
+
+    let state = reducer(createInitialState(), {
+      type: 'START_GAME',
+      settings: { ...DEFAULT_SETTINGS, mode: 'individual', boardLength: 'medium' },
+      players,
+    });
+
+    expect(state.tokens).toHaveLength(10);
+    expect(state.tokens.map((t) => t.color)).toEqual(colors);
+    expect(state.tokens.map((t) => t.figure)).toEqual(figs);
+
+    state = reducer(state, { type: 'DRAW_CARD' });
+    state = reducer(state, { type: 'CONFIRM_EYES_CLOSED' });
+    state = reducer(state, { type: 'SELECT_ACTIVITY', activity: 'draw' });
+    state = reducer(state, { type: 'RESOLVE_ROUND', guessed: true });
+    expect(state.pendingGuesserSelection).toBe(true);
+    state = reducer(state, { type: 'CONFIRM_GUESSER', guesserPlayerId: 'p10' });
+    expect(state.tokens[0].position).toBeGreaterThan(0);
+    expect(state.tokens[9].position).toBe(1);
   });
 });

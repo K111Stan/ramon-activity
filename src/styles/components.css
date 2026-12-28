@@ -697,23 +697,24 @@
 }
 
 .ea-color-swatches {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
+  display: grid;
+  grid-template-columns: repeat(5, 32px);
+  gap: 6px;
   flex-shrink: 0;
 }
 
 .ea-color-btn {
-  width: 48px;
-  height: 48px;
+  width: 32px;
+  height: 32px;
   border-radius: 50%;
-  border: 3px solid rgba(255, 255, 255, 0.95);
-  box-shadow: 0 0 0 2.5px rgba(44, 42, 58, 0.16), 0 3px 0 rgba(44, 42, 58, 0.14);
+  border: 2.5px solid rgba(255, 255, 255, 0.95);
+  box-shadow: 0 0 0 2px rgba(44, 42, 58, 0.16), 0 2px 0 rgba(44, 42, 58, 0.14);
   transition: transform 0.12s ease, box-shadow 0.12s ease;
   display: flex;
   align-items: center;
   justify-content: center;
   color: #FFFFFF;
+  font-size: 0.85rem;
   font-weight: 800;
 }
 
@@ -1767,4 +1768,81 @@
   border-color: #E59F14;
   color: #7D4E00;
   box-shadow: 0 3px 0 #D48D0D;
+}
+
+/* Player count stepper (2..10 players) */
+.ea-player-stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 6px;
+  border-radius: 999px;
+  background: var(--bg-paper);
+  border: 2.5px solid var(--border-warm);
+}
+
+.ea-stepper-btn {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 2.5px solid #4EA3E3;
+  background: #E1F0FC;
+  color: #1F5B8C;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: transform 0.12s ease, background-color 0.15s ease;
+}
+
+.ea-stepper-btn:active:not(:disabled) {
+  transform: scale(0.94);
+}
+
+.ea-stepper-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.ea-stepper-value {
+  min-width: 96px;
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+/* Figure picker category filter tabs */
+.ea-figure-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: var(--space-4);
+}
+
+.ea-figure-tab {
+  min-height: 40px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 2px solid #E6DFD2;
+  background: #FFFDF7;
+  color: var(--ink-soft, #5B5870);
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+}
+
+.ea-figure-tab.is-selected {
+  background: #E1F0FC;
+  border-color: #4EA3E3;
+  color: #1F5B8C;
 }

@@ -50,8 +50,21 @@ type PickerTarget =
       selected: FigureType;
     };
 
-const DEFAULT_NAMES = ['Lina', 'Ben', 'Mia', 'Leo'];
-const ALL_ELEPHANT_COLORS: ElephantColor[] = ['blue', 'coral', 'sun', 'mint'];
+const MAX_PLAYERS = 10;
+const MIN_PLAYERS = 2;
+const DEFAULT_NAMES = ['Lina', 'Ramon', 'Mia', 'Ben', 'Emma', 'Noah', 'Hannah', 'Leon', 'Ella', 'Finn'];
+const ALL_ELEPHANT_COLORS: ElephantColor[] = [
+  'blue',
+  'coral',
+  'sun',
+  'mint',
+  'purple',
+  'orange',
+  'pink',
+  'teal',
+  'lime',
+  'indigo',
+];
 const DEFAULT_TEAM_FIGURES: { 'team-1': FigureType; 'team-2': FigureType } = {
   'team-1': 'elephant',
   'team-2': 'elephant',
@@ -60,13 +73,23 @@ const DEFAULT_TEAM_FIGURES: { 'team-1': FigureType; 'team-2': FigureType } = {
 const ANIMAL_FIGURES = FIGURES.filter((fig) => fig.category === 'animals');
 const POKEMON_FIGURES = FIGURES.filter((fig) => fig.category === 'pokemon');
 const DISNEY_FIGURES = FIGURES.filter((fig) => fig.category === 'disney');
+const MINECRAFT_FIGURES = FIGURES.filter((fig) => fig.category === 'minecraft');
+const DINO_FIGURES = FIGURES.filter((fig) => fig.category === 'dinos');
+const KPOP_FIGURES = FIGURES.filter((fig) => fig.category === 'kpop');
+const RACER_FIGURES = FIGURES.filter((fig) => fig.category === 'racers');
+const KARLS_FIGURES = FIGURES.filter((fig) => fig.category === 'karls');
 const FANTASY_FIGURES = FIGURES.filter((fig) => fig.category === 'fantasy');
 
 const FIGURE_SECTIONS = [
-  { title: 'Tiere', figures: ANIMAL_FIGURES },
-  { title: 'Pokémon', figures: POKEMON_FIGURES },
-  { title: 'Disney-Figuren', figures: DISNEY_FIGURES },
-  { title: 'Märchen & Fantasie', figures: FANTASY_FIGURES },
+  { id: 'animals', title: 'Tiere', figures: ANIMAL_FIGURES },
+  { id: 'pokemon', title: 'Pokémon', figures: POKEMON_FIGURES },
+  { id: 'disney', title: 'Disney', figures: DISNEY_FIGURES },
+  { id: 'minecraft', title: 'Minecraft', figures: MINECRAFT_FIGURES },
+  { id: 'dinos', title: 'Dinosaurier', figures: DINO_FIGURES },
+  { id: 'kpop', title: 'KPop Hunter', figures: KPOP_FIGURES },
+  { id: 'racers', title: 'Rennflitzer', figures: RACER_FIGURES },
+  { id: 'karls', title: 'Karls Bande', figures: KARLS_FIGURES },
+  { id: 'fantasy', title: 'Fantasie', figures: FANTASY_FIGURES },
 ] as const;
 
 const MODE_OPTIONS: Array<{
@@ -154,7 +177,7 @@ export function SetupScreen({
   }));
   const [players, setPlayers] = useState<Player[]>(() => {
     const used = new Set<FigureType>();
-    const base = initialPlayers.slice(0, 4).map((player, idx) => {
+    const base = initialPlayers.slice(0, MAX_PLAYERS).map((player, idx) => {
       const fig = player.figure ?? pickUnusedFigure(used, idx);
       used.add(fig);
       return { ...player, figure: fig, ageGroup: player.ageGroup ?? 'child' };
@@ -178,6 +201,7 @@ export function SetupScreen({
   });
   const [teamNotice, setTeamNotice] = useState<string | null>(null);
   const [pickerTarget, setPickerTarget] = useState<PickerTarget>(null);
+  const [figureFilter, setFigureFilter] = useState<string>('all');
 
   useEffect(() => {
     if (!pickerTarget) return;
@@ -388,21 +412,28 @@ export function SetupScreen({
         <section className="ea-setup-section" aria-label="Spieler">
           <div className="ea-setup-row-head">
             <h2 className="ea-setup-label">2. Wer spielt mit?</h2>
-            <div className="ea-pill-group" role="group" aria-label="Spieleranzahl">
-              {[2, 3, 4].map((count) => {
-                const selected = players.length === count;
-                return (
-                  <button
-                    key={count}
-                    type="button"
-                    className={`ea-pill-btn${selected ? ' is-selected' : ''}`}
-                    aria-pressed={selected}
-                    onClick={() => handlePlayerCountChange(count)}
-                  >
-                    {count} Spieler
-                  </button>
-                );
-              })}
+            <div className="ea-player-stepper" role="group" aria-label="Spieleranzahl">
+              <button
+                type="button"
+                className="ea-stepper-btn"
+                aria-label="Ein Spieler weniger"
+                disabled={players.length <= MIN_PLAYERS}
+                onClick={() => handlePlayerCountChange(Math.max(MIN_PLAYERS, players.length - 1))}
+              >
+                −
+              </button>
+              <span className="ea-stepper-value" aria-live="polite">
+                {players.length} Spieler
+              </span>
+              <button
+                type="button"
+                className="ea-stepper-btn"
+                aria-label="Ein Spieler mehr"
+                disabled={players.length >= MAX_PLAYERS}
+                onClick={() => handlePlayerCountChange(Math.min(MAX_PLAYERS, players.length + 1))}
+              >
+                +
+              </button>
             </div>
           </div>
 
@@ -830,8 +861,32 @@ export function SetupScreen({
               </button>
             </div>
 
-            {FIGURE_SECTIONS.map((section) => (
-              <div key={section.title} className="ea-figure-section">
+            <div className="ea-figure-tabs" role="tablist" aria-label="Figuren-Kategorien">
+              <button
+                type="button"
+                role="tab"
+                aria-selected={figureFilter === 'all'}
+                className={`ea-figure-tab${figureFilter === 'all' ? ' is-selected' : ''}`}
+                onClick={() => setFigureFilter('all')}
+              >
+                Alle ({FIGURES.length})
+              </button>
+              {FIGURE_SECTIONS.map((sec) => (
+                <button
+                  key={sec.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={figureFilter === sec.id}
+                  className={`ea-figure-tab${figureFilter === sec.id ? ' is-selected' : ''}`}
+                  onClick={() => setFigureFilter(sec.id)}
+                >
+                  {sec.title}
+                </button>
+              ))}
+            </div>
+
+            {FIGURE_SECTIONS.filter((s) => figureFilter === 'all' || s.id === figureFilter).map((section) => (
+              <div key={section.id} className="ea-figure-section">
                 <h4 className="ea-figure-section-title">{section.title}</h4>
                 <div className="ea-figure-grid">
                   {section.figures.map((fig) => {

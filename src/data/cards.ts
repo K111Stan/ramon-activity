@@ -66,6 +66,48 @@ export const ELEPHANT_COLOR_META: Record<
     earHex: '#82D5AC',
     lightHex: '#DEF6EB',
   },
+  purple: {
+    name: 'Lila',
+    hex: '#9C62C9',
+    darkHex: '#6F3A99',
+    earHex: '#C59AE8',
+    lightHex: '#F1E5FA',
+  },
+  orange: {
+    name: 'Orange',
+    hex: '#F28533',
+    darkHex: '#C25D12',
+    earHex: '#F8B178',
+    lightHex: '#FDECE0',
+  },
+  pink: {
+    name: 'Pink',
+    hex: '#EB68A0',
+    darkHex: '#BC3B74',
+    earHex: '#F59EC4',
+    lightHex: '#FCE4EF',
+  },
+  teal: {
+    name: 'Türkis',
+    hex: '#2AA8A8',
+    darkHex: '#187B7B',
+    earHex: '#73D2D2',
+    lightHex: '#DCF5F5',
+  },
+  lime: {
+    name: 'Limette',
+    hex: '#84C43D',
+    darkHex: '#59911D',
+    earHex: '#B2DF7E',
+    lightHex: '#ECF7DF',
+  },
+  indigo: {
+    name: 'Indigo',
+    hex: '#5D6BE0',
+    darkHex: '#3B48B3',
+    earHex: '#96A0F0',
+    lightHex: '#E6E9FC',
+  },
 };
 
 export const CATEGORY_LABELS: Record<CardCategory, string> = {
