@@ -1,3 +1,4 @@
+import { TransportDiagLine } from '../TransportDiagLine';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { FIGURE_META_MAP, type FigureMeta } from '../../data/figures';
 import {
@@ -495,6 +496,7 @@ export function WerIstEsApp({ onBackToLauncher, darkMode = false, onToggleDarkMo
                     <span>🟡 Verbinde mit Raum <strong>{normCode}</strong>…</span>
                   )}
                 </div>
+                {codeCheck.valid && <TransportDiagLine />}
                 {startError && <p className="ea-setup-warning" role="alert">{startError}</p>}
               </section>
 

@@ -1,3 +1,4 @@
+import { TransportDiagLine } from '../TransportDiagLine';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { generateRoomCode, validateRoomCode } from '../../data/werIstEs';
 import {
@@ -609,6 +610,7 @@ export function BattleshipApp({ onBackToLauncher, darkMode = false, onToggleDark
                     <span>🟡 Verbinde mit Raum <strong>{normCode}</strong>…</span>
                   )}
                 </div>
+                {codeCheck.valid && <TransportDiagLine />}
                 {startError && <p className="ea-setup-warning" role="alert">{startError}</p>}
               </section>
 
