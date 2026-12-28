@@ -1,0 +1,155 @@
+import mqtt, { type MqttClient } from 'mqtt';
+import type { CellCoord } from '../engine/battleship';
+import type { RoomSyncStatus } from './roomSync';
+
+export type BattleshipMessage =
+  | { type: 'HELLO'; senderId: string; name: string; roomCode: string; ready: boolean }
+  | { type: 'START_ROUND'; senderId: string; roomCode: string }
+  | { type: 'SHOT'; senderId: string; r: number; c: number }
+  | {
+      type: 'SHOT_RESULT';
+      senderId: string;
+      r: number;
+      c: number;
+      outcome: 'miss' | 'hit' | 'sunk';
+      shipName?: string;
+      sunkCells?: CellCoord[];
+      allSunk: boolean;
+    };
+
+const BROKERS = [
+  'wss://broker.hivemq.com:8884/mqtt',
+  'wss://broker.emqx.io:8084/mqtt',
+];
+
+export interface BattleshipConnection {
+  senderId: string;
+  send: (msg: BattleshipMessage) => void;
+  updatePresence: (name: string, ready: boolean) => void;
+  close: () => void;
+}
+
+export function connectBattleshipRoom(
+  roomCode: string,
+  initialName: string,
+  onStatus: (status: RoomSyncStatus) => void,
+  onMessage: (msg: BattleshipMessage) => void,
+): BattleshipConnection {
+  const senderId = `ship-${Math.random().toString(36).slice(2, 10)}`;
+  const topic = `fantasie-spielewelt/schiffe/${roomCode}`;
+  let brokerIdx = 0;
+  let closed = false;
+  let client: MqttClient | null = null;
+  let partnerSeen = false;
+  let lastPartnerAt = 0;
+  let heartbeatId: number | null = null;
+
+  let curName = initialName;
+  let curReady = false;
+
+  const publishHello = () => {
+    if (closed || !client || !client.connected) return;
+    client.publish(
+      topic,
+      JSON.stringify({
+        type: 'HELLO',
+        senderId,
+        name: curName,
+        roomCode,
+        ready: curReady,
+      } satisfies BattleshipMessage),
+    );
+  };
+
+  const startClient = () => {
+    if (closed) return;
+    onStatus('connecting');
+    const url = BROKERS[brokerIdx % BROKERS.length];
+
+    const c = mqtt.connect(url, {
+      clientId: `${senderId}-${Date.now()}`,
+      clean: true,
+      connectTimeout: 6000,
+      reconnectPeriod: 3500,
+    });
+    client = c;
+
+    c.on('connect', () => {
+      if (closed) {
+        c.end(true);
+        return;
+      }
+      c.subscribe(topic, { qos: 0 }, (err) => {
+        if (err) {
+          onStatus('error');
+          return;
+        }
+        onStatus(partnerSeen ? 'connected' : 'waiting');
+        publishHello();
+        if (heartbeatId !== null) window.clearInterval(heartbeatId);
+        heartbeatId = window.setInterval(() => {
+          publishHello();
+          if (partnerSeen && Date.now() - lastPartnerAt > 9000) {
+            partnerSeen = false;
+            onStatus('waiting');
+          }
+        }, 2000);
+      });
+    });
+
+    c.on('message', (_t, payload) => {
+      if (closed) return;
+      try {
+        const parsed = JSON.parse(payload.toString()) as BattleshipMessage;
+        if (!parsed || parsed.senderId === senderId) return;
+        const wasSeen = partnerSeen;
+        partnerSeen = true;
+        lastPartnerAt = Date.now();
+        if (!wasSeen) {
+          onStatus('connected');
+          publishHello();
+        }
+        onMessage(parsed);
+      } catch {
+        // Ignore malformed packets
+      }
+    });
+
+    c.on('error', () => {
+      if (closed) return;
+      brokerIdx += 1;
+      if (brokerIdx < BROKERS.length) {
+        c.end(true);
+        startClient();
+      } else {
+        onStatus('error');
+      }
+    });
+  };
+
+  startClient();
+
+  return {
+    senderId,
+    send: (msg: BattleshipMessage) => {
+      if (closed || !client || !client.connected) return;
+      client.publish(topic, JSON.stringify(msg));
+    },
+    updatePresence: (name: string, ready: boolean) => {
+      curName = name;
+      curReady = ready;
+      publishHello();
+    },
+    close: () => {
+      closed = true;
+      if (heartbeatId !== null) {
+        window.clearInterval(heartbeatId);
+        heartbeatId = null;
+      }
+      if (client) {
+        client.end(true);
+        client = null;
+      }
+    },
+  };
+}

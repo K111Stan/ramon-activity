@@ -1,9 +1,9 @@
 import { FigureAvatar } from './GameFigures';
 
-export type SelectedGame = 'launcher' | 'activity' | 'trivia' | 'weristes';
+export type SelectedGame = 'launcher' | 'activity' | 'trivia' | 'weristes' | 'battleship';
 
 export interface GameLauncherProps {
-  onSelectGame: (game: 'activity' | 'trivia' | 'weristes') => void;
+  onSelectGame: (game: 'activity' | 'trivia' | 'weristes' | 'battleship') => void;
 }
 
 export function GameLauncher({ onSelectGame }: GameLauncherProps) {
@@ -102,6 +102,27 @@ export function GameLauncher({ onSelectGame }: GameLauncherProps) {
               <span>24 Figuren</span>
             </div>
             <span className="ea-game-tile-cta">Verbinden &amp; raten →</span>
+          </button>
+
+          <button
+            type="button"
+            className="ea-game-tile ea-game-tile--battleship"
+            onClick={() => onSelectGame('battleship')}
+          >
+            <div className="ea-game-tile-top">
+              <span className="ea-game-tile-badge ea-game-tile-badge--ship">2 Spieler</span>
+              <span style={{ fontSize: '2.1rem' }} aria-hidden="true">🏴‍☠️🚢</span>
+            </div>
+            <h2 className="ea-game-tile-name">Schiffe versenken</h2>
+            <p className="ea-game-tile-desc">
+              Versteckt eure 5 Schiffe im 8×8-Meer und versenkt die Flotte – lokal oder mit Raumcode!
+            </p>
+            <div className="ea-game-tile-tags">
+              <span>Raumcode</span>
+              <span>Lokal &amp; Entfernt</span>
+              <span>5 Schiffe</span>
+            </div>
+            <span className="ea-game-tile-cta">Anker lichten →</span>
           </button>
         </div>
       </div>

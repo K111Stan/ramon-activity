@@ -8,6 +8,7 @@ import { HeaderBar } from './components/HeaderBar';
 import { RoundResultOverlay } from './components/RoundResultOverlay';
 import { SetupScreen } from './components/SetupScreen';
 import { TriviaGameApp } from './components/trivia/TriviaGameApp';
+import { BattleshipApp } from './components/battleship/BattleshipApp';
 import { WerIstEsApp } from './components/weristes/WerIstEsApp';
 import { VictoryScreen } from './components/VictoryScreen';
 import { TILE_COLOR_META } from './data/cards';
@@ -268,6 +269,10 @@ export function App() {
 
   if (selectedGame === 'weristes') {
     return <WerIstEsApp onBackToLauncher={() => setSelectedGame('launcher')} />;
+  }
+
+  if (selectedGame === 'battleship') {
+    return <BattleshipApp onBackToLauncher={() => setSelectedGame('launcher')} />;
   }
 
   return (
