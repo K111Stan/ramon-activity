@@ -116,10 +116,13 @@ export function WordBlitzApp({
     };
   }, []);
 
+  const [oppEvent, setOppEvent] = useState<{ text: string; seq: number } | null>(null);
   const soundRef = useRef(soundEnabled);
   soundRef.current = soundEnabled;
   const playerNameRef = useRef(playerName);
   playerNameRef.current = playerName;
+  const partnerNameRef = useRef(partnerName);
+  partnerNameRef.current = partnerName;
   const roundRef = useRef(round);
   roundRef.current = round;
   const phaseRef = useRef(phase);
@@ -256,6 +259,10 @@ export function WordBlitzApp({
                   : [...prev, { word: msg.word, points: msg.points }],
               );
               setOppRoundScore((prev) => prev + msg.points);
+              setOppEvent((prev) => ({
+                text: `⚡ ${partnerNameRef.current} fand ein Wort (+${msg.points} P.)!`,
+                seq: (prev?.seq ?? 0) + 1,
+              }));
             }
           } else if (msg.type === 'ROUND_DONE') {
             if (msg.round === roundRef.current) {
@@ -612,11 +619,20 @@ export function WordBlitzApp({
                 <span>Runde {round}/{TOTAL_ROUNDS}</span>
                 <strong>⏱ {secondsLeft}s</strong>
               </div>
-              <div className="ea-p2p-score-chip is-opp">
+              <div
+                key={`opp-${oppEvent?.seq ?? 0}`}
+                className={`ea-p2p-score-chip is-opp${oppEvent ? ' is-pulse' : ''}`}
+              >
                 <span>{partnerName}</span>
                 <strong>{oppTotal + oppRoundScore} P. · {oppWords.length} W.</strong>
               </div>
             </div>
+
+            {oppEvent && (
+              <div className="ea-opp-toast" key={`toast-${oppEvent.seq}`} role="status">
+                {oppEvent.text}
+              </div>
+            )}
 
             <div className="ea-wb-wordbar">
               <div className="ea-wb-current-word">

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import { generateRoomCode, validateRoomCode } from '../../data/werIstEs';
 import {
   applyCheckersMove,
@@ -74,11 +74,17 @@ export function CheckersApp({
   // Game state
   const [game, setGame] = useState<CheckersState>(() => createInitialCheckersState());
   const [selected, setSelected] = useState<BoardCoord | null>(null);
+  const [moveSeq, setMoveSeq] = useState(0);
+  const [lastActionText, setLastActionText] = useState<string | null>(null);
+
+  const fmtSq = (r: number, c: number) => `${String.fromCharCode(65 + c)}${CHECKERS_SIZE - r}`;
 
   const soundRef = useRef(soundEnabled);
   soundRef.current = soundEnabled;
   const playerNameRef = useRef(playerName);
   playerNameRef.current = playerName;
+  const partnerNameRef = useRef(partnerName);
+  partnerNameRef.current = partnerName;
   const phaseRef = useRef(phase);
   phaseRef.current = phase;
   const gameRef = useRef(game);
@@ -106,6 +112,8 @@ export function CheckersApp({
   const resetGame = useCallback(() => {
     setGame(createInitialCheckersState());
     setSelected(null);
+    setMoveSeq(0);
+    setLastActionText(null);
     setPartnerDisconnect(null);
     setPhase('PLAYING');
     playCardFlip(soundRef.current);
@@ -171,6 +179,15 @@ export function CheckersApp({
             setGame((prev) => {
               const next = applyCheckersMove(prev, msg.fromR, msg.fromC, msg.toR, msg.toC);
               if (!next) return prev;
+              const actorColor = oppositeCheckersColor(myColorRef.current);
+              const dot = actorColor === 'white' ? '⚪' : '🔴';
+              const moveLabel = `${fmtSq(msg.fromR, msg.fromC)} → ${fmtSq(msg.toR, msg.toC)}`;
+              setMoveSeq((s) => s + 1);
+              setLastActionText(
+                next.lastMove?.captured
+                  ? `⚔️ ${partnerNameRef.current} schlug deinen Stein (${moveLabel})!`
+                  : `${dot} ${partnerNameRef.current} zog ${moveLabel}`,
+              );
               if (next.winner) {
                 if (next.winner === myColorRef.current) playVictoryFanfare(soundRef.current);
                 else playGentleMiss(soundRef.current);
@@ -255,6 +272,13 @@ export function CheckersApp({
       const next = applyCheckersMove(game, selected.r, selected.c, r, c);
       if (!next) return;
       setGame(next);
+      const moveLabel = `${fmtSq(selected.r, selected.c)} → ${fmtSq(r, c)}`;
+      setMoveSeq((s) => s + 1);
+      setLastActionText(
+        next.lastMove?.captured
+          ? `⚔️ Du schlugst einen Stein (${moveLabel})!`
+          : `Du zogst ${moveLabel}`,
+      );
       transportRef.current?.send({
         type: 'MOVE',
         senderId: transportRef.current.senderId,
@@ -493,6 +517,12 @@ export function CheckersApp({
               </div>
             </div>
 
+            {lastActionText && (
+              <div className="ea-p2p-action-banner" key={`act-${moveSeq}`} role="status">
+                {lastActionText}
+              </div>
+            )}
+
             <div className="ea-chk-board" role="grid" aria-label="Dame-Brett 8x8">
               {rowIndices.map((r) =>
                 colIndices.map((c) => {
@@ -501,30 +531,71 @@ export function CheckersApp({
                   const isSel = selected?.r === r && selected?.c === c;
                   const isTarget = selectedTargets.has(`${r},${c}`);
                   const isCaptureTarget = selectedTargets.get(`${r},${c}`) === true;
-                  const isLast =
-                    game.lastMove &&
-                    ((game.lastMove.fromR === r && game.lastMove.fromC === c) ||
-                      (game.lastMove.toR === r && game.lastMove.toC === c));
+                  const isOrigin =
+                    game.lastMove !== null &&
+                    game.lastMove.fromR === r &&
+                    game.lastMove.fromC === c;
+                  const isLanded =
+                    game.lastMove !== null &&
+                    game.lastMove.toR === r &&
+                    game.lastMove.toC === c;
+                  const isCapturedSq =
+                    game.lastMove?.captured !== undefined &&
+                    game.lastMove.captured.r === r &&
+                    game.lastMove.captured.c === c;
+                  const isLast = isOrigin || isLanded;
                   const mustMovePiece =
                     isMyTurn &&
                     piece?.color === myColor &&
                     hasMandatoryCapture &&
                     legalMoves.some((m) => m.fromR === r && m.fromC === c);
 
+                  const sign = myColor === 'white' ? 1 : -1;
+                  const dx =
+                    isLanded && game.lastMove
+                      ? (game.lastMove.fromC - game.lastMove.toC) * sign
+                      : 0;
+                  const dy =
+                    isLanded && game.lastMove
+                      ? (game.lastMove.fromR - game.lastMove.toR) * sign
+                      : 0;
+
                   return (
                     <button
                       key={`${r}-${c}`}
                       type="button"
-                      className={`ea-chk-sq ${dark ? 'is-dark' : 'is-light'}${isSel ? ' is-selected' : ''}${isLast ? ' is-last' : ''}${isTarget ? ' is-target' : ''}${isCaptureTarget ? ' is-capture' : ''}`}
+                      className={`ea-chk-sq ${dark ? 'is-dark' : 'is-light'}${isSel ? ' is-selected' : ''}${isLast ? ' is-last' : ''}${isLanded ? ' is-just-landed' : ''}${isTarget ? ' is-target' : ''}${isCaptureTarget ? ' is-capture' : ''}`}
                       onClick={() => handleSquareClick(r, c)}
                       disabled={!dark || (!isMyTurn && phase === 'PLAYING')}
                       aria-label={`Feld ${r + 1}-${c + 1}${piece ? ` ${piece.color}${piece.king ? ' Dame' : ''}` : ''}`}
                     >
+                      {isOrigin && !piece && (
+                        <span className="ea-chk-origin-ring" aria-hidden="true" />
+                      )}
+                      {isCapturedSq && (
+                        <span
+                          key={`cap-${moveSeq}`}
+                          className="ea-chk-capture-fx"
+                          aria-hidden="true"
+                        >
+                          💥
+                        </span>
+                      )}
                       {piece && (
                         <span
-                          className={`ea-chk-piece is-${piece.color}${piece.king ? ' is-king' : ''}${mustMovePiece ? ' is-must' : ''}`}
+                          key={isLanded ? `mv-${moveSeq}` : 'st'}
+                          className={`ea-chk-piece-wrap${isLanded && moveSeq > 0 ? ' is-gliding' : ''}`}
+                          style={
+                            isLanded && moveSeq > 0
+                              ? ({ '--dx': dx, '--dy': dy } as CSSProperties)
+                              : undefined
+                          }
                         >
-                          {piece.king ? '👑' : ''}
+                          <span
+                            className={`ea-chk-piece is-${piece.color}${piece.king ? ' is-king' : ''}${mustMovePiece ? ' is-must' : ''}`}
+                          >
+                            {piece.king ? '👑' : ''}
+                          </span>
                         </span>
                       )}
                       {isTarget && !piece && <span className="ea-chk-dot" aria-hidden="true" />}

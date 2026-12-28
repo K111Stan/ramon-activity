@@ -118,12 +118,15 @@ export function QuizDuellApp({
   const [myAnswers, setMyAnswers] = useState<Record<string, boolean>>({});
   const [oppAnswers, setOppAnswers] = useState<Record<string, boolean>>({});
 
+  const [oppToast, setOppToast] = useState<{ text: string; seq: number } | null>(null);
   const soundRef = useRef(soundEnabled);
   soundRef.current = soundEnabled;
   const voiceRef = useRef(voiceEnabled);
   voiceRef.current = voiceEnabled;
   const playerNameRef = useRef(playerName);
   playerNameRef.current = playerName;
+  const partnerNameRef = useRef(partnerName);
+  partnerNameRef.current = partnerName;
   const ageGroupRef = useRef(ageGroup);
   ageGroupRef.current = ageGroup;
   const phaseRef = useRef(phase);
@@ -295,10 +298,19 @@ export function QuizDuellApp({
             }
           } else if (msg.type === 'PICK_CATEGORY') {
             applyPickedCategoryRef.current(msg.roundIdx, msg.categoryId, msg.questionIds);
+            const cat = TRIVIA_CATEGORY_MAP[msg.categoryId];
+            setOppToast((prev) => ({
+              text: `🎯 ${partnerNameRef.current} wählte ${cat.emoji} ${cat.shortName}!`,
+              seq: (prev?.seq ?? 0) + 1,
+            }));
           } else if (msg.type === 'ANSWER') {
             setOppAnswers((prev) => ({
               ...prev,
               [`${msg.roundIdx}-${msg.qIdx}`]: msg.correct,
+            }));
+            setOppToast((prev) => ({
+              text: `⚡ ${partnerNameRef.current} hat Frage ${msg.qIdx + 1} beantwortet!`,
+              seq: (prev?.seq ?? 0) + 1,
             }));
           }
         },
@@ -670,6 +682,12 @@ export function QuizDuellApp({
                 {renderDotGrid(oppAnswers)}
               </div>
             </div>
+
+            {oppToast && (
+              <div className="ea-opp-toast" key={`qd-toast-${oppToast.seq}`} role="status">
+                {oppToast.text}
+              </div>
+            )}
 
             {phase === 'CATEGORY_PICK' && (
               <div className="ea-setup-card ea-qd-card">

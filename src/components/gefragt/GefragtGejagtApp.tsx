@@ -152,6 +152,8 @@ export function GefragtGejagtApp({
   voiceRef.current = voiceEnabled;
   const playerNameRef = useRef(playerName);
   playerNameRef.current = playerName;
+  const partnerNameRef = useRef(partnerName);
+  partnerNameRef.current = partnerName;
   const modeRef = useRef(mode);
   modeRef.current = mode;
   const diffRef = useRef(difficulty);
@@ -359,11 +361,13 @@ export function GefragtGejagtApp({
             setMyChaseAns(null);
             setOppChaseAns(null);
             setChaseReveal(null);
+            setLastFlash(`🎯 ${partnerNameRef.current} wählte ${msg.offer.label}!`);
             setPhase('CHASE');
             playCardFlip(soundRef.current);
           } else if (msg.type === 'CHASE_ANSWER') {
             if (msg.qPtr === qPtrRef.current) {
               setOppChaseAns({ idx: msg.optionIdx, correct: msg.correct });
+              setLastFlash(`⚡ ${partnerNameRef.current} hat eingeloggt!`);
               if (modeRef.current === 'coop') {
                 setMyChaseAns({ idx: msg.optionIdx, correct: msg.correct });
               }
@@ -988,9 +992,13 @@ export function GefragtGejagtApp({
                   >
                     <span className="ea-gg-step-num">{isGoal ? '🏆' : step}</span>
                     <span className="ea-gg-step-content">
-                      {isChaser && <span className="ea-gg-badge is-chaser">🕵️ Jäger</span>}
+                      {isChaser && (
+                        <span key={`ch-${chaserPos}`} className="ea-gg-badge is-chaser is-pop">
+                          🕵️ Jäger
+                        </span>
+                      )}
                       {isPlayer && (
-                        <span className="ea-gg-badge is-player">
+                        <span key={`pl-${playerPos}`} className="ea-gg-badge is-player is-pop">
                           🏃 {formatEuro(selectedOffer?.amount ?? cbCash)}
                         </span>
                       )}
@@ -1002,6 +1010,7 @@ export function GefragtGejagtApp({
             </div>
 
             <div className="ea-setup-card ea-qd-card">
+              {lastFlash && <div className="ea-gg-flash">{lastFlash}</div>}
               <div className="ea-trivia-q-top">
                 <span className="ea-trivia-q-age">
                   {mode === 'duel'

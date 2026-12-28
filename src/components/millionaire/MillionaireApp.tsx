@@ -123,6 +123,7 @@ export function MillionaireApp({
   const [finalPrize, setFinalPrize] = useState<number | null>(null);
   const [endReason, setEndReason] = useState<'won' | 'wrong' | 'walkaway' | null>(null);
 
+  const [partnerToast, setPartnerToast] = useState<{ text: string; seq: number } | null>(null);
   // Refs for callbacks
   const soundRef = useRef(soundEnabled);
   soundRef.current = soundEnabled;
@@ -130,6 +131,8 @@ export function MillionaireApp({
   voiceRef.current = voiceEnabled;
   const playerNameRef = useRef(playerName);
   playerNameRef.current = playerName;
+  const partnerNameRef = useRef(partnerName);
+  partnerNameRef.current = partnerName;
   const modeRef = useRef(mode);
   modeRef.current = mode;
   const phaseRef = useRef(phase);
@@ -359,13 +362,35 @@ export function MillionaireApp({
           } else if (msg.type === 'VOTE') {
             if (msg.levelIdx === levelRef.current) {
               setOppVote(msg.optionIdx);
+              if (msg.optionIdx !== null) {
+                const letter = String.fromCharCode(65 + msg.optionIdx);
+                setPartnerToast((prev) => ({
+                  text: `💬 ${partnerNameRef.current} schlägt ${letter} vor`,
+                  seq: (prev?.seq ?? 0) + 1,
+                }));
+              }
             }
           } else if (msg.type === 'USE_LIFELINE') {
             if (msg.levelIdx === levelRef.current) {
               applyLifelineRef.current(msg.lifeline, msg.levelIdx);
+              const labels: Record<LifelineKey, string> = {
+                fifty: '50:50',
+                audience: 'Publikumsjoker',
+                expert: 'Experten-Tipp',
+                swap: 'Frage tauschen',
+              };
+              setPartnerToast((prev) => ({
+                text: `✨ ${partnerNameRef.current} nutzte ${labels[msg.lifeline]}!`,
+                seq: (prev?.seq ?? 0) + 1,
+              }));
             }
           } else if (msg.type === 'LOCK_IN') {
             if (msg.levelIdx === levelRef.current) {
+              const letter = String.fromCharCode(65 + msg.optionIdx);
+              setPartnerToast((prev) => ({
+                text: `🔒 ${partnerNameRef.current} loggte ${letter} ein!`,
+                seq: (prev?.seq ?? 0) + 1,
+              }));
               applyLockInRef.current(msg.optionIdx, msg.levelIdx);
             }
           } else if (msg.type === 'NEXT_LEVEL') {
@@ -755,6 +780,12 @@ export function MillionaireApp({
                   </button>
                 </div>
               </div>
+
+              {partnerToast && (
+                <div className="ea-opp-toast" key={`wwm-toast-${partnerToast.seq}`} role="status">
+                  {partnerToast.text}
+                </div>
+              )}
 
               {/* Studio question box */}
               <div className="ea-wwm-question-card">

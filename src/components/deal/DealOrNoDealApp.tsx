@@ -108,6 +108,8 @@ export function DealOrNoDealApp({
   const [wonAmount, setWonAmount] = useState<number | null>(null);
   const [endMode, setEndMode] = useState<'deal' | 'keep' | 'swap' | null>(null);
 
+  const [lastOpenedSeq, setLastOpenedSeq] = useState(0);
+  const [lastOpenedBy, setLastOpenedBy] = useState<string>('');
   // Refs for callbacks
   const soundRef = useRef(soundEnabled);
   soundRef.current = soundEnabled;
@@ -115,6 +117,8 @@ export function DealOrNoDealApp({
   voiceRef.current = voiceEnabled;
   const playerNameRef = useRef(playerName);
   playerNameRef.current = playerName;
+  const partnerNameRef = useRef(partnerName);
+  partnerNameRef.current = partnerName;
   const phaseRef = useRef(phase);
   phaseRef.current = phase;
   const seedRef = useRef(matchSeed);
@@ -208,7 +212,7 @@ export function DealOrNoDealApp({
   const beginMatchRef = useRef(beginMatch);
   beginMatchRef.current = beginMatch;
 
-  const applyOpenCase = useCallback((caseNum: number) => {
+  const applyOpenCase = useCallback((caseNum: number, actor?: string) => {
     const prevCases = casesRef.current;
     const target = prevCases.find((c) => c.number === caseNum);
     if (!target || target.opened || caseNum === ownRef.current) return;
@@ -218,6 +222,8 @@ export function DealOrNoDealApp({
     setCases(nextCases);
     setOpenedCount(nextOpenedCount);
     setLastOpened({ number: target.number, value: target.value });
+    setLastOpenedSeq((s) => s + 1);
+    setLastOpenedBy(actor ?? partnerNameRef.current);
 
     if (target.value >= 25000) {
       playGentleMiss(soundRef.current);
@@ -433,7 +439,7 @@ export function DealOrNoDealApp({
       });
     } else if (phase === 'OPENING' && isMyOpeningTurn) {
       if (caseNum === ownCaseNum) return;
-      applyOpenCase(caseNum);
+      applyOpenCase(caseNum, 'Du');
       transportRef.current?.send({
         type: 'OPEN_CASE',
         senderId: transportRef.current.senderId,
@@ -659,14 +665,17 @@ export function DealOrNoDealApp({
           <div className="ea-dnd-layout">
             {/* Left Blue Value Board */}
             <aside className="ea-dnd-board is-low" aria-label="Niedrige Beträge">
-              {lowValues.map((val) => (
-                <div
-                  key={val}
-                  className={`ea-dnd-val${openedValuesSet.has(val) ? ' is-out' : ''}`}
-                >
-                  {formatEuro(val)}
-                </div>
-              ))}
+              {lowValues.map((val) => {
+                const isJustOut = lastOpened?.value === val;
+                return (
+                  <div
+                    key={isJustOut ? `${val}-${lastOpenedSeq}` : val}
+                    className={`ea-dnd-val${openedValuesSet.has(val) ? ' is-out' : ''}${isJustOut ? ' is-just-out' : ''}`}
+                  >
+                    {formatEuro(val)}
+                  </div>
+                );
+              })}
             </aside>
 
             {/* Center Stage */}
@@ -693,11 +702,12 @@ export function DealOrNoDealApp({
 
               {lastOpened && (
                 <div
-                  className={`ea-dnd-last${lastOpened.value >= 25000 ? ' is-high' : ' is-low'}`}
+                  key={`lo-${lastOpenedSeq}`}
+                  className={`ea-dnd-last is-pop${lastOpened.value >= 25000 ? ' is-high' : ' is-low'}`}
                   role="status"
                 >
-                  Koffer <strong>#{lastOpened.number}</strong> enthielt:{' '}
-                  <strong>{formatEuro(lastOpened.value)}</strong>
+                  💼 <strong>{lastOpenedBy || 'Team'}</strong> öffnete Koffer{' '}
+                  <strong>#{lastOpened.number}</strong>: <strong>{formatEuro(lastOpened.value)}</strong>
                 </div>
               )}
 
@@ -705,14 +715,15 @@ export function DealOrNoDealApp({
                 <div className="ea-dnd-grid" role="grid" aria-label="16 Geldkoffer">
                   {cases.map((c) => {
                     const isOwn = c.number === ownCaseNum;
+                    const isJustOpened = lastOpened?.number === c.number && c.opened;
                     const canClick =
                       (phase === 'PICK_OWN' && iAmPlayer1) ||
                       (phase === 'OPENING' && isMyOpeningTurn && !c.opened && !isOwn);
                     return (
                       <button
-                        key={c.number}
+                        key={isJustOpened ? `${c.number}-${lastOpenedSeq}` : c.number}
                         type="button"
-                        className={`ea-dnd-case${c.opened ? ' is-opened' : ''}${isOwn ? ' is-own' : ''}${canClick ? ' is-can-pick' : ''}`}
+                        className={`ea-dnd-case${c.opened ? ' is-opened' : ''}${isJustOpened ? ' is-just-opened' : ''}${isOwn ? ' is-own' : ''}${canClick ? ' is-can-pick' : ''}`}
                         disabled={!canClick}
                         onClick={() => handleCaseClick(c.number)}
                       >
@@ -840,14 +851,17 @@ export function DealOrNoDealApp({
 
             {/* Right Gold Value Board */}
             <aside className="ea-dnd-board is-high" aria-label="Hohe Beträge">
-              {highValues.map((val) => (
-                <div
-                  key={val}
-                  className={`ea-dnd-val${openedValuesSet.has(val) ? ' is-out' : ''}`}
-                >
-                  {formatEuro(val)}
-                </div>
-              ))}
+              {highValues.map((val) => {
+                const isJustOut = lastOpened?.value === val;
+                return (
+                  <div
+                    key={isJustOut ? `${val}-${lastOpenedSeq}` : val}
+                    className={`ea-dnd-val${openedValuesSet.has(val) ? ' is-out' : ''}${isJustOut ? ' is-just-out' : ''}`}
+                  >
+                    {formatEuro(val)}
+                  </div>
+                );
+              })}
             </aside>
           </div>
         )}

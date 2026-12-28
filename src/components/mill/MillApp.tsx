@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import { generateRoomCode, validateRoomCode } from '../../data/werIstEs';
 import {
   countMillStones,
@@ -92,15 +92,26 @@ export function MillApp({
   // Game state
   const [game, setGame] = useState<MillState>(() => createInitialMillState());
   const [selectedNode, setSelectedNode] = useState<number | null>(null);
+  const [lastEvent, setLastEvent] = useState<{
+    type: 'place' | 'move' | 'remove';
+    node: number;
+    from?: number;
+    color: MillColor;
+    seq: number;
+    text: string;
+  } | null>(null);
 
   const soundRef = useRef(soundEnabled);
   soundRef.current = soundEnabled;
   const playerNameRef = useRef(playerName);
   playerNameRef.current = playerName;
+  const partnerNameRef = useRef(partnerName);
+  partnerNameRef.current = partnerName;
   const phaseRef = useRef(phase);
   phaseRef.current = phase;
   const gameRef = useRef(game);
   gameRef.current = game;
+  const seqRef = useRef(0);
 
   const myColor: MillColor = useMemo(() => {
     if (assignedColor) return assignedColor;
@@ -124,6 +135,7 @@ export function MillApp({
   const resetGame = useCallback(() => {
     setGame(createInitialMillState());
     setSelectedNode(null);
+    setLastEvent(null);
     setPartnerDisconnect(null);
     setPhase('PLAYING');
     playCardFlip(soundRef.current);
@@ -189,6 +201,18 @@ export function MillApp({
             setGame((prev) => {
               const next = placeStone(prev, msg.node);
               if (!next) return prev;
+              const oppCol = oppositeMillColor(myColorRef.current);
+              const dot = oppCol === 'white' ? '⚪' : '⚫';
+              seqRef.current += 1;
+              setLastEvent({
+                type: 'place',
+                node: msg.node,
+                color: oppCol,
+                seq: seqRef.current,
+                text: next.pendingRemove
+                  ? `🎯 ${partnerNameRef.current} hat eine Mühle gebaut!`
+                  : `${dot} ${partnerNameRef.current} setzte einen Stein`,
+              });
               if (next.winner) {
                 if (next.winner === myColorRef.current) playVictoryFanfare(soundRef.current);
                 else playGentleMiss(soundRef.current);
@@ -203,6 +227,19 @@ export function MillApp({
             setGame((prev) => {
               const next = moveStone(prev, msg.from, msg.to);
               if (!next) return prev;
+              const oppCol = oppositeMillColor(myColorRef.current);
+              const dot = oppCol === 'white' ? '⚪' : '⚫';
+              seqRef.current += 1;
+              setLastEvent({
+                type: 'move',
+                from: msg.from,
+                node: msg.to,
+                color: oppCol,
+                seq: seqRef.current,
+                text: next.pendingRemove
+                  ? `🎯 ${partnerNameRef.current} zog in eine Mühle!`
+                  : `${dot} ${partnerNameRef.current} verschob einen Stein`,
+              });
               if (next.winner) {
                 if (next.winner === myColorRef.current) playVictoryFanfare(soundRef.current);
                 else playGentleMiss(soundRef.current);
@@ -217,6 +254,14 @@ export function MillApp({
             setGame((prev) => {
               const next = removeStone(prev, msg.node);
               if (!next) return prev;
+              seqRef.current += 1;
+              setLastEvent({
+                type: 'remove',
+                node: msg.node,
+                color: myColorRef.current,
+                seq: seqRef.current,
+                text: `💥 ${partnerNameRef.current} nahm deinen Stein weg!`,
+              });
               if (next.winner) {
                 if (next.winner === myColorRef.current) playVictoryFanfare(soundRef.current);
                 else playGentleMiss(soundRef.current);
@@ -289,6 +334,14 @@ export function MillApp({
       const next = removeStone(game, nodeIdx);
       if (!next) return;
       setGame(next);
+      seqRef.current += 1;
+      setLastEvent({
+        type: 'remove',
+        node: nodeIdx,
+        color: oppositeMillColor(myColor),
+        seq: seqRef.current,
+        text: '💥 Du nahmst einen Gegnerstein weg!',
+      });
       transportRef.current?.send({
         type: 'REMOVE',
         senderId: transportRef.current.senderId,
@@ -309,6 +362,14 @@ export function MillApp({
       const next = placeStone(game, nodeIdx);
       if (!next) return;
       setGame(next);
+      seqRef.current += 1;
+      setLastEvent({
+        type: 'place',
+        node: nodeIdx,
+        color: myColor,
+        seq: seqRef.current,
+        text: next.pendingRemove ? '🎯 Mühle! Nimm einen Gegnerstein weg' : 'Du setztest einen Stein',
+      });
       transportRef.current?.send({
         type: 'PLACE',
         senderId: transportRef.current.senderId,
@@ -330,6 +391,15 @@ export function MillApp({
       const next = moveStone(game, selectedNode, nodeIdx);
       if (!next) return;
       setGame(next);
+      seqRef.current += 1;
+      setLastEvent({
+        type: 'move',
+        from: selectedNode,
+        node: nodeIdx,
+        color: myColor,
+        seq: seqRef.current,
+        text: next.pendingRemove ? '🎯 Mühle! Nimm einen Gegnerstein weg' : 'Du verschobst einen Stein',
+      });
       transportRef.current?.send({
         type: 'MOVE',
         senderId: transportRef.current.senderId,
@@ -544,6 +614,12 @@ export function MillApp({
               </div>
             </div>
 
+            {lastEvent && (
+              <div className="ea-p2p-action-banner" key={`evt-${lastEvent.seq}`} role="status">
+                {lastEvent.text}
+              </div>
+            )}
+
             <div className="ea-mill-board-card">
               <svg
                 viewBox={`0 0 ${SVG_SIZE} ${SVG_SIZE}`}
@@ -567,6 +643,24 @@ export function MillApp({
                   );
                 })}
 
+                {/* Animated move trail */}
+                {lastEvent?.type === 'move' && lastEvent.from !== undefined && (() => {
+                  const fp = nodePos(lastEvent.from);
+                  const tp = nodePos(lastEvent.node);
+                  return (
+                    <g key={`trail-${lastEvent.seq}`}>
+                      <line
+                        x1={fp.cx}
+                        y1={fp.cy}
+                        x2={tp.cx}
+                        y2={tp.cy}
+                        className="ea-mill-trail"
+                      />
+                      <circle cx={fp.cx} cy={fp.cy} r={11} className="ea-mill-origin-ring" />
+                    </g>
+                  );
+                })()}
+
                 {/* 24 interactive nodes */}
                 {MILL_NODES.map((_, idx) => {
                   const { cx, cy } = nodePos(idx);
@@ -576,6 +670,13 @@ export function MillApp({
                   const isRemovable = removableSet.has(idx);
                   const inMill = stone !== null && isNodeInMill(game.board, idx, stone);
                   const canPlaceHere = isMyTurn && !game.pendingRemove && myPhase === 'PLACING' && stone === null;
+                  const isJustPlaced = lastEvent?.type === 'place' && lastEvent.node === idx;
+                  const isJustMoved =
+                    lastEvent?.type === 'move' &&
+                    lastEvent.node === idx &&
+                    lastEvent.from !== undefined;
+                  const isJustRemoved = lastEvent?.type === 'remove' && lastEvent.node === idx;
+                  const fromPos = isJustMoved && lastEvent?.from !== undefined ? nodePos(lastEvent.from) : null;
 
                   return (
                     <g
@@ -600,13 +701,49 @@ export function MillApp({
                         />
                       )}
 
-                      {/* Stone */}
-                      {stone && (
+                      {/* Place ripple FX */}
+                      {isJustPlaced && (
                         <circle
+                          key={`rip-${lastEvent.seq}`}
                           cx={cx}
                           cy={cy}
                           r={16}
-                          className={`ea-mill-stone is-${stone}${inMill ? ' in-mill' : ''}`}
+                          className="ea-mill-ripple"
+                        />
+                      )}
+
+                      {/* Remove burst FX */}
+                      {isJustRemoved && (
+                        <g key={`rem-${lastEvent.seq}`}>
+                          <circle cx={cx} cy={cy} r={16} className="ea-mill-remove-fx" />
+                          <text
+                            x={cx}
+                            y={cy + 6}
+                            textAnchor="middle"
+                            fontSize="20"
+                            className="ea-mill-remove-emoji"
+                          >
+                            💥
+                          </text>
+                        </g>
+                      )}
+
+                      {/* Stone */}
+                      {stone && (
+                        <circle
+                          key={isJustPlaced || isJustMoved ? `st-${lastEvent.seq}` : 'st'}
+                          cx={cx}
+                          cy={cy}
+                          r={16}
+                          className={`ea-mill-stone is-${stone}${inMill ? ' in-mill' : ''}${isJustPlaced ? ' is-just-placed' : ''}${isJustMoved ? ' is-just-moved' : ''}`}
+                          style={
+                            isJustMoved && fromPos
+                              ? ({
+                                  '--mdx': `${fromPos.cx - cx}px`,
+                                  '--mdy': `${fromPos.cy - cy}px`,
+                                } as CSSProperties)
+                              : undefined
+                          }
                         />
                       )}
                     </g>
