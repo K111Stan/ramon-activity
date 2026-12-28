@@ -1,0 +1,849 @@
+/* ==========================================================================
+   P2P 2-Player Room Games: Wortblitz, Dame, Mühle, Quizduell
+   Full light & html.dark support
+   ========================================================================== */
+
+.ea-p2p-main {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 12px 14px 28px;
+}
+
+.ea-p2p-topbar {
+  width: 100%;
+  max-width: 680px;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.ea-p2p-score-chip {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 12px;
+  border-radius: 16px;
+  background: var(--card, #fffdf7);
+  border: 2.5px solid #dfd7c8;
+  font-size: 0.88rem;
+  color: var(--ink);
+  box-shadow: 0 3px 0 rgba(44, 42, 58, 0.08);
+  text-align: center;
+}
+
+.ea-p2p-score-chip.is-active {
+  border-color: #4ea3e3;
+  box-shadow: 0 0 0 3px rgba(78, 163, 227, 0.22);
+}
+
+.ea-p2p-score-chip strong {
+  font-family: var(--font-display);
+  font-size: 0.98rem;
+}
+
+.ea-p2p-turn-badge {
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: #e1f0fc;
+  color: #1f5482;
+  border: 2px solid #4ea3e3;
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+.ea-p2p-turn-badge.is-alert {
+  background: #fde4e3;
+  border-color: #ee5d5b;
+  color: #9e2b29;
+}
+
+.ea-p2p-result {
+  text-align: center;
+  align-items: center;
+  gap: 12px;
+}
+
+/* ---------- Launcher Tile Accents for 4 New Games ---------- */
+.ea-game-tile--wordblitz {
+  border-color: #f5bd33;
+}
+.ea-game-tile-badge--wb {
+  background: #fef4d6;
+  color: #9a6600;
+}
+
+.ea-game-tile--checkers {
+  border-color: #ee5d5b;
+}
+.ea-game-tile-badge--chk {
+  background: #fde4e3;
+  color: #9e2b29;
+}
+
+.ea-game-tile--mill {
+  border-color: #8d6e63;
+}
+.ea-game-tile-badge--mill {
+  background: #efe5e1;
+  color: #5d4037;
+}
+
+.ea-game-tile--quizduell {
+  border-color: #4ea3e3;
+}
+.ea-game-tile-badge--qd {
+  background: #e1f0fc;
+  color: #1f5482;
+}
+
+/* ---------- Wortblitz / Scrabble GO ---------- */
+.ea-wb-layout {
+  width: 100%;
+  max-width: 560px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.ea-wb-timer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 6px 14px;
+  border-radius: 16px;
+  background: #e1f0fc;
+  border: 2px solid #4ea3e3;
+  color: #1f5482;
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+}
+
+.ea-wb-timer strong {
+  font-size: 1.08rem;
+}
+
+.ea-wb-timer.is-urgent {
+  background: #fde4e3;
+  border-color: #ee5d5b;
+  color: #9e2b29;
+}
+
+.ea-wb-wordbar {
+  width: 100%;
+  min-height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 16px;
+  border-radius: 18px;
+  background: var(--card, #fffdf7);
+  border: 3px solid #dfd7c8;
+  box-shadow: 0 3px 0 rgba(44, 42, 58, 0.08);
+}
+
+.ea-wb-current-word {
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--ink);
+}
+
+.ea-wb-placeholder {
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  opacity: 0.55;
+}
+
+.ea-wb-preview-pts {
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: #e1f5e6;
+  color: #1f5c2e;
+  border: 2px solid #58b970;
+  font-family: var(--font-display);
+  font-weight: 800;
+}
+
+.ea-wb-feedback {
+  width: 100%;
+  padding: 8px 14px;
+  border-radius: 14px;
+  text-align: center;
+  font-weight: 700;
+  font-size: 0.94rem;
+}
+
+.ea-wb-feedback.is-ok {
+  background: #e1f5e6;
+  color: #1f5c2e;
+}
+
+.ea-wb-feedback.is-err {
+  background: #fde4e3;
+  color: #9e2b29;
+}
+
+.ea-wb-grid {
+  width: 100%;
+  max-width: 392px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.ea-wb-tile {
+  position: relative;
+  aspect-ratio: 1;
+  border-radius: 18px;
+  border: 3px solid #d5c7a9;
+  background: linear-gradient(180deg, #fffdf7 0%, #f7edd6 100%);
+  color: #2c2a3a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  touch-action: manipulation;
+  box-shadow: 0 5px 0 #c7b693;
+  transition: transform 0.1s ease, background 0.1s ease, border-color 0.1s ease;
+}
+
+.ea-wb-tile:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 #c7b693;
+}
+
+.ea-wb-tile.is-dl {
+  border-color: #4ea3e3;
+  background: linear-gradient(180deg, #f0f7fe 0%, #d4ebfc 100%);
+}
+
+.ea-wb-tile.is-tl {
+  border-color: #9c62c9;
+  background: linear-gradient(180deg, #f7f0fc 0%, #e7d1fa 100%);
+}
+
+.ea-wb-tile.is-dw {
+  border-color: #ee5d5b;
+  background: linear-gradient(180deg, #fff1f0 0%, #fcd5d4 100%);
+}
+
+.ea-wb-tile.is-selected {
+  background: linear-gradient(180deg, #ffe082 0%, #f5bd33 100%);
+  border-color: #b57b0a;
+  box-shadow: 0 4px 0 #9c6806;
+  transform: translateY(-2px);
+}
+
+.ea-wb-tile.is-last {
+  outline: 3px solid #4ea3e3;
+}
+
+.ea-wb-letter {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 6vw, 2.3rem);
+  font-weight: 900;
+}
+
+.ea-wb-bonus {
+  position: absolute;
+  top: 5px;
+  left: 7px;
+  font-size: 0.65rem;
+  font-weight: 900;
+  letter-spacing: 0.03em;
+  opacity: 0.85;
+}
+
+.ea-wb-pts {
+  position: absolute;
+  bottom: 5px;
+  right: 8px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  opacity: 0.78;
+}
+
+.ea-wb-order {
+  position: absolute;
+  top: 4px;
+  right: 6px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #2c2a3a;
+  color: #fff;
+  font-size: 0.7rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ea-wb-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.ea-wb-found {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 18px;
+  background: var(--card, #fffdf7);
+  border: 2px solid #dfd7c8;
+}
+
+.ea-wb-found h3 {
+  margin: 0 0 8px;
+  font-family: var(--font-display);
+  font-size: 0.98rem;
+}
+
+.ea-wb-wordchips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.ea-wb-wordchip {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #f3ece0;
+  color: #2c2a3a;
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+
+.ea-wb-wordchip.is-shared {
+  background: #fef4d6;
+  border: 1.5px solid #f5bd33;
+}
+
+.ea-wb-empty {
+  margin: 0;
+  font-size: 0.88rem;
+  opacity: 0.7;
+}
+
+.ea-wb-summary {
+  text-align: center;
+  gap: 16px;
+}
+
+.ea-wb-compare {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  text-align: left;
+}
+
+.ea-wb-col {
+  padding: 12px;
+  border-radius: 16px;
+  background: rgba(0, 0, 0, 0.03);
+}
+
+.ea-wb-col h3 {
+  margin: 0 0 8px;
+  font-family: var(--font-display);
+  font-size: 1rem;
+}
+
+.ea-wb-totals {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+}
+
+/* ---------- Dame (Checkers) ---------- */
+.ea-chk-layout {
+  width: 100%;
+  max-width: 560px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.ea-chk-board {
+  width: 100%;
+  max-width: 480px;
+  aspect-ratio: 1;
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  grid-template-rows: repeat(8, 1fr);
+  border-radius: 16px;
+  overflow: hidden;
+  border: 5px solid #6d4c41;
+  box-shadow: 0 10px 26px rgba(44, 42, 58, 0.22);
+}
+
+.ea-chk-sq {
+  position: relative;
+  border: none;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.ea-chk-sq.is-light {
+  background: #f5ebd6;
+  cursor: default;
+}
+
+.ea-chk-sq.is-dark {
+  background: #8d6e63;
+}
+
+.ea-chk-sq.is-last.is-dark {
+  background: #a1887f;
+}
+
+.ea-chk-sq.is-selected.is-dark {
+  box-shadow: inset 0 0 0 4px #f5bd33;
+}
+
+.ea-chk-sq.is-target.is-dark {
+  box-shadow: inset 0 0 0 4px #58b970;
+}
+
+.ea-chk-sq.is-capture.is-dark {
+  box-shadow: inset 0 0 0 4px #ee5d5b;
+}
+
+.ea-chk-piece {
+  width: 78%;
+  height: 78%;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: clamp(1rem, 3.6vw, 1.4rem);
+  transition: transform 0.12s ease;
+}
+
+.ea-chk-piece.is-white {
+  background: radial-gradient(circle at 35% 30%, #ffffff, #e5dec9);
+  border: 3px solid #b8ab8e;
+  box-shadow: 0 3px 0 #9e9072;
+}
+
+.ea-chk-piece.is-red {
+  background: radial-gradient(circle at 35% 30%, #ff7b78, #d63a38);
+  border: 3px solid #8e1f1e;
+  box-shadow: 0 3px 0 #6e1514;
+}
+
+.ea-chk-piece.is-king {
+  border-color: #f5bd33;
+}
+
+.ea-chk-piece.is-must {
+  box-shadow: 0 0 0 3px #f5bd33, 0 3px 0 rgba(0, 0, 0, 0.3);
+}
+
+.ea-chk-dot {
+  width: 30%;
+  height: 30%;
+  border-radius: 50%;
+  background: rgba(88, 185, 112, 0.88);
+  box-shadow: 0 0 6px rgba(88, 185, 112, 0.65);
+}
+
+/* ---------- Mühle (Nine Men's Morris) ---------- */
+.ea-mill-layout {
+  width: 100%;
+  max-width: 560px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.ea-mill-board-card {
+  width: 100%;
+  max-width: 460px;
+  padding: 10px;
+  border-radius: 22px;
+  background: linear-gradient(160deg, #f3e2c3 0%, #e1c699 100%);
+  border: 5px solid #6d4c41;
+  box-shadow: 0 10px 26px rgba(44, 42, 58, 0.2);
+}
+
+.ea-mill-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.ea-mill-line {
+  stroke: #4e342e;
+  stroke-width: 4.5;
+  stroke-linecap: round;
+}
+
+.ea-mill-dot {
+  fill: #4e342e;
+}
+
+.ea-mill-node.is-dest .ea-mill-dot {
+  fill: #58b970;
+}
+
+.ea-mill-ring {
+  fill: none;
+  stroke-width: 4;
+}
+
+.ea-mill-ring.is-sel {
+  stroke: #f5bd33;
+}
+
+.ea-mill-ring.is-dest {
+  stroke: #58b970;
+  stroke-dasharray: 5 4;
+}
+
+.ea-mill-ring.is-danger {
+  stroke: #ee5d5b;
+  animation: ea-mill-pulse 1s infinite ease-in-out;
+}
+
+@keyframes ea-mill-pulse {
+  0%, 100% {
+    stroke-width: 4;
+    opacity: 1;
+  }
+  50% {
+    stroke-width: 7;
+    opacity: 0.65;
+  }
+}
+
+.ea-mill-stone.is-white {
+  fill: #fffdf7;
+  stroke: #9c8f73;
+  stroke-width: 3;
+}
+
+.ea-mill-stone.is-black {
+  fill: #2c2a3a;
+  stroke: #0e0d14;
+  stroke-width: 3;
+}
+
+.ea-mill-stone.in-mill {
+  stroke: #f5bd33;
+  stroke-width: 4;
+}
+
+/* ---------- Quizduell ---------- */
+.ea-qd-ages {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ea-pill-btn.is-selected {
+  background: #4ea3e3;
+  color: #fff;
+  border-color: #246394;
+}
+
+.ea-qd-layout {
+  width: 100%;
+  max-width: 680px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.ea-qd-scoreboard {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 20px;
+  background: var(--card, #fffdf7);
+  border: 3px solid #dfd7c8;
+  box-shadow: 0 4px 0 rgba(44, 42, 58, 0.08);
+}
+
+.ea-qd-player {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.ea-qd-pname {
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--ink);
+}
+
+.ea-qd-pscore {
+  font-family: var(--font-display);
+  font-size: 1.7rem;
+  font-weight: 900;
+  color: var(--ink);
+  line-height: 1;
+}
+
+.ea-qd-dots {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.ea-qd-dot-row {
+  display: flex;
+  gap: 2px;
+  padding: 2px 3px;
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.05);
+}
+
+.ea-qd-dot-row.is-cur {
+  outline: 2px solid #4ea3e3;
+}
+
+.ea-qd-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #cfc8ba;
+}
+
+.ea-qd-dot.is-ok {
+  background: #58b970;
+}
+
+.ea-qd-dot.is-bad {
+  background: #ee5d5b;
+}
+
+.ea-qd-mid {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  color: var(--ink);
+}
+
+.ea-qd-timer {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #e1f0fc;
+  color: #1f5482;
+  font-size: 1rem;
+}
+
+.ea-qd-timer.is-urgent {
+  background: #fde4e3;
+  color: #9e2b29;
+}
+
+.ea-qd-card {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 18px;
+}
+
+.ea-qd-heading {
+  margin: 0;
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  color: var(--ink);
+}
+
+.ea-qd-cat-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.ea-qd-after-answer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+}
+
+.ea-qd-fact {
+  margin: 0;
+  font-size: 0.96rem;
+  line-height: 1.45;
+  color: var(--ink);
+}
+
+/* ---------- Dark Mode Overrides ---------- */
+html.dark .ea-p2p-score-chip,
+html.dark .ea-wb-wordbar,
+html.dark .ea-wb-found,
+html.dark .ea-qd-scoreboard {
+  background: #1e2336;
+  border-color: #363f5e;
+  color: #f3f5fc;
+}
+
+html.dark .ea-p2p-turn-badge,
+html.dark .ea-wb-timer,
+html.dark .ea-qd-timer {
+  background: #1c3147;
+  border-color: #4ea3e3;
+  color: #bfe2ff;
+}
+
+html.dark .ea-p2p-turn-badge.is-alert,
+html.dark .ea-wb-timer.is-urgent,
+html.dark .ea-qd-timer.is-urgent {
+  background: #472124;
+  border-color: #ee5d5b;
+  color: #ffc2c0;
+}
+
+html.dark .ea-wb-tile {
+  background: linear-gradient(180deg, #2d344e 0%, #23283d 100%);
+  border-color: #4b567a;
+  color: #f5f7ff;
+  box-shadow: 0 5px 0 #141826;
+}
+
+html.dark .ea-wb-tile.is-dl {
+  background: linear-gradient(180deg, #1d3c57 0%, #152b3f 100%);
+  border-color: #4ea3e3;
+}
+
+html.dark .ea-wb-tile.is-tl {
+  background: linear-gradient(180deg, #3c2854 0%, #2a1b3b 100%);
+  border-color: #a973d4;
+}
+
+html.dark .ea-wb-tile.is-dw {
+  background: linear-gradient(180deg, #52282a 0%, #3a1b1d 100%);
+  border-color: #ee5d5b;
+}
+
+html.dark .ea-wb-tile.is-selected {
+  background: linear-gradient(180deg, #f5bd33 0%, #d49611 100%);
+  color: #1f1a0a;
+  border-color: #ffe082;
+}
+
+html.dark .ea-wb-order {
+  background: #fff;
+  color: #1c1d28;
+}
+
+html.dark .ea-wb-wordchip {
+  background: #2b324a;
+  color: #f0f3fb;
+}
+
+html.dark .ea-wb-wordchip.is-shared {
+  background: #4a3a14;
+  border-color: #f5bd33;
+}
+
+html.dark .ea-wb-col {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+html.dark .ea-chk-sq.is-light {
+  background: #3d3834;
+}
+
+html.dark .ea-chk-sq.is-dark {
+  background: #1f1b18;
+}
+
+html.dark .ea-chk-board {
+  border-color: #5b4d45;
+}
+
+html.dark .ea-mill-board-card {
+  background: linear-gradient(160deg, #3a3029 0%, #28201b 100%);
+  border-color: #6b564a;
+}
+
+html.dark .ea-mill-line {
+  stroke: #d7be9e;
+}
+
+html.dark .ea-mill-dot {
+  fill: #d7be9e;
+}
+
+html.dark .ea-mill-stone.is-black {
+  fill: #151722;
+  stroke: #8f96b2;
+}
+
+html.dark .ea-qd-dot-row {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+html.dark .ea-qd-dot {
+  background: #4a516c;
+}
+
+html.dark .ea-trivia-opt {
+  background: #1e2336;
+  border-color: #3a4466;
+  color: #f3f5fc;
+}
+
+html.dark .ea-trivia-opt-key {
+  background: #2d3550;
+  color: #f3f5fc;
+}
+
+html.dark .ea-trivia-opt.is-correct {
+  background: #1e3b27;
+  border-color: #58b970;
+  color: #bff2cb;
+}
+
+html.dark .ea-trivia-opt.is-wrong {
+  background: #472124;
+  border-color: #ee5d5b;
+  color: #ffc2c0;
+}
+
+@media (max-width: 600px) {
+  .ea-p2p-topbar {
+    grid-template-columns: 1fr 1fr;
+  }
+  .ea-p2p-turn-badge,
+  .ea-wb-timer {
+    grid-column: 1 / -1;
+    order: -1;
+  }
+  .ea-qd-cat-grid,
+  .ea-wb-compare {
+    grid-template-columns: 1fr;
+  }
+  .ea-trivia-options {
+    grid-template-columns: 1fr;
+  }
+}

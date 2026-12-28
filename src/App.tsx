@@ -9,7 +9,11 @@ import { RoundResultOverlay } from './components/RoundResultOverlay';
 import { SetupScreen } from './components/SetupScreen';
 import { TriviaGameApp } from './components/trivia/TriviaGameApp';
 import { BattleshipApp } from './components/battleship/BattleshipApp';
+import { CheckersApp } from './components/checkers/CheckersApp';
+import { MillApp } from './components/mill/MillApp';
+import { QuizDuellApp } from './components/quizduell/QuizDuellApp';
 import { WerIstEsApp } from './components/weristes/WerIstEsApp';
+import { WordBlitzApp } from './components/wordblitz/WordBlitzApp';
 import { VictoryScreen } from './components/VictoryScreen';
 import { TILE_COLOR_META } from './data/cards';
 import {
@@ -313,6 +317,46 @@ export function App() {
   if (selectedGame === 'battleship') {
     return (
       <BattleshipApp
+        onBackToLauncher={() => setSelectedGame('launcher')}
+        darkMode={darkMode}
+        onToggleDarkMode={toggleDarkMode}
+      />
+    );
+  }
+
+  if (selectedGame === 'wordblitz') {
+    return (
+      <WordBlitzApp
+        onBackToLauncher={() => setSelectedGame('launcher')}
+        darkMode={darkMode}
+        onToggleDarkMode={toggleDarkMode}
+      />
+    );
+  }
+
+  if (selectedGame === 'checkers') {
+    return (
+      <CheckersApp
+        onBackToLauncher={() => setSelectedGame('launcher')}
+        darkMode={darkMode}
+        onToggleDarkMode={toggleDarkMode}
+      />
+    );
+  }
+
+  if (selectedGame === 'mill') {
+    return (
+      <MillApp
+        onBackToLauncher={() => setSelectedGame('launcher')}
+        darkMode={darkMode}
+        onToggleDarkMode={toggleDarkMode}
+      />
+    );
+  }
+
+  if (selectedGame === 'quizduell') {
+    return (
+      <QuizDuellApp
         onBackToLauncher={() => setSelectedGame('launcher')}
         darkMode={darkMode}
         onToggleDarkMode={toggleDarkMode}

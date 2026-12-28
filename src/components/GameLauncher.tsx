@@ -1,9 +1,28 @@
 import { FigureAvatar } from './GameFigures';
 
-export type SelectedGame = 'launcher' | 'activity' | 'trivia' | 'weristes' | 'battleship';
+export type SelectedGame =
+  | 'launcher'
+  | 'activity'
+  | 'trivia'
+  | 'weristes'
+  | 'battleship'
+  | 'wordblitz'
+  | 'checkers'
+  | 'mill'
+  | 'quizduell';
 
 export interface GameLauncherProps {
-  onSelectGame: (game: 'activity' | 'trivia' | 'weristes' | 'battleship') => void;
+  onSelectGame: (
+    game:
+      | 'activity'
+      | 'trivia'
+      | 'weristes'
+      | 'battleship'
+      | 'wordblitz'
+      | 'checkers'
+      | 'mill'
+      | 'quizduell',
+  ) => void;
   darkMode?: boolean;
   onToggleDarkMode?: () => void;
 }
@@ -137,6 +156,90 @@ export function GameLauncher({ onSelectGame, darkMode = false, onToggleDarkMode 
               <span>5 Schiffe</span>
             </div>
             <span className="ea-game-tile-cta">Anker lichten →</span>
+          </button>
+
+          <button
+            type="button"
+            className="ea-game-tile ea-game-tile--wordblitz"
+            onClick={() => onSelectGame('wordblitz')}
+          >
+            <div className="ea-game-tile-top">
+              <span className="ea-game-tile-badge ea-game-tile-badge--wb">2 Spieler</span>
+              <span style={{ fontSize: '2.1rem' }} aria-hidden="true">🔤⚡</span>
+            </div>
+            <h2 className="ea-game-tile-name">Wortblitz / Scrabble GO</h2>
+            <p className="ea-game-tile-desc">
+              3 Runden im 4×4-Buchstabenfeld: Finde lange Wörter mit Bonusfeldern schneller als dein Gegner!
+            </p>
+            <div className="ea-game-tile-tags">
+              <span>Raumcode</span>
+              <span>DL · TL · DW</span>
+              <span>3 × 60s</span>
+            </div>
+            <span className="ea-game-tile-cta">Wörter finden →</span>
+          </button>
+
+          <button
+            type="button"
+            className="ea-game-tile ea-game-tile--checkers"
+            onClick={() => onSelectGame('checkers')}
+          >
+            <div className="ea-game-tile-top">
+              <span className="ea-game-tile-badge ea-game-tile-badge--chk">2 Spieler</span>
+              <span style={{ fontSize: '2.1rem' }} aria-hidden="true">🔴👑</span>
+            </div>
+            <h2 className="ea-game-tile-name">Dame</h2>
+            <p className="ea-game-tile-desc">
+              Klassisches 8×8-Brettspiel mit Schlagzwang, Mehrfachsprüngen und fliegender Dame!
+            </p>
+            <div className="ea-game-tile-tags">
+              <span>Raumcode</span>
+              <span>Schlagzwang</span>
+              <span>Klassiker</span>
+            </div>
+            <span className="ea-game-tile-cta">Partie starten →</span>
+          </button>
+
+          <button
+            type="button"
+            className="ea-game-tile ea-game-tile--mill"
+            onClick={() => onSelectGame('mill')}
+          >
+            <div className="ea-game-tile-top">
+              <span className="ea-game-tile-badge ea-game-tile-badge--mill">2 Spieler</span>
+              <span style={{ fontSize: '2.1rem' }} aria-hidden="true">⚪⚫</span>
+            </div>
+            <h2 className="ea-game-tile-name">Mühle</h2>
+            <p className="ea-game-tile-desc">
+              9 Steine pro Spieler: Setzen, Mühlen schließen, Steine schlagen – und ab 3 Steinen springen!
+            </p>
+            <div className="ea-game-tile-tags">
+              <span>Raumcode</span>
+              <span>24 Felder</span>
+              <span>Klassiker</span>
+            </div>
+            <span className="ea-game-tile-cta">Steine setzen →</span>
+          </button>
+
+          <button
+            type="button"
+            className="ea-game-tile ea-game-tile--quizduell"
+            onClick={() => onSelectGame('quizduell')}
+          >
+            <div className="ea-game-tile-top">
+              <span className="ea-game-tile-badge ea-game-tile-badge--qd">2 Spieler</span>
+              <span style={{ fontSize: '2.1rem' }} aria-hidden="true">🧠⚔️</span>
+            </div>
+            <h2 className="ea-game-tile-name">Quizduell</h2>
+            <p className="ea-game-tile-desc">
+              6 Runden × 3 Fragen im direkten Duell – wählt abwechselnd die Kategorie und sammelt Punkte!
+            </p>
+            <div className="ea-game-tile-tags">
+              <span>Raumcode</span>
+              <span>6 Runden</span>
+              <span>Vorlese-Hilfe</span>
+            </div>
+            <span className="ea-game-tile-cta">Duell starten →</span>
           </button>
         </div>
       </div>
